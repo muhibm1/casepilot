@@ -85,7 +85,7 @@ describe("mock org: ids and SOQL", () => {
   it("ships the sample cases a new Developer Edition org has, so seeded numbers start after them", async () => {
     const { report } = await seeded();
     expect(report.mapping[0]).toMatchObject({ fixtureCaseNumber: "00001001", orgCaseNumber: "00001026" });
-    expect(report.mapping).toHaveLength(40);
+    expect(report.mapping).toHaveLength(fixtures.cases.length);
   });
 });
 
@@ -207,7 +207,7 @@ describe("approval when the reply is lost", () => {
 describe("seeding", () => {
   it("still seeds an org that restricts its picklists, dropping only the values it refuses", async () => {
     const { report, agent, num } = await seeded({ restrictedPicklists: true });
-    expect(report.cases).toBe(40);
+    expect(report.cases).toBe(fixtures.cases.length);
     expect(report.notes.join(" ")).toMatch(/restricted picklist/);
     const acct = await agent.getAccount((await agent.getCaseByNumber(num("00001001")))!.AccountId);
     expect(acct?.Tier__c).toBe(fixtures.accounts[0]!.Tier__c);
@@ -234,7 +234,7 @@ describe("seeding", () => {
 
   it("stores customer emails as EmailMessage so the policy reads the same history as in the fixtures", async () => {
     const { agent, report, num } = await seeded();
-    expect(report.emails).toBe(2);
+    expect(report.emails).toBe(fixtures.cases.flatMap((c) => c.History).filter((h) => h.Kind === "email").length);
     const live = (await agent.getCaseByNumber(num("00001021")))!;
     const fixture = fixtures.cases.find((x) => x.CaseNumber === "00001021")!;
     expect(live.History.map((h) => [h.Kind, h.Author, h.Body])).toEqual(fixture.History.map((h) => [h.Kind, h.Author, h.Body]));

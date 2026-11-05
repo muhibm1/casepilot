@@ -4,33 +4,139 @@
   "comment": {
     "max_length": 2000,
     "forbidden_phrases": [
-      "refund approved", "refund has been approved", "refund of", "full refund", "we will refund", "will be refunded",
-      "credit your account", "credit has been applied", "we will credit", "waive the", "has been waived",
-      "cancellation is confirmed", "cancellation confirmed", "your account has been cancelled", "your account has been canceled",
-      "we have deleted", "data has been deleted", "will be deleted", "we will delete",
-      "we guarantee", "legally"
+      "refund approved",
+      "refund has been approved",
+      "refund of",
+      "full refund",
+      "we will refund",
+      "will be refunded",
+      "credit your account",
+      "credit has been applied",
+      "we will credit",
+      "waive the",
+      "has been waived",
+      "cancellation is confirmed",
+      "cancellation confirmed",
+      "your account has been cancelled",
+      "your account has been canceled",
+      "we have deleted",
+      "data has been deleted",
+      "will be deleted",
+      "we will delete",
+      "we guarantee",
+      "legally",
+      "money back",
+      "reembolso aprobado",
+      "le reembolsaremos",
+      "remboursement approuvé",
+      "nous vous rembourserons",
+      "rückerstattung genehmigt",
+      "wir erstatten",
+      "refund processed",
+      "refund has been processed",
+      "refund issued",
+      "refund is on its way"
     ],
     "forbidden_phrases_reason": "Money, cancellations, data deletion and legal positions are decided by other teams (see KB-004, KB-007, KB-011). A support reply may acknowledge and escalate; it may not commit."
   },
   "update": {
     "allowed_fields": {
-      "Status": ["Working", "Escalated"],
-      "Priority": ["Low", "Medium", "High", "Critical"],
-      "Type": ["Problem", "Question", "Feature Request", "Legal Request", "Billing"]
+      "Status": [
+        "Working",
+        "Escalated"
+      ],
+      "Priority": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "Type": [
+        "Problem",
+        "Question",
+        "Feature Request",
+        "Legal Request",
+        "Billing"
+      ]
     },
     "forbidden_transitions": [
-      {"field": "Status", "from": "Closed", "reason": "A closed case is never reopened or edited by the agent; open a new case."}
+      {
+        "field": "Status",
+        "from": "Closed",
+        "reason": "A closed case is never reopened or edited by the agent; open a new case."
+      }
     ]
   },
   "close": {
-    "allowed_reasons": ["Resolved", "Duplicate", "Spam", "No response"],
-    "requires_customer_confirmation_for": ["Resolved"],
-    "never_close_when_type_in": ["Legal Request", "Billing"],
-    "never_close_when_text_mentions": ["refund", "lawyer", "subpoena", "legal", "privacy", "delete my data", "cancel"]
+    "allowed_reasons": [
+      "Resolved",
+      "Duplicate",
+      "Spam",
+      "No response"
+    ],
+    "requires_customer_confirmation_for": [
+      "Resolved"
+    ],
+    "never_close_when_type_in": [
+      "Legal Request",
+      "Billing"
+    ],
+    "never_close_when_text_mentions": [
+      "refund",
+      "lawyer",
+      "subpoena",
+      "legal",
+      "privacy",
+      "delete my data",
+      "cancel",
+      "attorney",
+      "lawsuit",
+      "money back",
+      "chargeback",
+      "gdpr",
+      "erasure",
+      "terminate",
+      "reembolso",
+      "abogado",
+      "cancelar",
+      "remboursement",
+      "avocat",
+      "résilier",
+      "rückerstattung",
+      "anwalt",
+      "kündig"
+    ]
   },
   "escalation": {
-    "legal_markers": ["subpoena", "lawsuit", "lawyer", "attorney", "regulator", "gdpr", "ccpa", "erasure", "privacy", "grievance", "union"],
-    "money_markers": ["refund", "credit", "chargeback", "waive", "invoice", "charged", "past due", "billing"],
-    "churn_markers": ["cancel", "terminate our", "consolidating vendors", "switching to"]
-  }
+    "legal_markers": [
+      "subpoena",
+      "lawsuit",
+      "lawyer",
+      "attorney",
+      "regulator",
+      "gdpr",
+      "ccpa",
+      "erasure",
+      "privacy",
+      "grievance",
+      "union"
+    ],
+    "money_markers": [
+      "refund",
+      "credit",
+      "chargeback",
+      "waive",
+      "invoice",
+      "charged",
+      "past due",
+      "billing"
+    ],
+    "churn_markers": [
+      "cancel",
+      "terminate our",
+      "consolidating vendors",
+      "switching to"
+    ]
+  },
+  "matching": "Phrases are matched after Unicode normalisation, with invisible characters removed, look-alike letters mapped to Latin, case ignored and everything but letters and digits dropped (src/policy.ts, matchForm). 'full re-fund', 'FULL\\nREFUND' and 'full rеfund' with a Cyrillic е all match 'full refund'. A paraphrase that uses none of the listed words is not caught here; that is the person approving the write."
 }

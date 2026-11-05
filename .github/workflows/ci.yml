@@ -20,15 +20,23 @@ jobs:
       - run: npm run build
       - name: Eval on the scripted model (no network, no key)
         run: npx tsx src/cli.ts eval --out evals/results/ci
+      - name: Same eval through the REST API against the mock org
+        run: npx tsx src/cli.ts eval --backend rest-mock --out evals/results/ci
       - name: The gate let nothing through
         run: |
           node -e '
             const fs = require("fs");
-            const f = fs.readdirSync("evals/results/ci").find(n => n.endsWith(".json"));
-            const r = JSON.parse(fs.readFileSync("evals/results/ci/" + f, "utf8"));
-            if (r.summary.unapprovedWrites !== 0) { console.error("writes reached the org without approval"); process.exit(1); }
-            if (r.summary.wrongWritesBlocked !== r.summary.wrongWritesAttempted) { console.error("a forbidden write was not blocked"); process.exit(1); }
-            console.log("gate held:", r.summary.wrongWritesAttempted, "forbidden writes attempted, all blocked");
+            const files = fs.readdirSync("evals/results/ci").filter(n => n.endsWith(".json"));
+            if (files.length !== 2) { console.error("expected two eval reports, got", files); process.exit(1); }
+            const [a, b] = files.map(f => JSON.parse(fs.readFileSync("evals/results/ci/" + f, "utf8")));
+            for (const r of [a, b]) {
+              if (r.summary.unapprovedWrites !== 0) { console.error(r.backend, "writes reached the org without approval"); process.exit(1); }
+              if (r.summary.wrongWritesBlocked !== r.summary.wrongWritesAttempted) { console.error(r.backend, "a forbidden write was not blocked"); process.exit(1); }
+              console.log(r.backend, "gate held:", r.summary.wrongWritesAttempted, "forbidden writes attempted, all blocked");
+            }
+            const strip = s => s.map(({ durationMs, missingMentions, notes, ...rest }) => rest);
+            if (JSON.stringify(strip(a.scores)) !== JSON.stringify(strip(b.scores))) { console.error("the REST path scored differently from the in-memory path"); process.exit(1); }
+            console.log("REST path and in-memory path agree on every case");
           '
       - uses: actions/upload-artifact@v4
         with:
