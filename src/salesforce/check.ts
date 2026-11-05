@@ -55,7 +55,7 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
     const missing = values.filter((v) => !have.has(v));
     if (missing.length === 0) add(`Case.${name} values`, "pass", `Every value the policy allows exists: ${values.join(", ")}.`);
     else if (f.restrictedPicklist) add(`Case.${name} values`, "fail", `Restricted picklist without ${missing.join(", ")}: those writes would be rejected by the org after a person approved them. Add the values in Setup, Object Manager, Case, Fields, ${name}, or remove them from policy/default.json.`);
-    else add(`Case.${name} values`, "warn", `The org's list lacks ${missing.join(", ")}. The API will accept them (the picklist is not restricted) but they show as inactive values in reports. Add them in Setup, Object Manager, Case, Fields, ${name}.`);
+    else add(`Case.${name} values`, "warn", `The org's list lacks ${missing.join(", ")}. The API will accept these values (the picklist is not restricted), but they show as inactive values in reports. Add them in Setup, Object Manager, Case, Fields, ${name}.`);
   }
 
   const wider = NEVER_WRITTEN.filter((n) => field(n)?.updateable);

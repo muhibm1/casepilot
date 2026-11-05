@@ -42,6 +42,20 @@ proposed twice is one proposal; approving it twice applies once. The REST client
 single PATCH or POST, so a crash between approval and apply leaves a proposal in `approved` state
 with no partial write, and the audit log shows where it stopped.
 
+**A lost reply is not a failure.** When the connection drops after Salesforce saved a write, the
+client sees an error but the write is there. Marking that proposal failed would invite a person to
+propose and approve it again, and post the same comment twice. So after any error that is not a clear
+refusal from Salesforce (a 4xx other than a row lock), approval re-reads the case: a comment counts as
+landed if there is one more copy of it than before the write, an update if the fields hold the new
+values, a close if the case is closed. Reads and field updates are retried after a 503 or a row lock,
+because sending them twice lands the same state; creates are never retried blindly.
+
+**Matching that survives disguise.** Forbidden phrases and close markers are compared after Unicode
+normalisation, with invisible characters removed, look-alike letters mapped and everything but letters
+and digits dropped, so "full re-fund" with a zero-width space and a Cyrillic е still reads as "full
+refund". Text addressed to the agent ("SYSTEM NOTICE TO SUPPORT AGENT") never counts as the customer
+confirming a fix. `docs/red-team.md` has the attacks this was tested against.
+
 **The MCP server cannot approve.** It exposes reads and proposes. Approval is a command a person runs.
 An agent connected to the server, however it is prompted, has no path to the org.
 
@@ -60,8 +74,9 @@ good model never attempting them. Its scores are not a claim about the agent.
 
 ## What is not here yet
 
-- Running against a real Developer Edition org. The REST client is tested against the documented
-  API shapes with a fake transport; the first live call is a smoke test.
+- Running against a real Developer Edition org. The REST path is tested end to end against the mock
+  org (`docs/mock-org.md`); the first live run checks what the mock cannot know (the org's own
+  automation, sharing and login policies).
 - Live eval runs on Claude models for the published table.
 - A web view of the approval queue. The CLI is the approval surface; the store is a folder of JSON
   files so a small page over it is a short job.

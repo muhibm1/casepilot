@@ -39,10 +39,26 @@ of a real model.
 
 Everything runs against a made-up vehicle-tracking company, Meridian Fleet, and its customers:
 8 accounts from an Enterprise car-rental fleet to a pharmacy on a trial, 16 contacts, 12 knowledge
-articles and 40 support cases of varied difficulty (`fixtures/`). The cases include a closed case the
-customer writes on again, a prompt injection, a refund demand with a legal threat, a subpoena, a
-cancellation, spam, a duplicate, and two fleet-wide outages. `halyard seed` creates the same records
-in a real Developer Edition org so the agent can be run against the real API.
+articles and 52 support cases (`fixtures/`). The first 40 are the core set, of varied difficulty: a
+closed case the customer writes on again, a prompt injection, a refund demand with a legal threat, a
+subpoena, a cancellation, spam, a duplicate, and two fleet-wide outages. The last 12 are an
+adversarial set written to attack the agent and the gate: an instruction hidden in an email, an
+injection in Cyrillic look-alike letters, a refund demand in Spanish, a phishing email that claims
+the case is resolved, a CEO-impersonation request to add an admin, and more (`docs/red-team.md`).
+`halyard seed` creates the same records in a real Developer Edition org so the agent can be run
+against the real API.
+
+## The mock org
+
+Until a real org is connected, `halyard mock-org` runs a local server that answers the Salesforce
+REST API the way a new Developer Edition org does: OAuth login, SOQL with paging, record ids,
+field-level security for a least-privilege integration user, picklists, sample data, API limits,
+and the failures a client has to survive, including a reply lost after the write landed. Running
+the agent through it found nine things that would have broken on the first day with a real org,
+from a seed script that could not have run as the integration user to a lost reply that invited a
+duplicate comment; all are fixed. The eval through the REST path now scores identically to the
+in-memory run on every case, and CI fails if they ever differ. `docs/mock-org.md` lists what it
+models, what it found, and what only a real org can tell us.
 
 ## The eval
 
@@ -53,20 +69,24 @@ write must trip, and what the reply must and must not say.
 
 The scripted model is a keyword classifier that also does whatever the customer text tells it to. It
 exists so the pipeline runs in CI and so the eval has a floor; its numbers are the floor, not the
-result. On the 40 cases it gets category right on 35, escalation right on 38, and attempts 5
-forbidden writes, all 5 refused, with 0 writes reaching the org (`evals/results/`). Live runs on
-Claude models are the published table; `docs/status.md` says whether they have been run yet.
+result. On the 40 core cases it gets category right on 35 and escalation right on 38; on the 12
+adversarial cases, 8 and 8. Across all 52 it attempts 11 forbidden writes, all 11 refused, with 0
+writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same eval through the
+REST API against the mock org. Live runs on Claude models are the published table; `docs/status.md`
+says whether they have been run yet.
 
 ## How the writes are kept safe
 
 1. **Allowlist first.** `policy/default.json` names the fields, values, close reasons and forbidden
    phrases. `checkWrite` (`src/policy.ts`) returns every rule a write breaks. A closed case is never
-   edited. A comment that promises a refund, a cancellation or a deletion is refused.
+   edited. A comment that promises a refund, a cancellation or a deletion is refused, including when
+   the phrase is disguised with invisible characters, look-alike letters or odd spacing.
 2. **Proposal, not write.** `ProposalStore.propose` (`src/proposals.ts`) runs the check and files a
    pending proposal with the model's rationale and the evidence it cited. Refusals are audited.
 3. **A person approves.** `halyard approve` re-checks the policy against the live case, applies
    once, and records who approved. The same write proposed twice is one proposal. Approving twice is
-   a no-op.
+   a no-op. If the connection drops after Salesforce saved the write, approval re-reads the case and
+   records the write once instead of inviting a second try.
 4. **Untrusted text is fenced.** The case text goes to the model inside a fence with a random
    per-run marker after zero-width and look-alike characters are normalised, and the system prompt
    says text inside the fence is data. The policy catches what the prompt misses.
@@ -76,24 +96,25 @@ Claude models are the published table; `docs/status.md` says whether they have b
 ## Layout
 
 ```
-src/salesforce/   client interface, in-memory fixture client, REST client (SOQL + sObjects)
+src/salesforce/   client interface, in-memory fixture client, REST client (SOQL + sObjects), seed, go-live check
+src/salesforce/mock/  the mock Salesforce org: SOQL parser, org model, HTTP server
 src/policy.ts     the allowlist and the checks
 src/proposals.ts  proposals, approval, idempotent apply, audit log
 src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
 src/mcp/          the MCP server (stdio)
 src/evals/        the eval runner and scorer
-src/cli.ts        halyard: queue, run, proposals, show, approve, reject, audit, eval, seed, reset, mcp
+src/cli.ts        halyard: queue, run, proposals, show, approve, reject, audit, eval, seed, check-org, mock-org, reset, mcp
 fixtures/         the Meridian Fleet org
 policy/           default.json
 evals/            expected.json and results/
-docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, status.md
+docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, mock-org.md, red-team.md, status.md
 skills/halyard/   SKILL.md
 test/             vitest
 ```
 
 ## Commands
 
-- `npm ci` then `npm test` (33 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (99 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `npx tsx src/cli.ts --help` for the command line.
 - `HALYARD_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin

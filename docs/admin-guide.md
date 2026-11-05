@@ -101,19 +101,57 @@ reason is logged. A proposal applies once; approving it a second time does nothi
   already made stay, attributed to the integration user, with Halyard's audit files as the record of
   who approved each one.
 
-## Setting up a test org
+## Before go-live: the org check
 
-A free Salesforce Developer Edition org is enough. Sign up at developer.salesforce.com/signup, create
-the External Client App above, then from the repository:
+Run this as the integration user, with the same three variables Halyard will run with:
 
 ```
 HALYARD_SALESFORCE=rest SF_LOGIN_URL=https://<your-domain>.my.salesforce.com \
-SF_CLIENT_ID=... SF_CLIENT_SECRET=... npx tsx src/cli.ts seed
+SF_CLIENT_ID=... SF_CLIENT_SECRET=... npx tsx src/cli.ts check-org
 ```
 
-`seed` creates the 8 fixture accounts, 16 contacts and 40 cases with their history, and saves the
-map from fixture case numbers to the org's own case numbers in `data/seed-mapping.json`. Developer
-Edition orgs have no Lightning Knowledge by default; Halyard then reads the twelve articles from
-`fixtures/knowledge.json`. Everything in this guide was built and tested against a faithful
-in-memory copy of these objects and against the documented REST API shapes; the first run against a
-live org is a smoke test, and `docs/status.md` records when it has happened.
+It reads metadata only and writes nothing. It confirms the login works, the integration user can
+edit `Status`, `Priority` and `Type` and add case comments, and nothing more on Case; that every
+value the policy may write exists in your picklists; whether Knowledge is on; and how much of the
+daily API allowance is left. Each line that is not a pass says what to change in Setup. A new
+Developer Edition org has no `Critical` priority and none of the Case Types the policy uses
+(`Problem`, `Question`, `Feature Request`, `Legal Request`, `Billing`): add them, or edit the
+policy to use your values. If your org restricts those picklists, this check fails until you do,
+because otherwise a write a person approves would be refused by the org afterwards.
+
+## Setting up a test org
+
+A free Salesforce Developer Edition org is enough. Sign up at developer.salesforce.com/signup and
+create the External Client App above.
+
+**Seed as an admin, not as the integration user.** Seeding creates accounts, contacts and cases,
+which the least-privilege integration user rightly cannot do. Use your own admin session, for
+example from the Salesforce CLI:
+
+```
+sf org login web --alias halyard-dev
+sf org display --target-org halyard-dev     # shows the access token and instance URL
+HALYARD_SALESFORCE=rest SF_ACCESS_TOKEN=<token> SF_INSTANCE_URL=<instance url> npx tsx src/cli.ts seed
+```
+
+Then switch back to the integration user's three variables for everything else.
+
+`seed` creates the 8 fixture accounts, 16 contacts and 52 cases with their history, and saves the
+map from fixture case numbers to the org's own case numbers in `data/seed-mapping.json` (a new org
+already has sample cases, so the numbers differ). It refuses to run into an org that is already
+seeded. Three settings change what it can keep, and it says which applied:
+
+- **Set Audit Fields upon Record Creation** (Setup, User Interface): on, cases keep the fixtures'
+  creation dates; off, they carry the time of seeding.
+- **Email-to-Case** (Setup, Email-to-Case): on, customer emails are stored as emails; off, they are
+  stored as comments tagged with their author and time, which Halyard reads back as emails.
+- **Restricted picklists:** a value your org refuses (a customer tier in Account Type, a Case Type)
+  is left out of that one field, with a note.
+
+Developer Edition orgs have no Lightning Knowledge by default; Halyard then reads the twelve
+articles from `fixtures/knowledge.json`.
+
+Everything in this guide has been run end to end against a local mock of a new Developer Edition
+org (`docs/mock-org.md`), which answers the REST API with the same ids, permission checks and
+errors. The first run against a live org is the check on what the mock cannot know: your
+validation rules, flows, sharing and login policies. `docs/status.md` records when it has happened.

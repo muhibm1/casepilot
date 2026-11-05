@@ -66,7 +66,8 @@ npx tsx src/cli.ts run 00001001          # one case on the scripted model, again
 npx tsx src/cli.ts run 00001001 --model anthropic
 npx tsx src/cli.ts proposals             # what is waiting for a person
 npx tsx src/cli.ts approve prp_xxxxxxxx  # the person's step
-npx tsx src/cli.ts eval                  # all 40 seeded cases, scored
+npx tsx src/cli.ts eval                  # all 52 seeded cases, scored (--backend rest-mock for the REST path)
+npx tsx src/cli.ts check-org             # before go-live: what the org allows against what the policy asks
 ```
 
 To connect the MCP server to a coding agent, register the command `npx tsx src/mcp/server.ts` (or
