@@ -1,9 +1,9 @@
 import { parseArgs } from "node:util";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_DIR, FIXTURE_DIR, REPO_ROOT, openSalesforce, RestClient } from "./salesforce/index.js";
 import { loadFixtureData } from "./salesforce/fixture.js";
-import { notesForAccount, restConfigFromEnv } from "./salesforce/rest.js";
+import { notesForAccount } from "./salesforce/rest.js";
 import { ProposalStore } from "./proposals.js";
 import { defaultPolicyPath, loadPolicy } from "./policy.js";
 import { runCase } from "./agent/run.js";
@@ -183,12 +183,9 @@ async function seed(sf: RestClient): Promise<void> {
     mapping.push({ fixtureCaseNumber: c.CaseNumber, orgCaseId: id });
     console.log(`Case ${c.CaseNumber} -> ${id}`);
   }
-  const { writeFileSync, mkdirSync } = await import("node:fs");
   mkdirSync(DATA_DIR, { recursive: true });
   writeFileSync(join(DATA_DIR, "seed-mapping.json"), JSON.stringify(mapping, null, 2));
   console.log(`Seeded ${data.accounts.length} accounts, ${data.contacts.length} contacts, ${data.cases.length} cases. Mapping saved to data/seed-mapping.json.`);
-  void readFileSync;
-  void restConfigFromEnv;
 }
 
 const isMain = process.argv[1] !== undefined && /cli\.(ts|js)$/.test(process.argv[1]);

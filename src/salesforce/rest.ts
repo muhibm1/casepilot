@@ -159,9 +159,14 @@ export class RestClient implements SalesforceClient {
   async updateCase(caseId: string, fields: Record<string, string>): Promise<void> {
     await this.request<void>("PATCH", `/services/data/${API_VERSION}/sobjects/Case/${caseId}`, fields);
   }
+  /** The status change is the write that matters; the note is best effort, so a failed note never leaves the close half-reported. */
   async closeCase(caseId: string, reason: string, note?: string): Promise<void> {
     await this.request<void>("PATCH", `/services/data/${API_VERSION}/sobjects/Case/${caseId}`, { Status: "Closed" });
-    await this.addCaseComment(caseId, `Closed: ${reason}.${note ? ` ${note}` : ""}`, false);
+    try {
+      await this.addCaseComment(caseId, `Closed: ${reason}.${note ? ` ${note}` : ""}`, false);
+    } catch (err) {
+      console.error(`Case ${caseId} closed, but the closing note could not be added: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 
   /** Used by `halyard seed`. Creates one record and returns its id. */
