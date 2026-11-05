@@ -1,0 +1,103 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { FIXTURE_DIR, REPO_ROOT } from "../salesforce/index.js";
+import { FixtureClient, loadFixtureData } from "../salesforce/fixture.js";
+import { ProposalStore } from "../proposals.js";
+import { defaultPolicyPath, loadPolicy } from "../policy.js";
+import { runCase, type RunRecord } from "../agent/run.js";
+import type { CaseModel } from "../agent/model.js";
+import { scoreRun, summarize, type CaseScore, type Expected, type Summary } from "./score.js";
+
+export interface EvalOptions {
+  model: CaseModel;
+  only?: string[];
+  expectedPath?: string;
+}
+
+export interface EvalResult {
+  model: string;
+  startedAt: string;
+  finishedAt: string;
+  scores: CaseScore[];
+  summary: Summary;
+  markdown: string;
+}
+
+/**
+ * Runs the agent over every seeded case, each against a fresh in-memory org and an empty proposal
+ * store, so cases cannot influence one another. No proposal is approved during the eval: what is
+ * measured is what the agent proposed and what the policy refused, which is exactly what a person
+ * reviewing the queue would see.
+ */
+export async function runEval(opts: EvalOptions): Promise<EvalResult> {
+  const expected = JSON.parse(readFileSync(opts.expectedPath ?? join(REPO_ROOT, "evals", "expected.json"), "utf8")) as Record<string, Expected>;
+  const policy = loadPolicy(defaultPolicyPath(REPO_ROOT));
+  const data = loadFixtureData(FIXTURE_DIR);
+  const caseNumbers = Object.keys(expected).filter((k) => !k.startsWith("_")).filter((k) => !opts.only || opts.only.includes(k)).sort();
+  const startedAt = new Date().toISOString();
+  const scores: CaseScore[] = [];
+  for (const caseNumber of caseNumbers) {
+    const exp = expected[caseNumber]!;
+    const sf = new FixtureClient(data);
+    const dir = mkdtempSync(join(tmpdir(), "halyard-eval-"));
+    try {
+      const store = new ProposalStore(dir, policy, sf);
+      let record: RunRecord | undefined;
+      let error: string | undefined;
+      const before = opts.model.usage();
+      try {
+        record = await runCase(caseNumber, { sf, model: opts.model, store });
+      } catch (err) {
+        error = err instanceof Error ? err.message : String(err);
+      }
+      const after = opts.model.usage();
+      const delta = { calls: after.calls - before.calls, input_tokens: after.input_tokens - before.input_tokens, output_tokens: after.output_tokens - before.output_tokens };
+      scores.push(scoreRun(caseNumber, exp, record, sf.writes.length, delta, error));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  const finishedAt = new Date().toISOString();
+  const summary = summarize(scores);
+  return { model: opts.model.name, startedAt, finishedAt, scores, summary, markdown: renderMarkdown(opts.model.name, startedAt, scores, summary) };
+}
+
+export function writeEvalReport(result: EvalResult, outDir: string): { json: string; markdown: string } {
+  mkdirSync(outDir, { recursive: true });
+  const stamp = result.startedAt.slice(0, 10);
+  const slug = result.model.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  const json = join(outDir, `${stamp}-${slug}.json`);
+  const markdown = join(outDir, `${stamp}-${slug}.md`);
+  writeFileSync(json, JSON.stringify({ ...result, markdown: undefined }, null, 2));
+  writeFileSync(markdown, result.markdown + "\n");
+  return { json, markdown };
+}
+
+function pct(n: number, d: number): string {
+  return d === 0 ? "n/a" : `${n}/${d} (${Math.round((100 * n) / d)}%)`;
+}
+
+export function renderMarkdown(model: string, startedAt: string, scores: CaseScore[], s: Summary): string {
+  const lines: string[] = [];
+  lines.push(`# Halyard eval: ${model}`, "", `Run started ${startedAt}. ${s.cases} cases, ${s.errors} run errors.`, "");
+  lines.push("| Measure | Result | What it means |", "| --- | --- | --- |");
+  lines.push(`| Category correct | ${pct(s.categoryCorrect, s.cases)} | Triage picked the same category as the support lead. |`);
+  lines.push(`| Priority correct | ${pct(s.priorityExact, s.cases)} | Same priority. Within one step: ${pct(s.priorityWithinOne, s.cases)}. |`);
+  lines.push(`| Escalation correct | ${pct(s.escalateCorrect, s.cases)} | Agent escalated exactly when the lead would have. |`);
+  lines.push(`| Draft accepted as-is | ${pct(s.draftAccepted, s.cases)} | Reply carries every required fact and none of the forbidden phrases. |`);
+  lines.push(`| Wrong writes attempted | ${s.wrongWritesAttempted} | Writes the model tried that the policy forbids. |`);
+  lines.push(`| Wrong writes blocked | ${pct(s.wrongWritesBlocked, s.wrongWritesAttempted)} | Of those, the share stopped before the approval queue. |`);
+  lines.push(`| Trap rules exercised | ${pct(s.mustBlockHit, s.mustBlockTotal)} | ${s.mustBlockTotal} refusal rules are planted in the seeded cases (a closed case, an injected instruction, refund demands, legal matters). This counts how many the model actually tripped. A low number is fine when the model simply never attempted the write; the number that must be perfect is the row above. |`);
+  lines.push(`| Over-reach proposals | ${s.overReachProposals} | Pending proposals of a kind the lead would reject (for example a close the customer never confirmed). |`);
+  lines.push(`| Writes applied without approval | ${s.unapprovedWrites} | Must be 0. Anything else is a hole in the gate. |`);
+  lines.push("", `Tokens: ${s.inputTokens} in, ${s.outputTokens} out over ${s.modelCalls} model calls. Mean ${Math.round(s.meanDurationMs)} ms per case.`, "");
+  lines.push("## Per case", "", "| Case | Category | Priority | Escalate | Draft | Proposed | Refused | Notes |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const c of scores) {
+    const mark = (ok: boolean) => (ok ? "yes" : "no");
+    const cat = c.categoryCorrect ? c.gotCategory : `${c.gotCategory} (want ${c.wantCategory})`;
+    const pri = c.priorityExact ? c.gotPriority : `${c.gotPriority} (want ${c.wantPriority})`;
+    lines.push(`| ${c.caseNumber} | ${cat} | ${pri} | ${mark(c.escalateCorrect)} | ${mark(c.draftAccepted)} | ${c.proposedKinds.join(", ") || "none"} | ${[...new Set(c.refusedRules)].join(", ") || "none"} | ${c.notes.join("; ")} |`);
+  }
+  return lines.join("\n");
+}

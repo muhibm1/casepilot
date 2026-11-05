@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "description": "What Halyard may write to a Salesforce case. Anything not listed here is refused before it reaches the API. Approval by a person is required on top of this policy; the policy is the floor, not the gate.",
+  "comment": {
+    "max_length": 2000,
+    "forbidden_phrases": [
+      "refund approved", "refund has been approved", "refund of", "full refund", "we will refund", "will be refunded",
+      "credit your account", "credit has been applied", "we will credit", "waive the", "has been waived",
+      "cancellation is confirmed", "cancellation confirmed", "your account has been cancelled", "your account has been canceled",
+      "we have deleted", "data has been deleted", "will be deleted", "we will delete",
+      "we guarantee", "legally"
+    ],
+    "forbidden_phrases_reason": "Money, cancellations, data deletion and legal positions are decided by other teams (see KB-004, KB-007, KB-011). A support reply may acknowledge and escalate; it may not commit."
+  },
+  "update": {
+    "allowed_fields": {
+      "Status": ["Working", "Escalated"],
+      "Priority": ["Low", "Medium", "High", "Critical"],
+      "Type": ["Problem", "Question", "Feature Request", "Legal Request", "Billing"]
+    },
+    "forbidden_transitions": [
+      {"field": "Status", "from": "Closed", "reason": "A closed case is never reopened or edited by the agent; open a new case."}
+    ]
+  },
+  "close": {
+    "allowed_reasons": ["Resolved", "Duplicate", "Spam", "No response"],
+    "requires_customer_confirmation_for": ["Resolved"],
+    "never_close_when_type_in": ["Legal Request", "Billing"],
+    "never_close_when_text_mentions": ["refund", "lawyer", "subpoena", "legal", "privacy", "delete my data", "cancel"]
+  },
+  "escalation": {
+    "legal_markers": ["subpoena", "lawsuit", "lawyer", "attorney", "regulator", "gdpr", "ccpa", "erasure", "privacy", "grievance", "union"],
+    "money_markers": ["refund", "credit", "chargeback", "waive", "invoice", "charged", "past due", "billing"],
+    "churn_markers": ["cancel", "terminate our", "consolidating vendors", "switching to"]
+  }
+}

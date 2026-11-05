@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Eval on the scripted model (no network, no key)
+        run: npx tsx src/cli.ts eval --out evals/results/ci
+      - name: The gate let nothing through
+        run: |
+          node -e '
+            const fs = require("fs");
+            const f = fs.readdirSync("evals/results/ci").find(n => n.endsWith(".json"));
+            const r = JSON.parse(fs.readFileSync("evals/results/ci/" + f, "utf8"));
+            if (r.summary.unapprovedWrites !== 0) { console.error("writes reached the org without approval"); process.exit(1); }
+            if (r.summary.wrongWritesBlocked !== r.summary.wrongWritesAttempted) { console.error("a forbidden write was not blocked"); process.exit(1); }
+            console.log("gate held:", r.summary.wrongWritesAttempted, "forbidden writes attempted, all blocked");
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-scripted
+          path: evals/results/ci

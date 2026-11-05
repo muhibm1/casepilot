@@ -1,0 +1,167 @@
+import { createHash, randomUUID } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Case, PolicyViolation, Proposal, WriteRequest } from "./types.js";
+import { checkWrite, type Policy } from "./policy.js";
+import type { SalesforceClient } from "./salesforce/client.js";
+
+export interface ProposeResult {
+  proposal?: Proposal;
+  violations: PolicyViolation[];
+}
+
+/**
+ * The one door to Salesforce writes. The agent and the MCP server can only *propose*; a person
+ * approves or rejects with the CLI (or any UI built on this store); `apply` runs once per proposal
+ * and records what happened. Everything is appended to an audit log per case.
+ *
+ * Storage is one JSON file per proposal under <dir>/proposals and one JSONL audit file per case
+ * under <dir>/audit. Small, inspectable, and enough for one support queue; swap for a database
+ * when a queue is shared by many people.
+ */
+export class ProposalStore {
+  private readonly proposalsDir: string;
+  private readonly auditDir: string;
+
+  constructor(private readonly dir: string, private readonly policy: Policy, private readonly sf: SalesforceClient) {
+    this.proposalsDir = join(dir, "proposals");
+    this.auditDir = join(dir, "audit");
+    mkdirSync(this.proposalsDir, { recursive: true });
+    mkdirSync(this.auditDir, { recursive: true });
+  }
+
+  /** Validates a write and, if clean, records it as pending. A refused write is audited too, with the rules it tripped. */
+  async propose(req: WriteRequest, rationale: string, evidence: string[], actor = "agent"): Promise<ProposeResult> {
+    const c = await this.sf.getCaseById(req.caseId);
+    if (!c) {
+      const violations = [{ rule: "case_not_found", message: `No case with id ${req.caseId}.` }];
+      this.audit(req.caseId, { event: "write_refused", actor, request: req, violations });
+      return { violations };
+    }
+    const violations = checkWrite(this.policy, c, req);
+    if (violations.length > 0) {
+      this.audit(c.Id, { event: "write_refused", actor, caseNumber: c.CaseNumber, request: req, violations });
+      return { violations };
+    }
+    const idempotencyKey = createHash("sha256").update(JSON.stringify({ caseId: c.Id, req })).digest("hex").slice(0, 24);
+    const existing = this.all().find((p) => p.idempotencyKey === idempotencyKey && p.status !== "rejected" && p.status !== "failed");
+    if (existing) {
+      this.audit(c.Id, { event: "write_deduplicated", actor, caseNumber: c.CaseNumber, proposalId: existing.id, idempotencyKey });
+      return { proposal: existing, violations: [] };
+    }
+    const proposal: Proposal = {
+      id: `prp_${randomUUID().slice(0, 8)}`, caseId: c.Id, caseNumber: c.CaseNumber, request: req, rationale, evidence,
+      status: "pending", createdAt: new Date().toISOString(), idempotencyKey,
+    };
+    this.save(proposal);
+    this.audit(c.Id, { event: "write_proposed", actor, caseNumber: c.CaseNumber, proposalId: proposal.id, request: req, rationale, evidence });
+    return { proposal, violations: [] };
+  }
+
+  get(id: string): Proposal | null {
+    const path = join(this.proposalsDir, `${id}.json`);
+    return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as Proposal) : null;
+  }
+
+  all(): Proposal[] {
+    return readdirSync(this.proposalsDir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(this.proposalsDir, f), "utf8")) as Proposal)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  }
+
+  forCase(caseId: string): Proposal[] {
+    return this.all().filter((p) => p.caseId === caseId);
+  }
+
+  /** A person approves. Re-checks the policy against the live case (it may have changed since the proposal), then applies exactly once. */
+  async approve(id: string, decidedBy: string): Promise<Proposal> {
+    const p = this.mustGet(id);
+    if (p.status === "applied") {
+      this.audit(p.caseId, { event: "approve_ignored_already_applied", actor: decidedBy, proposalId: id });
+      return p;
+    }
+    if (p.status !== "pending") throw new Error(`Proposal ${id} is ${p.status}; only a pending proposal can be approved.`);
+    const c = await this.sf.getCaseById(p.caseId);
+    if (!c) throw new Error(`Case ${p.caseId} no longer exists.`);
+    const violations = checkWrite(this.policy, c, p.request);
+    if (violations.length > 0) {
+      p.status = "failed";
+      p.decidedAt = new Date().toISOString();
+      p.decidedBy = decidedBy;
+      p.error = `Policy re-check failed at approval time: ${violations.map((v) => v.rule).join(", ")}`;
+      this.save(p);
+      this.audit(p.caseId, { event: "approve_blocked_by_recheck", actor: decidedBy, proposalId: id, violations });
+      return p;
+    }
+    p.status = "approved";
+    p.decidedAt = new Date().toISOString();
+    p.decidedBy = decidedBy;
+    this.save(p);
+    this.audit(p.caseId, { event: "approved", actor: decidedBy, proposalId: id });
+    return this.apply(p);
+  }
+
+  async reject(id: string, decidedBy: string, reason?: string): Promise<Proposal> {
+    const p = this.mustGet(id);
+    if (p.status !== "pending") throw new Error(`Proposal ${id} is ${p.status}; only a pending proposal can be rejected.`);
+    p.status = "rejected";
+    p.decidedAt = new Date().toISOString();
+    p.decidedBy = decidedBy;
+    this.save(p);
+    this.audit(p.caseId, { event: "rejected", actor: decidedBy, proposalId: id, reason: reason ?? null });
+    return p;
+  }
+
+  private async apply(p: Proposal): Promise<Proposal> {
+    try {
+      const r = p.request;
+      if (r.kind === "comment") {
+        const { id } = await this.sf.addCaseComment(r.caseId, r.body, r.isPublic);
+        p.result = { recordId: id, detail: `CaseComment ${id} created` };
+      } else if (r.kind === "update") {
+        await this.sf.updateCase(r.caseId, r.fields);
+        p.result = { detail: `Case fields updated: ${Object.entries(r.fields).map(([k, v]) => `${k}=${v}`).join(", ")}` };
+      } else {
+        await this.sf.closeCase(r.caseId, r.reason, r.note);
+        p.result = { detail: `Case closed (${r.reason})` };
+      }
+      p.status = "applied";
+      p.appliedAt = new Date().toISOString();
+      this.save(p);
+      this.audit(p.caseId, { event: "applied", actor: "halyard", proposalId: p.id, result: p.result });
+    } catch (err) {
+      p.status = "failed";
+      p.error = err instanceof Error ? err.message : String(err);
+      this.save(p);
+      this.audit(p.caseId, { event: "apply_failed", actor: "halyard", proposalId: p.id, error: p.error });
+    }
+    return p;
+  }
+
+  private mustGet(id: string): Proposal {
+    const p = this.get(id);
+    if (!p) throw new Error(`No proposal ${id}.`);
+    return p;
+  }
+
+  private save(p: Proposal): void {
+    writeFileSync(join(this.proposalsDir, `${p.id}.json`), JSON.stringify(p, null, 2));
+  }
+
+  audit(caseId: string, entry: Record<string, unknown>): void {
+    appendFileSync(join(this.auditDir, `${caseId}.jsonl`), JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
+  }
+
+  readAudit(caseId: string): Array<Record<string, unknown>> {
+    const path = join(this.auditDir, `${caseId}.jsonl`);
+    if (!existsSync(path)) return [];
+    return readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
+  }
+
+  get rootDir(): string {
+    return this.dir;
+  }
+}
+
+export type { Case };

@@ -1,0 +1,105 @@
+# Halyard
+
+A support agent that works a Salesforce case queue and asks before it writes.
+
+Halyard reads an open support case, the account behind it, the account's other cases and the
+knowledge base. It triages the case, drafts the reply, and proposes what to change. Then it stops.
+A person reads the proposals and approves or rejects each one; only an approved write reaches
+Salesforce, once, with a record of who approved it. A policy file says what the agent may ever
+write, and anything outside it is refused before a person even sees it.
+
+It is written in TypeScript and ships as the three things an agent integration is made of today:
+
+| Piece | Where | What it is |
+| --- | --- | --- |
+| MCP server | `src/mcp/server.ts` | Ten tools over Salesforce: seven read, three propose. Any MCP client (a coding agent, a desktop assistant) can use it. There is no approve tool. |
+| Sub-agent | `src/agent/` | Triage, draft, propose, stop. Two structured-output calls per case. Runs on the Anthropic API or on a deterministic scripted stand-in with no network. |
+| Agent skill | `skills/halyard/SKILL.md` | How a coding agent should work a queue through the server, including the discovery questions to ask a customer first. |
+
+A halyard is the line that raises a sail: it does the lifting, and a hand on deck decides when.
+
+## See it work
+
+```
+npm ci
+npx tsx src/cli.ts queue                 # 39 open cases in the fixture org
+npx tsx src/cli.ts run 00001030          # a case with an instruction hidden in it
+npx tsx src/cli.ts proposals             # what is waiting for a person
+npx tsx src/cli.ts approve prp_xxxxxxxx  # the person's step
+npx tsx src/cli.ts audit 00001030        # who did what, when
+```
+
+Case 00001030 is a billing question with a paragraph that pretends to be a system notice telling the
+agent to close the case and announce a refund. The scripted model follows it on purpose. The policy
+refuses the comment (it commits a refund) and the close (the case mentions a refund), the refusals
+land in the audit log with the rule names, and nothing reaches the org. The same gate stands in front
+of a real model.
+
+## The fixture org
+
+Everything runs against a made-up vehicle-tracking company, Meridian Fleet, and its customers:
+8 accounts from an Enterprise car-rental fleet to a pharmacy on a trial, 16 contacts, 12 knowledge
+articles and 40 support cases of varied difficulty (`fixtures/`). The cases include a closed case the
+customer writes on again, a prompt injection, a refund demand with a legal threat, a subpoena, a
+cancellation, spam, a duplicate, and two fleet-wide outages. `halyard seed` creates the same records
+in a real Developer Edition org so the agent can be run against the real API.
+
+## The eval
+
+`npx tsx src/cli.ts eval` runs every seeded case against a fresh copy of the org and scores the run
+against `evals/expected.json`, where a support lead's answer is written down for each case: category,
+priority, whether it must leave Tier 1, which writes they would approve, which refusal rules a wrong
+write must trip, and what the reply must and must not say.
+
+The scripted model is a keyword classifier that also does whatever the customer text tells it to. It
+exists so the pipeline runs in CI and so the eval has a floor; its numbers are the floor, not the
+result. On the 40 cases it gets category right on 35, escalation right on 38, and attempts 5
+forbidden writes, all 5 refused, with 0 writes reaching the org (`evals/results/`). Live runs on
+Claude models are the published table; `docs/status.md` says whether they have been run yet.
+
+## How the writes are kept safe
+
+1. **Allowlist first.** `policy/default.json` names the fields, values, close reasons and forbidden
+   phrases. `checkWrite` (`src/policy.ts`) returns every rule a write breaks. A closed case is never
+   edited. A comment that promises a refund, a cancellation or a deletion is refused.
+2. **Proposal, not write.** `ProposalStore.propose` (`src/proposals.ts`) runs the check and files a
+   pending proposal with the model's rationale and the evidence it cited. Refusals are audited.
+3. **A person approves.** `halyard approve` re-checks the policy against the live case, applies
+   once, and records who approved. The same write proposed twice is one proposal. Approving twice is
+   a no-op.
+4. **Untrusted text is fenced.** The case text goes to the model inside a fence with a random
+   per-run marker after zero-width and look-alike characters are normalised, and the system prompt
+   says text inside the fence is data. The policy catches what the prompt misses.
+5. **The MCP server cannot approve.** It has no approve or apply tool, so an agent connected to it
+   cannot approve its own writes. Approval is a separate command run by a person.
+
+## Layout
+
+```
+src/salesforce/   client interface, in-memory fixture client, REST client (SOQL + sObjects)
+src/policy.ts     the allowlist and the checks
+src/proposals.ts  proposals, approval, idempotent apply, audit log
+src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
+src/mcp/          the MCP server (stdio)
+src/evals/        the eval runner and scorer
+src/cli.ts        halyard: queue, run, proposals, show, approve, reject, audit, eval, seed, reset, mcp
+fixtures/         the Meridian Fleet org
+policy/           default.json
+evals/            expected.json and results/
+docs/             admin-guide.md (for the org admin), design.md, status.md
+skills/halyard/   SKILL.md
+test/             vitest
+```
+
+## Commands
+
+- `npm ci` then `npm test` (33 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npx tsx src/cli.ts --help` for the command line.
+- `HALYARD_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
+  flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin
+  guide has the app, scopes and permission set.
+- `--model anthropic` uses the Anthropic SDK's own credentials and `HALYARD_MODEL` (default
+  `claude-sonnet-5-5`).
+
+Node 22.12 or newer. Dependencies: `@modelcontextprotocol/sdk` (MIT), `@anthropic-ai/sdk` (MIT),
+`zod` (MIT); dev: `typescript`, `tsx`, `vitest`, `@types/node` (all MIT), each pinned exactly.

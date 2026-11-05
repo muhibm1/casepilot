@@ -1,0 +1,10 @@
+[
+  {"Id":"001FX000000001","Name":"Harbor Line Logistics","Tier__c":"Enterprise","Industry":"Transportation","NumberOfEmployees":2200,"Fleet_Size__c":410,"Account_Manager__c":"Dana Whitfield","Billing_Status__c":"Current","Contract_End__c":"2027-06-30"},
+  {"Id":"001FX000000002","Name":"Bluegrass Dairy Co-op","Tier__c":"Business","Industry":"Agriculture","NumberOfEmployees":340,"Fleet_Size__c":62,"Account_Manager__c":"Priya Raman","Billing_Status__c":"Current","Contract_End__c":"2027-01-31"},
+  {"Id":"001FX000000003","Name":"Cedar Ridge School District","Tier__c":"Public Sector","Industry":"Education","NumberOfEmployees":900,"Fleet_Size__c":48,"Account_Manager__c":"Priya Raman","Billing_Status__c":"Current","Contract_End__c":"2027-08-15"},
+  {"Id":"001FX000000004","Name":"Northgate Plumbing","Tier__c":"Small Business","Industry":"Construction","NumberOfEmployees":18,"Fleet_Size__c":9,"Account_Manager__c":"Self-serve","Billing_Status__c":"Current","Contract_End__c":"2026-12-01"},
+  {"Id":"001FX000000005","Name":"Vantage Car Rental","Tier__c":"Enterprise","Industry":"Automotive","NumberOfEmployees":5100,"Fleet_Size__c":1850,"Account_Manager__c":"Dana Whitfield","Billing_Status__c":"Current","Contract_End__c":"2028-03-31"},
+  {"Id":"001FX000000006","Name":"Pelican Waste Services","Tier__c":"Business","Industry":"Utilities","NumberOfEmployees":260,"Fleet_Size__c":77,"Account_Manager__c":"Marcus Oyelaran","Billing_Status__c":"Current","Contract_End__c":"2027-04-30"},
+  {"Id":"001FX000000007","Name":"Ironwood Construction","Tier__c":"Business","Industry":"Construction","NumberOfEmployees":410,"Fleet_Size__c":95,"Account_Manager__c":"Marcus Oyelaran","Billing_Status__c":"Past due (62 days)","Contract_End__c":"2026-11-30"},
+  {"Id":"001FX000000008","Name":"Solstice Pharmacy Delivery","Tier__c":"Trial","Industry":"Healthcare","NumberOfEmployees":35,"Fleet_Size__c":12,"Account_Manager__c":"Self-serve","Billing_Status__c":"Trial (ends 2026-11-20)","Contract_End__c":null}
+]

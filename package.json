@@ -1,0 +1,29 @@
+{
+  "name": "halyard",
+  "version": "0.1.0",
+  "description": "A support-case agent for Salesforce: an MCP server, a sub-agent and an agent skill, with a person's approval before any write.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "bin": { "halyard": "./dist/cli.js", "halyard-mcp": "./dist/mcp/server.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "tsc -p tsconfig.json --noEmit && node scripts/check-text.mjs",
+    "eval": "tsx src/cli.ts eval",
+    "mcp": "tsx src/mcp/server.ts",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.5.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}
