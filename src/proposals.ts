@@ -5,6 +5,17 @@ import type { Case, PolicyViolation, Proposal, WriteRequest } from "./types.js";
 import { checkWrite, type Policy } from "./policy.js";
 import type { SalesforceClient } from "./salesforce/client.js";
 
+/**
+ * True when Salesforce answered and said no (a 4xx other than a row lock): the write certainly did not
+ * happen. Anything else (a dropped connection, a timeout, a 5xx) leaves the outcome unknown.
+ */
+function isDefinitiveRejection(err: unknown): boolean {
+  const e = err as { status?: unknown; codes?: unknown };
+  if (typeof e?.status !== "number") return false;
+  const codes = Array.isArray(e.codes) ? (e.codes as string[]) : [];
+  return e.status >= 400 && e.status < 500 && e.status !== 408 && !codes.includes("UNABLE_TO_LOCK_ROW");
+}
+
 export interface ProposeResult {
   proposal?: Proposal;
   violations: PolicyViolation[];
@@ -114,8 +125,10 @@ export class ProposalStore {
   }
 
   private async apply(p: Proposal): Promise<Proposal> {
+    const r = p.request;
+    // Counted before the write so that, if the reply is lost, a comment that was already on the case is not mistaken for ours.
+    const commentsBefore = r.kind === "comment" ? await this.countComments(r.caseId, r.body) : 0;
     try {
-      const r = p.request;
       if (r.kind === "comment") {
         const { id } = await this.sf.addCaseComment(r.caseId, r.body, r.isPublic);
         p.result = { recordId: id, detail: `CaseComment ${id} created` };
@@ -131,12 +144,45 @@ export class ProposalStore {
       this.save(p);
       this.audit(p.caseId, { event: "applied", actor: "halyard", proposalId: p.id, result: p.result });
     } catch (err) {
-      p.status = "failed";
-      p.error = err instanceof Error ? err.message : String(err);
+      const message = err instanceof Error ? err.message : String(err);
+      if (isDefinitiveRejection(err)) return this.markFailed(p, message);
+      // The org may have committed the write before the connection failed. Read the case back and decide
+      // from what is there, so a person retrying never posts the same comment twice.
+      let landed: boolean;
+      try {
+        landed = await this.writeLanded(r, commentsBefore);
+      } catch (readErr) {
+        return this.markFailed(p, `${message}. The case could not be re-read (${readErr instanceof Error ? readErr.message : String(readErr)}), so whether the write landed is unknown: check case ${p.caseNumber} in Salesforce before proposing it again.`);
+      }
+      if (!landed) return this.markFailed(p, `${message}. Re-read the case: the write did not land.`);
+      p.status = "applied";
+      p.appliedAt = new Date().toISOString();
+      p.result = { detail: `${r.kind === "comment" ? "Comment added" : r.kind === "update" ? "Case fields updated" : "Case closed"}; the reply was lost (${message}), and re-reading the case confirmed the write` };
       this.save(p);
-      this.audit(p.caseId, { event: "apply_failed", actor: "halyard", proposalId: p.id, error: p.error });
+      this.audit(p.caseId, { event: "applied_confirmed_by_reread", actor: "halyard", proposalId: p.id, error: message, result: p.result });
     }
     return p;
+  }
+
+  private markFailed(p: Proposal, error: string): Proposal {
+    p.status = "failed";
+    p.error = error;
+    this.save(p);
+    this.audit(p.caseId, { event: "apply_failed", actor: "halyard", proposalId: p.id, error });
+    return p;
+  }
+
+  private async countComments(caseId: string, body: string): Promise<number> {
+    const c = await this.sf.getCaseById(caseId);
+    return c ? c.History.filter((h) => h.Kind === "comment" && h.Body === body).length : 0;
+  }
+
+  private async writeLanded(r: WriteRequest, commentsBefore: number): Promise<boolean> {
+    const c = await this.sf.getCaseById(r.caseId);
+    if (!c) return false;
+    if (r.kind === "comment") return c.History.filter((h) => h.Kind === "comment" && h.Body === r.body).length > commentsBefore;
+    if (r.kind === "update") return Object.entries(r.fields).every(([k, v]) => (c as unknown as Record<string, unknown>)[k] === v);
+    return c.IsClosed;
   }
 
   private mustGet(id: string): Proposal {

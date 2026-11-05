@@ -3,6 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { FIXTURE_DIR, REPO_ROOT } from "../salesforce/index.js";
 import { FixtureClient, loadFixtureData } from "../salesforce/fixture.js";
+import { RestClient } from "../salesforce/rest.js";
+import { seedOrg } from "../salesforce/seed.js";
+import { startMockServer } from "../salesforce/mock/server.js";
 import { ProposalStore } from "../proposals.js";
 import { defaultPolicyPath, loadPolicy } from "../policy.js";
 import { runCase, type RunRecord } from "../agent/run.js";
@@ -13,10 +16,18 @@ export interface EvalOptions {
   model: CaseModel;
   only?: string[];
   expectedPath?: string;
+  /**
+   * "fixture" (default): each case against a fresh in-memory org.
+   * "rest-mock": the fixtures are seeded through the REST API into a mock Salesforce org (src/salesforce/mock/),
+   * and the agent reads through the same RestClient a real org uses, logged in as the least-privilege
+   * integration user. Writes are counted at the HTTP layer.
+   */
+  backend?: "fixture" | "rest-mock";
 }
 
 export interface EvalResult {
   model: string;
+  backend: "fixture" | "rest-mock";
   startedAt: string;
   finishedAt: string;
   scores: CaseScore[];
@@ -36,37 +47,66 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   const data = loadFixtureData(FIXTURE_DIR);
   const caseNumbers = Object.keys(expected).filter((k) => !k.startsWith("_")).filter((k) => !opts.only || opts.only.includes(k)).sort();
   const startedAt = new Date().toISOString();
+  const backend = opts.backend ?? "fixture";
   const scores: CaseScore[] = [];
-  for (const caseNumber of caseNumbers) {
-    const exp = expected[caseNumber]!;
-    const sf = new FixtureClient(data);
-    const dir = mkdtempSync(join(tmpdir(), "halyard-eval-"));
-    try {
-      const store = new ProposalStore(dir, policy, sf);
-      let record: RunRecord | undefined;
-      let error: string | undefined;
-      const before = opts.model.usage();
+  const env = backend === "rest-mock" ? await restMockEnv(data) : null;
+  try {
+    for (const caseNumber of caseNumbers) {
+      const exp = expected[caseNumber]!;
+      const sf = env ? env.client : new FixtureClient(data);
+      const orgCaseNumber = env ? env.caseNumber(caseNumber) : caseNumber;
+      const dir = mkdtempSync(join(tmpdir(), "halyard-eval-"));
       try {
-        record = await runCase(caseNumber, { sf, model: opts.model, store });
-      } catch (err) {
-        error = err instanceof Error ? err.message : String(err);
+        const store = new ProposalStore(dir, policy, sf);
+        let record: RunRecord | undefined;
+        let error: string | undefined;
+        const before = opts.model.usage();
+        const writesBefore = env ? env.writes() : 0;
+        try {
+          record = await runCase(orgCaseNumber, { sf, model: opts.model, store });
+        } catch (err) {
+          error = err instanceof Error ? err.message : String(err);
+        }
+        const after = opts.model.usage();
+        const delta = { calls: after.calls - before.calls, input_tokens: after.input_tokens - before.input_tokens, output_tokens: after.output_tokens - before.output_tokens };
+        const writes = env ? env.writes() - writesBefore : (sf as FixtureClient).writes.length;
+        scores.push(scoreRun(caseNumber, exp, record, writes, delta, error));
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
       }
-      const after = opts.model.usage();
-      const delta = { calls: after.calls - before.calls, input_tokens: after.input_tokens - before.input_tokens, output_tokens: after.output_tokens - before.output_tokens };
-      scores.push(scoreRun(caseNumber, exp, record, sf.writes.length, delta, error));
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
     }
+  } finally {
+    await env?.close();
   }
   const finishedAt = new Date().toISOString();
   const summary = summarize(scores);
-  return { model: opts.model.name, startedAt, finishedAt, scores, summary, markdown: renderMarkdown(opts.model.name, startedAt, scores, summary) };
+  const label = backend === "fixture" ? opts.model.name : `${opts.model.name} via REST mock`;
+  return { model: opts.model.name, backend, startedAt, finishedAt, scores, summary, markdown: renderMarkdown(label, startedAt, scores, summary) };
+}
+
+/**
+ * Starts a mock org, seeds the fixtures as the admin, and returns a REST client logged in as the
+ * integration user. The eval never approves anything, so one seeded org serves every case; any write
+ * request the integration user makes during a run is a write that reached the org without approval.
+ */
+async function restMockEnv(data: ReturnType<typeof loadFixtureData>) {
+  const server = await startMockServer();
+  const admin = new RestClient({ loginUrl: server.url, clientId: "", clientSecret: "", accessToken: server.org.adminToken(), instanceUrl: server.url });
+  const report = await seedOrg(admin, data);
+  const map = new Map(report.mapping.map((m) => [m.fixtureCaseNumber, m.orgCaseNumber]));
+  const client = new RestClient({ loginUrl: server.url, clientId: server.org.opts.clientId, clientSecret: server.org.opts.clientSecret, localKnowledge: data.knowledge });
+  return {
+    client,
+    caseNumber: (fixture: string) => map.get(fixture) ?? fixture,
+    writes: () => server.org.log.filter((l) => l.user === "integration" && (l.method === "POST" || l.method === "PATCH")).length,
+    close: () => server.close(),
+  };
 }
 
 export function writeEvalReport(result: EvalResult, outDir: string): { json: string; markdown: string } {
   mkdirSync(outDir, { recursive: true });
   const stamp = result.startedAt.slice(0, 10);
-  const slug = result.model.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  const slug = `${result.model}${result.backend === "rest-mock" ? "-rest-mock" : ""}`.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
   const json = join(outDir, `${stamp}-${slug}.json`);
   const markdown = join(outDir, `${stamp}-${slug}.md`);
   writeFileSync(json, JSON.stringify({ ...result, markdown: undefined }, null, 2));

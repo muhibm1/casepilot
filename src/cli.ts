@@ -1,9 +1,10 @@
 import { parseArgs } from "node:util";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_DIR, FIXTURE_DIR, REPO_ROOT, openSalesforce, RestClient } from "./salesforce/index.js";
 import { loadFixtureData } from "./salesforce/fixture.js";
-import { notesForAccount } from "./salesforce/rest.js";
+import { seedOrg, writeSeedMapping } from "./salesforce/seed.js";
+import { checkOrg, renderCheck } from "./salesforce/check.js";
 import { ProposalStore } from "./proposals.js";
 import { defaultPolicyPath, loadPolicy } from "./policy.js";
 import { runCase } from "./agent/run.js";
@@ -22,8 +23,10 @@ const HELP = `halyard: a support-case agent for Salesforce that proposes, never 
   halyard approve <proposalId>       apply one proposal to Salesforce (re-checks policy first)
   halyard reject <proposalId>        reject one proposal
   halyard audit <caseNumber>         the audit log for a case
-  halyard eval                       run the agent over the seeded cases and score it
-  halyard seed                       create the fixture accounts, contacts and cases in a real org
+  halyard eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
+  halyard seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
+  halyard check-org                  go-live check: what the org allows against what the policy asks for
+  halyard mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
   halyard reset                      forget fixture state, proposals, runs and audit under data/
   halyard mcp                        start the MCP server on stdio
 
@@ -48,7 +51,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" } },
+    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -73,12 +76,24 @@ export async function main(argv: string[]): Promise<number> {
 
   if (cmd === "eval") {
     const model = pickModel(values.model);
-    const result = await runEval({ model, ...(values.only ? { only: values.only.split(",") } : {}) });
+    const backend = values.backend ?? "fixture";
+    if (backend !== "fixture" && backend !== "rest-mock") throw new Error(`Unknown backend "${backend}". Use fixture or rest-mock.`);
+    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);
     console.log(result.markdown);
     console.log(`\nWritten: ${paths.json}\n         ${paths.markdown}`);
     return 0;
+  }
+
+  if (cmd === "mock-org") {
+    const { startMockServer } = await import("./salesforce/mock/server.js");
+    const server = await startMockServer({ port: values.port ? Number(values.port) : 8787 });
+    console.log(`Mock Salesforce org on ${server.url} (a new Developer Edition org: sample data on, Knowledge off).`);
+    console.log(`\nAs the integration user (what Halyard runs as):\n  export HALYARD_SALESFORCE=rest SF_LOGIN_URL=${server.url} SF_CLIENT_ID=${server.org.opts.clientId} SF_CLIENT_SECRET=${server.org.opts.clientSecret}`);
+    console.log(`\nAs the admin (for halyard seed):\n  export HALYARD_SALESFORCE=rest SF_INSTANCE_URL=${server.url} SF_ACCESS_TOKEN='${server.org.adminToken()}'`);
+    console.log("\nState lives in memory and is gone when this process stops. Ctrl-C to stop.");
+    return new Promise(() => undefined);
   }
 
   const sf = openSalesforce();
@@ -151,41 +166,25 @@ export async function main(argv: string[]): Promise<number> {
     }
     case "seed": {
       if (sf.kind !== "rest") throw new Error("seed needs HALYARD_SALESFORCE=rest and the connection variables set.");
-      await seed(sf as RestClient);
+      const report = await seedOrg(sf as RestClient, loadFixtureData(FIXTURE_DIR), { log: (l) => console.log(l), ...(values.force ? { force: true } : {}) });
+      const path = writeSeedMapping(DATA_DIR, report);
+      for (const n of report.notes) console.log(`Note: ${n}`);
+      console.log(`Seeded ${report.accounts} accounts, ${report.contacts} contacts, ${report.cases} cases, ${report.emails} emails and ${report.comments + report.emailsAsComments} comments. Case-number mapping saved to ${path}.`);
       return 0;
+    }
+    case "check-org": {
+      if (sf.kind !== "rest") throw new Error("check-org needs HALYARD_SALESFORCE=rest and the integration user's connection variables.");
+      const rows = await checkOrg(sf as RestClient, policy);
+      console.log(renderCheck(rows));
+      const fails = rows.filter((r) => r.result === "fail").length;
+      const warns = rows.filter((r) => r.result === "warn").length;
+      console.log(`\n${fails} to fix, ${warns} to review.`);
+      return fails ? 1 : 0;
     }
     default:
       console.log(HELP);
       return 2;
   }
-}
-
-/** Creates the fixture accounts, contacts, cases and history in a real org. Case numbers are assigned by Salesforce, so the mapping is printed and saved. */
-async function seed(sf: RestClient): Promise<void> {
-  const data = loadFixtureData(FIXTURE_DIR);
-  const accountIds = new Map<string, string>();
-  const contactIds = new Map<string, string>();
-  const mapping: Array<{ fixtureCaseNumber: string; orgCaseId: string }> = [];
-  for (const a of data.accounts) {
-    const id = await sf.create("Account", { Name: a.Name, Type: a.Tier__c, Industry: a.Industry, NumberOfEmployees: a.NumberOfEmployees, Description: notesForAccount(a) });
-    accountIds.set(a.Id, id);
-    console.log(`Account ${a.Name} -> ${id}`);
-  }
-  for (const k of data.contacts) {
-    const id = await sf.create("Contact", { AccountId: accountIds.get(k.AccountId), FirstName: k.FirstName, LastName: k.LastName, Title: k.Title, Email: k.Email });
-    contactIds.set(k.Id, id);
-  }
-  for (const c of data.cases) {
-    const id = await sf.create("Case", { AccountId: accountIds.get(c.AccountId), ContactId: c.ContactId ? contactIds.get(c.ContactId) : null, Subject: c.Subject, Description: c.Description, Status: c.IsClosed ? "Closed" : c.Status === "Escalated" ? "Escalated" : c.Status, Priority: c.Priority, Origin: c.Origin ?? "Web", Type: c.Type });
-    for (const h of c.History) {
-      await sf.create("CaseComment", { ParentId: id, CommentBody: `[${h.Kind} from ${h.Author} at ${h.Date}] ${h.Body}`, IsPublished: h.Kind === "email" });
-    }
-    mapping.push({ fixtureCaseNumber: c.CaseNumber, orgCaseId: id });
-    console.log(`Case ${c.CaseNumber} -> ${id}`);
-  }
-  mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(join(DATA_DIR, "seed-mapping.json"), JSON.stringify(mapping, null, 2));
-  console.log(`Seeded ${data.accounts.length} accounts, ${data.contacts.length} contacts, ${data.cases.length} cases. Mapping saved to data/seed-mapping.json.`);
 }
 
 const isMain = process.argv[1] !== undefined && /cli\.(ts|js)$/.test(process.argv[1]);
