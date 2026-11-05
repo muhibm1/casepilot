@@ -86,7 +86,7 @@ src/cli.ts        halyard: queue, run, proposals, show, approve, reject, audit, 
 fixtures/         the Meridian Fleet org
 policy/           default.json
 evals/            expected.json and results/
-docs/             admin-guide.md (for the org admin), design.md, status.md
+docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, status.md
 skills/halyard/   SKILL.md
 test/             vitest
 ```

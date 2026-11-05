@@ -75,7 +75,7 @@ export async function runCase(caseNumber: string, opts: RunOptions): Promise<Run
     mkdirSync(opts.runsDir, { recursive: true });
     writeFileSync(join(opts.runsDir, `${record.runId}.json`), JSON.stringify(record, null, 2));
   }
-  opts.store.audit(c.Id, { event: "agent_run", runId: record.runId, model: record.model, triage, proposals: proposals.map((p) => p.id), refused: refused.map((r) => r.violations.map((v) => v.rule)) });
+  opts.store.audit(c.Id, { event: "agent_run", actor: `agent:${opts.model.name}`, runId: record.runId, model: record.model, triage, proposals: proposals.map((p) => p.id), refused: refused.map((r) => r.violations.map((v) => v.rule)) });
   return record;
 }
 

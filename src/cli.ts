@@ -127,6 +127,11 @@ export async function main(argv: string[]): Promise<number> {
     }
     case "approve": {
       if (!arg) throw new Error("approve needs a proposal id.");
+      const before = store.get(arg);
+      if (before?.status === "applied") {
+        console.log(`${before.id}: already applied at ${before.appliedAt} by ${before.decidedBy}; nothing done.`);
+        return 0;
+      }
       const p = await store.approve(arg, by);
       console.log(`${p.id}: ${p.status}${p.result ? ` (${p.result.detail})` : ""}${p.error ? ` (${p.error})` : ""}`);
       return p.status === "applied" ? 0 : 1;
