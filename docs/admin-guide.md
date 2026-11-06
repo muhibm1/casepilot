@@ -91,6 +91,19 @@ Approval re-checks the policy against the live case first. If the case was close
 phrase was added to the list, between the proposal and the approval, the write fails closed and the
 reason is logged. A proposal applies once; approving it a second time does nothing.
 
+For someone who would rather not use a terminal, `halyard review` serves the same queue as a page:
+each case with what the customer wrote, every proposed write with its reasoning and evidence, and an
+Approve and a Reject button. It goes through the same approve and reject steps, so the re-check, the
+single write and the audit record are the same. It is locked down on purpose:
+
+- It listens on 127.0.0.1 only and refuses a request addressed to any other host name, so another
+  machine, or a web page using a rebound domain name, cannot reach it.
+- The page needs the token in the link it prints; each run makes a new one.
+- A decision needs that token in a request header and a JSON body, which a form or link on another
+  site cannot send. It also needs a name, which goes into the audit record.
+- Everything from Salesforce or the model is shown as text, never as markup, and the page runs no
+  script but its own.
+
 ## How to turn it off
 
 - **Pause:** stop the process. Nothing in the org depends on Halyard running; pending proposals stay

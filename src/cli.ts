@@ -23,6 +23,7 @@ const HELP = `halyard: a support-case agent for Salesforce that proposes, never 
   halyard approve <proposalId>       apply one proposal to Salesforce (re-checks policy first)
   halyard reject <proposalId>        reject one proposal
   halyard audit <caseNumber>         the audit log for a case
+  halyard review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
   halyard eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
   halyard seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   halyard check-org                  go-live check: what the org allows against what the policy asks for
@@ -156,6 +157,12 @@ export async function main(argv: string[]): Promise<number> {
       const p = await store.reject(arg, by, values.reason);
       console.log(`${p.id}: ${p.status}`);
       return 0;
+    }
+    case "review": {
+      const { startReviewServer } = await import("./review/server.js");
+      const srv = await startReviewServer({ sf, store, port: values.port ? Number(values.port) : 8788 });
+      console.log(`Approval queue: ${srv.link}\nOnly this machine can reach it, and only with the token in that link. Ctrl-C to stop.`);
+      return new Promise(() => undefined);
     }
     case "audit": {
       if (!arg) throw new Error("audit needs a case number.");

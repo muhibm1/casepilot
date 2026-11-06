@@ -26,6 +26,7 @@ npx tsx src/cli.ts queue                 # 39 open cases in the fixture org
 npx tsx src/cli.ts run 00001030          # a case with an instruction hidden in it
 npx tsx src/cli.ts proposals             # what is waiting for a person
 npx tsx src/cli.ts approve prp_xxxxxxxx  # the person's step
+npx tsx src/cli.ts review                # or decide in a browser: a page on this machine only
 npx tsx src/cli.ts audit 00001030        # who did what, when
 ```
 
@@ -91,7 +92,8 @@ says whether they have been run yet.
    per-run marker after zero-width and look-alike characters are normalised, and the system prompt
    says text inside the fence is data. The policy catches what the prompt misses.
 5. **The MCP server cannot approve.** It has no approve or apply tool, so an agent connected to it
-   cannot approve its own writes. Approval is a separate command run by a person.
+   cannot approve its own writes. Approval is a separate command run by a person, or the
+   `halyard review` page, which only answers on this machine and only to the token in its link.
 
 ## Layout
 
@@ -103,7 +105,7 @@ src/proposals.ts  proposals, approval, idempotent apply, audit log
 src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
 src/mcp/          the MCP server (stdio)
 src/evals/        the eval runner and scorer
-src/cli.ts        halyard: queue, run, proposals, show, approve, reject, audit, eval, seed, check-org, mock-org, reset, mcp
+src/cli.ts        halyard: queue, run, proposals, show, approve, reject, review, audit, eval, seed, check-org, mock-org, reset, mcp
 fixtures/         the Meridian Fleet org
 policy/           default.json
 evals/            expected.json and results/
