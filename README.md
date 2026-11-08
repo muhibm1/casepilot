@@ -79,6 +79,14 @@ writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same 
 REST API against the mock org. Live runs on Claude models are the published table; `docs/status.md`
 says whether they have been run yet.
 
+`--via cli` runs the model through the local `claude` command (`claude -p`) instead of the Anthropic
+SDK, on `run` and `eval`: `npx tsx src/cli.ts run 00001030 --via cli` or `npx tsx src/cli.ts eval --via cli`.
+The command gets the same system prompt, fenced case text and structured-output schema, with no tools,
+no MCP servers and no saved session. Its answer is validated with the same schemas; one that does not
+validate fails the call and nothing is proposed. The policy allowlist and the approval step are
+unchanged. `HALYARD_CLI_MODEL` picks the model (default `sonnet`) and `HALYARD_CLI_TIMEOUT_MS` the
+per-call limit (default 180000). The default stays the scripted model; `--model anthropic` still uses the API.
+
 How the agent finds the right help article, and how that was measured, is in `docs/case-study.md`.
 
 ## How the writes are kept safe
