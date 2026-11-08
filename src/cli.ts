@@ -12,6 +12,7 @@ import { ScriptedCaseModel } from "./agent/scripted.js";
 import { AnthropicCaseModel } from "./agent/anthropic.js";
 import type { CaseModel } from "./agent/model.js";
 import { runEval, writeEvalReport } from "./evals/run.js";
+import { runRetrieval, splitGuard, writeRetrievalReport, type Split } from "./evals/retrieval.js";
 import type { Proposal } from "./types.js";
 
 const HELP = `halyard: a support-case agent for Salesforce that proposes, never writes, until a person approves.
@@ -25,6 +26,7 @@ const HELP = `halyard: a support-case agent for Salesforce that proposes, never 
   halyard audit <caseNumber>         the audit log for a case
   halyard review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
   halyard eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
+  halyard eval-retrieval [--split dev|heldout] [--k 3] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   halyard seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   halyard check-org                  go-live check: what the org allows against what the policy asks for
   halyard mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
@@ -52,7 +54,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" } },
+    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, name: { type: "string" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -82,6 +84,23 @@ export async function main(argv: string[]): Promise<number> {
     const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);
+    console.log(result.markdown);
+    console.log(`\nWritten: ${paths.json}\n         ${paths.markdown}`);
+    return 0;
+  }
+
+  if (cmd === "eval-retrieval") {
+    const split = values.split ?? "dev";
+    if (split !== "dev" && split !== "heldout") throw new Error(`Unknown split "${split}". Use dev or heldout.`);
+    const refusal = splitGuard(split as Split, values.frozen === true);
+    if (refusal) {
+      console.error(refusal);
+      return 2;
+    }
+    const k = values.k ? Number(values.k) : 3;
+    if (!Number.isInteger(k) || k < 1 || k > 12) throw new Error("--k must be an integer from 1 to 12.");
+    const result = await runRetrieval({ split: split as Split, k, model: pickModel(values.model) });
+    const paths = writeRetrievalReport(result, values.out ?? join(REPO_ROOT, "evals", "results"), values.name);
     console.log(result.markdown);
     console.log(`\nWritten: ${paths.json}\n         ${paths.markdown}`);
     return 0;
