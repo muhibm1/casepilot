@@ -136,7 +136,7 @@ function openWindow(): void {
   win = new BrowserWindow({
     width: 1100,
     height: 780,
-    title: "Halyard",
+    title: "CasePilot",
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: join(__dirname, "preload.js") },
   });
   win.webContents.on("will-navigate", (e) => e.preventDefault());

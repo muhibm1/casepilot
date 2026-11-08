@@ -1,11 +1,11 @@
-# Halyard desktop
+# CasePilot desktop
 
 An app around the same core as the command line: a case queue, the agent's draft and proposed writes, an Approve / Reject step that asks for a person's name, the audit trail, and settings. On first run it works on the sample data (Meridian Fleet) with a scripted model, so it needs no key, no network and no terminal.
 
 ## Install from the dmg
 
-1. Open `Halyard-<version>-arm64.dmg` and drag Halyard to Applications.
-2. The build is not signed. The first time, on current macOS open System Settings, Privacy & Security, and choose Open Anyway; or run `xattr -dr com.apple.quarantine /Applications/Halyard.app` once.
+1. Open `CasePilot-<version>-arm64.dmg` and drag CasePilot to Applications.
+2. The build is not signed. The first time, on current macOS open System Settings, Privacy & Security, and choose Open Anyway; or run `xattr -dr com.apple.quarantine /Applications/CasePilot.app` once.
 
 ## First run
 

@@ -1,8 +1,8 @@
-# Halyard
+# CasePilot, safe support case handling (currently Halyard)
 
 A support agent that works a Salesforce case queue and asks before it writes.
 
-Halyard reads an open support case, the account behind it, the account's other cases and the
+CasePilot reads an open support case, the account behind it, the account's other cases and the
 knowledge base. It triages the case, drafts the reply, and proposes what to change. Then it stops.
 A person reads the proposals and approves or rejects each one; only an approved write reaches
 Salesforce, once, with a record of who approved it. A policy file says what the agent may ever

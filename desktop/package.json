@@ -14,7 +14,7 @@
   },
   "build": {
     "appId": "dev.halyard.desktop",
-    "productName": "Halyard",
+    "productName": "CasePilot",
     "directories": { "output": "dist" },
     "files": ["build/**/*", "package.json"],
     "extraResources": [
