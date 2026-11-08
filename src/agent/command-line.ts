@@ -22,6 +22,15 @@ export interface CommandLineOptions {
  * so it can only read the prompt and answer; the answer must validate against the schema or the call
  * fails and nothing is proposed. The model still only proposes: a person approves.
  */
+/**
+ * The schema handed to `claude --json-schema`. zod adds a `$schema` key naming draft 2020-12, which the command
+ * cannot resolve and refuses ("no schema with key or ref"), so it is left out; the rest is plain JSON Schema.
+ */
+export function cliSchema(schema: z.ZodType): string {
+  const { $schema: _omitted, ...rest } = z.toJSONSchema(schema) as Record<string, unknown>;
+  return JSON.stringify(rest);
+}
+
 export class CommandLineModel implements CaseModel {
   readonly name: string;
   private readonly modelId: string;
@@ -48,7 +57,7 @@ export class CommandLineModel implements CaseModel {
   private async ask<S extends z.ZodType>(schema: S, user: string): Promise<z.infer<S>> {
     const args = [
       "-p", "--output-format", "json",
-      "--json-schema", JSON.stringify(z.toJSONSchema(schema)),
+      "--json-schema", cliSchema(schema),
       "--model", this.modelId,
       "--system-prompt", SYSTEM_PROMPT,
       "--tools", "",

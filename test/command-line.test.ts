@@ -75,6 +75,9 @@ describe("CommandLineModel with a fake claude command", () => {
     expect(args[args.indexOf("--tools") + 1]).toBe("");
     expect(args[args.indexOf("--model") + 1]).toBe("sonnet");
     expect(args).toContain("--json-schema");
+    const handed = JSON.parse(args[args.indexOf("--json-schema") + 1]);
+    expect(handed.$schema).toBeUndefined();
+    expect(handed.type).toBe("object");
     expect(readFileSync(join(dir, "stdin.txt"), "utf8")).toContain("CUSTOMER CONTENT");
     o.cleanup();
   });
