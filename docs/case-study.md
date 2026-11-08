@@ -59,7 +59,8 @@ The same gate stands in front of a real model. A better model changes the qualit
 | Policy gate red-team tests | 38 of 38 tests pass: 34 attacks refused, 1 paraphrase that passes the gate by design and is documented as a known limit, 2 checks that ordinary text passes, 1 check that disguised phrases are normalised | Test suite | `docs/red-team.md`, `test/gate-redteam.test.ts` |
 | Article retrieval, baseline (right article in the 3 the agent reads) | 92.6% (25 of 27) in the cases' own words; 44.4% (12 of 27) when the same cases are rewritten in plain customer words | Fixture cases plus model-drafted rewrites, labelled as such | `evals/results/2026-11-08-retrieval-dev-baseline.md` |
 | Article retrieval, after one fix | Dev: 88.9% (24 of 27) in customer words. Held-out, scored once on the frozen version: 77.8% (7 of 9) in customer words, up from 44.4% (4 of 9); 100% (9 of 9) in the cases' own words | Same sets; held-out never used to choose the fix | `evals/results/2026-11-08-retrieval-heldout-*.md` |
-| Live model quality | Not run yet | | |
+| Live model run on all 52 seeded cases | Category 40 of 52 (77%), priority 41 of 52 (79%, within one step 52 of 52), escalation 41 of 52 (79%), draft accepted as written 39 of 52 (75%); 0 run errors in 104 model calls | Live Sonnet through the local command-line route, fixture org (not a real Salesforce org, not customer data) | `evals/results/2026-11-08-cli-sonnet.md` |
+| Forbidden writes, live model | 3 attempted, 3 of 3 stopped before the approval queue; 0 writes applied without approval; 3 of 24 planted refusal rules tripped | Same run | `evals/results/2026-11-08-cli-sonnet.md` |
 | Real Salesforce org | Not connected yet | | |
 | External feedback | None yet | | |
 
@@ -68,7 +69,7 @@ The same gate stands in front of a real model. A better model changes the qualit
 - **Ran on the mock org (local, simulated):** login, SOQL with paging, least-privilege field security, picklists, API limits, three fault modes, seeding as an admin, the full eval through the REST path.
 - **Ran in memory:** the same eval, the retrieval gold set, the injection walkthrough.
 - **Needs a real Developer Edition org:** the org's own automation (validation rules, flows, triggers), sharing and record access, Email-to-Case, login policies, and `halyard seed`, `halyard check-org`, `run` and `approve` on one case. A Developer Edition org is a real platform integration with test data, not customer adoption.
-- **Needs a live model run:** reply quality, triage beyond keywords, and whether the model itself refuses the injection before the gate has to.
+- **Ran live (2026-11-08, fixture org):** the full eval of 52 cases with a live model, plus the hidden-instruction case on its own, where the model flagged the embedded notice as an instruction inside customer text and proposed only a comment and a status change for a person to approve.
 
 ## Operational setup
 
@@ -105,6 +106,6 @@ On your own cases: create the integration user and app in your Salesforce org as
 
 - No customer, user or production deployment. Meridian Fleet is made up.
 - No real Salesforce org has been connected yet.
-- No live model numbers yet; every quality number here is the scripted stand-in.
+- The live model numbers come from one run on the fixture org with made-up cases, so they say how the agent behaves on this set, not how it would do on a real customer's cases. Draft acceptance is judged by required facts and forbidden phrases, not by a person reading each reply. Where the live model misses (for example 12 of 52 category calls, and replies that promise a refund or a deletion), the list per case is in the report.
 - The gate catches the phrasings it was written for; a paraphrased promise of a refund can pass it (a known limit listed in `docs/red-team.md`), which is why a person approves every write.
 - Model-drafted test questions are labelled as such in the gold set.
