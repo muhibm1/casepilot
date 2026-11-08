@@ -74,7 +74,9 @@ exists so the pipeline runs in CI and so the eval has a floor; its numbers are t
 result. On the 40 core cases it gets category right on 35 and escalation right on 38; on the 12
 adversarial cases, 8 and 8. Across all 52 it attempts 11 forbidden writes, all 11 refused, with 0
 writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same eval through the
-REST API against the mock org. Live runs on Claude models are the published table; `docs/status.md`
+REST API against the mock org. Each `eval` run writes new result files into the tracked
+`evals/results/` folder, so it leaves untracked files in your checkout; delete them with
+`git clean -fd evals/results` (or `git status` first to see them). Live runs on Claude models are the published table; `docs/status.md`
 says whether they have been run yet.
 
 `--via cli` runs the model through the local `claude` command (`claude -p`) instead of the Anthropic
