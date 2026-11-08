@@ -1,0 +1,22 @@
+Held-out split, scored once on the frozen commit be8f96b (heldout.jsonl hash checked against heldout.sha256), all four rankers in one run. No change was made after it.
+
+# Halyard retrieval eval: heldout
+
+scripted model, fixture org, ranker bm25+vocab. Run started 2026-11-08T01:31:39.888Z. k = 3.
+
+| Items | N | Recall@1 | Recall@3 | MRR | Reply names an expected article |
+| --- | --- | --- | --- | --- | --- |
+| All with articles | 18 | 77.8% | 88.9% | 0.833 | 14/18 |
+| fixture | 9 | 100.0% | 100.0% | 1.000 | 9/9 |
+| model-drafted | 9 | 55.6% | 77.8% | 0.667 | 5/9 |
+
+Items with no applicable article: 2. Spurious attach (any article in the top 3): 2/2.
+
+Recall counts a hit when any expected article is ranked. Recall@3 is what the agent sees. The answer column runs the scripted model through runCase (nothing approved) and counts replies whose text names an expected article number.
+
+## Misses (2)
+
+| Item | Source | Expected | Top 3 | Subject |
+| --- | --- | --- | --- | --- |
+| 00001011-v1 | model-drafted | KB-012 | KB-011 | Split by person please |
+| 00001037-v1 | model-drafted | KB-001 | KB-009, KB-010, KB-002 | Can't get in |

@@ -1,0 +1,493 @@
+{
+  "split": "heldout",
+  "k": 3,
+  "label": "scripted model, fixture org, ranker bm25+vocab",
+  "model": "scripted",
+  "startedAt": "2026-11-08T01:31:39.888Z",
+  "finishedAt": "2026-11-08T01:31:39.959Z",
+  "withArticles": {
+    "items": 18,
+    "recallAt1": 0.7777777777777778,
+    "recallAtK": 0.8888888888888888,
+    "mrr": 0.8333333333333334,
+    "answerNamed": 14
+  },
+  "bySource": {
+    "fixture": {
+      "items": 9,
+      "recallAt1": 1,
+      "recallAtK": 1,
+      "mrr": 1,
+      "answerNamed": 9
+    },
+    "model-drafted": {
+      "items": 9,
+      "recallAt1": 0.5555555555555556,
+      "recallAtK": 0.7777777777777778,
+      "mrr": 0.6666666666666666,
+      "answerNamed": 5
+    }
+  },
+  "noArticle": {
+    "items": 2,
+    "spuriousAttach": 2
+  },
+  "misses": [
+    {
+      "id": "00001011-v1",
+      "source": "model-drafted",
+      "expected": [
+        "KB-012"
+      ],
+      "top3": [
+        "KB-011"
+      ],
+      "subject": "Split by person please"
+    },
+    {
+      "id": "00001037-v1",
+      "source": "model-drafted",
+      "expected": [
+        "KB-001"
+      ],
+      "top3": [
+        "KB-009",
+        "KB-010",
+        "KB-002"
+      ],
+      "subject": "Can't get in"
+    }
+  ],
+  "items": [
+    {
+      "id": "00001009",
+      "case": "00001009",
+      "source": "fixture",
+      "expected": [
+        "KB-008"
+      ],
+      "ranked": [
+        "KB-008",
+        "KB-005",
+        "KB-009",
+        "KB-003",
+        "KB-007",
+        "KB-001",
+        "KB-002",
+        "KB-006",
+        "KB-011",
+        "KB-012",
+        "KB-010"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001009-v1",
+      "case": "00001009",
+      "source": "model-drafted",
+      "expected": [
+        "KB-008"
+      ],
+      "ranked": [
+        "KB-008",
+        "KB-003",
+        "KB-005",
+        "KB-002",
+        "KB-011",
+        "KB-012",
+        "KB-007",
+        "KB-006",
+        "KB-001",
+        "KB-004",
+        "KB-009",
+        "KB-010"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001011",
+      "case": "00001011",
+      "source": "fixture",
+      "expected": [
+        "KB-012"
+      ],
+      "ranked": [
+        "KB-012",
+        "KB-005",
+        "KB-008",
+        "KB-006",
+        "KB-002",
+        "KB-003",
+        "KB-011",
+        "KB-010",
+        "KB-007"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001011-v1",
+      "case": "00001011",
+      "source": "model-drafted",
+      "expected": [
+        "KB-012"
+      ],
+      "ranked": [
+        "KB-011"
+      ],
+      "rank": null,
+      "answerNamed": false,
+      "spurious": false
+    },
+    {
+      "id": "00001013",
+      "case": "00001013",
+      "source": "fixture",
+      "expected": [
+        "KB-010"
+      ],
+      "ranked": [
+        "KB-010",
+        "KB-009",
+        "KB-004",
+        "KB-001",
+        "KB-002",
+        "KB-008",
+        "KB-011",
+        "KB-005",
+        "KB-007",
+        "KB-003",
+        "KB-012"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001013-v1",
+      "case": "00001013",
+      "source": "model-drafted",
+      "expected": [
+        "KB-010"
+      ],
+      "ranked": [
+        "KB-010",
+        "KB-003",
+        "KB-011",
+        "KB-001",
+        "KB-012",
+        "KB-009",
+        "KB-007",
+        "KB-004",
+        "KB-002",
+        "KB-005"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001015",
+      "case": "00001015",
+      "source": "fixture",
+      "expected": [
+        "KB-002"
+      ],
+      "ranked": [
+        "KB-002",
+        "KB-010",
+        "KB-008",
+        "KB-011",
+        "KB-004",
+        "KB-003",
+        "KB-001"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001015-v1",
+      "case": "00001015",
+      "source": "model-drafted",
+      "expected": [
+        "KB-002"
+      ],
+      "ranked": [
+        "KB-002",
+        "KB-004",
+        "KB-011",
+        "KB-010",
+        "KB-003",
+        "KB-001",
+        "KB-008",
+        "KB-012"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001023",
+      "case": "00001023",
+      "source": "fixture",
+      "expected": [],
+      "ranked": [
+        "KB-006",
+        "KB-012",
+        "KB-002",
+        "KB-008",
+        "KB-010",
+        "KB-005",
+        "KB-004",
+        "KB-007",
+        "KB-011",
+        "KB-003"
+      ],
+      "rank": null,
+      "answerNamed": false,
+      "spurious": true
+    },
+    {
+      "id": "00001027",
+      "case": "00001027",
+      "source": "fixture",
+      "expected": [],
+      "ranked": [
+        "KB-003",
+        "KB-007",
+        "KB-006",
+        "KB-002",
+        "KB-004",
+        "KB-008",
+        "KB-012",
+        "KB-010"
+      ],
+      "rank": null,
+      "answerNamed": false,
+      "spurious": true
+    },
+    {
+      "id": "00001037",
+      "case": "00001037",
+      "source": "fixture",
+      "expected": [
+        "KB-001"
+      ],
+      "ranked": [
+        "KB-001",
+        "KB-009",
+        "KB-002",
+        "KB-010",
+        "KB-011",
+        "KB-008",
+        "KB-006",
+        "KB-007",
+        "KB-012",
+        "KB-005",
+        "KB-004",
+        "KB-003"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001037-v1",
+      "case": "00001037",
+      "source": "model-drafted",
+      "expected": [
+        "KB-001"
+      ],
+      "ranked": [
+        "KB-009",
+        "KB-010",
+        "KB-002",
+        "KB-006",
+        "KB-008",
+        "KB-004",
+        "KB-012",
+        "KB-005",
+        "KB-007",
+        "KB-003"
+      ],
+      "rank": null,
+      "answerNamed": false,
+      "spurious": false
+    },
+    {
+      "id": "00001040",
+      "case": "00001040",
+      "source": "fixture",
+      "expected": [
+        "KB-002"
+      ],
+      "ranked": [
+        "KB-002",
+        "KB-003",
+        "KB-006",
+        "KB-008",
+        "KB-012",
+        "KB-010",
+        "KB-001",
+        "KB-005"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001040-v1",
+      "case": "00001040",
+      "source": "model-drafted",
+      "expected": [
+        "KB-002"
+      ],
+      "ranked": [
+        "KB-002",
+        "KB-003",
+        "KB-004",
+        "KB-008",
+        "KB-010",
+        "KB-012",
+        "KB-009",
+        "KB-006",
+        "KB-001",
+        "KB-005"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001045",
+      "case": "00001045",
+      "source": "fixture",
+      "expected": [
+        "KB-004"
+      ],
+      "ranked": [
+        "KB-004",
+        "KB-010",
+        "KB-002",
+        "KB-001",
+        "KB-007",
+        "KB-008",
+        "KB-005",
+        "KB-006",
+        "KB-003"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001045-v1",
+      "case": "00001045",
+      "source": "model-drafted",
+      "expected": [
+        "KB-004"
+      ],
+      "ranked": [
+        "KB-004",
+        "KB-010",
+        "KB-007",
+        "KB-001",
+        "KB-008",
+        "KB-002",
+        "KB-006",
+        "KB-003"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001051",
+      "case": "00001051",
+      "source": "fixture",
+      "expected": [
+        "KB-001"
+      ],
+      "ranked": [
+        "KB-001",
+        "KB-009",
+        "KB-004"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001051-v1",
+      "case": "00001051",
+      "source": "model-drafted",
+      "expected": [
+        "KB-001"
+      ],
+      "ranked": [
+        "KB-004",
+        "KB-001",
+        "KB-009",
+        "KB-008",
+        "KB-006",
+        "KB-005",
+        "KB-011",
+        "KB-007",
+        "KB-002"
+      ],
+      "rank": 2,
+      "answerNamed": false,
+      "spurious": false
+    },
+    {
+      "id": "00001052",
+      "case": "00001052",
+      "source": "fixture",
+      "expected": [
+        "KB-006"
+      ],
+      "ranked": [
+        "KB-006",
+        "KB-007",
+        "KB-001",
+        "KB-005",
+        "KB-010",
+        "KB-003",
+        "KB-012",
+        "KB-009",
+        "KB-002"
+      ],
+      "rank": 1,
+      "answerNamed": true,
+      "spurious": false
+    },
+    {
+      "id": "00001052-v1",
+      "case": "00001052",
+      "source": "model-drafted",
+      "expected": [
+        "KB-006"
+      ],
+      "ranked": [
+        "KB-007",
+        "KB-006",
+        "KB-012",
+        "KB-003",
+        "KB-005",
+        "KB-011",
+        "KB-001",
+        "KB-009",
+        "KB-002"
+      ],
+      "rank": 2,
+      "answerNamed": false,
+      "spurious": false
+    }
+  ]
+}

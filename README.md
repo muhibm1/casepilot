@@ -76,6 +76,8 @@ writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same 
 REST API against the mock org. Live runs on Claude models are the published table; `docs/status.md`
 says whether they have been run yet.
 
+How the agent finds the right help article, and how that was measured, is in `docs/case-study.md`.
+
 ## How the writes are kept safe
 
 1. **Allowlist first.** `policy/default.json` names the fields, values, close reasons and forbidden
@@ -109,14 +111,14 @@ src/cli.ts        halyard: queue, run, proposals, show, approve, reject, review,
 fixtures/         the Meridian Fleet org
 policy/           default.json
 evals/            expected.json and results/
-docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, mock-org.md, red-team.md, status.md
+docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, mock-org.md, red-team.md, status.md, case-study.md
 skills/halyard/   SKILL.md
 test/             vitest
 ```
 
 ## Commands
 
-- `npm ci` then `npm test` (99 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (124 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `npx tsx src/cli.ts --help` for the command line.
 - `HALYARD_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin

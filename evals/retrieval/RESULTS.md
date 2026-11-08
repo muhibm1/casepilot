@@ -1,6 +1,6 @@
 # Retrieval rankers, dev split
 
-Scripted model, fixture org, k = 3, dev split only (the held-out split was not scored). Each ranker has a full report in this folder: `evals/results/2026-11-08-retrieval-dev-<ranker>.md`. The `keyword` row reproduces `2026-11-08-retrieval-dev-baseline.md` exactly.
+Scripted model, fixture org, k = 3, dev split only (the held-out split was not used for this table). Each ranker has a full report in this folder: `evals/results/2026-11-08-retrieval-dev-<ranker>.md`. The `keyword` row reproduces `2026-11-08-retrieval-dev-baseline.md` exactly.
 
 | Ranker | Items | N | Recall@1 | Recall@3 | MRR | Reply names an expected article |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -23,6 +23,6 @@ Spurious attach on the 14 dev items with no applicable article (not targeted by 
 
 The default is `vocab`: the original keyword scorer run over the query plus the support vocabulary expansion (`src/salesforce/vocabulary.ts`). It has the highest dev recall@3 on all items with articles (90.7%, against 68.5% for keyword) and keeps fixture-wording recall@3 at 92.6%, which meets the constraint of not falling below the baseline. `bm25+vocab` scored 88.9% overall and 96.3% on fixture wording, so it is close behind; `bm25` alone helps little (75.9%) because the gap is vocabulary, not term weighting.
 
-The vocabulary has 45 entries: 31 written from reading the articles before looking at any dev miss, and 14 written with the dev misses in view (four of them, "court order", "ping", "wiped" and "dark", match wording in dev items; "too many" and "litres" are not in the articles, so they are counted with the 14). So the dev numbers for `vocab` and `bm25+vocab` are optimistic. The held-out split is the check on overfitting and has not been scored.
+The vocabulary has 45 entries: 31 written from reading the articles before looking at any dev miss, and 14 written with the dev misses in view (four of them, "court order", "ping", "wiped" and "dark", match wording in dev items; "too many" and "litres" are not in the articles, so they are counted with the 14). So the dev numbers for `vocab` and `bm25+vocab` are optimistic. The held-out split is the check on overfitting. It was scored once, on frozen commit be8f96b, after this table was final: see `evals/results/2026-11-08-retrieval-heldout-*.md`.
 
 Choose a ranker with `halyard eval-retrieval --ranker keyword|bm25|vocab|bm25+vocab`.
