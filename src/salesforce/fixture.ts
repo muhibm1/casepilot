@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Account, Case, Contact, KnowledgeArticle } from "../types.js";
+import type { Ranker } from "./rank.js";
 import { rankArticles, type SalesforceClient } from "./client.js";
 
 export interface FixtureData {
@@ -30,6 +31,9 @@ export class FixtureClient implements SalesforceClient {
   readonly writes: Array<{ at: string; op: string; caseId: string; detail: unknown }> = [];
   private data: FixtureData;
   private readonly statePath: string | undefined;
+
+  /** Which article ranker searchKnowledge uses; the default unless an eval asks for another. */
+  ranker: Ranker | undefined;
 
   constructor(data: FixtureData, statePath?: string) {
     this.statePath = statePath;
@@ -69,7 +73,7 @@ export class FixtureClient implements SalesforceClient {
     return structuredClone(this.data.contacts.find((c) => c.Id === id) ?? null);
   }
   async searchKnowledge(query: string, limit = 3): Promise<KnowledgeArticle[]> {
-    return structuredClone(rankArticles(this.data.knowledge, query, limit));
+    return structuredClone(rankArticles(this.data.knowledge, query, limit, { ranker: this.ranker }));
   }
 
   private mustGet(caseId: string): Case {

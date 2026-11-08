@@ -1,6 +1,6 @@
 # Knowledge retrieval gold set
 
-Halyard attaches 3 of the 12 knowledge articles to each case, chosen by a keyword ranker
+Halyard attaches 3 of the 12 knowledge articles to each case, chosen by a ranker (default `vocab`, see RESULTS.md)
 (`rankArticles` in `src/salesforce/client.ts`, query from `knowledgeQuery` in `src/agent/context.ts`).
 This set measures whether the right article is among them, including when the customer does not use the
 article's words.
@@ -30,7 +30,7 @@ file in `sha256sum` format.
 ## Use
 
 ```
-npx tsx src/cli.ts eval-retrieval [--split dev|heldout] [--k 3] [--out dir] [--name suffix]
+npx tsx src/cli.ts eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir] [--name suffix]
 ```
 
 Dev is the default and may be run as often as needed. The held-out split is scored once per frozen version of

@@ -8,6 +8,8 @@ import { ProposalStore } from "../proposals.js";
 import { defaultPolicyPath, loadPolicy } from "../policy.js";
 import { runCase } from "../agent/run.js";
 import { knowledgeQuery } from "../agent/context.js";
+import { DEFAULT_RANKER } from "../salesforce/client.js";
+import type { Ranker } from "../salesforce/rank.js";
 import type { CaseModel } from "../agent/model.js";
 
 export type Split = "dev" | "heldout";
@@ -119,6 +121,8 @@ export interface RetrievalOptions {
   model: CaseModel;
   label?: string;
   items?: GoldItem[];
+  /** Article ranker to score; the default ranker when omitted. */
+  ranker?: Ranker | undefined;
 }
 
 /**
@@ -138,6 +142,7 @@ export async function runRetrieval(opts: RetrievalOptions): Promise<RetrievalRes
     subjects.set(item.id, item.subject);
     const data = { ...base, cases: base.cases.map((c) => (c.CaseNumber === item.case ? { ...c, Subject: item.subject, Description: item.description } : c)) };
     const sf = new FixtureClient(data);
+    sf.ranker = opts.ranker;
     const c = await sf.getCaseByNumber(item.case);
     if (!c) throw new Error(`Gold item ${item.id}: no fixture case ${item.case}.`);
     const ranked = (await sf.searchKnowledge(knowledgeQuery(c), RANKED_LIMIT)).map((a) => a.ArticleNumber);
@@ -172,7 +177,7 @@ export async function runRetrieval(opts: RetrievalOptions): Promise<RetrievalRes
   const misses = withArt
     .filter((r) => r.rank === null || r.rank > k)
     .map((r) => ({ id: r.id, source: r.source, expected: r.expected, top3: r.ranked.slice(0, 3), subject: subjects.get(r.id) ?? "" }));
-  const label = opts.label ?? "scripted model, fixture org, current keyword ranker";
+  const label = opts.label ?? `scripted model, fixture org, ranker ${opts.ranker ?? DEFAULT_RANKER}`;
   const out: RetrievalResult = {
     split: opts.split,
     k,

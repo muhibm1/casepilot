@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { RANKERS, type Ranker } from "./salesforce/rank.js";
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_DIR, FIXTURE_DIR, REPO_ROOT, openSalesforce, RestClient } from "./salesforce/index.js";
@@ -26,7 +27,7 @@ const HELP = `halyard: a support-case agent for Salesforce that proposes, never 
   halyard audit <caseNumber>         the audit log for a case
   halyard review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
   halyard eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
-  halyard eval-retrieval [--split dev|heldout] [--k 3] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
+  halyard eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   halyard seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   halyard check-org                  go-live check: what the org allows against what the policy asks for
   halyard mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
@@ -54,7 +55,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, name: { type: "string" } },
+    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -99,7 +100,8 @@ export async function main(argv: string[]): Promise<number> {
     }
     const k = values.k ? Number(values.k) : 3;
     if (!Number.isInteger(k) || k < 1 || k > 12) throw new Error("--k must be an integer from 1 to 12.");
-    const result = await runRetrieval({ split: split as Split, k, model: pickModel(values.model) });
+    if (values.ranker !== undefined && !(RANKERS as readonly string[]).includes(values.ranker)) throw new Error(`Unknown ranker "${values.ranker}". Use ${RANKERS.join(", ")}.`);
+    const result = await runRetrieval({ split: split as Split, k, model: pickModel(values.model), ranker: values.ranker as Ranker | undefined });
     const paths = writeRetrievalReport(result, values.out ?? join(REPO_ROOT, "evals", "results"), values.name);
     console.log(result.markdown);
     console.log(`\nWritten: ${paths.json}\n         ${paths.markdown}`);
