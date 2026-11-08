@@ -16,7 +16,7 @@ export class AnthropicCaseModel implements CaseModel {
   private readonly client: Anthropic;
   private readonly used: Usage = { calls: 0, input_tokens: 0, output_tokens: 0 };
 
-  constructor(private readonly modelId: string = process.env.HALYARD_MODEL ?? DEFAULT_MODEL_ID, client?: Anthropic) {
+  constructor(private readonly modelId: string = process.env.CASEPILOT_MODEL ?? DEFAULT_MODEL_ID, client?: Anthropic) {
     this.client = client ?? new Anthropic();
     this.name = `anthropic:${modelId}`;
   }

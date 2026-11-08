@@ -1,4 +1,4 @@
-# Halyard eval: cli:sonnet
+# CasePilot eval: cli:sonnet
 
 Run started 2026-11-08T19:13:02.856Z. 52 cases, 0 run errors.
 

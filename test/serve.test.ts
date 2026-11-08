@@ -15,7 +15,7 @@ afterEach(async () => {
 });
 
 async function setup(): Promise<{ srv: ServeHandle; dir: string }> {
-  const dir = mkdtempSync(join(tmpdir(), "halyard-serve-"));
+  const dir = mkdtempSync(join(tmpdir(), "casepilot-serve-"));
   const sf = openSalesforce("fixture", { statePath: join(dir, "fixture-org.json") });
   const store = new ProposalStore(dir, loadPolicy(defaultPolicyPath(REPO_ROOT)), sf);
   const srv = await startServe({ sf, store, dataDir: dir, version: "9.9.9", makeModel: () => new ScriptedCaseModel() });
@@ -26,11 +26,11 @@ async function setup(): Promise<{ srv: ServeHandle; dir: string }> {
 const call = (srv: ServeHandle, method: string, path: string, body?: unknown, token: string | null = srv.token) =>
   fetch(srv.url + path, {
     method,
-    headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...(token ? { "X-Halyard-Token": token } : {}) },
+    headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...(token ? { "X-CasePilot-Token": token } : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
 
-describe("halyard serve", () => {
+describe("casepilot serve", () => {
   it("answers /health without a token, in fixture mode, on loopback", async () => {
     const { srv, dir } = await setup();
     expect(srv.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
@@ -114,9 +114,9 @@ describe("halyard serve", () => {
 
   it("exits when its parent closes stdin (--exit-on-stdin-close)", async () => {
     const { spawn } = await import("node:child_process");
-    const dir = mkdtempSync(join(tmpdir(), "halyard-serve-exit-"));
+    const dir = mkdtempSync(join(tmpdir(), "casepilot-serve-exit-"));
     cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
-    const child = spawn(join(REPO_ROOT, "node_modules", ".bin", "tsx"), [join(REPO_ROOT, "src", "cli.ts"), "serve", "--exit-on-stdin-close"], { env: { ...process.env, HALYARD_DATA_DIR: dir, HALYARD_SALESFORCE: "fixture" }, stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(join(REPO_ROOT, "node_modules", ".bin", "tsx"), [join(REPO_ROOT, "src", "cli.ts"), "serve", "--exit-on-stdin-close"], { env: { ...process.env, CASEPILOT_DATA_DIR: dir, CASEPILOT_SALESFORCE: "fixture" }, stdio: ["pipe", "pipe", "pipe"] });
     cleanups.push(() => { child.kill(); });
     await new Promise<void>((resolve, reject) => { child.stdout!.once("data", () => resolve()); child.once("error", reject); });
     const exited = new Promise<number | null>((resolve) => child.once("exit", (code) => resolve(code)));

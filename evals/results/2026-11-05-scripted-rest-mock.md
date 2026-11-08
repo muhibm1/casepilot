@@ -1,4 +1,4 @@
-# Halyard eval: scripted via REST mock
+# CasePilot eval: scripted via REST mock
 
 Run started 2026-11-05T15:48:16.532Z. 52 cases, 0 run errors.
 

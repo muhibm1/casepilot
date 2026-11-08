@@ -1,8 +1,8 @@
 /**
  * Records in the style of the sample data a new Salesforce Developer Edition org ships with: a handful
  * of accounts and 26 cases numbered from 00001000. They are here so the mock behaves like a real new
- * org in the ways that matter to Halyard: seeded case numbers start after these, the open queue holds
- * cases Halyard did not seed, and their picklist values are the org's defaults, not the fixtures'.
+ * org in the ways that matter to CasePilot: seeded case numbers start after these, the open queue holds
+ * cases CasePilot did not seed, and their picklist values are the org's defaults, not the fixtures'.
  * The names and subjects are invented for this repository.
  */
 export const SAMPLE_ACCOUNTS: Array<Record<string, unknown>> = [

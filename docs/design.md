@@ -1,4 +1,4 @@
-# Halyard: design
+# CasePilot: design
 
 ## The problem
 
@@ -14,7 +14,7 @@ day one and safe to put in front of a real queue.
   case queue ──> gather context ──> triage ──> draft ──> propose writes ──> STOP
                  (code)             (model)    (model)   (code: policy)      │
                                                                              ▼
-                                        person: halyard approve / reject ──> apply once ──> audit
+                                        person: casepilot approve / reject ──> apply once ──> audit
 ```
 
 Code owns every edge. The model is called twice per case, each time with a structured output schema

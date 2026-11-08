@@ -37,7 +37,7 @@ async function seeded(opts: Parameters<typeof startMockServer>[0] = {}) {
 }
 
 function tempStore(sf: RestClient) {
-  const dir = mkdtempSync(join(tmpdir(), "halyard-mock-"));
+  const dir = mkdtempSync(join(tmpdir(), "casepilot-mock-"));
   dirs.push(dir);
   return new ProposalStore(dir, policy, sf);
 }
@@ -50,7 +50,7 @@ describe("mock org: ids and SOQL", () => {
     expect(isIdShape("001A0000006Vm9rXXX")).toBe(false);
   });
 
-  it("parses the query shapes Halyard sends and rejects what it does not understand", () => {
+  it("parses the query shapes CasePilot sends and rejects what it does not understand", () => {
     const q = parseSoql("SELECT Id, CreatedBy.Name FROM CaseComment WHERE ParentId = 'a\\'b' AND (IsPublished = true OR CommentBody LIKE '%x%') ORDER BY CreatedDate DESC LIMIT 5");
     expect(q.fields).toEqual(["Id", "CreatedBy.Name"]);
     expect(q.limit).toBe(5);

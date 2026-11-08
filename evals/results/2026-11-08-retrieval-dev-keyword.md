@@ -1,4 +1,4 @@
-# Halyard retrieval eval: dev
+# CasePilot retrieval eval: dev
 
 scripted model, fixture org, ranker keyword. Run started 2026-11-08T01:30:13.137Z. k = 3.
 

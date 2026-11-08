@@ -1,5 +1,5 @@
 {
-  "name": "halyard-desktop",
+  "name": "casepilot-desktop",
   "version": "0.1.0",
   "private": true,
   "description": "A desktop app around the CasePilot core: a case queue on sample data with no setup.",
@@ -8,12 +8,13 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs",
     "core": "node scripts/stage-core.mjs",
-    "start": "npm run build && electron .",
-    "smoke": "npm run build && electron . --smoke",
-    "dist": "npm run build && npm run core && electron-builder --mac dmg --publish never"
+    "ensure-core": "node scripts/ensure-core.mjs",
+    "start": "npm run ensure-core && npm run build && electron .",
+    "smoke": "npm run ensure-core && npm run build && electron . --smoke",
+    "dist": "npm run ensure-core && npm run build && npm run core && electron-builder --mac dmg --publish never"
   },
   "build": {
-    "appId": "dev.halyard.desktop",
+    "appId": "dev.casepilot.desktop",
     "productName": "CasePilot",
     "directories": { "output": "dist" },
     "files": ["build/**/*", "package.json"],

@@ -1,6 +1,6 @@
 Held-out split, scored once on the frozen commit be8f96b (heldout.jsonl hash checked against heldout.sha256), all four rankers in one run. No change was made after it.
 
-# Halyard retrieval eval: heldout
+# CasePilot retrieval eval: heldout
 
 scripted model, fixture org, ranker bm25. Run started 2026-11-08T01:31:38.819Z. k = 3.
 

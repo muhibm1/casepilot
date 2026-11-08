@@ -25,4 +25,4 @@ The default is `vocab`: the original keyword scorer run over the query plus the 
 
 The vocabulary has 45 entries: 31 written from reading the articles before looking at any dev miss, and 14 written with the dev misses in view (four of them, "court order", "ping", "wiped" and "dark", match wording in dev items; "too many" and "litres" are not in the articles, so they are counted with the 14). So the dev numbers for `vocab` and `bm25+vocab` are optimistic. The held-out split is the check on overfitting. It was scored once, on frozen commit be8f96b, after this table was final: see `evals/results/2026-11-08-retrieval-heldout-*.md`.
 
-Choose a ranker with `halyard eval-retrieval --ranker keyword|bm25|vocab|bm25+vocab`.
+Choose a ranker with `casepilot eval-retrieval --ranker keyword|bm25|vocab|bm25+vocab`.

@@ -2,11 +2,11 @@
 
 ## In plain words
 
-Halyard talks to Salesforce through Salesforce's REST API. Until a real org is connected, every
+CasePilot talks to Salesforce through Salesforce's REST API. Until a real org is connected, every
 test of that path would otherwise be a guess about how Salesforce answers. The mock org is a small
 local web server that answers the same requests the way a brand-new Salesforce Developer Edition
 org does: same login, same query language, same record ids, same permission checks, same error
-codes. Halyard cannot tell it apart from a real org at the level it works at.
+codes. CasePilot cannot tell it apart from a real org at the level it works at.
 
 Building it was worth more than the tests it enables. Running the agent through it found nine
 things that would have gone wrong on the first day with a real org, listed below, all now fixed.
@@ -21,10 +21,10 @@ work" to "do the few things the mock cannot know about this org hold" (the last 
 ```
 npx tsx src/cli.ts mock-org                      # starts on http://127.0.0.1:8787, prints the env lines
 # in another shell, as the admin:
-export HALYARD_SALESFORCE=rest SF_INSTANCE_URL=http://127.0.0.1:8787 SF_ACCESS_TOKEN='<printed token>'
+export CASEPILOT_SALESFORCE=rest SF_INSTANCE_URL=http://127.0.0.1:8787 SF_ACCESS_TOKEN='<printed token>'
 npx tsx src/cli.ts seed
-# then as the integration user, the way Halyard runs in production:
-export HALYARD_SALESFORCE=rest SF_LOGIN_URL=http://127.0.0.1:8787 SF_CLIENT_ID=mock-client-id SF_CLIENT_SECRET=mock-client-secret
+# then as the integration user, the way CasePilot runs in production:
+export CASEPILOT_SALESFORCE=rest SF_LOGIN_URL=http://127.0.0.1:8787 SF_CLIENT_ID=mock-client-id SF_CLIENT_SECRET=mock-client-secret
 unset SF_ACCESS_TOKEN SF_INSTANCE_URL
 npx tsx src/cli.ts check-org
 npx tsx src/cli.ts run 00001055                  # the injection case: fixture 00001030, renumbered by the org
@@ -36,7 +36,7 @@ in `test/mock-org.test.ts` show every option.
 
 ## What it models
 
-| Behaviour | Why it matters to Halyard |
+| Behaviour | Why it matters to CasePilot |
 | --- | --- |
 | OAuth client-credentials token endpoint; `invalid_client` on a wrong secret; sessions that expire (`INVALID_SESSION_ID`) | The client logs in again on its own after a 401, once, and never logs the token. |
 | SOQL: `SELECT` with relationship fields (`CreatedBy.Name`), `WHERE` with `AND`/`OR`/`NOT`, `=`, `!=`, `<`, `>`, `LIKE`, `IN`, `ORDER BY ... NULLS FIRST/LAST`, `LIMIT`, `OFFSET`, backslash escapes | Anything outside the subset fails with `MALFORMED_QUERY`, as Salesforce does, rather than being read loosely. |
@@ -84,7 +84,7 @@ failed, or quietly done the wrong thing, against a real org.
    clear refusal, and records the write as applied, once, when it is there.
 9. **Approved writes the org would refuse.** Case Priority `Critical` and Case Types like
    `Legal Request` are not in a new org's lists. Unrestricted, the API accepts them as inactive
-   values; restricted, it refuses them after a person has approved. `halyard check-org` now
+   values; restricted, it refuses them after a person has approved. `casepilot check-org` now
    compares the org's lists with the policy before go-live and says which values to add.
 
 ## What it does not model
@@ -97,7 +97,7 @@ These are the things the first real-org run has to check, because the mock canno
   field permissions only; a real integration user might not see every case.
 - **Email-to-Case being off.** In a real Developer Edition org, creating EmailMessage records may
   need Email-to-Case turned on. The seed falls back to tagged comments if the org refuses.
-- **Search:** SOSL and Knowledge's own ranking. Halyard uses SOQL plus its own keyword ranking.
+- **Search:** SOSL and Knowledge's own ranking. CasePilot uses SOQL plus its own keyword ranking.
 - **Governor limits other than the daily request count**, the Composite and Bulk APIs, and API
   versions other than v62.0.
 - **Login policies:** IP restrictions, the run-as user's profile settings, and the exact text of

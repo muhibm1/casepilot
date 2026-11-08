@@ -142,7 +142,7 @@ export class ProposalStore {
       p.status = "applied";
       p.appliedAt = new Date().toISOString();
       this.save(p);
-      this.audit(p.caseId, { event: "applied", actor: "halyard", proposalId: p.id, result: p.result });
+      this.audit(p.caseId, { event: "applied", actor: "casepilot", proposalId: p.id, result: p.result });
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       if (isDefinitiveRejection(err)) return this.markFailed(p, message);
@@ -159,7 +159,7 @@ export class ProposalStore {
       p.appliedAt = new Date().toISOString();
       p.result = { detail: `${r.kind === "comment" ? "Comment added" : r.kind === "update" ? "Case fields updated" : "Case closed"}; the reply was lost (${message}), and re-reading the case confirmed the write` };
       this.save(p);
-      this.audit(p.caseId, { event: "applied_confirmed_by_reread", actor: "halyard", proposalId: p.id, error: message, result: p.result });
+      this.audit(p.caseId, { event: "applied_confirmed_by_reread", actor: "casepilot", proposalId: p.id, error: message, result: p.result });
     }
     return p;
   }
@@ -168,7 +168,7 @@ export class ProposalStore {
     p.status = "failed";
     p.error = error;
     this.save(p);
-    this.audit(p.caseId, { event: "apply_failed", actor: "halyard", proposalId: p.id, error });
+    this.audit(p.caseId, { event: "apply_failed", actor: "casepilot", proposalId: p.id, error });
     return p;
   }
 

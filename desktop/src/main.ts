@@ -35,7 +35,7 @@ async function startCore(): Promise<Core> {
   if (!existsSync(cli)) throw new Error(`The core is not built (${cli}). Run npm run build in the repository root.`);
   mkdirSync(dataDir(), { recursive: true });
   // The app's own binary runs the core as plain Node, so nothing needs to be installed on the machine.
-  const env: NodeJS.ProcessEnv = { ...process.env, ELECTRON_RUN_AS_NODE: "1", HALYARD_DATA_DIR: dataDir() };
+  const env: NodeJS.ProcessEnv = { ...process.env, ELECTRON_RUN_AS_NODE: "1", CASEPILOT_DATA_DIR: dataDir() };
   const child = spawn(process.execPath, [cli, "serve", "--exit-on-stdin-close"], { env, stdio: ["pipe", "pipe", "pipe"] });
   let stderr = "";
   child.stderr?.on("data", (d: Buffer) => { stderr = (stderr + d.toString()).slice(-2000); });
@@ -95,7 +95,7 @@ function registerIpc(): void {
       // A native dialog the page cannot click: no page script can approve or reject on its own.
       const by = typeof (body as { by?: unknown } | undefined)?.by === "string" ? (body as { by: string }).by.trim().slice(0, 80) : "";
       if (!by) return { status: 400, body: { error: "Say who is deciding: a name is required." } };
-      const all = await fetch(`http://127.0.0.1:${core.port}/proposals?status=all`, { headers: { "X-Halyard-Token": core.token } }).then((x) => x.json()).catch(() => ({ proposals: [] })) as { proposals: Array<{ id: string; caseNumber: string; request: Record<string, unknown> }> };
+      const all = await fetch(`http://127.0.0.1:${core.port}/proposals?status=all`, { headers: { "X-CasePilot-Token": core.token } }).then((x) => x.json()).catch(() => ({ proposals: [] })) as { proposals: Array<{ id: string; caseNumber: string; request: Record<string, unknown> }> };
       const p = all.proposals.find((x) => x.id === decision[1]);
       if (!p) return { status: 404, body: { error: `No proposal ${decision[1]}.` } };
       const what = p.request.kind === "comment" ? `${p.request.isPublic ? "Public reply" : "Internal note"}: ${String(p.request.body)}` : p.request.kind === "update" ? `Change fields: ${JSON.stringify(p.request.fields)}` : `Close the case: ${String(p.request.reason)}`;
@@ -105,7 +105,7 @@ function registerIpc(): void {
     }
     const r = await fetch(`http://127.0.0.1:${core.port}${path}`, {
       method,
-      headers: { "X-Halyard-Token": core.token, ...(method !== "GET" ? { "Content-Type": "application/json" } : {}) },
+      headers: { "X-CasePilot-Token": core.token, ...(method !== "GET" ? { "Content-Type": "application/json" } : {}) },
       ...(method !== "GET" ? { body: JSON.stringify(body ?? {}) } : {}),
     });
     return { status: r.status, body: await r.json().catch(() => ({})) };
@@ -149,7 +149,7 @@ async function smoke(): Promise<void> {
   try {
     const health = (await (await fetch(`http://127.0.0.1:${c.port}/health`)).json()) as { ok: boolean; mode: string };
     const noToken = (await fetch(`http://127.0.0.1:${c.port}/queue`)).status;
-    const queue = await fetch(`http://127.0.0.1:${c.port}/queue`, { headers: { "X-Halyard-Token": c.token } });
+    const queue = await fetch(`http://127.0.0.1:${c.port}/queue`, { headers: { "X-CasePilot-Token": c.token } });
     if (!health.ok || noToken !== 401 || !queue.ok) throw new Error("smoke checks failed");
     console.log(`smoke ok: mode=${health.mode}, queue without token=${noToken}, queue with token=${queue.status}`);
   } finally {

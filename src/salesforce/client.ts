@@ -2,7 +2,7 @@ import { rankWith, type Ranker } from "./rank.js";
 import type { Account, Case, Contact, KnowledgeArticle } from "../types.js";
 
 /**
- * The surface Halyard needs from Salesforce. Two implementations: FixtureClient (in-memory,
+ * The surface CasePilot needs from Salesforce. Two implementations: FixtureClient (in-memory,
  * seeded from fixtures/) and RestClient (the real REST API). The agent, the MCP server, the
  * policy engine and the evals only see this interface, so a case that passes the eval against
  * fixtures runs the same code path against a real org.

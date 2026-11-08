@@ -39,8 +39,8 @@ export class CommandLineModel implements CaseModel {
   private readonly used: Usage = { calls: 0, input_tokens: 0, output_tokens: 0 };
 
   constructor(opts: CommandLineOptions = {}) {
-    this.modelId = opts.model ?? process.env.HALYARD_CLI_MODEL ?? DEFAULT_CLI_MODEL;
-    const envTimeout = Number(process.env.HALYARD_CLI_TIMEOUT_MS);
+    this.modelId = opts.model ?? process.env.CASEPILOT_CLI_MODEL ?? DEFAULT_CLI_MODEL;
+    const envTimeout = Number(process.env.CASEPILOT_CLI_TIMEOUT_MS);
     this.timeoutMs = opts.timeoutMs ?? (Number.isFinite(envTimeout) && envTimeout > 0 ? envTimeout : DEFAULT_CLI_TIMEOUT_MS);
     this.command = opts.command ?? "claude";
     this.name = `cli:${this.modelId}`;

@@ -19,7 +19,7 @@ function textOf(result: Awaited<ReturnType<Client["callTool"]>>): string {
   return content.find((b) => b.type === "text")?.text ?? "";
 }
 
-describe("Halyard MCP server", () => {
+describe("CasePilot MCP server", () => {
   const closers: Array<() => Promise<void>> = [];
   afterEach(async () => { for (const f of closers.splice(0)) await f(); });
 

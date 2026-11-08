@@ -42,7 +42,7 @@ interface SoqlResult<T> { totalSize: number; done: boolean; records: T[] }
 /**
  * Salesforce over the REST API. Reads use SOQL; writes use the sObject endpoints. Custom fields that a
  * customer's org may not have (tier, account manager, billing status, contract end, fleet size) are read
- * from standard fields and from "Key: value" lines in the Account description, which is what `halyard seed`
+ * from standard fields and from "Key: value" lines in the Account description, which is what `casepilot seed`
  * writes. An admin maps them to real fields by editing `accountFromRecord` below.
  */
 export class RestClient implements SalesforceClient {
@@ -192,7 +192,7 @@ export class RestClient implements SalesforceClient {
     }
   }
 
-  /** Field metadata as the connected user sees it (createable and updateable reflect field-level security). Used by `halyard check-org`. */
+  /** Field metadata as the connected user sees it (createable and updateable reflect field-level security). Used by `casepilot check-org`. */
   async describe(sobject: string): Promise<DescribeResult> {
     return this.request<DescribeResult>("GET", `/services/data/${API_VERSION}/sobjects/${sobject}/describe`);
   }
@@ -207,7 +207,7 @@ export class RestClient implements SalesforceClient {
     return this.query<T>(soql);
   }
 
-  /** Used by `halyard seed`. Creates one record and returns its id. */
+  /** Used by `casepilot seed`. Creates one record and returns its id. */
   async create(sobject: string, fields: Record<string, unknown>): Promise<string> {
     const res = await this.request<{ id: string }>("POST", `/services/data/${API_VERSION}/sobjects/${sobject}`, fields);
     return res.id;
@@ -221,7 +221,7 @@ interface RawAccount { Id: string; Name: string; Type: string | null; Industry: 
 interface RawContact { Id: string; AccountId: string | null; FirstName: string | null; LastName: string | null; Title: string | null; Email: string | null }
 interface RawArticle { Id: string; ArticleNumber: string; Title: string; Summary: string | null }
 
-/** Maps an org's Account record onto Halyard's Account. Edit this for a customer org with real custom fields. */
+/** Maps an org's Account record onto CasePilot's Account. Edit this for a customer org with real custom fields. */
 export function accountFromRecord(r: RawAccount): Account {
   const notes = parseNotes(r.Description ?? "");
   const fleet = notes["fleet size"];
@@ -242,7 +242,7 @@ export function parseNotes(text: string): Record<string, string> {
   return out;
 }
 
-/** Account description text that `halyard seed` writes so accountFromRecord can read the fixture fields back. */
+/** Account description text that `casepilot seed` writes so accountFromRecord can read the fixture fields back. */
 export function notesForAccount(a: Account): string {
   return [`Tier: ${a.Tier__c}`, `Account manager: ${a.Account_Manager__c ?? ""}`, `Billing status: ${a.Billing_Status__c ?? ""}`, `Contract end: ${a.Contract_End__c ?? ""}`, `Fleet size: ${a.Fleet_Size__c ?? ""}`].join("\n");
 }
@@ -276,7 +276,7 @@ function parseErrors(text: string): Array<{ errorCode?: string; fields?: string[
   }
 }
 
-/** Salesforce returns "2026-11-02T07:32:00.000+0000"; the rest of Halyard compares ISO strings ending in Z. */
+/** Salesforce returns "2026-11-02T07:32:00.000+0000"; the rest of CasePilot compares ISO strings ending in Z. */
 export function isoDate(v: string): string {
   if (!/[+-]\d{2}:?\d{2}$/.test(v)) return v;
   const t = Date.parse(v.replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));

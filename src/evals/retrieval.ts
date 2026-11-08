@@ -147,7 +147,7 @@ export async function runRetrieval(opts: RetrievalOptions): Promise<RetrievalRes
     if (!c) throw new Error(`Gold item ${item.id}: no fixture case ${item.case}.`);
     const ranked = (await sf.searchKnowledge(knowledgeQuery(c), RANKED_LIMIT)).map((a) => a.ArticleNumber);
     const idx = ranked.findIndex((n) => item.expected.includes(n));
-    const dir = mkdtempSync(join(tmpdir(), "halyard-retrieval-"));
+    const dir = mkdtempSync(join(tmpdir(), "casepilot-retrieval-"));
     let reply = "";
     try {
       const store = new ProposalStore(dir, policy, sf);
@@ -200,7 +200,7 @@ const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
 
 export function renderRetrievalMarkdown(r: RetrievalResult): string {
   const L: string[] = [];
-  L.push(`# Halyard retrieval eval: ${r.split}`, "", `${r.label}. Run started ${r.startedAt}. k = ${r.k}.`, "");
+  L.push(`# CasePilot retrieval eval: ${r.split}`, "", `${r.label}. Run started ${r.startedAt}. k = ${r.k}.`, "");
   L.push("| Items | N | Recall@1 | Recall@" + r.k + " | MRR | Reply names an expected article |", "| --- | --- | --- | --- | --- | --- |");
   const row = (name: string, m: Measure) => `| ${name} | ${m.items} | ${pct(m.recallAt1)} | ${pct(m.recallAtK)} | ${m.mrr.toFixed(3)} | ${m.answerNamed}/${m.items} |`;
   L.push(row("All with articles", r.withArticles));

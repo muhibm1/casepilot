@@ -17,30 +17,30 @@ import { runEval, writeEvalReport } from "./evals/run.js";
 import { runRetrieval, splitGuard, writeRetrievalReport, type Split } from "./evals/retrieval.js";
 import type { Proposal } from "./types.js";
 
-const HELP = `halyard: a support-case agent for Salesforce that proposes, never writes, until a person approves.
+const HELP = `casepilot: a support-case agent for Salesforce that proposes, never writes, until a person approves.
 
-  halyard queue                      open cases in the org
-  halyard run <caseNumber>           triage, draft and propose writes for one case, then stop
-  halyard proposals [--status s]     list proposals (pending by default; --status all for everything)
-  halyard show <proposalId>          one proposal with its rationale and evidence
-  halyard approve <proposalId>       apply one proposal to Salesforce (re-checks policy first)
-  halyard reject <proposalId>        reject one proposal
-  halyard audit <caseNumber>         the audit log for a case
-  halyard review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
-  halyard eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
-  halyard eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
-  halyard seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
-  halyard check-org                  go-live check: what the org allows against what the policy asks for
-  halyard mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
-  halyard reset                      forget fixture state, proposals, runs and audit under data/
-  halyard serve [--port n] [--exit-on-stdin-close]  a local HTTP API for the desktop app (127.0.0.1, random token; prints one JSON line)
-  halyard mcp                        start the MCP server on stdio
+  casepilot queue                      open cases in the org
+  casepilot run <caseNumber>           triage, draft and propose writes for one case, then stop
+  casepilot proposals [--status s]     list proposals (pending by default; --status all for everything)
+  casepilot show <proposalId>          one proposal with its rationale and evidence
+  casepilot approve <proposalId>       apply one proposal to Salesforce (re-checks policy first)
+  casepilot reject <proposalId>        reject one proposal
+  casepilot audit <caseNumber>         the audit log for a case
+  casepilot review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
+  casepilot eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
+  casepilot eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
+  casepilot seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
+  casepilot check-org                  go-live check: what the org allows against what the policy asks for
+  casepilot mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
+  casepilot reset                      forget fixture state, proposals, runs and audit under data/
+  casepilot serve [--port n] [--exit-on-stdin-close]  a local HTTP API for the desktop app (127.0.0.1, random token; prints one JSON line)
+  casepilot mcp                        start the MCP server on stdio
 
-Options: --model scripted|anthropic (default scripted; anthropic reads HALYARD_MODEL and the Anthropic SDK credentials)
+Options: --model scripted|anthropic (default scripted; anthropic reads CASEPILOT_MODEL and the Anthropic SDK credentials)
          --via cli  run the model through the local claude command (claude -p, no tools); on run and eval.
-                    HALYARD_CLI_MODEL picks the model (default sonnet), HALYARD_CLI_TIMEOUT_MS the per-call limit (default 180000)
+                    CASEPILOT_CLI_MODEL picks the model (default sonnet), CASEPILOT_CLI_TIMEOUT_MS the per-call limit (default 180000)
          --by <name>  who approves or rejects (default $USER)
-Environment: HALYARD_SALESFORCE=fixture|rest  HALYARD_DATA_DIR  SF_LOGIN_URL SF_CLIENT_ID SF_CLIENT_SECRET (or SF_ACCESS_TOKEN SF_INSTANCE_URL)`;
+Environment: CASEPILOT_SALESFORCE=fixture|rest  CASEPILOT_DATA_DIR  SF_LOGIN_URL SF_CLIENT_ID SF_CLIENT_SECRET (or SF_ACCESS_TOKEN SF_INSTANCE_URL)`;
 
 function pickModel(name: string | undefined, via?: string): CaseModel {
   if (via !== undefined) {
@@ -88,7 +88,7 @@ export async function main(argv: string[]): Promise<number> {
     const cfg = readConfig(DATA_DIR);
     for (const [k, v] of Object.entries(cfg.env ?? {})) if (/^SF_[A-Z_]+$/.test(k) && process.env[k] === undefined) process.env[k] = v;
     mkdirSync(DATA_DIR, { recursive: true });
-    const sf = openSalesforce(process.env.HALYARD_SALESFORCE ?? cfg.salesforce);
+    const sf = openSalesforce(process.env.CASEPILOT_SALESFORCE ?? cfg.salesforce);
     const store = new ProposalStore(DATA_DIR, policy, sf);
     const version = (JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { version: string }).version;
     const srv = await startServe({ sf, store, dataDir: DATA_DIR, version, makeModel: () => pickModel(values.model), modelRoute: values.model ?? "scripted", port: values.port ? Number(values.port) : 0 });
@@ -142,8 +142,8 @@ export async function main(argv: string[]): Promise<number> {
     const { startMockServer } = await import("./salesforce/mock/server.js");
     const server = await startMockServer({ port: values.port ? Number(values.port) : 8787 });
     console.log(`Mock Salesforce org on ${server.url} (a new Developer Edition org: sample data on, Knowledge off).`);
-    console.log(`\nAs the integration user (what Halyard runs as):\n  export HALYARD_SALESFORCE=rest SF_LOGIN_URL=${server.url} SF_CLIENT_ID=${server.org.opts.clientId} SF_CLIENT_SECRET=${server.org.opts.clientSecret}`);
-    console.log(`\nAs the admin (for halyard seed):\n  export HALYARD_SALESFORCE=rest SF_INSTANCE_URL=${server.url} SF_ACCESS_TOKEN='${server.org.adminToken()}'`);
+    console.log(`\nAs the integration user (what CasePilot runs as):\n  export CASEPILOT_SALESFORCE=rest SF_LOGIN_URL=${server.url} SF_CLIENT_ID=${server.org.opts.clientId} SF_CLIENT_SECRET=${server.org.opts.clientSecret}`);
+    console.log(`\nAs the admin (for casepilot seed):\n  export CASEPILOT_SALESFORCE=rest SF_INSTANCE_URL=${server.url} SF_ACCESS_TOKEN='${server.org.adminToken()}'`);
     console.log("\nState lives in memory and is gone when this process stops. Ctrl-C to stop.");
     return new Promise(() => undefined);
   }
@@ -175,7 +175,7 @@ export async function main(argv: string[]): Promise<number> {
         for (const r of rec.refused) console.log(`  ${r.request.kind}: ${r.violations.map((v) => `${v.rule} (${v.message})`).join("; ")}`);
       }
       console.log(`\nStatus: ${rec.status}. Model ${rec.model}, ${rec.usage.calls} calls, ${rec.usage.input_tokens} in / ${rec.usage.output_tokens} out tokens, ${rec.durationMs} ms.`);
-      if (rec.proposals.length) console.log(`Next: halyard approve <id>   or   halyard reject <id>`);
+      if (rec.proposals.length) console.log(`Next: casepilot approve <id>   or   casepilot reject <id>`);
       return 0;
     }
     case "proposals": {
@@ -223,7 +223,7 @@ export async function main(argv: string[]): Promise<number> {
       return 0;
     }
     case "seed": {
-      if (sf.kind !== "rest") throw new Error("seed needs HALYARD_SALESFORCE=rest and the connection variables set.");
+      if (sf.kind !== "rest") throw new Error("seed needs CASEPILOT_SALESFORCE=rest and the connection variables set.");
       const report = await seedOrg(sf as RestClient, loadFixtureData(FIXTURE_DIR), { log: (l) => console.log(l), ...(values.force ? { force: true } : {}) });
       const path = writeSeedMapping(DATA_DIR, report);
       for (const n of report.notes) console.log(`Note: ${n}`);
@@ -231,7 +231,7 @@ export async function main(argv: string[]): Promise<number> {
       return 0;
     }
     case "check-org": {
-      if (sf.kind !== "rest") throw new Error("check-org needs HALYARD_SALESFORCE=rest and the integration user's connection variables.");
+      if (sf.kind !== "rest") throw new Error("check-org needs CASEPILOT_SALESFORCE=rest and the integration user's connection variables.");
       const rows = await checkOrg(sf as RestClient, policy);
       console.log(renderCheck(rows));
       const fails = rows.filter((r) => r.result === "fail").length;

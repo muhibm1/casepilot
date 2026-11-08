@@ -1,5 +1,5 @@
 /**
- * A small SOQL parser and evaluator for the mock org. It covers the subset Halyard and its seed
+ * A small SOQL parser and evaluator for the mock org. It covers the subset CasePilot and its seed
  * script use, and fails the way Salesforce fails on anything outside it (MALFORMED_QUERY), so a
  * query that works here and silently means something else in a real org is not possible.
  *

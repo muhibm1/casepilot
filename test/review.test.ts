@@ -25,7 +25,7 @@ async function setup(): Promise<{ srv: ReviewServer; org: ReturnType<typeof fres
 }
 
 const post = (srv: ReviewServer, path: string, body: unknown, headers: Record<string, string> = {}) =>
-  fetch(srv.url + path, { method: "POST", headers: { "Content-Type": "application/json", "X-Halyard-Token": TOKEN, ...headers }, body: JSON.stringify(body) });
+  fetch(srv.url + path, { method: "POST", headers: { "Content-Type": "application/json", "X-CasePilot-Token": TOKEN, ...headers }, body: JSON.stringify(body) });
 
 describe("approval queue page", () => {
   it("binds to this machine only and prints a link carrying the token", async () => {
@@ -66,8 +66,8 @@ describe("approval queue page", () => {
 
   it("refuses a decision without the token header, as plain form posts, or without a name", async () => {
     const { srv, id, org } = await setup();
-    expect((await post(srv, `/proposals/${id}/approve`, { by: "Dana" }, { "X-Halyard-Token": "" })).status).toBe(401);
-    const form = await fetch(`${srv.url}/proposals/${id}/approve`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Halyard-Token": TOKEN }, body: "by=Dana" });
+    expect((await post(srv, `/proposals/${id}/approve`, { by: "Dana" }, { "X-CasePilot-Token": "" })).status).toBe(401);
+    const form = await fetch(`${srv.url}/proposals/${id}/approve`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "X-CasePilot-Token": TOKEN }, body: "by=Dana" });
     expect(form.status).toBe(415);
     expect((await post(srv, `/proposals/${id}/approve`, { by: "  " })).status).toBe(400);
     expect(org.store.all().find((p) => p.id === id)!.status).toBe("pending");

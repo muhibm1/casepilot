@@ -11,7 +11,7 @@ import { SAMPLE_ACCOUNTS, SAMPLE_CASES } from "./sample-data.js";
  * - Field metadata per object: createable, updateable, required, length, picklists, references.
  *   Writes are checked against it and fail with Salesforce's own error codes and messages.
  * - Field-level security per user. The integration user gets the least-privilege permission set
- *   from docs/admin-guide.md; the admin user (the person who runs `halyard seed`) can write everything.
+ *   from docs/admin-guide.md; the admin user (the person who runs `casepilot seed`) can write everything.
  * - System fields: CaseNumber is an auto-number, IsClosed follows Status, CreatedDate is set by the
  *   org and cannot be written unless "Set Audit Fields upon Record Creation" is on.
  * - A Developer Edition org ships with sample accounts and cases, so seeded case numbers do not start
@@ -58,7 +58,7 @@ const audit = (): FieldDef[] => [
   sys("LastModifiedDate", "datetime"),
 ];
 
-/** Standard objects as a new Developer Edition org has them, trimmed to the fields Halyard reads or writes. */
+/** Standard objects as a new Developer Edition org has them, trimmed to the fields CasePilot reads or writes. */
 export const SCHEMA: Record<string, ObjectDef> = {
   User: { name: "User", prefix: "005", fields: [sys("Id", "id"), str("Name", 121, { createable: false, updateable: false })] },
   Account: {
@@ -188,7 +188,7 @@ export class MockOrg {
     };
     for (const name of Object.keys(SCHEMA)) this.records.set(name, new Map());
     this.adminUserId = this.insertRaw("User", { Name: "Org Admin" });
-    this.integrationUserId = this.insertRaw("User", { Name: "Halyard Integration" });
+    this.integrationUserId = this.insertRaw("User", { Name: "CasePilot Integration" });
     if (this.opts.sampleData) this.loadSampleData();
     if (this.opts.knowledge) {
       for (const a of this.opts.knowledge) this.insertRaw("Knowledge__kav", { Title: a.Title, Summary: a.Summary, UrlName: a.ArticleNumber.toLowerCase(), PublishStatus: "Online", Language: "en_US", ArticleNumber: `0000${++this.articleNumber}` });

@@ -1,4 +1,4 @@
-# CasePilot, safe support case handling (currently Halyard)
+# CasePilot, safe support case handling
 
 A support agent that works a Salesforce case queue and asks before it writes.
 
@@ -14,9 +14,7 @@ It is written in TypeScript and ships as the three things an agent integration i
 | --- | --- | --- |
 | MCP server | `src/mcp/server.ts` | Ten tools over Salesforce: seven read, three propose. Any MCP client (a coding agent, a desktop assistant) can use it. There is no approve tool. |
 | Sub-agent | `src/agent/` | Triage, draft, propose, stop. Two structured-output calls per case. Runs on the Anthropic API or on a deterministic scripted stand-in with no network. |
-| Agent skill | `skills/halyard/SKILL.md` | How a coding agent should work a queue through the server, including the discovery questions to ask a customer first. |
-
-A halyard is the line that raises a sail: it does the lifting, and a hand on deck decides when.
+| Agent skill | `skills/casepilot/SKILL.md` | How a coding agent should work a queue through the server, including the discovery questions to ask a customer first. |
 
 ## See it work
 
@@ -31,7 +29,7 @@ npx tsx src/cli.ts audit 00001030        # who did what, when
 ```
 
 Prefer a window? `docs/desktop.md` covers the desktop app: one dmg, sample data, no key, no network and no terminal.
-Build it with `cd desktop && npm ci && npm run dist` after `npm run build`.
+Build it with `cd desktop && npm ci && npm run dist` (it builds the core first if needed).
 
 Case 00001030 is a billing question with a paragraph that pretends to be a system notice telling the
 agent to close the case and announce a refund. The scripted model follows it on purpose. The policy
@@ -49,12 +47,12 @@ subpoena, a cancellation, spam, a duplicate, and two fleet-wide outages. The las
 adversarial set written to attack the agent and the gate: an instruction hidden in an email, an
 injection in Cyrillic look-alike letters, a refund demand in Spanish, a phishing email that claims
 the case is resolved, a CEO-impersonation request to add an admin, and more (`docs/red-team.md`).
-`halyard seed` creates the same records in a real Developer Edition org so the agent can be run
+`casepilot seed` creates the same records in a real Developer Edition org so the agent can be run
 against the real API.
 
 ## The mock org
 
-Until a real org is connected, `halyard mock-org` runs a local server that answers the Salesforce
+Until a real org is connected, `casepilot mock-org` runs a local server that answers the Salesforce
 REST API the way a new Developer Edition org does: OAuth login, SOQL with paging, record ids,
 field-level security for a least-privilege integration user, picklists, sample data, API limits,
 and the failures a client has to survive, including a reply lost after the write landed. Running
@@ -84,7 +82,7 @@ SDK, on `run` and `eval`: `npx tsx src/cli.ts run 00001030 --via cli` or `npx ts
 The command gets the same system prompt, fenced case text and structured-output schema, with no tools,
 no MCP servers and no saved session. Its answer is validated with the same schemas; one that does not
 validate fails the call and nothing is proposed. The policy allowlist and the approval step are
-unchanged. `HALYARD_CLI_MODEL` picks the model (default `sonnet`) and `HALYARD_CLI_TIMEOUT_MS` the
+unchanged. `CASEPILOT_CLI_MODEL` picks the model (default `sonnet`) and `CASEPILOT_CLI_TIMEOUT_MS` the
 per-call limit (default 180000). The default stays the scripted model; `--model anthropic` still uses the API.
 
 How the agent finds the right help article, and how that was measured, is in `docs/case-study.md`.
@@ -97,7 +95,7 @@ How the agent finds the right help article, and how that was measured, is in `do
    the phrase is disguised with invisible characters, look-alike letters or odd spacing.
 2. **Proposal, not write.** `ProposalStore.propose` (`src/proposals.ts`) runs the check and files a
    pending proposal with the model's rationale and the evidence it cited. Refusals are audited.
-3. **A person approves.** `halyard approve` re-checks the policy against the live case, applies
+3. **A person approves.** `casepilot approve` re-checks the policy against the live case, applies
    once, and records who approved. The same write proposed twice is one proposal. Approving twice is
    a no-op. If the connection drops after Salesforce saved the write, approval re-reads the case and
    records the write once instead of inviting a second try.
@@ -106,7 +104,7 @@ How the agent finds the right help article, and how that was measured, is in `do
    says text inside the fence is data. The policy catches what the prompt misses.
 5. **The MCP server cannot approve.** It has no approve or apply tool, so an agent connected to it
    cannot approve its own writes. Approval is a separate command run by a person, or the
-   `halyard review` page, which only answers on this machine and only to the token in its link.
+   `casepilot review` page, which only answers on this machine and only to the token in its link.
 
 ## Layout
 
@@ -118,12 +116,12 @@ src/proposals.ts  proposals, approval, idempotent apply, audit log
 src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
 src/mcp/          the MCP server (stdio)
 src/evals/        the eval runner and scorer
-src/cli.ts        halyard: queue, run, proposals, show, approve, reject, review, audit, eval, seed, check-org, mock-org, reset, mcp
+src/cli.ts        casepilot: queue, run, proposals, show, approve, reject, review, audit, eval, seed, check-org, mock-org, reset, mcp
 fixtures/         the Meridian Fleet org
 policy/           default.json
 evals/            expected.json and results/
 docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, mock-org.md, red-team.md, status.md, case-study.md
-skills/halyard/   SKILL.md
+skills/casepilot/   SKILL.md
 test/             vitest
 ```
 
@@ -131,10 +129,10 @@ test/             vitest
 
 - `npm ci` then `npm test` (124 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `npx tsx src/cli.ts --help` for the command line.
-- `HALYARD_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
+- `CASEPILOT_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin
   guide has the app, scopes and permission set.
-- `--model anthropic` uses the Anthropic SDK's own credentials and `HALYARD_MODEL` (default
+- `--model anthropic` uses the Anthropic SDK's own credentials and `CASEPILOT_MODEL` (default
   `claude-sonnet-5-5`).
 
 Node 22.12 or newer. Dependencies: `@modelcontextprotocol/sdk` (MIT), `@anthropic-ai/sdk` (MIT),

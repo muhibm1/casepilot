@@ -3,7 +3,7 @@ interface Bridge {
   chooseFolder(): Promise<string | null>;
   setDataDir(dir: string): Promise<{ ok: boolean; error?: string }>;
 }
-declare const halyard: Bridge;
+declare const casepilot: Bridge;
 
 const view = document.getElementById("view")!;
 const banner = document.getElementById("banner")!;
@@ -17,13 +17,13 @@ function el(tag: string, attrs: Record<string, string> = {}, ...kids: Array<Node
 }
 
 async function api(method: string, path: string, body?: unknown): Promise<any> {
-  const r = await halyard.api(method, path, body);
+  const r = await casepilot.api(method, path, body);
   if (r.status >= 400) throw new Error(r.body?.error ?? `Request failed (${r.status})`);
   return r.body;
 }
 
-const savedName = (): string => { try { return localStorage.getItem("halyard-by") ?? ""; } catch { return ""; } };
-const saveName = (n: string): void => { try { localStorage.setItem("halyard-by", n); } catch { /* storage unavailable */ } };
+const savedName = (): string => { try { return localStorage.getItem("casepilot-by") ?? ""; } catch { return ""; } };
+const saveName = (n: string): void => { try { localStorage.setItem("casepilot-by", n); } catch { /* storage unavailable */ } };
 
 async function showBanner(): Promise<void> {
   const h = await api("GET", "/health");
@@ -134,10 +134,10 @@ async function settingsScreen(): Promise<void> {
   const msg = el("div", { class: "muted" });
   const choose = el("button", {}, "Choose another folder...");
   choose.addEventListener("click", async () => {
-    const dir = await halyard.chooseFolder();
+    const dir = await casepilot.chooseFolder();
     if (!dir) return;
     msg.textContent = "Switching...";
-    const r = await halyard.setDataDir(dir);
+    const r = await casepilot.setDataDir(dir);
     if (!r.ok) { msg.textContent = r.error ?? "Could not switch."; msg.className = "err"; }
   });
   view.replaceChildren(

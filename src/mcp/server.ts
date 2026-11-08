@@ -14,12 +14,12 @@ export interface ServerDeps {
 }
 
 /**
- * The Halyard MCP server. Read tools return case, account and knowledge data. Write tools do not write:
- * they file a proposal that a person approves with `halyard approve`. There is no approve tool here
+ * The CasePilot MCP server. Read tools return case, account and knowledge data. Write tools do not write:
+ * they file a proposal that a person approves with `casepilot approve`. There is no approve tool here
  * on purpose, so an agent connected to this server cannot approve its own writes.
  */
 export function buildServer(deps: ServerDeps): McpServer {
-  const server = new McpServer({ name: "halyard", version: "0.1.0" });
+  const server = new McpServer({ name: "casepilot", version: "0.1.0" });
   const text = (v: unknown) => ({ content: [{ type: "text" as const, text: typeof v === "string" ? v : JSON.stringify(v, null, 2) }] });
   const fail = (msg: string) => ({ content: [{ type: "text" as const, text: msg }], isError: true });
 
@@ -72,7 +72,7 @@ export function buildServer(deps: ServerDeps): McpServer {
     annotations: { readOnlyHint: true },
   }, async ({ query, limit }) => text(await deps.sf.searchKnowledge(query, limit)));
 
-  const proposeDescription = "Nothing is written to Salesforce by this tool. It checks the write against the policy (policy/default.json) and, if allowed, files a proposal that a person approves or rejects with `halyard approve <id>` / `halyard reject <id>`. The result says whether the proposal was filed or which rules refused it.";
+  const proposeDescription = "Nothing is written to Salesforce by this tool. It checks the write against the policy (policy/default.json) and, if allowed, files a proposal that a person approves or rejects with `casepilot approve <id>` / `casepilot reject <id>`. The result says whether the proposal was filed or which rules refused it.";
 
   server.registerTool("propose_case_comment", {
     title: "Propose a case comment",
@@ -133,7 +133,7 @@ export function buildServer(deps: ServerDeps): McpServer {
 async function propose(deps: ServerDeps, req: WriteRequest, rationale: string, evidence: string[]) {
   const res = await deps.store.propose(req, rationale, evidence, "mcp");
   if (res.proposal) {
-    return { content: [{ type: "text" as const, text: JSON.stringify({ filed: true, proposal_id: res.proposal.id, status: res.proposal.status, next_step: `A person runs: halyard approve ${res.proposal.id}` }, null, 2) }] };
+    return { content: [{ type: "text" as const, text: JSON.stringify({ filed: true, proposal_id: res.proposal.id, status: res.proposal.status, next_step: `A person runs: casepilot approve ${res.proposal.id}` }, null, 2) }] };
   }
   return { content: [{ type: "text" as const, text: JSON.stringify({ filed: false, refused_by: res.violations }, null, 2) }], isError: true };
 }

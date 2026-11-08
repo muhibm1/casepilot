@@ -9,7 +9,7 @@ export interface CheckRow {
   detail: string;
 }
 
-/** Fields Halyard reads but never writes. If the integration user can edit them, the permission set is wider than it needs to be. */
+/** Fields CasePilot reads but never writes. If the integration user can edit them, the permission set is wider than it needs to be. */
 const NEVER_WRITTEN = ["Subject", "Description", "OwnerId", "AccountId", "ContactId", "Origin"];
 
 /**
@@ -42,11 +42,11 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
   for (const name of Object.keys(policy.update.allowed_fields)) {
     const f = field(name);
     if (!f) add(`Case.${name} exists`, "fail", `The org has no Case.${name} field, but policy/default.json allows writing it. Remove it from update.allowed_fields or add the field.`);
-    else add(`Integration user can edit Case.${name}`, f.updateable ? "pass" : "fail", f.updateable ? "Field-level security allows it." : `Grant Edit on Case.${name} in the Halyard permission set (Setup, Permission Sets, Object Settings, Cases).`);
+    else add(`Integration user can edit Case.${name}`, f.updateable ? "pass" : "fail", f.updateable ? "Field-level security allows it." : `Grant Edit on Case.${name} in the CasePilot permission set (Setup, Permission Sets, Object Settings, Cases).`);
   }
   const statusField = field("Status");
   const closedExists = statusField?.picklistValues.some((v) => v.value === "Closed" && v.active);
-  add("Case.Status has Closed", closedExists ? "pass" : "fail", closedExists ? "Closing a case sets Status to Closed." : "Halyard closes a case by setting Status to Closed; add the value or map it in src/salesforce/rest.ts.");
+  add("Case.Status has Closed", closedExists ? "pass" : "fail", closedExists ? "Closing a case sets Status to Closed." : "CasePilot closes a case by setting Status to Closed; add the value or map it in src/salesforce/rest.ts.");
 
   for (const [name, values] of Object.entries(policy.update.allowed_fields)) {
     const f = field(name);
@@ -59,8 +59,8 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
   }
 
   const wider = NEVER_WRITTEN.filter((n) => field(n)?.updateable);
-  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user can also edit ${wider.join(", ")}. Halyard never writes these; remove Edit on them from the permission set.` : "The integration user can edit only the fields the policy needs.");
-  if (caseDescribe.createable) add("Least privilege on Case create", "warn", "The integration user can create cases. Halyard never does; remove Create on Case from the permission set.");
+  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user can also edit ${wider.join(", ")}. CasePilot never writes these; remove Edit on them from the permission set.` : "The integration user can edit only the fields the policy needs.");
+  if (caseDescribe.createable) add("Least privilege on Case create", "warn", "The integration user can create cases. CasePilot never does; remove Create on Case from the permission set.");
 
   try {
     const cc = await sf.describe("CaseComment");

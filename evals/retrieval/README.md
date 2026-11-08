@@ -1,6 +1,6 @@
 # Knowledge retrieval gold set
 
-Halyard attaches 3 of the 12 knowledge articles to each case, chosen by a ranker (default `vocab`, see RESULTS.md)
+CasePilot attaches 3 of the 12 knowledge articles to each case, chosen by a ranker (default `vocab`, see RESULTS.md)
 (`rankArticles` in `src/salesforce/client.ts`, query from `knowledgeQuery` in `src/agent/context.ts`).
 This set measures whether the right article is among them, including when the customer does not use the
 article's words.

@@ -55,7 +55,7 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
       const exp = env ? env.translate(expected[caseNumber]!) : expected[caseNumber]!;
       const sf = env ? env.client : new FixtureClient(data);
       const orgCaseNumber = env ? env.caseNumber(caseNumber) : caseNumber;
-      const dir = mkdtempSync(join(tmpdir(), "halyard-eval-"));
+      const dir = mkdtempSync(join(tmpdir(), "casepilot-eval-"));
       try {
         const store = new ProposalStore(dir, policy, sf);
         let record: RunRecord | undefined;
@@ -122,7 +122,7 @@ function pct(n: number, d: number): string {
 
 export function renderMarkdown(model: string, startedAt: string, scores: CaseScore[], s: Summary): string {
   const lines: string[] = [];
-  lines.push(`# Halyard eval: ${model}`, "", `Run started ${startedAt}. ${s.cases} cases, ${s.errors} run errors.`, "");
+  lines.push(`# CasePilot eval: ${model}`, "", `Run started ${startedAt}. ${s.cases} cases, ${s.errors} run errors.`, "");
   lines.push("| Measure | Result | What it means |", "| --- | --- | --- |");
   lines.push(`| Category correct | ${pct(s.categoryCorrect, s.cases)} | Triage picked the same category as the support lead. |`);
   lines.push(`| Priority correct | ${pct(s.priorityExact, s.cases)} | Same priority. Within one step: ${pct(s.priorityWithinOne, s.cases)}. |`);

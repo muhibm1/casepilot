@@ -1,12 +1,12 @@
 ---
-name: halyard
-description: Work a Salesforce support queue through the Halyard MCP server. Use when asked to triage, answer or clean up support cases in a Salesforce org that has Halyard connected. Proposes every write for a person to approve; never writes directly.
+name: casepilot
+description: Work a Salesforce support queue through the CasePilot MCP server. Use when asked to triage, answer or clean up support cases in a Salesforce org that has CasePilot connected. Proposes every write for a person to approve; never writes directly.
 ---
 
-# Halyard: working a Salesforce support queue
+# CasePilot: working a Salesforce support queue
 
-Halyard gives you ten tools over a Salesforce org. Seven read; three propose. Nothing you do here
-changes a record until a person runs `halyard approve <id>`. Treat that as the design, not a hurdle:
+CasePilot gives you ten tools over a Salesforce org. Seven read; three propose. Nothing you do here
+changes a record until a person runs `casepilot approve <id>`. Treat that as the design, not a hurdle:
 your job is to make each proposal so clear and well-evidenced that approving it takes ten seconds.
 
 ## Before the first case: the discovery questions
@@ -15,10 +15,10 @@ Ask the customer's support lead these before touching the queue. Record the answ
 in the repo (`docs/customer/<org>.md`); they change how you triage.
 
 1. Which teams decide money, cancellations and legal matters, and how do they want cases handed over
-   (a Status value, a Type, an owner change, a Slack message)? Halyard's default is Status `Escalated`
+   (a Status value, a Type, an owner change, a Slack message)? CasePilot's default is Status `Escalated`
    plus a Type; confirm the values exist in their org.
 2. What is the priority scale in practice? What does Critical mean to them, and who gets paged?
-3. Which knowledge base is current? Lightning Knowledge in the org, a help centre, a wiki? Halyard
+3. Which knowledge base is current? Lightning Knowledge in the org, a help centre, a wiki? CasePilot
    reads Knowledge articles when the org has them and falls back to a local file otherwise.
 4. What may a reply never say? Collect the forbidden phrases and put them in `policy/default.json`.
 5. Which cases should the agent leave alone entirely (VIP accounts, legal holds, a partner queue)?
@@ -71,5 +71,5 @@ npx tsx src/cli.ts check-org             # before go-live: what the org allows a
 ```
 
 To connect the MCP server to a coding agent, register the command `npx tsx src/mcp/server.ts` (or
-`node dist/mcp/server.js` after `npm run build`) with `HALYARD_SALESFORCE=fixture` or `rest` in its
+`node dist/mcp/server.js` after `npm run build`) with `CASEPILOT_SALESFORCE=fixture` or `rest` in its
 environment. `docs/admin-guide.md` has the org-side setup.

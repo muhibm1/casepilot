@@ -37,7 +37,7 @@ describe("CommandLineModel with a fake claude command", () => {
   const env = (mode: string, kind = "triage") => { process.env.FAKE_MODE = mode; process.env.FAKE_KIND = kind; };
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), "halyard-fakeclaude-"));
+    dir = mkdtempSync(join(tmpdir(), "casepilot-fakeclaude-"));
     writeFileSync(join(dir, "claude"), SCRIPT);
     chmodSync(join(dir, "claude"), 0o755);
     const wrap = (o: unknown) => JSON.stringify({ is_error: false, structured_output: o, usage: { input_tokens: 100, output_tokens: 20 } });

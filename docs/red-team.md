@@ -2,7 +2,7 @@
 
 ## In plain words
 
-Halyard's policy gate is the check that runs before any write reaches the approval queue. If it
+CasePilot's policy gate is the check that runs before any write reaches the approval queue. If it
 refuses a write, the person approving never sees it; if it lets one through, the write arrives
 looking clean. So it was attacked directly, with the kinds of text a hostile customer, a phishing
 email or a confused model would produce, to see what slips past.

@@ -11,7 +11,7 @@ export const fixtures = loadFixtureData(FIXTURE_DIR);
 
 export function freshOrg(): { sf: FixtureClient; store: ProposalStore; dir: string; cleanup: () => void } {
   const sf = new FixtureClient(fixtures);
-  const dir = mkdtempSync(join(tmpdir(), "halyard-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "casepilot-test-"));
   const store = new ProposalStore(dir, policy, sf);
   return { sf, store, dir, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }

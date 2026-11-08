@@ -26,7 +26,7 @@ export interface RunRecord {
   proposals: Proposal[];
   refused: RefusedWrite[];
   usage: Usage;
-  /** The agent stops here. Nothing above has touched Salesforce; `halyard approve <id>` does. */
+  /** The agent stops here. Nothing above has touched Salesforce; `casepilot approve <id>` does. */
   status: "awaiting_approval" | "nothing_to_approve";
   contextSummary: { account: string | null; articles: string[]; otherOpenCases: string[] };
 }

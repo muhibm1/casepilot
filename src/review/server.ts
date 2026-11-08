@@ -8,7 +8,7 @@ import type { Case, Proposal } from "../types.js";
 /**
  * The approval queue as a web page, for the person who approves. It shows each pending write with the
  * case it belongs to, the agent's reasoning and the evidence it cited, and two buttons. Approving goes
- * through ProposalStore.approve, the same path as `halyard approve`: the policy is re-checked against
+ * through ProposalStore.approve, the same path as `casepilot approve`: the policy is re-checked against
  * the live case and the write is applied once.
  *
  * It is a local tool, not a hosted app, and it is locked down as one:
@@ -52,7 +52,7 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
     const method = req.method ?? "GET";
 
     if (method === "GET" && u.pathname === "/") {
-      if (!tokenOk(u.searchParams.get("t"))) return send(res, 401, "text/plain", "Open the link printed by `halyard review`; it carries the access token.");
+      if (!tokenOk(u.searchParams.get("t"))) return send(res, 401, "text/plain", "Open the link printed by `casepilot review`; it carries the access token.");
       const nonce = randomBytes(16).toString("base64");
       const html = await renderPage(opts.sf, opts.store, nonce, u.searchParams.get("all") === "1");
       return send(res, 200, "text/html; charset=utf-8", html, {
@@ -65,7 +65,7 @@ export async function startReviewServer(opts: ReviewServerOptions): Promise<Revi
 
     const m = /^\/proposals\/(prp_[a-z0-9]+)\/(approve|reject)$/.exec(u.pathname);
     if (method === "POST" && m) {
-      if (!tokenOk(req.headers["x-halyard-token"] as string | undefined)) return send(res, 401, "application/json", JSON.stringify({ error: "missing or wrong token" }));
+      if (!tokenOk(req.headers["x-casepilot-token"] as string | undefined)) return send(res, 401, "application/json", JSON.stringify({ error: "missing or wrong token" }));
       if (!/^application\/json\b/.test(req.headers["content-type"] ?? "")) return send(res, 415, "application/json", JSON.stringify({ error: "JSON only" }));
       let body: { by?: unknown; reason?: unknown };
       try {
@@ -140,7 +140,7 @@ async function renderPage(sf: SalesforceClient, store: ProposalStore, nonce: str
     return `<section>${head}${refusedNote}${items}</section>`;
   }).join("");
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halyard approvals</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CasePilot approvals</title>
 <style>
 :root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#6b6b66;--card:#fff;--line:#e2e2dc;--ok:#1f7a4a;--no:#a3332b}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--muted:#a3a39c;--card:#20201e;--line:#34342f;--ok:#4fbf83;--no:#e2756c}}
@@ -159,7 +159,7 @@ button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--li
 button.approve{border-color:var(--ok);color:var(--ok)}button.reject{border-color:var(--no);color:var(--no)}
 label{display:block;margin-top:12px}input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);width:min(280px,100%)}
 </style></head><body><main>
-<h1>Halyard approvals</h1>
+<h1>CasePilot approvals</h1>
 <p class="lead">${proposals.length === 0 ? "Nothing is waiting for a decision." : `${proposals.length} write${proposals.length === 1 ? "" : "s"} ${showAll ? "in the queue" : "waiting for a decision"}.`} Approving re-checks the policy against the live case, then writes once. Nothing here reaches Salesforce without a button press.</p>
 <label>Deciding as <input id="by" autocomplete="name" placeholder="Your name"></label>
 ${sections}
@@ -167,17 +167,17 @@ ${sections}
 <script nonce="${nonce}">
 const token = new URLSearchParams(location.search).get("t");
 const by = document.getElementById("by");
-try { by.value = localStorage.getItem("halyard-by") || ""; } catch {}
+try { by.value = localStorage.getItem("casepilot-by") || ""; } catch {}
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button[data-act]");
   if (!b) return;
   const card = b.closest("article");
   if (!by.value.trim()) { by.focus(); return; }
-  try { localStorage.setItem("halyard-by", by.value.trim()); } catch {}
+  try { localStorage.setItem("casepilot-by", by.value.trim()); } catch {}
   const body = { by: by.value.trim() };
   if (b.dataset.act === "reject") body.reason = prompt("Why reject? (optional)") || undefined;
   card.querySelectorAll("button").forEach((x) => (x.disabled = true));
-  const r = await fetch("/proposals/" + card.dataset.id + "/" + b.dataset.act, { method: "POST", headers: { "Content-Type": "application/json", "X-Halyard-Token": token }, body: JSON.stringify(body) });
+  const r = await fetch("/proposals/" + card.dataset.id + "/" + b.dataset.act, { method: "POST", headers: { "Content-Type": "application/json", "X-CasePilot-Token": token }, body: JSON.stringify(body) });
   const j = await r.json();
   card.querySelector(".status").textContent = r.ok ? j.status + (j.detail ? ": " + j.detail : "") : "Error: " + j.error;
   card.querySelector(".actions")?.remove();

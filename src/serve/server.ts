@@ -12,7 +12,7 @@ import type { CaseModel } from "../agent/model.js";
  * The core as a local HTTP API, for a desktop shell (or any local client) to drive. It has no UI and no
  * Electron code. Same locks as the approval page: 127.0.0.1 only, a random token on every request except
  * /health, and a Host check against DNS rebinding. Approve and reject go through ProposalStore, the same
- * path as `halyard approve`; the policy is re-checked and a write is applied once. There is no route that
+ * path as `casepilot approve`; the policy is re-checked and a write is applied once. There is no route that
  * writes to Salesforce except those two.
  */
 export interface ServeOptions {
@@ -35,7 +35,7 @@ export interface ServeHandle {
   close(): Promise<void>;
 }
 
-export const CONFIG_FILE = "halyard.config.json";
+export const CONFIG_FILE = "casepilot.config.json";
 
 export interface FileConfig {
   salesforce?: "fixture" | "rest";
@@ -81,7 +81,7 @@ export async function startServe(opts: ServeOptions): Promise<ServeHandle> {
     if (method === "GET" && path === "/health") {
       return json(res, 200, { ok: true, version: opts.version, mode: opts.sf.kind, dataDir: opts.dataDir });
     }
-    if (!tokenOk(req.headers["x-halyard-token"] as string | undefined)) return json(res, 401, { error: "missing or wrong token" });
+    if (!tokenOk(req.headers["x-casepilot-token"] as string | undefined)) return json(res, 401, { error: "missing or wrong token" });
     if (method !== "GET" && !/^application\/json\b/.test(req.headers["content-type"] ?? "")) return json(res, 415, { error: "JSON only" });
 
     if (method === "GET" && path === "/queue") {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "What Halyard may write to a Salesforce case. Anything not listed here is refused before it reaches the API. Approval by a person is required on top of this policy; the policy is the floor, not the gate.",
+  "description": "What CasePilot may write to a Salesforce case. Anything not listed here is refused before it reaches the API. Approval by a person is required on top of this policy; the policy is the floor, not the gate.",
   "comment": {
     "max_length": 2000,
     "forbidden_phrases": [

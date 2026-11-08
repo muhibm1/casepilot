@@ -13,21 +13,21 @@ The app starts the core in the background and shows the queue. A banner reads "S
 
 ## Switching to a real org
 
-The app reads its connection from environment variables, or from one optional file, `halyard.config.json`, in the data folder:
+The app reads its connection from environment variables, or from one optional file, `casepilot.config.json`, in the data folder:
 
 ```json
 { "salesforce": "rest", "env": { "SF_LOGIN_URL": "https://login.salesforce.com", "SF_CLIENT_ID": "...", "SF_CLIENT_SECRET": "..." } }
 ```
 
-Real environment variables win over the file. Use the integration user described in `docs/admin-guide.md` and run `halyard check-org` first. Restart the app after editing the file. The banner changes when the app is connected to an org. The model route stays "scripted" in this version; the settings screen shows it read-only.
+Real environment variables win over the file. Use the integration user described in `docs/admin-guide.md` and run `casepilot check-org` first. Restart the app after editing the file. The banner changes when the app is connected to an org. The model route stays "scripted" in this version; the settings screen shows it read-only.
 
 ## Where data lives
 
-In the data folder: `proposals/`, `audit/`, `runs/`, the sample org's state in `fixture-org.json`, and the optional config file. The default is the app's own folder (`~/Library/Application Support/halyard-desktop`). Settings has a button to choose another folder; the app restarts the core there. Deleting the folder resets the sample data.
+In the data folder: `proposals/`, `audit/`, `runs/`, the sample org's state in `fixture-org.json`, and the optional config file. The default is the app's own folder (`~/Library/Application Support/casepilot-desktop`). Settings has a button to choose another folder; the app restarts the core there. Deleting the folder resets the sample data.
 
 ## How it is built
 
-The window never sees the access token. The main process starts `dist/cli.js serve` with the app's own binary running as plain Node (`ELECTRON_RUN_AS_NODE=1`), reads the port and token from the one JSON line it prints, waits for `/health`, and relays the page's requests over IPC for an allowlist of routes. The page runs with context isolation, no Node integration, a sandbox and a content policy that allows no network requests. The core itself has no Electron code: `halyard serve [--port n]` is a local HTTP API on 127.0.0.1 with a random token and a Host check, the same locks as `halyard review`.
+The window never sees the access token. The main process starts `dist/cli.js serve` with the app's own binary running as plain Node (`ELECTRON_RUN_AS_NODE=1`), reads the port and token from the one JSON line it prints, waits for `/health`, and relays the page's requests over IPC for an allowlist of routes. The page runs with context isolation, no Node integration, a sandbox and a content policy that allows no network requests. The core itself has no Electron code: `casepilot serve [--port n]` is a local HTTP API on 127.0.0.1 with a random token and a Host check, the same locks as `casepilot review`.
 
 ## What has been verified
 
@@ -38,10 +38,9 @@ The window never sees the access token. The main process starts `dist/cli.js ser
 ## Build the dmg from source
 
 ```
-npm ci && npm run build          # the core, in the repository root
 cd desktop
 npm ci
 CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist
 ```
 
-The dmg lands in `desktop/dist/`. `npm run dist` builds the shell, installs the core's production dependencies from its lockfile into `desktop/stage/`, and packs `dist/`, `fixtures/`, `policy/` and those modules next to the app. `npm run smoke` starts the core without a window, checks `/health` and the token rule, and exits 0.
+`npm start`, `npm run smoke` and `npm run dist` build the core in the repository root first when `dist/cli.js` is missing (installing its dependencies if needed), so a fresh checkout needs no separate root build. The dmg lands in `desktop/dist/`. `npm run dist` builds the shell, installs the core's production dependencies from its lockfile into `desktop/stage/`, and packs `dist/`, `fixtures/`, `policy/` and those modules next to the app. `npm run smoke` starts the core without a window, checks `/health` and the token rule, and exits 0.

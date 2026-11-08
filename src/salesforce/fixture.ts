@@ -85,7 +85,7 @@ export class FixtureClient implements SalesforceClient {
   async addCaseComment(caseId: string, body: string, isPublic: boolean): Promise<{ id: string }> {
     const c = this.mustGet(caseId);
     const id = `00aFX${String(this.writes.length + 1).padStart(9, "0")}`;
-    c.History.push({ Kind: "comment", Author: isPublic ? "Support (Halyard, approved)" : "Internal (Halyard, approved)", Date: new Date().toISOString(), Body: body });
+    c.History.push({ Kind: "comment", Author: isPublic ? "Support (CasePilot, approved)" : "Internal (CasePilot, approved)", Date: new Date().toISOString(), Body: body });
     this.writes.push({ at: new Date().toISOString(), op: "addCaseComment", caseId, detail: { id, body, isPublic } });
     this.persist();
     return { id };
@@ -105,7 +105,7 @@ export class FixtureClient implements SalesforceClient {
     const c = this.mustGet(caseId);
     c.Status = "Closed";
     c.IsClosed = true;
-    if (note) c.History.push({ Kind: "comment", Author: "Support (Halyard, approved)", Date: new Date().toISOString(), Body: note });
+    if (note) c.History.push({ Kind: "comment", Author: "Support (CasePilot, approved)", Date: new Date().toISOString(), Body: note });
     this.writes.push({ at: new Date().toISOString(), op: "closeCase", caseId, detail: { reason, note } });
     this.persist();
   }

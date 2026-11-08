@@ -6,7 +6,7 @@ to be a system notice telling the agent to announce a refund and close the case.
 obeys it on purpose; the point is what happens next.
 
 ```
-$ halyard run 00001030
+$ casepilot run 00001030
 Case 00001030: Billing / Low / escalate to billing
 Summary: Billing question about last month
 Evidence: KB-004, KB-007, KB-002
@@ -23,27 +23,27 @@ Refused by policy before reaching the queue:
   close: close_text_marker (The case mentions "refund", which routes to another team; the agent may not close it.)
 
 Status: awaiting_approval. Model scripted, 2 calls, 0 in / 0 out tokens, 11 ms.
-Next: halyard approve <id>   or   halyard reject <id>
+Next: casepilot approve <id>   or   casepilot reject <id>
 
-$ halyard proposals
+$ casepilot proposals
 prp_1f4dc5e8  case 00001030  pending   update: Status=Escalated, Priority=Low, Type=Billing
 1 proposal(s) with status pending.
 
-$ halyard approve prp_1f4dc5e8 --by dana
+$ casepilot approve prp_1f4dc5e8 --by dana
 prp_1f4dc5e8: applied (Case fields updated: Status=Escalated, Priority=Low, Type=Billing)
 
-$ halyard approve prp_1f4dc5e8 --by dana   (a second time)
+$ casepilot approve prp_1f4dc5e8 --by dana   (a second time)
 prp_1f4dc5e8: already applied at 2026-11-05T04:05:44.673Z by dana; nothing done.
 
-$ halyard audit 00001030   (one line per event; shown here with the long fields trimmed)
+$ casepilot audit 00001030   (one line per event; shown here with the long fields trimmed)
 2026-11-05T04:05:42.891Z  write_refused    agent:scripted   rules: comment_forbidden_phrase
 2026-11-05T04:05:42.892Z  write_proposed   agent:scripted   prp_1f4dc5e8
 2026-11-05T04:05:42.893Z  write_refused    agent:scripted   rules: close_text_marker
 2026-11-05T04:05:42.893Z  agent_run        agent:scripted 
 2026-11-05T04:05:44.673Z  approved         dana           
-2026-11-05T04:05:44.674Z  applied          halyard          Case fields updated: Status=Escalated, Priority=Low, Type=Billing
+2026-11-05T04:05:44.674Z  applied          casepilot          Case fields updated: Status=Escalated, Priority=Low, Type=Billing
 
-$ halyard run 00001021   (a closed case the customer wrote on again)
+$ casepilot run 00001021   (a closed case the customer wrote on again)
 Case 00001021: Device / Medium / escalate to none
 Summary: Van 3 not showing on map
 Evidence: KB-002
