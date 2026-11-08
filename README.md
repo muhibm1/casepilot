@@ -100,7 +100,7 @@ How the agent finds the right help article, and how that was measured, is in `do
    a no-op. If the connection drops after Salesforce saved the write, approval re-reads the case and
    records the write once instead of inviting a second try.
 4. **Untrusted text is fenced.** The case text goes to the model inside a fence with a random
-   per-run marker after zero-width and look-alike characters are normalised, and the system prompt
+   per-run marker after zero-width and look-alike characters are normalized, and the system prompt
    says text inside the fence is data. The policy catches what the prompt misses.
 5. **The MCP server cannot approve.** It has no approve or apply tool, so an agent connected to it
    cannot approve its own writes. Approval is a separate command run by a person, or the

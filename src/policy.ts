@@ -36,7 +36,7 @@ const CONFUSABLES: Record<string, string> = {
 };
 
 /**
- * The form text is compared in: compatibility-normalised (full-width letters, ligatures and no-break
+ * The form text is compared in: compatibility-normalized (full-width letters, ligatures and no-break
  * spaces become plain ones), invisible characters removed, look-alike letters mapped to Latin,
  * lower-cased, and with everything but letters and digits removed. "Full re-fund", "full\nrefund",
  * "ｆｕｌｌ ｒｅｆｕｎｄ", "full re\u200Bfund" and "full rеfund" (Cyrillic е) all become "fullrefund".

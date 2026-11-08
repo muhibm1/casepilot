@@ -105,7 +105,7 @@ describe("casepilot serve", () => {
   });
 
   it("shows settings read-only: the model route is fixed and no route changes them", async () => {
-    // Behaviour change by brief: PUT /settings was removed, since the shell alone switches the data folder.
+    // Behavior change by brief: PUT /settings was removed, since the shell alone switches the data folder.
     const { srv, dir } = await setup();
     const s = (await (await call(srv, "GET", "/settings")).json()) as { modelRoute: string; modelRouteEditable: boolean; dataDir: string };
     expect(s).toMatchObject({ modelRoute: "scripted", modelRouteEditable: false, dataDir: dir });

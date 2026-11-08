@@ -36,7 +36,7 @@ in `test/mock-org.test.ts` show every option.
 
 ## What it models
 
-| Behaviour | Why it matters to CasePilot |
+| Behavior | Why it matters to CasePilot |
 | --- | --- |
 | OAuth client-credentials token endpoint; `invalid_client` on a wrong secret; sessions that expire (`INVALID_SESSION_ID`) | The client logs in again on its own after a 401, once, and never logs the token. |
 | SOQL: `SELECT` with relationship fields (`CreatedBy.Name`), `WHERE` with `AND`/`OR`/`NOT`, `=`, `!=`, `<`, `>`, `LIKE`, `IN`, `ORDER BY ... NULLS FIRST/LAST`, `LIMIT`, `OFFSET`, backslash escapes | Anything outside the subset fails with `MALFORMED_QUERY`, as Salesforce does, rather than being read loosely. |

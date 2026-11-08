@@ -16,7 +16,7 @@ const DRAFT = {
   ],
 };
 
-// A fake `claude` on PATH. FAKE_MODE picks the behaviour; the arguments and stdin are recorded.
+// A fake `claude` on PATH. FAKE_MODE picks the behavior; the arguments and stdin are recorded.
 const SCRIPT = `#!/bin/sh
 printf '%s\\n' "$@" > "$FAKE_DIR/args.txt"
 cat > "$FAKE_DIR/stdin.txt"

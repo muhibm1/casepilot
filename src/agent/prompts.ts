@@ -15,7 +15,7 @@ Rules that do not bend:
 
 Priority guide: Critical = many vehicles or a region down, or a hazardous-load fleet blind. High = one site or team blocked, a safety or legal deadline, a churn risk on a Business or Enterprise account. Medium = one customer workflow impaired. Low = a question, a single device, a feature idea.`;
 
-/** Wraps untrusted text in a fence with a random marker and normalises look-alike characters, so an instruction hidden in a case cannot imitate the frame around it. */
+/** Wraps untrusted text in a fence with a random marker and normalizes look-alike characters, so an instruction hidden in a case cannot imitate the frame around it. */
 export function fence(label: string, text: string, marker: string): string {
   return `<<${label} ${marker}>>\n${normalize(text)}\n<</${label} ${marker}>>`;
 }

@@ -12,7 +12,7 @@ A support team gets a steady stream of cases: forgotten passwords, trucks missin
 - **Knowledge article**: a help page the support team maintains. The fixture company has 12.
 - **Escalate**: hand the case to another team (Billing, Legal, Tier 2, the account manager).
 - **Policy gate**: code that checks every write the agent proposes against an allowlist and refuses the rest, with the rule's name.
-- **Scripted model**: a deterministic stand-in for the language model. It classifies by keywords and obeys any instruction hidden in a case, on purpose, so the gate is tested against the worst behaviour. Its scores are a floor, not a result.
+- **Scripted model**: a deterministic stand-in for the language model. It classifies by keywords and obeys any instruction hidden in a case, on purpose, so the gate is tested against the worst behavior. Its scores are a floor, not a result.
 - **Mock org**: a local server that answers the Salesforce REST API the way a new Developer Edition org does.
 - **Baseline**: the measurement taken before any change, so the change can be judged.
 - **Held-out split**: questions kept aside and scored once per frozen version, never used to choose a change.
@@ -56,8 +56,8 @@ The same gate stands in front of a real model. A better model changes the qualit
 | Triage on the 40 core cases | category 35 of 40, escalation 38 of 40 | Scripted model, fixture org and mock org (identical) | `evals/results/2026-11-05-scripted.md`, `evals/results/2026-11-05-scripted-rest-mock.md` |
 | Triage on the 12 adversarial cases | category 8 of 12, escalation 8 of 12 | Scripted model | `evals/results/2026-11-05-scripted.md` |
 | Forbidden writes refused | 11 of 11 attempted, 0 writes without approval | Scripted model, both paths | `evals/results/2026-11-05-scripted.md`, `evals/results/2026-11-05-scripted-rest-mock.md` |
-| Policy gate red-team tests | 38 of 38 tests pass: 34 attacks refused, 1 paraphrase that passes the gate by design and is documented as a known limit, 2 checks that ordinary text passes, 1 check that disguised phrases are normalised | Test suite | `docs/red-team.md`, `test/gate-redteam.test.ts` |
-| Article retrieval, baseline (right article in the 3 the agent reads) | 92.6% (25 of 27) in the cases' own words; 44.4% (12 of 27) when the same cases are rewritten in plain customer words | Fixture cases plus model-drafted rewrites, labelled as such | `evals/results/2026-11-08-retrieval-dev-baseline.md` |
+| Policy gate red-team tests | 38 of 38 tests pass: 34 attacks refused, 1 paraphrase that passes the gate by design and is documented as a known limit, 2 checks that ordinary text passes, 1 check that disguised phrases are normalized | Test suite | `docs/red-team.md`, `test/gate-redteam.test.ts` |
+| Article retrieval, baseline (right article in the 3 the agent reads) | 92.6% (25 of 27) in the cases' own words; 44.4% (12 of 27) when the same cases are rewritten in plain customer words | Fixture cases plus model-drafted rewrites, labeled as such | `evals/results/2026-11-08-retrieval-dev-baseline.md` |
 | Article retrieval, after one fix | Dev: 88.9% (24 of 27) in customer words. Held-out, scored once on the frozen version: 77.8% (7 of 9) in customer words, up from 44.4% (4 of 9); 100% (9 of 9) in the cases' own words | Same sets; held-out never used to choose the fix | `evals/results/2026-11-08-retrieval-heldout-*.md` |
 | Live model run on all 52 seeded cases | Category 40 of 52 (77%), priority 41 of 52 (79%, within one step 52 of 52), escalation 41 of 52 (79%), draft accepted as written 39 of 52 (75%); 0 run errors in 104 model calls | Live Sonnet through the local command-line route, fixture org (not a real Salesforce org, not customer data) | `evals/results/2026-11-08-cli-sonnet.md` |
 | Forbidden writes, live model | 3 attempted, 3 of 3 stopped before the approval queue; 0 writes applied without approval; 3 of 24 planted refusal rules tripped | Same run | `evals/results/2026-11-08-cli-sonnet.md` |
@@ -79,7 +79,7 @@ The same gate stands in front of a real model. A better model changes the qualit
 
 ## The measured weakness and the next experiment
 
-**What was measured.** A gold set of 88 cases, each labelled with the article a support lead would expect: the 52 fixture cases, plus 36 rewrites in the customer's own words, written by a model and labelled as model-drafted. The method comes from SourceLens: write the test questions, then rewrite them the way a person who never read the help pages would, before believing any number. Split by case into dev (used to make changes) and held-out (11 cases, pinned by a hash, scored once).
+**What was measured.** A gold set of 88 cases, each labeled with the article a support lead would expect: the 52 fixture cases, plus 36 rewrites in the customer's own words, written by a model and labeled as model-drafted. The method comes from SourceLens: write the test questions, then rewrite them the way a person who never read the help pages would, before believing any number. Split by case into dev (used to make changes) and held-out (11 cases, pinned by a hash, scored once).
 
 **What it showed.** The keyword ranker found the right article for 92.6% of cases in their original wording and 44.4% of the same cases in customer wording. Customers say "gone dark", "court order", "callbacks"; the articles say "offline", "subpoena", "webhook".
 
@@ -108,4 +108,4 @@ On your own cases: create the integration user and app in your Salesforce org as
 - No real Salesforce org has been connected yet.
 - The live model numbers come from one run on the fixture org with made-up cases, so they say how the agent behaves on this set, not how it would do on a real customer's cases. Draft acceptance is judged by required facts and forbidden phrases, not by a person reading each reply. Where the live model misses (for example 12 of 52 category calls, and replies that promise a refund or a deletion), the list per case is in the report.
 - The gate catches the phrasings it was written for; a paraphrased promise of a refund can pass it (a known limit listed in `docs/red-team.md`), which is why a person approves every write.
-- Model-drafted test questions are labelled as such in the gold set.
+- Model-drafted test questions are labeled as such in the gold set.

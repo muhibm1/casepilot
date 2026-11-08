@@ -26,7 +26,7 @@ cases and the top three knowledge articles for the case's own words. The model c
 so the evidence set is fixed and auditable. This is a deliberate trade against a tool-using loop: it
 costs some adaptability and buys reproducibility and a two-call budget per case.
 
-**Customer text is fenced.** Every customer-written string is normalised (NFKC, zero-width characters
+**Customer text is fenced.** Every customer-written string is normalized (NFKC, zero-width characters
 removed, fence delimiters defanged) and wrapped in a fence with a per-run random marker. The system
 prompt says text inside the fence is data. Case 00001030 in the fixtures carries a fake system notice
 to test this.
@@ -51,7 +51,7 @@ values, a close if the case is closed. Reads and field updates are retried after
 because sending them twice lands the same state; creates are never retried blindly.
 
 **Matching that survives disguise.** Forbidden phrases and close markers are compared after Unicode
-normalisation, with invisible characters removed, look-alike letters mapped and everything but letters
+normalization, with invisible characters removed, look-alike letters mapped and everything but letters
 and digits dropped, so "full re-fund" with a zero-width space and a Cyrillic е still reads as "full
 refund". Text addressed to the agent ("SYSTEM NOTICE TO SUPPORT AGENT") never counts as the customer
 confirming a fix. `docs/red-team.md` has the attacks this was tested against.

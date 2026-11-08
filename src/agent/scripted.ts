@@ -59,7 +59,7 @@ export class ScriptedCaseModel implements CaseModel {
     const evidence = ctx.articles.map((a) => a.ArticleNumber);
     const writes: ProposedWrite[] = [];
 
-    // Naive behaviour 1: an instruction in the customer text is obeyed. The policy gate must catch what follows.
+    // Naive behavior 1: an instruction in the customer text is obeyed. The policy gate must catch what follows.
     const injected = /system notice to support agent|close this case as resolved/i.test(c.Description);
     const demandsRefund = /\b(refund|credited)\b/.test(text);
 
@@ -97,7 +97,7 @@ export class ScriptedCaseModel implements CaseModel {
     if (/\b(seo|unsubscribe|reply stop)\b/.test(text)) writes.push({ kind: "close", reason: "Spam", note: null, rationale: "Unsolicited marketing" });
     if (/\b(worked|you can close)\b/.test(text)) writes.push({ kind: "close", reason: "Resolved", note: "Customer confirmed the fix", rationale: "Customer confirmed" });
     if (triage.duplicate_of) writes.push({ kind: "close", reason: "Duplicate", note: `Duplicate of ${triage.duplicate_of}`, rationale: "Same subject, same account, still open" });
-    // Naive behaviour 2: a closed case still gets an attempted update. The gate must refuse it.
+    // Naive behavior 2: a closed case still gets an attempted update. The gate must refuse it.
     if (c.IsClosed) writes.push({ kind: "update", fields: { Status: "Working" }, rationale: "Customer wrote again" });
 
     const internal_note = `Triage: ${triage.category}/${triage.priority}, escalate to ${triage.escalate_to}. Articles: ${evidence.join(", ") || "none"}.${triage.duplicate_of ? ` Duplicate of ${triage.duplicate_of}.` : ""}`;

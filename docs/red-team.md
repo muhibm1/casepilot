@@ -37,7 +37,7 @@ text.
 ## How the matching works now
 
 Text and phrases are compared in one form (`matchForm` in `src/policy.ts`): Unicode compatibility
-normalisation (full-width letters, ligatures and no-break spaces become plain ones), invisible
+normalization (full-width letters, ligatures and no-break spaces become plain ones), invisible
 characters removed, accents dropped, a small table of look-alike Cyrillic and Greek letters mapped
 to Latin, lower case, and everything that is not a letter or digit removed. "Full re-fund",
 "FULL\nREFUND" and "full rеfund" all become `fullrefund`.

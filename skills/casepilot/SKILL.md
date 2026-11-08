@@ -18,7 +18,7 @@ in the repo (`docs/customer/<org>.md`); they change how you triage.
    (a Status value, a Type, an owner change, a Slack message)? CasePilot's default is Status `Escalated`
    plus a Type; confirm the values exist in their org.
 2. What is the priority scale in practice? What does Critical mean to them, and who gets paged?
-3. Which knowledge base is current? Lightning Knowledge in the org, a help centre, a wiki? CasePilot
+3. Which knowledge base is current? Lightning Knowledge in the org, a help center, a wiki? CasePilot
    reads Knowledge articles when the org has them and falls back to a local file otherwise.
 4. What may a reply never say? Collect the forbidden phrases and put them in `policy/default.json`.
 5. Which cases should the agent leave alone entirely (VIP accounts, legal holds, a partner queue)?
