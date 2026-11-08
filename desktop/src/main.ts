@@ -169,7 +169,7 @@ if (process.argv.includes("--smoke")) {
     try {
       core = await startCore();
     } catch (e) {
-      dialog.showErrorBox("Halyard could not start", e instanceof Error ? e.message : String(e));
+      dialog.showErrorBox("CasePilot could not start", e instanceof Error ? e.message : String(e));
       app.quit();
       return;
     }

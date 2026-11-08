@@ -2,7 +2,7 @@
   "name": "halyard-desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "A desktop app around the Halyard core: a case queue on sample data with no setup.",
+  "description": "A desktop app around the CasePilot core: a case queue on sample data with no setup.",
   "license": "MIT",
   "main": "build/main.js",
   "scripts": {
