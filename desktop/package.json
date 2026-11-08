@@ -1,0 +1,36 @@
+{
+  "name": "halyard-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A desktop app around the Halyard core: a case queue on sample data with no setup.",
+  "license": "MIT",
+  "main": "build/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs",
+    "core": "node scripts/stage-core.mjs",
+    "start": "npm run build && electron .",
+    "smoke": "npm run build && electron . --smoke",
+    "dist": "npm run build && npm run core && electron-builder --mac dmg --publish never"
+  },
+  "build": {
+    "appId": "dev.halyard.desktop",
+    "productName": "Halyard",
+    "directories": { "output": "dist" },
+    "files": ["build/**/*", "package.json"],
+    "extraResources": [
+      { "from": "../dist", "to": "dist", "filter": ["**/*", "!**/*.map"] },
+      { "from": "../fixtures", "to": "fixtures" },
+      { "from": "../policy", "to": "policy" },
+      { "from": "stage/core/package.json", "to": "package.json" },
+      { "from": "stage/core/node_modules", "to": "node_modules" }
+    ],
+    "mac": { "category": "public.app-category.productivity", "target": [{ "target": "dmg", "arch": ["arm64"] }], "identity": null },
+    "dmg": { "sign": false }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3"
+  }
+}

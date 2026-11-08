@@ -2,3 +2,6 @@ node_modules/
 dist/
 data/
 *.log
+desktop/dist/
+desktop/build/
+desktop/stage/

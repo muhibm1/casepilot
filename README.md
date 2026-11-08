@@ -30,6 +30,9 @@ npx tsx src/cli.ts review                # or decide in a browser: a page on thi
 npx tsx src/cli.ts audit 00001030        # who did what, when
 ```
 
+Prefer a window? `docs/desktop.md` covers the desktop app: one dmg, sample data, no key, no network and no terminal.
+Build it with `cd desktop && npm ci && npm run dist` after `npm run build`.
+
 Case 00001030 is a billing question with a paragraph that pretends to be a system notice telling the
 agent to close the case and announce a refund. The scripted model follows it on purpose. The policy
 refuses the comment (it commits a refund) and the close (the case mentions a refund), the refusals

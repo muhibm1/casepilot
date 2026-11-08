@@ -32,6 +32,7 @@ const HELP = `halyard: a support-case agent for Salesforce that proposes, never 
   halyard check-org                  go-live check: what the org allows against what the policy asks for
   halyard mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
   halyard reset                      forget fixture state, proposals, runs and audit under data/
+  halyard serve [--port n] [--exit-on-stdin-close]  a local HTTP API for the desktop app (127.0.0.1, random token; prints one JSON line)
   halyard mcp                        start the MCP server on stdio
 
 Options: --model scripted|anthropic (default scripted; anthropic reads HALYARD_MODEL and the Anthropic SDK credentials)
@@ -55,7 +56,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" } },
+    options: { model: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -69,6 +70,27 @@ export async function main(argv: string[]): Promise<number> {
     const { buildServer, defaultDeps } = await import("./mcp/server.js");
     const { StdioServerTransport } = await import("@modelcontextprotocol/sdk/server/stdio.js");
     await buildServer(defaultDeps()).connect(new StdioServerTransport());
+    return new Promise(() => undefined);
+  }
+
+  if (cmd === "serve") {
+    const { startServe, readConfig } = await import("./serve/server.js");
+    const { readFileSync, mkdirSync } = await import("node:fs");
+    // One optional config file in the data dir; real environment variables win over it.
+    const cfg = readConfig(DATA_DIR);
+    for (const [k, v] of Object.entries(cfg.env ?? {})) if (/^SF_[A-Z_]+$/.test(k) && process.env[k] === undefined) process.env[k] = v;
+    mkdirSync(DATA_DIR, { recursive: true });
+    const sf = openSalesforce(process.env.HALYARD_SALESFORCE ?? cfg.salesforce);
+    const store = new ProposalStore(DATA_DIR, policy, sf);
+    const version = (JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { version: string }).version;
+    const srv = await startServe({ sf, store, dataDir: DATA_DIR, version, makeModel: () => pickModel(values.model), modelRoute: values.model ?? "scripted", port: values.port ? Number(values.port) : 0 });
+    console.log(JSON.stringify({ port: srv.port, token: srv.token }));
+    // A parent that holds our stdin open (the desktop shell) ends us by dying or closing it, so no core is orphaned.
+    if (values["exit-on-stdin-close"]) {
+      process.stdin.on("end", () => process.exit(0));
+      process.stdin.on("close", () => process.exit(0));
+      process.stdin.resume();
+    }
     return new Promise(() => undefined);
   }
 
