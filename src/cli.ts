@@ -27,7 +27,7 @@ const HELP = `casepilot: a support-case agent for Salesforce that proposes, neve
   casepilot reject <proposalId>        reject one proposal
   casepilot audit <caseNumber>         the audit log for a case
   casepilot review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
-  casepilot eval [--backend b]         run the agent over the seeded cases and score it (fixture or rest-mock)
+  casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture or rest-mock); --cases adds a separate case set scored against its own --expected file
   casepilot eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   casepilot seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   casepilot check-org                  go-live check: what the org allows against what the policy asks for
@@ -64,7 +64,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" } },
+    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" }, cases: { type: "string" }, expected: { type: "string" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -112,7 +112,7 @@ export async function main(argv: string[]): Promise<number> {
     const model = pickModel(values.model, values.via);
     const backend = values.backend ?? "fixture";
     if (backend !== "fixture" && backend !== "rest-mock") throw new Error(`Unknown backend "${backend}". Use fixture or rest-mock.`);
-    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}) });
+    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);
     console.log(result.markdown);

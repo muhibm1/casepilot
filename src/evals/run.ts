@@ -16,6 +16,8 @@ export interface EvalOptions {
   model: CaseModel;
   only?: string[];
   expectedPath?: string;
+  /** Extra cases (a JSON array in the fixtures' case format) added to the seeded org, for a set kept apart from the main fixtures. */
+  casesPath?: string;
   /**
    * "fixture" (default): each case against a fresh in-memory org.
    * "rest-mock": the fixtures are seeded through the REST API into a mock Salesforce org (src/salesforce/mock/),
@@ -45,6 +47,7 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   const expected = JSON.parse(readFileSync(opts.expectedPath ?? join(REPO_ROOT, "evals", "expected.json"), "utf8")) as Record<string, Expected>;
   const policy = loadPolicy(defaultPolicyPath(REPO_ROOT));
   const data = loadFixtureData(FIXTURE_DIR);
+  if (opts.casesPath) data.cases.push(...(JSON.parse(readFileSync(opts.casesPath, "utf8")) as typeof data.cases));
   const caseNumbers = Object.keys(expected).filter((k) => !k.startsWith("_")).filter((k) => !opts.only || opts.only.includes(k)).sort();
   const startedAt = new Date().toISOString();
   const backend = opts.backend ?? "fixture";
