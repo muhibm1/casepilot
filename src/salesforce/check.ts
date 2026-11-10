@@ -30,12 +30,16 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
     return rows;
   }
 
+  const allowance = (left: number, max: number, source: string) =>
+    add("Daily API allowance", left > 1000 ? "pass" : "warn", `${left} of ${max} requests left today${source}. One case run uses about 6 requests; one approval about 4.`);
   try {
     const l = await sf.limits();
-    const left = l.DailyApiRequests.Remaining;
-    add("Daily API allowance", left > 1000 ? "pass" : "warn", `${left} of ${l.DailyApiRequests.Max} requests left today. One case run uses about 6 requests; one approval about 4.`);
+    allowance(l.DailyApiRequests.Remaining, l.DailyApiRequests.Max, "");
   } catch (err) {
-    add("Daily API allowance", "warn", `Could not read /limits: ${err instanceof Error ? err.message : String(err)}`);
+    // /limits needs View Setup and Configuration, which a least-privilege integration user should not have.
+    // Every API response carries the same count in its Sforce-Limit-Info header, so read it from there.
+    if (sf.apiUsage) allowance(sf.apiUsage.max - sf.apiUsage.used, sf.apiUsage.max, " (read from the usage header every response carries; /limits needs View Setup, which this user rightly lacks)");
+    else add("Daily API allowance", "warn", `Could not read /limits: ${err instanceof Error ? err.message : String(err)}`);
   }
 
   const field = (name: string) => caseDescribe.fields.find((f) => f.name === name);
@@ -59,7 +63,13 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
   }
 
   const wider = NEVER_WRITTEN.filter((n) => field(n)?.updateable);
-  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user can also edit ${wider.join(", ")}. CasePilot never writes these; remove Edit on them from the permission set.` : "The integration user can edit only the fields the policy needs.");
+  const fieldWide = wider.filter((n) => n !== "OwnerId");
+  const advice: string[] = [];
+  if (fieldWide.length) advice.push(`It can also edit ${fieldWide.join(", ")}. CasePilot never writes these; remove Edit on them from the permission set.`);
+  // OwnerId is not under field-level security: a user can change a case's owner when Case sharing is
+  // Public Read/Write/Transfer, or when it holds the Transfer Cases permission.
+  if (wider.includes("OwnerId")) advice.push("It can also change a case's owner, which CasePilot never does. Field-level security does not control this: set Case to Public Read/Write in Setup, Sharing Settings (not Public Read/Write/Transfer), and make sure neither its profile nor its permission set grants Transfer Cases.");
+  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user is wider than it needs to be. ${advice.join(" ")}` : "The integration user can edit only the fields the policy needs.");
   if (caseDescribe.createable) add("Least privilege on Case create", "warn", "The integration user can create cases. CasePilot never does; remove Create on Case from the permission set.");
 
   try {

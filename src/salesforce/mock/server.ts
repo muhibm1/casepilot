@@ -81,7 +81,7 @@ export async function startMockServer(options: MockOrgOptions & { port?: number 
 
     const rest = u.pathname.slice(BASE.length).split("/").filter(Boolean);
     let r: MockResponse;
-    if (rest[0] === "limits" && rest.length === 1 && method === "GET") r = org.limits();
+    if (rest[0] === "limits" && rest.length === 1 && method === "GET") r = org.limits(auth.userId);
     else if (rest[0] === "query" && rest.length === 1 && method === "GET") {
       const q = u.searchParams.get("q");
       r = q ? org.query(auth.userId, q) : { status: 400, body: [{ errorCode: "MALFORMED_QUERY", message: "A query string has to be specified" }] };

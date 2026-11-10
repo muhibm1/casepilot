@@ -266,6 +266,31 @@ describe("go-live check", () => {
     expect(rows.filter((r) => r.result === "fail").map((r) => r.check)).toEqual(expect.arrayContaining(["Case.Priority values", "Case.Type values"]));
   });
 
+  it("reads the API allowance from the usage header when /limits is closed to the integration user", async () => {
+    const { agent } = await org({ limitsForIntegration: false, dailyApiLimit: 15000 });
+    const rows = await checkOrg(agent, policy);
+    const row = rows.find((r) => r.check === "Daily API allowance")!;
+    expect(row.result).toBe("pass");
+    expect(row.detail).toMatch(/^\d+ of 15000 requests left today \(read from the usage header/);
+  });
+
+  it("still warns when neither /limits nor a usage header says how many requests are left", async () => {
+    const { agent } = await org({ limitsForIntegration: false });
+    const noHeader = { apiUsage: null, describe: (o: string) => agent.describe(o), soql: (q: string) => agent.soql(q), limits: () => agent.limits() } as unknown as RestClient;
+    const row = (await checkOrg(noHeader, policy)).find((r) => r.check === "Daily API allowance")!;
+    expect(row.result).toBe("warn");
+    expect(row.detail).toContain("API_DISABLED_FOR_ORG");
+  });
+
+  it("names the sharing setting, not the permission set, when only the case owner is editable", async () => {
+    const { agent } = await org({ caseTransfer: true });
+    const row = (await checkOrg(agent, policy)).find((r) => r.check === "Least privilege on Case")!;
+    expect(row.result).toBe("warn");
+    expect(row.detail).toContain("Sharing Settings");
+    expect(row.detail).toContain("Transfer Cases");
+    expect(row.detail).not.toContain("remove Edit on them from the permission set");
+  });
+
   it("flags an admin connection as wider than the integration user needs", async () => {
     const { admin } = await org();
     const rows = await checkOrg(admin, policy);

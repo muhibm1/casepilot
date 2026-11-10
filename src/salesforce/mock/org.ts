@@ -125,6 +125,10 @@ export interface MockOrgOptions {
   dailyApiLimit?: number;
   /** Seconds until an access token stops working. Default 7200, the org's session timeout. */
   tokenTtlSeconds?: number;
+  /** /limits answers the integration user. Default true. A real org refuses it (API_DISABLED_FOR_ORG) to a user without View Setup. */
+  limitsForIntegration?: boolean;
+  /** Case sharing is Public Read/Write/Transfer, so any user who can edit a case can also change its owner. Default false. */
+  caseTransfer?: boolean;
   now?: () => Date;
 }
 
@@ -184,6 +188,8 @@ export class MockOrg {
       queryBatchSize: options.queryBatchSize ?? 2000,
       dailyApiLimit: options.dailyApiLimit ?? 15000,
       tokenTtlSeconds: options.tokenTtlSeconds ?? 7200,
+      limitsForIntegration: options.limitsForIntegration ?? true,
+      caseTransfer: options.caseTransfer ?? false,
       now: options.now ?? (() => new Date()),
     };
     for (const name of Object.keys(SCHEMA)) this.records.set(name, new Map());
@@ -293,7 +299,10 @@ export class MockOrg {
     return { "Sforce-Limit-Info": `api-usage=${this.apiUsed}/${this.opts.dailyApiLimit}` };
   }
 
-  limits(): MockResponse {
+  limits(userId: string): MockResponse {
+    if (userId !== this.adminUserId && !this.opts.limitsForIntegration) {
+      return { status: 403, body: [{ errorCode: "API_DISABLED_FOR_ORG", message: "limits resource is not enabled" }] };
+    }
     return { status: 200, body: { DailyApiRequests: { Max: this.opts.dailyApiLimit, Remaining: this.opts.dailyApiLimit - this.apiUsed } } };
   }
 
@@ -320,6 +329,7 @@ export class MockOrg {
     if (userId === this.adminUserId) return true;
     const perm = INTEGRATION_PERMISSIONS[object];
     if (!perm || !(op === "create" ? perm.create : perm.edit)) return false;
+    if (object === "Case" && field.name === "OwnerId" && op === "edit" && this.opts.caseTransfer) return true;
     return perm.editableFields.includes(field.name);
   }
 
