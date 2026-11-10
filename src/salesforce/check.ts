@@ -62,14 +62,12 @@ export async function checkOrg(sf: RestClient, policy: Policy): Promise<CheckRow
     else add(`Case.${name} values`, "warn", `The org's list lacks ${missing.join(", ")}. The API will accept these values (the picklist is not restricted), but they show as inactive values in reports. Add them in Setup, Object Manager, Case, Fields, ${name}.`);
   }
 
-  const wider = NEVER_WRITTEN.filter((n) => field(n)?.updateable);
-  const fieldWide = wider.filter((n) => n !== "OwnerId");
-  const advice: string[] = [];
-  if (fieldWide.length) advice.push(`It can also edit ${fieldWide.join(", ")}. CasePilot never writes these; remove Edit on them from the permission set.`);
-  // OwnerId is not under field-level security: a user can change a case's owner when Case sharing is
-  // Public Read/Write/Transfer, or when it holds the Transfer Cases permission.
-  if (wider.includes("OwnerId")) advice.push("It can also change a case's owner, which CasePilot never does. Field-level security does not control this: set Case to Public Read/Write in Setup, Sharing Settings (not Public Read/Write/Transfer), and make sure neither its profile nor its permission set grants Transfer Cases.");
-  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user is wider than it needs to be. ${advice.join(" ")}` : "The integration user can edit only the fields the policy needs.");
+  const wider = NEVER_WRITTEN.filter((n) => n !== "OwnerId" && field(n)?.updateable);
+  add("Least privilege on Case", wider.length ? "warn" : "pass", wider.length ? `The integration user can also edit ${wider.join(", ")}. CasePilot never writes these; remove Edit on them from the permission set.` : "The integration user can edit only the fields the policy needs.");
+  // Describe reports OwnerId as updateable for anyone with Edit on Case: whether a user may actually reassign a
+  // case is decided at save time by sharing and the Transfer Cases permission, which describe does not show.
+  // Confirmed on a real org: the flag stayed true after Case sharing was changed to Public Read/Write.
+  if (field("OwnerId")?.updateable) add("Case owner changes", "info", "Salesforce does not say through the API whether this user may reassign cases. CasePilot's policy never writes OwnerId, so the gate refuses it whatever the org allows. For a tighter org, keep Case sharing at Public Read/Write (not Transfer) and leave Transfer Cases off.");
   if (caseDescribe.createable) add("Least privilege on Case create", "warn", "The integration user can create cases. CasePilot never does; remove Create on Case from the permission set.");
 
   try {

@@ -282,13 +282,13 @@ describe("go-live check", () => {
     expect(row.detail).toContain("API_DISABLED_FOR_ORG");
   });
 
-  it("names the sharing setting, not the permission set, when only the case owner is editable", async () => {
+  it("reports case owner changes as information, since describe cannot show what sharing allows", async () => {
     const { agent } = await org({ caseTransfer: true });
-    const row = (await checkOrg(agent, policy)).find((r) => r.check === "Least privilege on Case")!;
-    expect(row.result).toBe("warn");
-    expect(row.detail).toContain("Sharing Settings");
-    expect(row.detail).toContain("Transfer Cases");
-    expect(row.detail).not.toContain("remove Edit on them from the permission set");
+    const rows = await checkOrg(agent, policy);
+    expect(rows.find((r) => r.check === "Least privilege on Case")?.result).toBe("pass");
+    const owner = rows.find((r) => r.check === "Case owner changes")!;
+    expect(owner.result).toBe("info");
+    expect(owner.detail).toContain("never writes OwnerId");
   });
 
   it("flags an admin connection as wider than the integration user needs", async () => {

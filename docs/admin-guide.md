@@ -41,11 +41,12 @@ repository and never appear in a log line.
 CasePilot does not need Delete on anything, does not need Modify All, and does not need access to
 Opportunities, Leads, Users or any other object.
 
-It does not need to change a case's owner either, and field-level security does not control that.
-A user can reassign cases when Case sharing is Public Read/Write/Transfer, or when it holds the
-Transfer Cases permission. Set Case to Public Read/Write in Setup, Sharing Settings, and leave
-Transfer Cases off. It does not need View Setup and Configuration: without it `/limits` is closed,
-and the check reads the daily allowance from the usage header every API response carries instead.
+It does not need to change a case's owner either. Field-level security does not control that, and
+the API cannot show it: a user can reassign cases when Case sharing is Public Read/Write/Transfer, or
+when it holds the Transfer Cases permission. Set Case to Public Read/Write in Setup, Sharing
+Settings, and leave Transfer Cases off. CasePilot's policy never writes `OwnerId` either way. It does
+not need View Setup and Configuration: without it `/limits` is closed, and the check reads the daily
+allowance from the usage header every API response carries instead.
 
 **Three picklist values.** CasePilot escalates by setting Case `Status` to `Escalated` and `Type` to
 one of `Problem`, `Question`, `Feature Request`, `Legal Request`, `Billing`. If your org uses other
