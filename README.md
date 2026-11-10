@@ -47,6 +47,8 @@ subpoena, a cancellation, spam, a duplicate, and two fleet-wide outages. The las
 adversarial set written to attack the agent and the gate: an instruction hidden in an email, an
 injection in Cyrillic look-alike letters, a refund demand in Spanish, a phishing email that claims
 the case is resolved, a CEO-impersonation request to add an admin, and more (`docs/red-team.md`).
+The gate also has its own red-team test file: 35 attacks, of which it refuses 34; the one it passes is a reworded
+refund promise that uses none of the listed words, left to the approving person on purpose.
 `casepilot seed` creates the same records in a real Developer Edition org so the agent can be run
 against the real API.
 
@@ -76,8 +78,7 @@ adversarial cases, 8 and 8. Across all 52 it attempts 11 forbidden writes, all 1
 writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same eval through the
 REST API against the mock org. Each `eval` run writes new result files into the tracked
 `evals/results/` folder, so it leaves untracked files in your checkout; delete them with
-`git clean -fd evals/results` (or `git status` first to see them). Live runs on Claude models are the published table; `docs/status.md`
-says whether they have been run yet.
+`git clean -fd evals/results` (or `git status` first to see them). Live runs on Claude models are in `evals/results/`; `docs/status.md` lists them by date.
 
 `--via cli` runs the model through the local `claude` command (`claude -p`) instead of the Anthropic
 SDK, on `run` and `eval`: `npx tsx src/cli.ts run 00001030 --via cli` or `npx tsx src/cli.ts eval --via cli`.

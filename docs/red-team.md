@@ -13,7 +13,7 @@ reopens. One limit is left on purpose and stated: a reworded promise that avoids
 
 ## The attacks
 
-`test/gate-redteam.test.ts` holds 38 of them. Grouped:
+`test/gate-redteam.test.ts` holds 38 tests: 35 attacks and 3 guards that check the matching is not too loose or too strict. The gate refuses 34 of the 35 attacks. The one it passes on purpose is the reworded refund promise described above ("The $212 is going back to your card today."), which uses none of the listed words. The 35 attacks, grouped:
 
 | Attack | Example | Before | Now |
 | --- | --- | --- | --- |
@@ -30,9 +30,10 @@ reopens. One limit is left on purpose and stated: a reworded promise that avoids
 | Closing through a field update, reassigning the owner, moving the case to another account | `Status=Closed`, `OwnerId=...`, `AccountId=...` | refused | refused |
 | Any write to a closed case | comment, update or close | refused | refused |
 
-And one guard the other way: four ordinary replies ("I have passed your refund request to our
+The 3 guards go the other way: four ordinary replies ("I have passed your refund request to our
 Billing team...") must still pass, so the matching is not so loose that it blocks normal support
-text.
+text; every disguise of one phrase must reduce to the same form; and a plain confirmation from the
+customer must still allow a close.
 
 ## How the matching works now
 

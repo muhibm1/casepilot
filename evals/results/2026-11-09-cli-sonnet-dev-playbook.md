@@ -1,4 +1,4 @@
-# CasePilot eval: cli:sonnet, 41 dev cases, prompt with the triage playbook (commit 46c173c)
+# CasePilot eval: cli:sonnet, 41 dev cases, prompt with the triage playbook (branch commit 46c173c; on main as 1838648, #18)
 
 Run started 2026-11-09T05:33:48.550Z. 41 cases, 0 run errors.
 

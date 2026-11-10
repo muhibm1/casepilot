@@ -1,4 +1,4 @@
-Held-out split, scored once on the frozen commit be8f96b (heldout.jsonl hash checked against heldout.sha256), all four rankers in one run. No change was made after it.
+Held-out split, scored once on the frozen commit be8f96b (a branch commit; the retrieval code is identical on main at f3563b0) (heldout.jsonl hash checked against heldout.sha256), all four rankers in one run. No change was made after it.
 
 # CasePilot retrieval eval: heldout
 

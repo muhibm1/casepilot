@@ -2,8 +2,8 @@
 
 Live runs, Sonnet through the local `claude` command, fixture backend (scored the same as the REST path,
 which CI enforces). Dev is the 41 cases outside the retrieval held-out split; held-out is the other 11
-(00001009, 1011, 1013, 1015, 1023, 1027, 1037, 1040, 1045, 1051, 1052), scored once on frozen commit
-46c173c after the dev numbers were final.
+(00001009, 1011, 1013, 1015, 1023, 1027, 1037, 1040, 1045, 1051, 1052), scored once on frozen commit 46c173c
+(a branch commit; the prompt is identical on main as 1838648, #18) after the dev numbers were final.
 
 | Measure | Dev before | Dev after | Held-out after | All 52 after |
 | --- | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-# CasePilot eval: cli:sonnet, 11 held-out cases, scored once on frozen commit 46c173c
+# CasePilot eval: cli:sonnet, 11 held-out cases, scored once on frozen commit 46c173c (a branch commit; the prompt is identical on main as 1838648, #18)
 
 Run started 2026-11-09T05:48:45.527Z. 11 cases, 0 run errors.
 
