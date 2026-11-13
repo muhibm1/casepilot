@@ -1,0 +1,602 @@
+[
+  {
+    "case": "00004001",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004002",
+    "want": "Low",
+    "got": [
+      "Medium",
+      "Low",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004003",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004004",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004005",
+    "want": "High",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004006",
+    "want": "Medium",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004007",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004008",
+    "want": "Low",
+    "got": [
+      "Medium",
+      "Low",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004009",
+    "want": "Medium",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004010",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004011",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004012",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004013",
+    "want": "Medium",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004014",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004015",
+    "want": "Medium",
+    "got": [
+      "High",
+      "Medium",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004016",
+    "want": "Low",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004017",
+    "want": "Medium",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004018",
+    "want": "High",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004019",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004020",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004021",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004022",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004023",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004024",
+    "want": "Low",
+    "got": [
+      "Medium",
+      "Medium",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004025",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004026",
+    "want": "Medium",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004027",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004028",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004029",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004030",
+    "want": "Low",
+    "got": [
+      "Medium",
+      "Medium",
+      "Medium"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004031",
+    "want": "Critical",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004032",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004033",
+    "want": "High",
+    "got": [
+      "High",
+      "High",
+      "High"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004034",
+    "want": "Medium",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004035",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004036",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Medium",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": false
+  },
+  {
+    "case": "00004037",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004038",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004039",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  },
+  {
+    "case": "00004040",
+    "want": "Low",
+    "got": [
+      "Low",
+      "Low",
+      "Low"
+    ],
+    "facts": [
+      null,
+      null,
+      null
+    ],
+    "test": true
+  }
+]

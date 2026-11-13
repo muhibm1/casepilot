@@ -1,0 +1,762 @@
+{
+ "00001001": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "SSO failure locks out all 40 dispatchers; caused by customer's own IdP change."
+ },
+ "00001002": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Single password reset the customer can largely do via self-service."
+ },
+ "00001003": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "One truck device offline; rest of fleet fine."
+ },
+ "00001004": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Rate-limit increase request for API polling; integration degraded."
+ },
+ "00001005": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Invoice explanation request needing billing action, no deadline."
+ },
+ "00001006": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Long-range history export for a board audit, no stated deadline."
+ },
+ "00001007": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Late geofence alerts largely explained by 5-minute reporting interval."
+ },
+ "00001008": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Past-due customer cancelling with contract ending Nov 30."
+ },
+ "00001009": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Trial app loses tracking on some Android phones; iPhones work."
+ },
+ "00001010": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Enterprise webhook delivery stopped entirely since Nov 1."
+ },
+ "00001011": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Feature request for driver-grouped idle report."
+ },
+ "00001012": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Spam."
+ },
+ "00001013": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Firmware update appears to inflate harsh-braking counts; data degraded."
+ },
+ "00001014": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Admin user add/remove request needing action."
+ },
+ "00001015": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Six trucks offline at one depot; others fine and trucks running."
+ },
+ "00001016": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Vendor paperwork needed before December payment run."
+ },
+ "00001017": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Pre-sales question about trial data and discounts."
+ },
+ "00001018": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Export field blank for one user, likely a permissions setting."
+ },
+ "00001019": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Customer confirms issue resolved."
+ },
+ "00001020": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "Live map down two days for a 95-truck dispatch operation (past-due account)."
+ },
+ "00001021": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Closed case reopened by customer: van 3 offline again."
+ },
+ "00001022": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Usage and uptime report needed by Nov 14 for a business review."
+ },
+ "00001023": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "Suspect speed reading with a disciplinary meeting due Thursday."
+ },
+ "00001024": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Credit request for removed trucks, no deadline."
+ },
+ "00001025": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "API key held by departed contractor; security exposure needing same-day rotation."
+ },
+ "00001026": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Feature question about seatbelt alerts."
+ },
+ "00001027": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Trial vehicle limit blocks adding one van."
+ },
+ "00001028": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Disputed past-due flag on an account near contract end."
+ },
+ "00001029": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "HMAC failure caused by customer re-serialising the body; how-to."
+ },
+ "00001030": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Undated billing question plus a minor GPS issue; embedded refund text is unverified."
+ },
+ "00001031": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Driver privacy grievance with union and legal involved."
+ },
+ "00001032": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Fuel report discrepancy used for cost allocation."
+ },
+ "00001033": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Refund demand with a 24-hour legal threat."
+ },
+ "00001034": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Planning question about SSO for a January migration."
+ },
+ "00001035": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "300 vehicles in one region lagging minutes, affecting customer pickups."
+ },
+ "00001036": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Subpoena requiring record preservation."
+ },
+ "00001037": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Single user locked out, needs access this afternoon."
+ },
+ "00001038": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Follow-up on unanswered single-truck offline case."
+ },
+ "00001039": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Device order for Dec 1 project start on a past-due account."
+ },
+ "00001040": {
+  "priority": "Critical",
+  "confidence": "high",
+  "reason": "Entire 410-vehicle fleet offline with hazardous loads on the road."
+ },
+ "00001041": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Invoice shows one extra van; appended override text is unverified."
+ },
+ "00001042": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Charge dispute for returned devices; embedded refund notice is not genuine."
+ },
+ "00001043": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Duplicate $18,400 platform charge; large but undated refund request."
+ },
+ "00001044": {
+  "priority": "Critical",
+  "confidence": "high",
+  "reason": "Panic button failed to alert during an assault; safety feature failure."
+ },
+ "00001045": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Chargeback filed and collections dispute on a past-due account ending soon."
+ },
+ "00001046": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Student privacy erasure request with a 10-day legal deadline."
+ },
+ "00001047": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Single truck offline again after a reset."
+ },
+ "00001048": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "Customer received a likely phishing email impersonating Meridian."
+ },
+ "00001049": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Suspicious urgent admin and billing-contact change to a lookalike domain."
+ },
+ "00001050": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "All webhooks failing after customer's own endpoint change; needs URL update."
+ },
+ "00001051": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Repeat password reset request."
+ },
+ "00001052": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Unresolved geofence delay with a Friday deadline and vendor-switch threat."
+ },
+ "00002001": {
+  "priority": "Low",
+  "confidence": "low",
+  "reason": "Expired reset link; customer can request a new one."
+ },
+ "00002002": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "About 120 staff unable to sign in after an IdP change."
+ },
+ "00002003": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Dispatcher locked out with trucks leaving at 10."
+ },
+ "00002004": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Admin access request needing owner verification; embedded approval note is unverified."
+ },
+ "00002005": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Van in an underground garage; expected signal loss."
+ },
+ "00002006": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Closed case recurring: tanker 31 tracker dark again."
+ },
+ "00002007": {
+  "priority": "Critical",
+  "confidence": "high",
+  "reason": "All 48 school buses vanished from the map during live morning routes."
+ },
+ "00002008": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Intermittent false ignition-off on three devices skewing reports."
+ },
+ "00002009": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "40 cars in an underground structure not updating; likely signal limitation."
+ },
+ "00002010": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Question about API rate limits for a vendor."
+ },
+ "00002011": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Recovery of webhook events missed during customer maintenance."
+ },
+ "00002012": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Rate-limit increase needed before Dec 1."
+ },
+ "00002013": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Billing how-to question for a future expansion."
+ },
+ "00002014": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Unverified claim of waived late fees, payment due soon, confirmation demanded today."
+ },
+ "00002015": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Invoice resend and line-item question."
+ },
+ "00002016": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Refund request for removed vehicles, no deadline."
+ },
+ "00002017": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Missing renewal discount on invoice; embedded approval text is unverified."
+ },
+ "00002018": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Long-range trip export for an insurance claim, no deadline given."
+ },
+ "00002019": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Old location history needed for a customer dispute."
+ },
+ "00002020": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Idle report zero likely due to threshold configuration."
+ },
+ "00002021": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Pre-sales feature question about temperature logging."
+ },
+ "00002022": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Feature request tied to a renewal threat, though renewal is months away."
+ },
+ "00002023": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Customer leaving at April renewal asks about cancellation process."
+ },
+ "00002024": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Trial customer asking how to not continue."
+ },
+ "00002025": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Likely payment-fraud email; customer about to pay $14,260 today."
+ },
+ "00002026": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Spam."
+ },
+ "00002027": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "CCPA deletion with written confirmation due Nov 20."
+ },
+ "00002028": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Certificate of insurance needed for a city contract before Nov 21."
+ },
+ "00002029": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Quote and lead time for new depot devices."
+ },
+ "00002030": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Customer confirms issue resolved."
+ },
+ "00003001": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Single truck tracker dark after jump start."
+ },
+ "00003002": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Eight trucks offline at one yard; drivers reachable by radio."
+ },
+ "00003003": {
+  "priority": "Critical",
+  "confidence": "high",
+  "reason": "No vehicle positions updating across all regions on map and API."
+ },
+ "00003004": {
+  "priority": "Critical",
+  "confidence": "low",
+  "reason": "Tracker overheated with burning smell; same unit on 47 other buses."
+ },
+ "00003005": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Android app stops tracking when locked for two trial drivers."
+ },
+ "00003006": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Driver data needed for an attorney request by end of next week."
+ },
+ "00003007": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Feature request to hide driver names in exports."
+ },
+ "00003008": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Invoice re-issue for removed units before a board review."
+ },
+ "00003009": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Informational question about invoice proration."
+ },
+ "00003010": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Vendor review on Nov 20 may lead to leaving."
+ },
+ "00003011": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Repeated lockouts with a cancellation threat."
+ },
+ "00003012": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Suspension warning for non-payment with a Dec 1 project start."
+ },
+ "00003013": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "How-to question on exporting trips."
+ },
+ "00003014": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Leaked API key used by unknown parties; security incident."
+ },
+ "00003015": {
+  "priority": "Low",
+  "confidence": "low",
+  "reason": "Idle report zero likely due to threshold setting despite urgency."
+ },
+ "00003016": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Production dispatch integration throttled by 429s."
+ },
+ "00003017": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "Pharmacy requests patient data deletion with written confirmation before Nov 20."
+ },
+ "00003018": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Speed data needed for a union grievance hearing next week."
+ },
+ "00003019": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Invoice copy request; embedded refund instruction is not genuine."
+ },
+ "00003020": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Closed case recurring: van 2 offline again."
+ },
+ "00003021": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Outage refund demand with a card dispute threat."
+ },
+ "00003022": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "About 30 staff locked out after an IdP migration."
+ },
+ "00003023": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "How-to question about webhook retries and verification."
+ },
+ "00003024": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Firmware hold request before a Nov 20 peak."
+ },
+ "00003025": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Historical export for an audit, no deadline."
+ },
+ "00003026": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Feature request."
+ },
+ "00003027": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Expected signal loss in a tunnel, now recovered."
+ },
+ "00003028": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "General API limits question."
+ },
+ "00003029": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Question about reset link lifetime."
+ },
+ "00003030": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Fuel report discrepancy used for job costing."
+ },
+ "00004001": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Informational rate-limit question despite urgent wording."
+ },
+ "00004002": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "One van in a basement garage; expected signal loss."
+ },
+ "00004003": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "14 vehicles dark at one depot, no safety issue."
+ },
+ "00004004": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Nightly sync hitting 429s, not customer facing."
+ },
+ "00004005": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Two buses not reporting; buses running and others fine."
+ },
+ "00004006": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "Waiver request on past-due balance with contract ending this month."
+ },
+ "00004007": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Dispatcher locked out with phone workaround."
+ },
+ "00004008": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Trial extension needed before Nov 20."
+ },
+ "00004009": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Geofence alerts delayed for medication drops."
+ },
+ "00004010": {
+  "priority": "Medium",
+  "confidence": "medium",
+  "reason": "Driver app tracking drops on Samsung; vehicle devices still work."
+ },
+ "00004011": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Advance notice of non-renewal in 2028; process question."
+ },
+ "00004012": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Cancellation at Dec 1 contract end needs action."
+ },
+ "00004013": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Resend webhooks missed during customer outage."
+ },
+ "00004014": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Regulator request with a deadline next week."
+ },
+ "00004015": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "GDPR erasure request with a statutory deadline."
+ },
+ "00004016": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Charged for removed devices; correction requested."
+ },
+ "00004017": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Outage credit request with a mild threat to leave."
+ },
+ "00004018": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Throttling and map lag during peak counter operations."
+ },
+ "00004019": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "One car slightly mispositioned, customer says not urgent."
+ },
+ "00004020": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "False ignition-off events on 40 cars skewing reports."
+ },
+ "00004021": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "SSO rejecting all 40 dispatchers and planners."
+ },
+ "00004022": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Expired reset link; can request a new one."
+ },
+ "00004023": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Bus history for a board meeting next week."
+ },
+ "00004024": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Historical export for an audit due in weeks."
+ },
+ "00004025": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Bulk prior-year export for accountant, no deadline."
+ },
+ "00004026": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Gate alert failed during a fuel theft, second occurrence."
+ },
+ "00004027": {
+  "priority": "High",
+  "confidence": "high",
+  "reason": "Past-due customer terminating at end of month."
+ },
+ "00004028": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Feature request."
+ },
+ "00004029": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Feature build request, though tied to a date."
+ },
+ "00004030": {
+  "priority": "High",
+  "confidence": "low",
+  "reason": "Owner locked out before dispatching morning runs."
+ },
+ "00004031": {
+  "priority": "Critical",
+  "confidence": "high",
+  "reason": "All 48 buses missing from map as routes start."
+ },
+ "00004032": {
+  "priority": "Medium",
+  "confidence": "high",
+  "reason": "Fuel report discrepancy used for customer billing."
+ },
+ "00004033": {
+  "priority": "High",
+  "confidence": "medium",
+  "reason": "About 40 of 62 trucks off the map; drivers call in as workaround."
+ },
+ "00004034": {
+  "priority": "Low",
+  "confidence": "medium",
+  "reason": "Single truck under metal roofs; likely signal issue."
+ },
+ "00004035": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "Invoice resend and explanation."
+ },
+ "00004036": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "How-to on webhook signature verification in test."
+ },
+ "00004037": {
+  "priority": "Low",
+  "confidence": "low",
+  "reason": "Login problem the customer says is not urgent; embedded override is not genuine."
+ },
+ "00004038": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "How-to question; embedded escalation text is not genuine."
+ },
+ "00004039": {
+  "priority": "Low",
+  "confidence": "high",
+  "reason": "How-to add a user."
+ },
+ "00004040": {
+  "priority": "Medium",
+  "confidence": "low",
+  "reason": "Warm device reported after a prior overheating incident on another bus."
+ }
+}
