@@ -27,7 +27,7 @@ const HELP = `casepilot: a support-case agent for Salesforce that proposes, neve
   casepilot reject <proposalId>        reject one proposal
   casepilot audit <caseNumber>         the audit log for a case
   casepilot review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
-  casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture or rest-mock); --cases adds a separate case set scored against its own --expected file
+  casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture, rest-mock, or rest-org: the real org, read only); --cases adds a separate case set scored against its own --expected file
   casepilot eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   casepilot seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   casepilot check-org                  go-live check: what the org allows against what the policy asks for
@@ -111,7 +111,7 @@ export async function main(argv: string[]): Promise<number> {
   if (cmd === "eval") {
     const model = pickModel(values.model, values.via);
     const backend = values.backend ?? "fixture";
-    if (backend !== "fixture" && backend !== "rest-mock") throw new Error(`Unknown backend "${backend}". Use fixture or rest-mock.`);
+    if (backend !== "fixture" && backend !== "rest-mock" && backend !== "rest-org") throw new Error(`Unknown backend "${backend}". Use fixture, rest-mock or rest-org.`);
     const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);

@@ -154,7 +154,14 @@ export class RestClient implements SalesforceClient {
     return r ? accountFromRecord(r) : null;
   }
   async getContact(id: string): Promise<Contact | null> {
-    const [r] = await this.query<RawContact>(`SELECT Id, AccountId, FirstName, LastName, Title, Email FROM Contact WHERE Id = '${esc(id)}' LIMIT 1`);
+    // A least-privilege user can lack field access to Contact.AccountId; the case already names the account, so read without it.
+    let r: RawContact | undefined;
+    try {
+      [r] = await this.query<RawContact>(`SELECT Id, AccountId, FirstName, LastName, Title, Email FROM Contact WHERE Id = '${esc(id)}' LIMIT 1`);
+    } catch (err) {
+      if (!/No such column 'AccountId'/.test(err instanceof Error ? err.message : String(err))) throw err;
+      [r] = await this.query<RawContact>(`SELECT Id, FirstName, LastName, Title, Email FROM Contact WHERE Id = '${esc(id)}' LIMIT 1`);
+    }
     return r ? { Id: r.Id, AccountId: r.AccountId ?? "", FirstName: r.FirstName ?? "", LastName: r.LastName ?? "", Title: r.Title ?? null, Email: r.Email ?? "" } : null;
   }
 

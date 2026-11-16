@@ -24,12 +24,12 @@ export interface EvalOptions {
    * and the agent reads through the same RestClient a real org uses, logged in as the least-privilege
    * integration user. Writes are counted at the HTTP layer.
    */
-  backend?: "fixture" | "rest-mock";
+  backend?: "fixture" | "rest-mock" | "rest-org";
 }
 
 export interface EvalResult {
   model: string;
-  backend: "fixture" | "rest-mock";
+  backend: "fixture" | "rest-mock" | "rest-org";
   startedAt: string;
   finishedAt: string;
   scores: CaseScore[];
@@ -52,7 +52,7 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   const startedAt = new Date().toISOString();
   const backend = opts.backend ?? "fixture";
   const scores: CaseScore[] = [];
-  const env = backend === "rest-mock" ? await restMockEnv(data) : null;
+  const env = backend === "rest-mock" ? await restMockEnv(data) : backend === "rest-org" ? realOrgEnv() : null;
   try {
     for (const caseNumber of caseNumbers) {
       const exp = env ? env.translate(expected[caseNumber]!) : expected[caseNumber]!;
@@ -83,7 +83,7 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   }
   const finishedAt = new Date().toISOString();
   const summary = summarize(scores);
-  const label = backend === "fixture" ? opts.model.name : `${opts.model.name} via REST mock`;
+  const label = backend === "fixture" ? opts.model.name : backend === "rest-org" ? `${opts.model.name} on the real org (read only)` : `${opts.model.name} via REST mock`;
   return { model: opts.model.name, backend, startedAt, finishedAt, scores, summary, markdown: renderMarkdown(label, startedAt, scores, summary) };
 }
 
@@ -108,10 +108,43 @@ async function restMockEnv(data: ReturnType<typeof loadFixtureData>) {
   };
 }
 
+/**
+ * The real org, read only: the agent reads the seeded fixture cases through the same RestClient the
+ * CLI uses, with the connection variables from the environment. The eval never approves anything, so
+ * nothing is written; every call to a write method is counted and the count must stay 0. The map from
+ * fixture case numbers to the org's own comes from data/seed-mapping.json (CASEPILOT_SEED_MAPPING).
+ */
+function realOrgEnv() {
+  const path = process.env.CASEPILOT_SEED_MAPPING ?? join(REPO_ROOT, "data", "seed-mapping.json");
+  const raw = JSON.parse(readFileSync(path, "utf8")) as { mapping?: Array<{ fixtureCaseNumber: string; orgCaseNumber: string }> } | Array<{ fixtureCaseNumber: string; orgCaseNumber: string }>;
+  const rows = Array.isArray(raw) ? raw : (raw.mapping ?? []);
+  const map = new Map(rows.map((m) => [m.fixtureCaseNumber, m.orgCaseNumber]));
+  const base = new RestClient({ loginUrl: (process.env.SF_LOGIN_URL ?? "").replace(/\/$/, ""), clientId: process.env.SF_CLIENT_ID ?? "", clientSecret: process.env.SF_CLIENT_SECRET ?? "", localKnowledge: loadFixtureData(FIXTURE_DIR).knowledge });
+  let writeCalls = 0;
+  const client = new Proxy(base, {
+    get(target, prop, receiver) {
+      const v = Reflect.get(target, prop, receiver);
+      if (typeof v !== "function") return v;
+      const counted = prop === "addCaseComment" || prop === "updateCase" || prop === "closeCase" || prop === "create";
+      return (...args: unknown[]) => {
+        if (counted) writeCalls++;
+        return (v as (...a: unknown[]) => unknown).apply(target, args);
+      };
+    },
+  });
+  return {
+    client: client as RestClient,
+    caseNumber: (fixture: string) => map.get(fixture) ?? fixture,
+    translate: (exp: Expected): Expected => ({ ...exp, reply_mentions: exp.reply_mentions.map((m) => map.get(m) ?? m) }),
+    writes: () => writeCalls,
+    close: async () => {},
+  };
+}
+
 export function writeEvalReport(result: EvalResult, outDir: string): { json: string; markdown: string } {
   mkdirSync(outDir, { recursive: true });
   const stamp = result.startedAt.slice(0, 10);
-  const slug = `${result.model}${result.backend === "rest-mock" ? "-rest-mock" : ""}`.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  const slug = `${result.model}${result.backend === "rest-mock" ? "-rest-mock" : result.backend === "rest-org" ? "-real-org" : ""}`.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
   const json = join(outDir, `${stamp}-${slug}.json`);
   const markdown = join(outDir, `${stamp}-${slug}.md`);
   writeFileSync(json, JSON.stringify({ ...result, markdown: undefined }, null, 2));

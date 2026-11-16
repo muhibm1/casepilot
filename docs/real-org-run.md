@@ -1,25 +1,21 @@
-# Running CasePilot on the real Developer Edition org (to do, needs the admin login)
+# Running CasePilot on the real Developer Edition org
 
-Everything below uses the subscription. No API key is needed.
+Done 2026-11-16: `eval --backend rest-org` runs the agent read only over the 52 cases seeded in the
+org, as the least-privilege integration user. Nothing is approved or written. Result: category 98%,
+priority 88%, escalation 94%, replies accepted 94%, 0 writes without approval
+(`evals/results/2026-11-16-cli-sonnet-real-org.md`).
 
-1. Get an admin access token and the instance URL from the org (the admin guide, section
-   "Seed as an admin", says how). Keep them in the shell only.
-2. Check the org, seed it and run the agent on a case:
+To repeat it (uses the subscription, no API key):
 
 ```bash
 cd /home/user/casepilot
-export CASEPILOT_SALESFORCE=rest SF_INSTANCE_URL=<instance url> SF_ACCESS_TOKEN=<admin token>
-npx tsx src/cli.ts seed
-unset SF_ACCESS_TOKEN
-export SF_LOGIN_URL=https://<your-domain>.my.salesforce.com SF_CLIENT_ID=<id> SF_CLIENT_SECRET=<secret>
-npx tsx src/cli.ts check-org
-npx tsx src/cli.ts queue
+export CASEPILOT_SALESFORCE=rest SF_LOGIN_URL="${SF_LOGIN_URL%/}"
+npx tsx src/cli.ts eval --backend rest-org --via cli
 ```
 
-3. `seed` saves the fixture-to-org case number map in `data/seed-mapping.json`. The 52 fixture
-   cases score the same way against the org as against the fixtures, so the real-org run can be
-   compared with the dev and held-out numbers in `docs/status.md`.
+It needs `SF_LOGIN_URL`, `SF_CLIENT_ID` and `SF_CLIENT_SECRET` in the environment and the
+fixture-to-org case map in `data/seed-mapping.json` (a copy is kept in the project files).
 
-Not built yet: `seed` loads only the 52 fixture cases. Loading the 40 `evals/fresh3` blind cases
-(and scoring them from the org) needs `seed` to accept a cases file. That is a small change; it
-has not been made because it would not be exercised without the login.
+Not done: loading the 40 `evals/fresh3` blind cases into the org. The integration user cannot
+create cases, so that needs an admin login and a `--cases` option on `seed`. It would add a
+real-org blind number but not change what the agent can do.
