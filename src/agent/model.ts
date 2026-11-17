@@ -7,7 +7,9 @@ export const ESCALATION_TARGETS = ["none", "tier2", "billing", "account_manager"
 
 export const TriageSchema = z.object({
   category: z.enum(CATEGORIES),
-  priority: z.enum(PRIORITIES),
+  priority_facts: z.string().describe("The facts from the case and account that decide the priority under the rubric, in one or two sentences."),
+  priority_rule: z.string().describe("The first rubric rule those facts match, by id (C1, C2, H1 to H7, M1 to M4), or LOW when none matches."),
+  priority: z.enum(PRIORITIES).describe("The level the matched rule sets."),
   summary: z.string().describe("One sentence, plain words, what the customer needs."),
   escalate_to: z.enum(ESCALATION_TARGETS).describe("Who outside Tier 1 must see this case, or none."),
   reasons: z.array(z.string()).describe("Short reasons for the category, priority and escalation, each citing a fact from the case, account or an article number."),

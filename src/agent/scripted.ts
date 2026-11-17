@@ -47,7 +47,7 @@ export class ScriptedCaseModel implements CaseModel {
 
     const duplicate = ctx.accountCases.find((x) => !x.IsClosed && x.Id !== c.Id && sameTopic(x.Subject, c.Subject));
 
-    return { category, priority, summary: c.Subject, escalate_to, reasons, duplicate_of: duplicate?.CaseNumber ?? null };
+    return { category, priority_facts: reasons[1]!, priority_rule: "scripted", priority, summary: c.Subject, escalate_to, reasons, duplicate_of: duplicate?.CaseNumber ?? null };
   }
 
   async draft(ctx: CaseContext, triage: Triage): Promise<Draft> {

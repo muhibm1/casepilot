@@ -64,6 +64,19 @@ duplicate comment; all are fixed. The eval through the REST path now scores iden
 in-memory run on every case, and CI fails if they ever differ. `docs/mock-org.md` lists what it
 models, what it found, and what only a real org can tell us.
 
+## Priority follows a written policy
+
+How urgent is a case? Two careful labelers answering from judgement agreed only 67% of the time,
+so no agent could score much above that. The fix is the one a support team uses: write the policy
+down. `policy/priority-rubric.md` lists 13 checkable rules (a whole fleet dark is Critical; a team
+that cannot work, a lawyer or regulator, a customer leaving is High; one person or a few vehicles
+blocked, or a money request, is Medium; everything else is Low). The agent names the rule it
+matched, and code, not the model, turns the rule into the priority, so the person approving sees
+why. With the policy, two independent labelers agree on 97% of cases, and on 60 fresh blind cases
+written after the agent was frozen the agent sets the exact priority on 57 (95%)
+(`evals/results/2026-11-17-priority-rubric.md`). A customer with its own priority matrix edits
+that one file.
+
 ## The eval
 
 `npx tsx src/cli.ts eval` runs every seeded case against a fresh copy of the org and scores the run

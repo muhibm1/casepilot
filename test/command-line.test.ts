@@ -7,7 +7,7 @@ import { runCase } from "../src/agent/run.js";
 import { gatherContext } from "../src/agent/context.js";
 import { freshOrg } from "./helpers.js";
 
-const TRIAGE = { category: "Device", priority: "Low", summary: "A device is offline.", escalate_to: "none", reasons: ["KB-002"], duplicate_of: null };
+const TRIAGE = { category: "Device", priority_facts: "One device offline under 6 hours.", priority_rule: "LOW", priority: "Low", summary: "A device is offline.", escalate_to: "none", reasons: ["KB-002"], duplicate_of: null };
 const DRAFT = {
   reply: "Hi, please power-cycle the device.", internal_note: "Standard device steps.", evidence: ["KB-002"],
   proposed_writes: [

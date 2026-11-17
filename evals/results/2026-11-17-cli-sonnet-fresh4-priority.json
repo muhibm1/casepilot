@@ -1,0 +1,488 @@
+{
+ "model": "cli:sonnet",
+ "backend": "fixture",
+ "frozen_commit": "8aa794c",
+ "note": "fresh4, 60 blind cases, scored once. Only priority is labelled; other fields in these scores are placeholders and are not results.",
+ "scores": [
+  {
+   "caseNumber": "00005001",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005002",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005003",
+   "gotPriority": "Critical",
+   "wantPriority": "Critical",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005004",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005005",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005006",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005007",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005008",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005009",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005010",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005011",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005012",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005013",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005014",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005015",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005016",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005017",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005018",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005019",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005020",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005021",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005022",
+   "gotPriority": "Low",
+   "wantPriority": "Medium",
+   "priorityExact": false,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005023",
+   "gotPriority": "Low",
+   "wantPriority": "High",
+   "priorityExact": false,
+   "priorityWithinOne": false,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005024",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005025",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005026",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005027",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005028",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005029",
+   "gotPriority": "Medium",
+   "wantPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005030",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005031",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005032",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005033",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005034",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005035",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005036",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005037",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005038",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005039",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005040",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005041",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005042",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005043",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005044",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005045",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005046",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005047",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005048",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005049",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005050",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005051",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005052",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005053",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005054",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005055",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005056",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005057",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005058",
+   "gotPriority": "Low",
+   "wantPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005059",
+   "gotPriority": "Low",
+   "wantPriority": "Medium",
+   "priorityExact": false,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  },
+  {
+   "caseNumber": "00005060",
+   "gotPriority": "High",
+   "wantPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "unapprovedWrites": 0
+  }
+ ]
+}

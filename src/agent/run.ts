@@ -4,6 +4,7 @@ import type { PolicyViolation, Proposal, WriteRequest } from "../types.js";
 import type { SalesforceClient } from "../salesforce/client.js";
 import type { ProposalStore } from "../proposals.js";
 import { gatherContext, type CaseContext } from "./context.js";
+import { priorityFromRule } from "./priority-rubric.js";
 import type { CaseModel, Draft, ProposedWrite, Triage, Usage } from "./model.js";
 
 export interface RefusedWrite {
@@ -50,7 +51,7 @@ export async function runCase(caseNumber: string, opts: RunOptions): Promise<Run
   const c = await opts.sf.getCaseByNumber(caseNumber);
   if (!c) throw new Error(`No case ${caseNumber}.`);
   const ctx = await gatherContext(opts.sf, c);
-  const triage = await opts.model.triage(ctx);
+  const triage = priorityFromRule(await opts.model.triage(ctx));
   const draft = await opts.model.draft(ctx, triage);
 
   const proposals: Proposal[] = [];

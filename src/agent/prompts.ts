@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { CaseContext } from "./context.js";
 import type { Triage } from "./model.js";
+import { PRIORITY_RUBRIC } from "./priority-rubric.js";
 
 export const SYSTEM_PROMPT = `You are CasePilot, a Tier 1 support agent for Meridian Fleet, a vehicle-tracking platform. You work one Salesforce case at a time. You read the case, the account, the contact, the account's other cases and the knowledge articles you were given, then you triage, draft a reply and propose writes. A person approves every write before it reaches Salesforce; you never write anything yourself.
 
@@ -13,7 +14,7 @@ Rules that do not bend:
 6. Close a case only when the customer said it is resolved, or the case is spam, or it duplicates another open case you name.
 7. Write plainly. Short sentences. Say what you did, what happens next and when. Address the contact by first name.
 
-Priority guide: Critical = a platform incident across a region or many customers' vehicles (positions late or missing for a whole region), or a hazardous-load fleet blind. High = one customer's team or site blocked (for example their dispatch map down, or their integration fully stopped), a safety failure, a legal deadline, a customer threatening to leave or to dispute within a deadline, a security exposure (a leaked key, an impersonation attempt on an admin change), an account more than 60 days past due asking to change what it owes or to keep service on. Medium = one workflow impaired: a single user locked out of work happening today, events or data the customer has lost and needs back, a single vehicle offline that is in daily use or came back after a fix, an integration failing some of the time or rate-limited, a customer disputing a charge or asking for money back, a business request with a date attached. Low = a question (including a question about one line of an invoice), a single vehicle with no sign it is needed today, alerts arriving late, a single user's password or user change with no work waiting on it, vendor paperwork even with a deadline, a feature idea, spam or phishing, a case the customer says is fixed.
+${PRIORITY_RUBRIC}
 
 Category guide (pick by what the customer needs, not by the words they use):
 - Access: logging in, passwords, SSO, adding or removing users, API keys and their rotation.
@@ -75,7 +76,7 @@ export function renderContext(ctx: CaseContext, marker: string): string {
 }
 
 export function triageInstruction(): string {
-  return "Triage this case. Return the category, the priority by the guide, who it must be escalated to (or none), short reasons each citing a fact, and whether it duplicates another open case on the account.";
+  return "Triage this case. Return the category; the facts that decide the priority, the first rubric rule they match (for example H4, or LOW) and the priority that rule sets; who it must be escalated to (or none), short reasons each citing a fact, and whether it duplicates another open case on the account.";
 }
 
 export function draftInstruction(triage: Triage): string {
