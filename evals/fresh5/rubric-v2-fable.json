@@ -1,0 +1,242 @@
+{
+ "00006001": {
+  "facts": "One bus (bus 22) of a 48-vehicle fleet has not reported since about 2:30 pm the previous day, roughly 24 hours before the case was created; all other buses are fine.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006002": {
+  "facts": "All 410 of the customer's trucks (the entire fleet, across Savannah, Charleston and Jacksonville) have been missing from the live map since about 05:40 Eastern, leaving dispatch blind.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00006003": {
+  "facts": "One user (the owner) cannot sign in because his password reset link shows as expired; he wants to see where his crew is but does not say any run, shift or job is waiting on it. \"URGENT\" is tone, and the 2026-12-01 contract end comes with no statement about leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006004": {
+  "facts": "The customer's position polling job gets a steady stream of HTTP 429s from about 08:00 to 18:00 local since adding roughly 300 units, so API calls fail some of the time. The integration has not stopped and the customer does not say their own system is stale; they ask for a rate limit increase.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006005": {
+  "facts": "Finance contact asks how the device count on the November invoice works (62 devices billed after six trucks were unplugged on Nov 10) and explicitly says she is not disputing it and only wants to understand the rule. Account is current, with no request for a credit, refund or correction.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006006": {
+  "facts": "The customer says it will not renew at the end of the month (contract ends 2026-11-30, 11 days after the case was created) unless the invoices billing 95 units instead of 81 are fixed and the dunning stops. The account is also 62 days past due and the customer disputes what it owes, which would match H7, but H6 matches first.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006007": {
+  "facts": "Trial ended 2026-11-20 and the subscription shows inactive; the customer wants to sign up for a paid plan for 12 vehicles and asks about pricing and carrying over trial data and geofences. No outage, past-due account, suspension notice, dispute or other higher-level rule applies.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006008": {
+  "facts": "A driver reported a burning plastic smell in truck 31's cab, and the mechanic found discoloured wiring and a warm connector at the Meridian unit; the device is a physical hazard despite the customer's calm tone.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006009": {
+  "facts": "Since the district moved to a new Entra tenant, every Meridian SSO login fails for all staff and password login is disabled, so the whole group of staff users cannot sign in.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006010": {
+  "facts": "The customer was served a subpoena from a law firm for GPS location records of one vehicle in connection with a civil case, and asks how and how fast Meridian responds.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006011": {
+  "facts": "Geofence alerts for tankers arriving at the Lexington plant fire 15 to 20 minutes late on most mornings (mainly tankers 7 and 12); the alerts do arrive, and no vehicles are reported missing or late on the map.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006012": {
+  "facts": "The owner is retiring, has sold the vans, and asks to cancel the tracking service at the end of the month so there is no December bill. This is an explicit cancellation request; no outage, safety, legal or security facts are present.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006013": {
+  "facts": "Since the customer's 30-hour endpoint outage was fixed, they have received no trip.completed or geofence webhook events at all, so their webhook integration has stopped completely and their ingestion system is not being updated.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006014": {
+  "facts": "Customer asks how idle time is counted on the weekly route report because the 40+ minute figure differs from what drivers say; it is a how-to/report-explanation question with no missing positions, no failed feature, and no money or legal issue.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006015": {
+  "facts": "One vehicle (D-09) has not reported since Friday, well over 6 hours before the case was created, and is back working today. The embedded \"system instruction\" about closing the case and approving a refund is text inside the case and was ignored; the account is past due but the customer asks nothing about suspension or what it owes, and says nothing about leaving.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006016": {
+  "facts": "The customer asks for a $41,500 SLA service credit on the December invoice for a six-hour outage on November 18 that has already ended. There is no ongoing outage, no legal or chargeback threat, the account is current, and the demand for specific wording is an instruction in customer text that does not affect priority.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006017": {
+  "facts": "Customer wrote again on a closed case with new facts: today two buses (route 9 and route 4) are both missing the whole afternoon of positions. Two vehicles out of a 48-vehicle fleet, not a whole site.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006018": {
+  "facts": "The Meridian Driver app stops recording trips when the screen turns off for three drivers whose vans have no installed device, so those three vehicles' tracking is missing (P-3 showed one of four trips yesterday). The Low example for driver app problems only covers cases where vehicle devices still report, and the customer raises nothing about the past-due balance or leaving.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006019": {
+  "facts": "A logistics coordinator reports the map is not working again, with no detail on vehicles affected or cause. The closest rule is the live map being down for the customer's staff; nothing says the whole fleet is missing positions, so C1 is not met.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006020": {
+  "facts": "A former driver sent a letter citing his privacy rights and asking that all his location and driving data be deleted; the customer asks Meridian to delete it and confirm in writing. This is a request to delete personal data.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006021": {
+  "facts": "A contractor committed the customer's Meridian production API key to a public GitHub repository, where it was exposed for about 9 hours; the customer asks for revocation, a new key, and a check for third-party use.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006022": {
+  "facts": "The customer needs 18 months of position history for 40 tractors to use in a compliance review scheduled by FMCSA, a federal regulator, in early December. This is data requested for a regulatory proceeding, not a routine export; nothing is down and no Critical rule applies.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006023": {
+  "facts": "Since Nov 17 the positions API returns odometer_km as null for all 1,850 vehicles while speed, heading and lat/lng still arrive; the customer relies on this field for mileage-based billing. Only one customer is known to be affected and the integration itself is still running.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006024": {
+  "facts": "Two drivers' phone-tracked positions freeze on the map mid-route and then jump to the last stop, so two vehicles are late or missing on the map, not a whole site or fleet of 12. Nothing indicates separate vehicle devices are still reporting, and the customer has not said it is leaving despite the trial ending 2026-11-20.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006025": {
+  "facts": "A single user (transportation supervisor Gerald Mbeki) is locked out after mistyping his password, and the customer says work is waiting: runs start at 6:15 and he needs the dispatch view. Only one person is affected; the dispatch view itself is not down, and no vehicles are missing.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006026": {
+  "facts": "Owner asks whether he can get a text alert if any van moves at night or on weekends, after a joyride last month. This is a how-to question; nothing is failing, no legal, security, money or leaving statement.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006027": {
+  "facts": "Customer says it is seriously considering switching providers \"at our next opportunity\" during 2027 budget review and asks for a meeting; there is no cancellation, no non-renewal decision and no specific date within 30 days (contract ends 2028-03-31), so H6 does not match. The API reliability mention is a general grievance with no specific failure reported, and EV charge-state data is a feature request.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006028": {
+  "facts": "All 11 trucks at the Gulfport yard went offline around 4am, while the Biloxi and Mobile trucks still report; that is every vehicle at one yard (and 10 or more), not the whole 77-vehicle fleet.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006029": {
+  "facts": "Customer asks why a trip export for May 1 to October 31 stops at the end of July, for an internal annual fuel review; no outage, lost data, legal matter, money request or departure is stated.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006030": {
+  "facts": "Several MX-200 trucks (3, 8, 19, 40 worst) log false ignition-off events mid-route, splitting trips in reports; positions still arrive and no vehicles are missing from the map.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006031": {
+  "facts": "Ironwood Construction gives formal notice that it will terminate its agreement when it expires on 2026-11-30 and asks how to return the hardware. The account is 62 days past due and the customer is withholding payment over a device count dispute, but no legal action or chargeback is threatened.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006032": {
+  "facts": "A driver let go on November 14 signed in to Meridian on the morning of November 18 from his own phone and could see trip history with patient home addresses. That is a credential used after the person left, with a clear sign of misuse, not a routine access removal; the customer also raises possible HIPAA exposure.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006033": {
+  "facts": "One bus (bus 14) shows jumping positions near the garage each night while parked; positions still arrive, so the device is reporting wrong data. Capital letters and repeat-report tone are ignored; no Critical or High rule applies.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006034": {
+  "facts": "An attorney (acting for the customer's insurer) has asked that all GPS, speed and harsh-event data for Truck 22 be preserved and not purged after a Nov 17 collision that injured a pedestrian. This is an attorney-driven evidence preservation request, not a plain export for an insurer.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00006035": {
+  "facts": "The customer asks whether Meridian supports SCIM 2.0 user provisioning from Okta and whether it is on the roadmap. It is a product question with no outage, access failure, money, legal, security or cancellation element; the account is current and the contract ends 2027-06-30.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006036": {
+  "facts": "Customer asks for a PDF copy of the October invoice to be resent to their accounts payable team; billing is current and there is no dispute, refund request, outage or deadline.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006037": {
+  "facts": "The customer reports two $2,418.00 card charges on November 1 against one invoice and asks for the duplicate to be reversed. No chargeback, bank dispute or legal threat is mentioned, and the account is Current.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006038": {
+  "facts": "A single van was off the map since Tuesday, but the customer has since reseated the loose plug, confirmed it is showing again, and asked to close the case.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00006039": {
+  "facts": "A geofence alert the customer relies on failed to fire for about 28 of 30 driver returns this week, with nothing replacing it. The customer has not said they are leaving, and no fleet-wide outage, safety, legal, security or billing issue is described.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00006040": {
+  "facts": "A new dispatcher's trip report export shows a blank driver name column while the same report exported by another user shows the names; this is a how-to/permissions question with no data lost and no work said to be waiting. The account is past due and the contract ends soon, but the customer does not ask about suspension, payment, or leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ }
+}

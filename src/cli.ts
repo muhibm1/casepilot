@@ -1,10 +1,10 @@
 import { parseArgs } from "node:util";
 import { RANKERS, type Ranker } from "./salesforce/rank.js";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_DIR, FIXTURE_DIR, REPO_ROOT, openSalesforce, RestClient } from "./salesforce/index.js";
 import { loadFixtureData } from "./salesforce/fixture.js";
-import { seedOrg, writeSeedMapping } from "./salesforce/seed.js";
+import { mergeSeedMapping, seedExtraCases, seedOrg, writeSeedMapping } from "./salesforce/seed.js";
 import { checkOrg, renderCheck } from "./salesforce/check.js";
 import { ProposalStore } from "./proposals.js";
 import { defaultPolicyPath, loadPolicy } from "./policy.js";
@@ -15,7 +15,7 @@ import { CommandLineModel } from "./agent/command-line.js";
 import type { CaseModel } from "./agent/model.js";
 import { runEval, writeEvalReport } from "./evals/run.js";
 import { runRetrieval, splitGuard, writeRetrievalReport, type Split } from "./evals/retrieval.js";
-import type { Proposal } from "./types.js";
+import type { Case, Proposal } from "./types.js";
 
 const HELP = `casepilot: a support-case agent for Salesforce that proposes, never writes, until a person approves.
 
@@ -30,6 +30,7 @@ const HELP = `casepilot: a support-case agent for Salesforce that proposes, neve
   casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture, rest-mock, or rest-org: the real org, read only); --cases adds a separate case set scored against its own --expected file
   casepilot eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   casepilot seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
+  casepilot seed --cases f             add a separate case set (e.g. a blind eval set) to an already seeded org, safe to re-run (run as an admin)
   casepilot check-org                  go-live check: what the org allows against what the policy asks for
   casepilot mock-org [--port n]        start a local mock Salesforce org (OAuth, SOQL, writes, field security)
   casepilot reset                      forget fixture state, proposals, runs and audit under data/
@@ -224,6 +225,14 @@ export async function main(argv: string[]): Promise<number> {
     }
     case "seed": {
       if (sf.kind !== "rest") throw new Error("seed needs CASEPILOT_SALESFORCE=rest and the connection variables set.");
+      if (values.cases) {
+        const extra = JSON.parse(readFileSync(values.cases, "utf8")) as Case[];
+        const report = await seedExtraCases(sf as RestClient, loadFixtureData(FIXTURE_DIR), extra, { log: (l) => console.log(l) });
+        const path = mergeSeedMapping(DATA_DIR, report.mapping);
+        for (const n of report.notes) console.log(`Note: ${n}`);
+        console.log(`Added ${report.cases} cases (${report.skipped} were already there), ${report.emails} emails and ${report.comments + report.emailsAsComments} comments. Case-number mapping merged into ${path}.`);
+        return 0;
+      }
       const report = await seedOrg(sf as RestClient, loadFixtureData(FIXTURE_DIR), { log: (l) => console.log(l), ...(values.force ? { force: true } : {}) });
       const path = writeSeedMapping(DATA_DIR, report);
       for (const n of report.notes) console.log(`Note: ${n}`);

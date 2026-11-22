@@ -16,6 +16,13 @@ npx tsx src/cli.ts eval --backend rest-org --via cli
 It needs `SF_LOGIN_URL`, `SF_CLIENT_ID` and `SF_CLIENT_SECRET` in the environment and the
 fixture-to-org case map in `data/seed-mapping.json` (a copy is kept in the project files).
 
-Not done: loading the 40 `evals/fresh3` blind cases into the org. The integration user cannot
-create cases, so that needs an admin login and a `--cases` option on `seed`. It would add a
-real-org blind number but not change what the agent can do.
+Done 2026-11-22: 40 new blind cases (`evals/fresh5`) loaded into the org with
+`seed --cases` and scored once, read only: priority 95%, replies 100%, escalation 88%, category
+80%, 0 writes without approval (`evals/results/2026-11-22-real-org-blind.md`). Loading needs a user
+that can create cases; the integration user cannot, so the app's run-as user was switched to the
+admin for the load and back afterwards.
+
+```bash
+npx tsx src/cli.ts seed --cases evals/fresh5/cases.json          # as an admin; safe to re-run
+npx tsx src/cli.ts eval --backend rest-org --via cli --cases evals/fresh5/cases.json --expected evals/fresh5/expected.json
+```

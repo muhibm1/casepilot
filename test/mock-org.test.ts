@@ -6,7 +6,9 @@ import { startMockServer, type MockServer } from "../src/salesforce/mock/server.
 import { id18, isIdShape } from "../src/salesforce/mock/org.js";
 import { parseSoql } from "../src/salesforce/mock/soql.js";
 import { RestClient, SalesforceError, historyFromComment } from "../src/salesforce/rest.js";
-import { seedOrg } from "../src/salesforce/seed.js";
+import { mergeSeedMapping, seedExtraCases, seedOrg } from "../src/salesforce/seed.js";
+import { readFileSync } from "node:fs";
+import type { Case } from "../src/types.js";
 import { checkOrg } from "../src/salesforce/check.js";
 import { ProposalStore } from "../src/proposals.js";
 import { runCase } from "../src/agent/run.js";
@@ -216,6 +218,51 @@ describe("seeding", () => {
   it("needs an admin: the least-privilege integration user cannot create accounts", async () => {
     const { agent } = await org();
     await expect(seedOrg(agent, fixtures)).rejects.toThrow(/INSUFFICIENT_ACCESS/);
+  });
+
+  it("adds a separate case set to a seeded org, linked to the existing accounts and contacts", async () => {
+    const { admin, agent } = await seeded();
+    const base = fixtures.cases.find((c) => c.ContactId && c.History.length > 0)!;
+    const extra: Case[] = [
+      { ...base, Id: "500FX000009001", CaseNumber: "00009001", Subject: "Extra case one", IsClosed: false, Status: "New" },
+      { ...base, Id: "500FX000009002", CaseNumber: "00009002", Subject: "Extra case two", ContactId: null, History: [], IsClosed: false, Status: "New" },
+    ];
+    const report = await seedExtraCases(admin, fixtures, extra);
+    expect(report.cases).toBe(2);
+    expect(report.skipped).toBe(0);
+    const one = (await agent.getCaseByNumber(report.mapping[0]!.orgCaseNumber))!;
+    const seededBase = (await agent.soql<{ AccountId: string }>(`SELECT AccountId FROM Case WHERE Subject = '${base.Subject.replace(/'/g, "\\'")}' LIMIT 1`))[0]!;
+    expect(one.Subject).toBe("Extra case one");
+    expect(one.AccountId).toBe(seededBase.AccountId);
+    expect(one.ContactId).toBeTruthy();
+    expect(one.History.length).toBe(base.History.length);
+    expect((await agent.getCaseByNumber(report.mapping[1]!.orgCaseNumber))!.ContactId ?? null).toBeNull();
+  });
+
+  it("maps, rather than duplicates, extra cases already loaded, so an interrupted load can be re-run", async () => {
+    const { admin } = await seeded();
+    const extra: Case[] = [{ ...fixtures.cases[1]!, Id: "500FX000009003", CaseNumber: "00009003", Subject: "Extra case three", History: [], IsClosed: false, Status: "New" }];
+    const first = await seedExtraCases(admin, fixtures, extra);
+    const again = await seedExtraCases(admin, fixtures, extra);
+    expect(again.cases).toBe(0);
+    expect(again.skipped).toBe(1);
+    expect(again.mapping).toEqual(first.mapping);
+  });
+
+  it("refuses extra cases on an org that was never seeded, and needs an admin to create them", async () => {
+    const { admin } = await org();
+    await expect(seedExtraCases(admin, fixtures, [fixtures.cases[0]!])).rejects.toThrow(/Run seed on this org first/);
+    const s = await seeded();
+    await expect(seedExtraCases(s.agent, fixtures, [{ ...fixtures.cases[2]!, Subject: "Integration user cannot create this", History: [] }])).rejects.toThrow(/INSUFFICIENT_ACCESS/);
+  });
+
+  it("merges extra rows into the saved case mapping without losing the seeded ones", () => {
+    const dir = mkdtempSync(join(tmpdir(), "casepilot-map-"));
+    dirs.push(dir);
+    mergeSeedMapping(dir, [{ fixtureCaseNumber: "00001001", orgCaseNumber: "00001026", orgCaseId: "a" }]);
+    mergeSeedMapping(dir, [{ fixtureCaseNumber: "00006001", orgCaseNumber: "00001078", orgCaseId: "b" }, { fixtureCaseNumber: "00001001", orgCaseNumber: "00001026", orgCaseId: "a" }]);
+    const rows = JSON.parse(readFileSync(join(dir, "seed-mapping.json"), "utf8")) as Array<{ fixtureCaseNumber: string }>;
+    expect(rows.map((r) => r.fixtureCaseNumber)).toEqual(["00001001", "00006001"]);
   });
 
   it("refuses to seed the same org twice", async () => {
