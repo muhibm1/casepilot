@@ -6,12 +6,14 @@ export const PRIORITIES = ["Low", "Medium", "High", "Critical"] as const;
 export const ESCALATION_TARGETS = ["none", "tier2", "billing", "account_manager", "legal_privacy", "product"] as const;
 
 export const TriageSchema = z.object({
-  category: z.enum(CATEGORIES),
+  category_rule: z.string().optional().describe("The first category rule in the category rubric that matches, by id (K1 to K11)."),
+  category: z.enum(CATEGORIES).describe("The category the matched rule sets."),
   priority_facts: z.string().describe("The facts from the case and account that decide the priority under the rubric, in one or two sentences."),
   priority_rule: z.string().describe("The first rubric rule those facts match, by id (C1, C2, H1 to H7, M1 to M4), or LOW when none matches."),
   priority: z.enum(PRIORITIES).describe("The level the matched rule sets."),
   summary: z.string().describe("One sentence, plain words, what the customer needs."),
-  escalate_to: z.enum(ESCALATION_TARGETS).describe("Who outside Tier 1 must see this case, or none."),
+  escalation_rule: z.string().optional().describe("The first escalation rule in the rubric that matches, by id (X1 to X7)."),
+  escalate_to: z.enum(ESCALATION_TARGETS).describe("Who outside Tier 1 must see this case, or none, as the matched escalation rule sets."),
   reasons: z.array(z.string()).describe("Short reasons for the category, priority and escalation, each citing a fact from the case, account or an article number."),
   duplicate_of: z.string().nullable().describe("CaseNumber of an open case on the same account about the same problem, else null."),
 });
@@ -43,5 +45,7 @@ export interface CaseModel {
   readonly name: string;
   triage(ctx: CaseContext): Promise<Triage>;
   draft(ctx: CaseContext, triage: Triage): Promise<Draft>;
+  /** Optional second look: the model checks its draft against the reply rules and returns a corrected one. */
+  revise?(ctx: CaseContext, triage: Triage, draft: Draft): Promise<Draft>;
   usage(): Usage;
 }

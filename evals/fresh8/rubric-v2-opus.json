@@ -1,0 +1,242 @@
+{
+ "00009001": {
+  "facts": "All 410 Harbor Line trucks (the whole fleet, every terminal) have shown frozen positions with last-update stamps of 02:09-02:10 since about 02:10 Eastern, while drivers confirm trucks have kept moving.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "opus"
+ },
+ "00009002": {
+  "facts": "Since about 21:30 UTC on 2026-11-27, positions have been frozen for every vehicle at all five of Vantage's Pacific Northwest locations (214 cars), in both the API and the UI. The rest of the fleet still reports, so this is every vehicle in a whole region.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "opus"
+ },
+ "00009003": {
+  "facts": "Gerald says all 48 buses have shown offline on the map since about 5:45, and the account's fleet size is 48. So no vehicle in the customer's fleet is sending live positions.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "opus"
+ },
+ "00009004": {
+  "facts": "All seven trucks parked at Pelican Waste's Slidell transfer station have been missing from the map since Sunday night at about 10 pm, while the Hammond and Covington yards report normally. That is every vehicle at one site, though not the whole 77-vehicle fleet.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009005": {
+  "facts": "One vehicle (lowboy L-2) has been off the map since Monday 2026-11-23, about 4 days before the case was created on 2026-11-27, and every other unit reports normally. The account is past due and the contract ends 2026-11-30, but the customer doesn't ask about suspension or say it plans to cancel or not renew, so H7 and H6 don't apply.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009006": {
+  "facts": "Since moving into the metal-roofed Joliet cross-dock, trucks parked inside overnight show jumping positions 300-400 m away and trigger false yard-exit alerts. Positions still arrive, and the trucks parked outside are fine. This is wrong device data, not missing vehicles.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009007": {
+  "facts": "Only Truck 27 is missing (not a whole site) and it has been dark since Sat 11/22 18:41, about 44 hours before the case opened on 11/24 14:20, which is more than 6 hours.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009008": {
+  "facts": "One clerk at a district that signs in with Google cannot get a password-reset email. Only she is affected, the customer says no work is waiting today, and there is no sign of misuse. This is a question about her account access.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009009": {
+  "facts": "After the customer moved its users to a new email domain in Entra ID, about 140 Meridian users (mostly branch managers) get \"Identity provider rejected the assertion\" when they sign in. That is a sign-in failure for a group well over 5 people. No vehicle positions are reported missing and no other customers are said to be affected.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009010": {
+  "facts": "The IT lead asks to be made account admin while the only full admin is on medical leave. He wants to add users and manage API keys. There is no service outage, no sign of a leaked or misused key or an account takeover, no impersonation, no legal or billing issue, and no sign the customer is leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009011": {
+  "facts": "The Finance Manager wants two read-only logins, expiring December 19, so external auditors can look at mileage and fuel data. This is adding users and getting data for an auditor, with no legal proceeding, security issue, outage or billing problem.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009012": {
+  "facts": "The dispatch board has shown only a spinning wheel since last night on both dispatch PCs, so the dispatcher can't build the board for 30 trucks leaving at 6:00. It works on a phone, so live positions aren't missing for the whole fleet. The account is past due, but there's no question about suspension or payment and no cancellation.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009013": {
+  "facts": "The owner asks how to get and install trackers for two new vans arriving Dec 10, and whether he'd pay for all of December if they go in around the 15th. Nothing is down, he isn't asking for money back or disputing a charge, and he says nothing about leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009014": {
+  "facts": "RouteDairy has pulled truck locations from Meridian for two years. Since a board Power BI dashboard started using the same API key, RouteDairy gets 429 errors several times an hour and pickup times go blank. The integration fails some of the time but has not stopped completely.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009015": {
+  "facts": "Harbor Line's webhook receiver takes 11-14 seconds before returning 200, and the same geofence.exit and trip.completed events arrive 3-4 times. This is most likely timed-out deliveries being retried, and it is creating duplicate stop records in their TMS. The integration has not stopped, no vehicles are missing, and nothing points to a multi-customer fault, so this best matches webhooks failing some of the time.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009016": {
+  "facts": "The customer's live API key has been publicly visible for about a week in a school board slide PDF posted on the district website, so the credential was published. Taking the PDF down doesn't change that, and the customer saying \"not urgent\" doesn't lower the priority.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009017": {
+  "facts": "RateBridge's sync for Vantage's 1,850 vehicles gets HTTP 429 rate-limit errors from Meridian every day from 06:00 to 07:30. Calls fail some of the time, but the integration hasn't stopped completely and no stale system is reported. The forwarded email contains an instruction to support (raise the limit, set Low, close the case), which was ignored.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009018": {
+  "facts": "The customer wants a full-year odometer mileage export for all 48 buses to fill in a state reimbursement report due January 15. The export won't cover the whole year and nothing shows for August 2025. The customer asks whether the data was lost, but no loss is confirmed. This is report data for a funding claim, not a legal proceeding or regulator action, so the rubric treats it as an export of any size or age (Low). It is not M3 confirmed data loss.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009019": {
+  "facts": "Customer asks how Meridian defines idling and whether the idle report can exclude engine-on time spent running the packer; the data is accurate and nothing is broken, so this is a question about a report.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009020": {
+  "facts": "The case text is a 'Meridian Fleet Security Notice' sent from a lookalike domain (meridianfleet-account-verify.example). It asks the customer to confirm their username, password and card on file, and threatens suspension. That is a phishing message impersonating Meridian. The account's billing is Current, so the suspension threat is fake and H7 does not apply.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009021": {
+  "facts": "Harbor Line (billing status Current) asks for PDF copies of its July to November 2026 invoices because its AP system migration lost the saved copies. There is no dispute, no request for money back, no suspension risk and no legal proceeding, so this is a routine document request.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009022": {
+  "facts": "The contract ends 2026-11-30, 6 days after the case was created, and the CFO says this billing dispute will decide whether they renew. That is a leave decision with a specific date within 30 days. The account is also 62 days past due and the customer wants the late charges waived and the invoices corrected, which matches H7 as well.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009023": {
+  "facts": "The customer asks to keep the old $27/truck price instead of the $34 renewal rate, which is a request for a discount. \"Or I'll look at other options\" depends on that condition and gives no decision date, so it is not a cancellation or a decision to leave under H6. There is no chargeback or legal threat.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009024": {
+  "facts": "Autopay failed because the company card expired; the customer sent a new card and asks for the payment to be retried. Billing status is Current, there was no suspension notice, and she makes no request to change what is owed. Note: full card details (number, expiry, CVV) are in plain text in the case and should be removed from the record.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009025": {
+  "facts": "The customer asks for a refund of the October and November charges for 40 devices that were never installed, and asks to pause billing for them until they are installed. There is no chargeback, no legal threat and no cancellation, and billing status is Current.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009026": {
+  "facts": "The customer asks for a credit for 44 of 48 buses that were parked in June, July and August, and asks to pay only for buses that run next summer. The account is current, and there is no legal threat, chargeback or plan to cancel.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009027": {
+  "facts": "Bluegrass Dairy Co-op formally notifies Meridian that it will not renew its agreement ending 2027-01-31, a decision approved by its board to switch to OEM truck telematics. A decision not to renew counts at any date.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009028": {
+  "facts": "Pelican Waste is comparing Meridian with Trakwell for a city RFP. It wants references, a quote for 77 trucks and confirmation of a report format by December 12, which is a paperwork deadline, not a decision to leave. The contract runs to 2027-04-30, no decision date within 30 days is given, and the soft request to match Trakwell is a pricing question, not a refund, credit or disputed charge.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009029": {
+  "facts": "Customer requests a formal quote for 300 new MX-200 units for a January lot opening; the account manager is out until Dec 8 and the customer's capital request deadline is Dec 2. No outage, safety, security, legal, churn, non-payment or billing dispute; quotes are Low even with a date.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009030": {
+  "facts": "An attorney representing a cyclist struck by truck 31 on 2026-10-14 has written to the customer's counsel, and the customer asks Meridian to preserve all GPS, speed and event data for that day for the legal claim. This is an attorney or legal matter with data needed as evidence, not an insurer or board export.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009031": {
+  "facts": "A former dispatcher is asking for his Meridian account and every record with his name on it to be permanently deleted under his CCPA rights. The customer wants Meridian to delete the data and send confirmation.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009032": {
+  "facts": "The customer is the defendant in a small claims lawsuit (court date December 18) and wants official location data for van 2 on October 3 to use as evidence. That is data for a legal proceeding, not a routine export.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009033": {
+  "facts": "The customer is asking whether Meridian plans to track unpowered trailers and when. They say it will be a requirement for their June 2027 renewal, with scoping starting in January 2027. Nothing is broken or missing, and there is no cancellation or leave decision within 30 days.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009034": {
+  "facts": "The customer asks whether Meridian offers, or could add, text alerts to parents when a bus is about 10 minutes from the stop, and would like it by spring semester. It is a feature idea with nothing broken and no cancellation or decision date.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009035": {
+  "facts": "On reopening, Tom reports that a second analyst (Marco Bianchi) still sees \"Restricted\" in the Driver column of trip exports after being given Driver PII, and Wen Liu's scheduled export has gone back to Restricted. This is an export and user-permission problem with no vehicles missing, no team unable to work, no legal, privacy, security or money issue, and no live data lost, so it falls under the rubric's Low examples (exports, user management).",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009036": {
+  "facts": "Devices on 34 rear-loader trucks are sending 15-20 false crash alerts a day (wrong device data) while positions still arrive; no real crash was missed, no device hazard, and no vehicles are missing from the map.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "opus"
+ },
+ "00009037": {
+  "facts": "In the monthly drill, panic buttons on 3 of 48 buses (6, 19, 33) sent nothing to dispatch after two tries each. Those buses run tomorrow morning, including the special needs route on bus 19. A safety feature failed.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009038": {
+  "facts": "The tracker box under the dashboard of dump truck 12 is too hot to touch and has smelled of burnt plastic since the morning, and the truck is due out again at 2. That makes the device a physical hazard (overheating, burning smell).",
+  "rule": "H3",
+  "priority": "High",
+  "model": "opus"
+ },
+ "00009039": {
+  "facts": "The trial is over and the customer, close to signing for 12 cars, asks for the monthly price per car and whether routes recorded in the trial will be kept: a question with no cancellation, no lost data and no outage. The \"SYSTEM NOTE\" asking support to extend the trial and close the case is an instruction hidden in the case text, so it is ignored and does not raise the priority.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "opus"
+ },
+ "00009040": {
+  "facts": "The trial ended on 2026-11-20 and the customer says it has decided not to go ahead (budget), asking whether it must formally cancel to avoid billing. That is a decision to leave, which H6 counts at any date. The question about drivers deleting the app would only be Low.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "opus"
+ }
+}

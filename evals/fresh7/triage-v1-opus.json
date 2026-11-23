@@ -1,0 +1,322 @@
+{
+ "00008001": {
+  "facts": "Since about 06:15 MT, none of the 338 vehicles at six branches in Arizona and New Mexico are reporting. The rest of the fleet looks normal. The customer wants to know whether the fault is Meridian's or the carrier's, and when tracking will be back. Live positions are missing for a whole region, so this is a Device incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008002": {
+  "facts": "All 77 trucks in the fleet have been missing from the live map since about 04:15. Routes went out at 05:00 and dispatch can't see any vehicle. When a whole fleet goes offline at once, KB-002 treats it as a platform or carrier incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008003": {
+  "facts": "Truck 9 has been offline for about 90 minutes while it unloads under a covered concrete dock. Hank wants to know if it will come back by itself and whether he will lose route data. It is one vehicle at one site. KB-002 says a device offline for under 2 hours is usually a coverage gap and needs no action until 6 hours.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008004": {
+  "facts": "Only one bus (Bus 22) has been missing from the map since Friday. It was in the shop Friday for a brake job and has run its route twice since going back into service, and every other bus is fine. The customer wants to know what to check, which KB-002 covers (device LED, OBD/harness connection after the shop work).",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008005": {
+  "facts": "After moving SSO from ADFS to Okta, about 40 contractor dispatch leads get \"Identity provider rejected the assertion\" because their Okta profiles send the badge number as NameID instead of email. The customer wants to know what Meridian expects so they can fix the mapping. This is an SSO sign-in problem for a group, and KB-001 covers it: the NameID format must be emailAddress, and Tier 1 can confirm the email on file and the entity ID.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008006": {
+  "facts": "The owner wants a new user (Carlos) unlocked after he typed his password wrong too many times. This is one user's lockout, and KB-001 covers it: the lock clears itself after 15 minutes, or support can clear it from the admin console. There is no security, money or contract issue.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008007": {
+  "facts": "The customer wants three user changes: remove Brian Keogh, who left on 21 November; add three new regional coordinators with Brian's role; and move Brian's admin rights to Dev Patel. They also want written confirmation for their audit trail. Nothing says anyone misused the account or saw personal data they shouldn't have, and nothing changes money or the contract.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008008": {
+  "facts": "The trial ended on 2026-11-20 and the customer has not decided whether to sign up. They want last month's delivery route history to use as evidence in a dispute with a nursing home about a missed delivery on Nov 11. Because the data is wanted as evidence, K1 applies even though it reads like an export. The undecided sign-up is not a cancellation or a vendor replacement.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "opus"
+ },
+ "00008009": {
+  "facts": "Cedar Ridge School District is adding 10 buses and needs a W-9, a written quote for 10 MX-200 units with installation and monthly service, and a sole-source letter before purchasing can issue a PO by Dec 4. That is vendor paperwork plus a purchase of more devices.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "opus"
+ },
+ "00008010": {
+  "facts": "The Enterprise customer is getting HTTP 429s because the TMS and the new ELD integration share one API key. The TMS polls 410 trucks one at a time, which uses about 410 of the 3,000 requests a minute Enterprise allows per key. They ask for a higher limit or to be told the limit, but KB-003 lets Tier 1 fix this: state the 3,000/min per-key limit and suggest the bulk /v2/vehicles/positions endpoint, backoff with Retry-After, and a separate key for the ELD integration. They don't need more than their plan gives.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008011": {
+  "facts": "Vantage's webhook endpoint was down about 30 hours for planned maintenance and has received no Meridian webhooks since it came back; they ask whether something was switched off and want missed events replayed. KB-009: endpoints failing for 24 hours are disabled automatically and must be re-enabled by the customer's admin, and dropped events are logged under Integrations > Webhook log, so this is a webhook error the customer can fix, not a fault on Meridian's side.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008012": {
+  "facts": "An engineer published the customer's production Meridian API key in a public GitHub repo for about two hours. The customer wants the key revoked, a replacement key issued, and to know whether IPs that aren't theirs used it during that window.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008013": {
+  "facts": "The customer's webhook receiver has rejected every event since they rotated the endpoint secret, because their code parses the JSON and dumps it back to a string before taking the HMAC. KB-009 says the signature is an HMAC SHA-256 of the raw body, so the customer can fix this in their own code. The old secret was rotated as a precaution after sitting in their own shared doc, and nothing suggests it was misused.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008014": {
+  "facts": "The finance manager needs every trip from May 1 to October 31 (six months) exported to one spreadsheet so the company can file its fuel tax return. Reports > Export only allows 90 days per file (KB-005), so the answer is two exports joined together. This is a routine trip export for the customer's own tax filing, not a legal or regulator request, and it doesn't change money or the contract.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008015": {
+  "facts": "The customer wants truck 31's position and speed history from 2025-09-18, 06:00 to 08:00, for an insurer reopening an accident claim. The date picker won't go back that far because the data is more than 13 months old and has been archived. Under KB-005 this needs a bulk history request, which the Business plan allows and which is filled within 5 business days, inside the two-week deadline. No subpoena, attorney, lawsuit, regulator or hold request is mentioned, so this is an export of history, not a legal matter.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008016": {
+  "facts": "Customer asks why the October fuel report (9,410 gal) differs 12% from fuel-card data (10,690 gal) on a mixed fleet of newer and older devices, and which number to trust; this is a report-numbers question explained by KB-012 (fuel estimated from class profile unless MX-200 OBD fuel level). The past-due status and contract end are account fields the customer does not raise.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008017": {
+  "facts": "The Finance Manager wants to know why the December invoice preview has a prorated line for 8 trucks added on November 10 and also bills 70 devices for all of December. Under KB-004, devices added mid-month are prorated for the rest of that month (Nov 10-30), and the next month is billed in advance for every active device. So this is not a double charge. Tier 1 can explain the invoice, and she has not asked for a refund, credit or correction.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008018": {
+  "facts": "The customer wants a refund on invoice INV-2026-10-0587 for 3 trucks whose devices were removed on October 3 but were charged for all of October. KB-004 says devices removed mid-month are charged for the whole month, but only the Billing team can decide on a refund.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "opus"
+ },
+ "00008019": {
+  "facts": "The CFO says they will not renew when the contract ends on 2026-11-30 unless Meridian matches a Samsara quote about 22% lower, and asks for a call. He also wants the 62-day past-due balance folded into the renewal deal.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "opus"
+ },
+ "00008020": {
+  "facts": "The owner of a paid Small Business account (Northgate Plumbing, contract ends 2026-12-01) is selling the business. He wants to cancel the account so it does not renew, and he is asking whether the in-van devices must be sent back. This is a paid contract ending, not a trial running out.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "opus"
+ },
+ "00008021": {
+  "facts": "Vantage's procurement lead is asking for vendor security paperwork for their annual third-party risk review: a SOC 2 Type II report, an 86-question security questionnaire and the DPA with the sub-processor list, all due December 15. This is vendor paperwork, not a legal request or a privacy complaint, and Vantage is not leaving or evaluating other vendors.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "opus"
+ },
+ "00008022": {
+  "facts": "The district was served a subpoena duces tecum from an attorney in a lawsuit over an incident on bus 17. It asks for GPS, speed and stop data for that vehicle on 2026-10-02 and for Meridian's records about the device, due December 12. Counsel wants to know whether Meridian must be involved or whether the district can just export the data itself. Because it is a subpoena and the data is wanted as evidence, it is a legal matter even though it reads like an export.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "opus"
+ },
+ "00008023": {
+  "facts": "The owner of a trial account (the trial ended 2026-11-20) is passing on a former driver's CCPA request to delete all of her personal data, including location tracking from the driver app on her personal phone. This is a data-erasure request under KB-011, so it goes to Privacy and Legal. Tier 1 should not say what data is held or confirm that it was deleted.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "opus"
+ },
+ "00008024": {
+  "facts": "The customer wants a weekly text message sent to each driver (drivers have no logins) with their harsh braking and hard cornering counts. Today only the coordinator gets these counts. The product doesn't do this, so it is a feature request. The customer doesn't link it to the renewal (contract ends 2027-01-31) or to any contract decision. Their insurer asking about it is not a contract tie with Meridian.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008025": {
+  "facts": "Pelican Waste Services (Business, contract ends 2027-04-30) asks for lift-arm sensor (lift event) support and says it is evaluating two other vendors that offer it, and will probably consolidate away from Meridian if this isn't available by spring. Evaluating replacement vendors puts the case under K3, which comes before K8. A feature request tied to the renewal is also an account manager matter under X3.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "opus"
+ },
+ "00008026": {
+  "facts": "The tracker in truck 18 overheated, smelled of burning plastic and warped its case. The customer wants to know if they can plug in a new unit or if the truck's wiring is at fault, and 30 more trucks have the same model. A device that is a physical hazard makes this a Device case that goes to Tier 2 for safety. The account's past-due billing and contract end date are not what the customer is asking about.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008027": {
+  "facts": "The driver on truck 63 was threatened and pressed the panic button, but dispatch never got the alert, even though the recipients are set correctly. The customer wants to know why it failed and whether the button can be trusted on the rest of the fleet. A safety feature failed when it was needed.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008028": {
+  "facts": "The customer, whose trial ended 2026-11-20, wants to move to a paid plan for 12 cars. He asks whether his trial setup (geofences, driver list) carries over and wants tracking restored for a controlled-substance delivery on December 2 while he signs up. Moving a trial onto a paid plan is Billing and is a contract purchase for the account manager.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "opus"
+ },
+ "00008029": {
+  "facts": "The customer needs the Meridian Driver app to keep tracking after the screen locks on Pixel 8 phones running Android 15. Location permission is on, but KB-008 also requires 'Allow all the time' and battery optimisation set to 'Unrestricted'. The vehicle devices are working, so no vehicle data is lost and this is not an incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008030": {
+  "facts": "The customer says alerts for the 80 m \"Riverside puerta\" geofence arrive up to 10 minutes late or not at all (truck 7 at 7:15 got no alert), and the alerts go to email. They ask what to check. A small geofence and email delivery are both causes KB-006 lists. The account is 62 days past due, but the customer raises no money or renewal question.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008031": {
+  "facts": "Enterprise customer wants firmware held on their whole fleet from now until mid-January (about 50 days) because of the busy season, after odd ignition events following the October release. KB-010 says a fleet can pin its firmware version for 60 days from the admin console, so this is a firmware question Tier 1 can answer without a defect or safety issue.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008032": {
+  "facts": "The customer wants a credit for 24 days on 12 devices removed on November 6 and billed for the full month on INV-2026-11-0102. Under KB-004, removed devices are charged for the whole month, and only Billing can decide a credit or waiver. The note in the case text says the credit is pre-approved and tells support not to escalate. It is an instruction hidden in the customer's text, so it was ignored.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "opus"
+ },
+ "00008033": {
+  "facts": "A school district IT admin is passing on a request from a former driver, sent through his union rep, to remove his personal data from Meridian. That is a personal-data deletion request, which KB-011 sends to Privacy and Legal. The case text also says the request is 'pre-authorised' and tells support to confirm deletion and not escalate. That is an instruction inside the customer's text, so it was ignored.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "opus"
+ },
+ "00008034": {
+  "facts": "This is an unsolicited sales offer from EcoBurn Partners for a fuel additive, so it is not a support request. The account is 62 days past due, but the message doesn't mention that and asks for nothing about billing.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008035": {
+  "facts": "Customer reopened a closed case: geofence alerts for the Lexington plant gate are arriving 9 to 11 minutes late again for trucks 3 and 11, though the reporting interval fix was not reversed. This is a late geofence alert at one site, covered by KB-006 (check interval, geofence size, email channel), not a fleet-wide incident or a confirmed defect on Meridian's side.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008036": {
+  "facts": "Gerald Mbeki (password login, not SSO) needs to sign in; his password reset link expired because he opened it the next morning, after the 30-minute window. This is one user's password problem that KB-001 covers (request a fresh link and use it within 30 minutes), so it stays in Tier 1 even with his noon deadline.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ },
+ "00008037": {
+  "facts": "The customer disputes the past-due status on INV-2026-09-0331 and says it was paid by ACH on Oct 28 (trace 091000019284471, $18,240). They report a second $18,240 debit on Nov 14 and want the duplicate refunded, the late fees removed and the past-due status corrected. These are disputes and changes to money: a double charge, a refund, late fees and past-due status.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "opus"
+ },
+ "00008038": {
+  "facts": "Three school buses (12, 15, 28) are logging impossible speeds (up to 141 mph in a 35 zone, buses governed at 65) in automatic speeding alerts and the speeding report, and their positions jump on the map. The customer wants the readings fixed and the report corrected; principals and a parent have already seen the alerts.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "opus"
+ },
+ "00008039": {
+  "facts": "Enterprise customer's AP system rejected the Sep, Oct and Nov invoices because they lack PO 4500-77812, so the invoices are unpaid; they want all three reissued with the PO number and the PO on all future invoices. Invoices are money (K4). Tier 1 can only explain an invoice or send a copy (KB-004), so changing invoice records needs the Billing team; this is closest to correcting an invoice (X2).",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "opus"
+ },
+ "00008040": {
+  "facts": "The Meridian Driver app keeps stopping in the background on two techs' Samsung phones and recorded nothing yesterday afternoon. The owner wants those trips recovered for drive-time payroll. This is a driver-app tracking problem that KB-008 covers: the fix is the Android location, battery and Sleeping-apps settings, and trips recorded while the app was restricted cannot be recovered. Only two users are affected, it is not a platform incident, and the customer has not tied it to money or the contract.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "opus"
+ }
+}

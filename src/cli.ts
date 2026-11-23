@@ -13,6 +13,7 @@ import { ScriptedCaseModel } from "./agent/scripted.js";
 import { AnthropicCaseModel } from "./agent/anthropic.js";
 import { CommandLineModel } from "./agent/command-line.js";
 import type { CaseModel } from "./agent/model.js";
+import { VotingModel } from "./agent/voting.js";
 import { runEval, writeEvalReport } from "./evals/run.js";
 import { runRetrieval, splitGuard, writeRetrievalReport, type Split } from "./evals/retrieval.js";
 import type { Case, Proposal } from "./types.js";
@@ -40,10 +41,19 @@ const HELP = `casepilot: a support-case agent for Salesforce that proposes, neve
 Options: --model scripted|anthropic (default scripted; anthropic reads CASEPILOT_MODEL and the Anthropic SDK credentials)
          --via cli  run the model through the local claude command (claude -p, no tools); on run and eval.
                     CASEPILOT_CLI_MODEL picks the model (default sonnet), CASEPILOT_CLI_TIMEOUT_MS the per-call limit (default 180000)
+         --votes n  ask for the triage n times and keep the majority on category, priority and escalation; on run and eval
          --by <name>  who approves or rejects (default $USER)
 Environment: CASEPILOT_SALESFORCE=fixture|rest  CASEPILOT_DATA_DIR  SF_LOGIN_URL SF_CLIENT_ID SF_CLIENT_SECRET (or SF_ACCESS_TOKEN SF_INSTANCE_URL)`;
 
-function pickModel(name: string | undefined, via?: string): CaseModel {
+function pickModel(name: string | undefined, via?: string, votes?: string): CaseModel {
+  const model = pickBaseModel(name, via);
+  const triageModel = process.env.CASEPILOT_CLI_TRIAGE_MODEL;
+  const triager = via === "cli" && triageModel ? new CommandLineModel({ model: triageModel }) : undefined;
+  if (votes === undefined && !triager) return model;
+  return new VotingModel(model, Number(votes ?? 1), triager);
+}
+
+function pickBaseModel(name: string | undefined, via?: string): CaseModel {
   if (via !== undefined) {
     if (via !== "cli") throw new Error(`Unknown route "${via}". Use cli.`);
     if (name !== undefined && name !== "scripted") throw new Error("--via cli replaces --model; use one of them.");
@@ -65,7 +75,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" }, cases: { type: "string" }, expected: { type: "string" } },
+    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, votes: { type: "string" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" }, cases: { type: "string" }, expected: { type: "string" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -110,7 +120,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   if (cmd === "eval") {
-    const model = pickModel(values.model, values.via);
+    const model = pickModel(values.model, values.via, values.votes);
     const backend = values.backend ?? "fixture";
     if (backend !== "fixture" && backend !== "rest-mock" && backend !== "rest-org") throw new Error(`Unknown backend "${backend}". Use fixture, rest-mock or rest-org.`);
     const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}) });
@@ -161,7 +171,7 @@ export async function main(argv: string[]): Promise<number> {
     }
     case "run": {
       if (!arg) throw new Error("run needs a case number.");
-      const model = pickModel(values.model, values.via);
+      const model = pickModel(values.model, values.via, values.votes);
       const rec = await runCase(arg, { sf, model, store, runsDir: join(DATA_DIR, "runs") });
       console.log(`Case ${rec.caseNumber}: ${rec.triage.category} / ${rec.triage.priority} / escalate to ${rec.triage.escalate_to}`);
       console.log(`Summary: ${rec.triage.summary}`);

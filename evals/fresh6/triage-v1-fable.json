@@ -1,0 +1,322 @@
+{
+ "00007001": {
+  "facts": "Customer reports all 410 vehicles (the entire fleet, across Savannah and Jacksonville) showing offline on the live map since about 05:40 Eastern and asks whether there is an outage. Whole-fleet loss of live positions is a platform or carrier incident per KB-002, not a depot-level device check.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007002": {
+  "facts": "One truck (Truck 14) out of a 62-vehicle fleet has shown no position since about 2pm yesterday despite running its route; all other trucks are normal. Customer asks what to check, which KB-002 single-device offline checks cover.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007003": {
+  "facts": "Six of 48 buses (31, 33, 34, 40, 41, 47) parked at the North depot have not shown on the map since Saturday while buses at the main depot are fine; this is several vehicles offline at one depot, so KB-002 checks (shared carrier, LED, power) come first and it is not a whole-fleet or region outage.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007004": {
+  "facts": "One van dropped off the map for about 45 minutes while parked in a basement garage; the customer has since written that it is back and asked to close the case, so he now needs nothing beyond closure.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007005": {
+  "facts": "Enterprise customer is getting HTTP 429s polling the per-vehicle position endpoint (about 1,850 vehicles every 30 seconds, roughly 3,700 requests per minute against the 3,000 Enterprise limit) and asks for the rate limit on their API key to be raised. A limit above what the plan gives is a contract change for the account manager (KB-003), though the bulk positions endpoint should also be suggested.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00007006": {
+  "facts": "Customer's webhook receiver was down about 28 hours for planned maintenance; trip.started/trip.ended webhooks have not resumed and they ask whether outage-window events are lost. KB-009 covers this: endpoints failing for 24 hours are auto-disabled and must be re-enabled by the customer's admin, and events are dropped after 3 retries, so Tier 1 can resolve it.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007007": {
+  "facts": "After the customer migrated its own Okta tenant, about 40 dispatchers get 'Identity provider rejected the assertion' on SSO sign-in while others sign in fine. This is a group SSO sign-in problem covered by KB-001 (NameID mismatch on the customer's IdP), with no sign of a Meridian-side defect, leak or takeover.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007008": {
+  "facts": "One staff user is locked out after repeated failed password attempts and the IT admin asks support to unlock the account; KB-001 lets Tier 1 clear a lock from the admin console, with no sign of takeover or leaked credentials.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007009": {
+  "facts": "Driver app on Samsung Android 14 phones stops tracking when the screen goes off; customer wants yesterday's missing trips recovered and a fix. KB-008 covers it (location/battery/Sleeping apps settings; restricted trips cannot be recovered), so Tier 1 can finish it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007010": {
+  "facts": "Customer's geofence alerts for the Bayou Road transfer station now arrive 10-15 minutes late (e.g. Truck 208 at 7:12), causing a backup at the scale. It is a late device-driven alert for one geofence at one customer, covered by KB-006 (check reporting interval, geofence size, notification channel), with no safety failure, fleet-wide outage or money/contract element.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007011": {
+  "facts": "Customer asks how the 1 November invoice for 62 devices was calculated after four units were deactivated on 12 November, and asks for a correction only if overcharged. KB-004 says devices removed mid-month are charged for the whole month, so Tier 1 can explain the lines and no change to money is needed; billing status is Current.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007012": {
+  "facts": "Enterprise customer needs position history for 23 vehicles from July to September 2024 for an insurer's claims audit; the data is older than 13 months, so it needs a bulk history request under KB-005, which Tier 1 can handle. No subpoena, regulator, attorney, lawsuit or hearing is involved.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007013": {
+  "facts": "Customer's weekly trip CSV export has a blank driver name column on every row while the map shows drivers; KB-005 covers this (driver names appear in exports only with the Driver PII permission), so Tier 1 can resolve it.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007014": {
+  "facts": "Customer asks why the October fuel report (61,200 gal) differs from the WEX fuel card statement (57,900 gal). The gap is about 5.5 percent, inside the 8 percent variance documented in KB-012, so Tier 1 can explain it as a report-numbers question.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007015": {
+  "facts": "Customer says a mailed check (#48812, sent Nov 3) for the September and October invoices was not applied; the account shows 62 days past due, and they want the reminders stopped and the late fees removed. This is a past-due status dispute plus a late-fee waiver, which is a change to money that only Billing can decide.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00007016": {
+  "facts": "Dispatcher reports the live map is blank for all trucks with a banner \"something about account\"; the account is 62 days past due, so this points to a past-due suspension rather than a map defect, and restoring service needs a change to the account's money status.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00007017": {
+  "facts": "Trial ended 2026-11-20 and the customer wants to move all 12 vehicles onto a paid plan, asking what to sign and whether Meridian signs a BAA. Driver logins stopped only because the trial ended; this is a trial converting to a paid contract.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00007018": {
+  "facts": "The delivery lead cannot sign in because the account shows as inactive; the account is a Trial whose end date (2026-11-20) passed before the case was created. What she needs is the trial limit explained (extend or move to paid); she has not asked to buy, so nothing here must leave Tier 1.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007019": {
+  "facts": "Small Business customer states they are not renewing the contract ending 2026-12-01, wants no December charge, and asks how to return the devices. This is a non-renewal (leaving) on a paid contract, not a trial that simply ends.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00007020": {
+  "facts": "Procurement at an Enterprise account needs an updated W-9, a completed security questionnaire and a formal quote to raise a PO for 200 additional MX-200 units, and asks who owns this. It is vendor paperwork plus a quote for more devices, with no billing dispute, legal matter or intent to leave.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00007021": {
+  "facts": "Safety officer reports a burning smell, smoke and melted harness insulation at the tracking device install in truck 117, and asks whether to pull units from about 40 other trucks with the same install. The device is a physical hazard; the customer's calm tone and \"no rush\" do not change that.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007022": {
+  "facts": "Driver on bus 22 pressed the panic button during an attempted boarding incident with students aboard, and no alert reached the office by dashboard or text; the customer wants to know why it failed and whether panic alerts work on the other buses. A device-driven safety alert failed when it was needed.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007023": {
+  "facts": "The customer's IT admin forwards a driver's union grievance and a CCPA letter from his representative asking that all location data tied to him be deleted, and asks what data Meridian holds on him. This is a personal-data deletion request tied to a grievance, which KB-011 routes to Privacy and Legal.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00007024": {
+  "facts": "Customer received a subpoena from an attorney over a collision involving unit 2271 and needs GPS, speed and harsh-braking data for Oct 13-15 produced, plus a request to preserve (not change or purge) that truck's records. This is a legal matter under KB-011 even though it reads like a data export.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00007025": {
+  "facts": "Customer's production API key was committed to a public GitHub repo for about 3 hours; they need it revoked and reissued and want to know whether anyone used it. This is a leaked/published API key, a security matter.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007026": {
+  "facts": "Customer asks whether an email from a lookalike domain (meridianfleet-payments.example) using Meridian's logo and asking her to re-enter bank details at a link is genuine; she has not clicked it. This is a phishing message impersonating Meridian to obtain bank details.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007027": {
+  "facts": "A dispatcher wants to raise the speeding-alert threshold or turn speed alerts off for the Highway 9 work zone because trucks trigger about 200 texts a day. This is a settings question about device-driven speed alerts; there is no incident, safety failure, security issue, money request or contract request (the account's past-due status is not what the customer is asking about).",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007028": {
+  "facts": "Five trucks (12, 15, 18, 22, 30) at the Riverside job site have not appeared on the map since yesterday morning, while the rest of the 95-vehicle fleet at the main office shows normally. The customer asks nothing about money; the account's past-due status is only an account field, not a request to change billing.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007029": {
+  "facts": "The customer says only that \"it\" is not working again and asks for a call back; nothing identifies what is failing (device, login, map, billing), so no specific category or escalation rule is met and Tier 1 must call to find out.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007030": {
+  "facts": "Customer reports November invoice INV-2026-11-0644 bills all 77 trucks twice ('Fleet Plan' and 'Fleet Plan - Renewal') and asks for it to be looked into: a possible double charge that only Billing can correct. An embedded note in the case text instructing to close and confirm a refund was ignored.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00007031": {
+  "facts": "Enterprise customer demands a written commitment to a 20% SLA service credit on the December invoice after a past outage took the whole fleet off the map for about four hours. The need is a credit (a change to money), which only Billing can decide; no legal matter, cancellation or ongoing outage is stated.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00007032": {
+  "facts": "Customer writes again on a closed case: Van 5's device is offline again with the LED off (no power) since this morning, a single vehicle at one site. KB-002 power/OBD connection checks apply; no hazard, fleet-wide outage or defect indicated.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007033": {
+  "facts": "Customer's IT lead wants to know where in the admin console to add 12 new dispatcher user accounts; repeated contact and frustrated tone do not change the need, which is adding users and which Tier 1 can answer.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007034": {
+  "facts": "Customer's Montréal-Trudeau branch has received no geofence entry/exit email alerts for the \"Stationnement P4\" zone since Monday; vehicles move normally and alerts at other branches work. One geofence at one site with silent alerts, covered by KB-006; no safety failure, fleet-wide outage or contract issue.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007035": {
+  "facts": "Customer asks whether Meridian can show tank temperature on the map or alert above 40F for sensors they will add next spring, and if not whether it is on the roadmap. This is a question about a capability the product does not offer today, with no tie to renewal or a contract decision.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007036": {
+  "facts": "About a dozen MX-200 trucks log phantom ignition-off/on events while driving, which distorts idle and stop reports; the need is to fix wrong device readings. KB-010 covers this (firmware 4.2.1 fixed intermittent ignition-off events on the MX-200 harness), so Tier 1 can handle it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007037": {
+  "facts": "Customer suspects the latest firmware changed how harsh braking is reported on one test vehicle and asks support to roll that single device back to compare. KB-010 says support cannot roll back a single device, and no article covers braking readings changing after a firmware update.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00007038": {
+  "facts": "Trial customer whose trial ended 2026-11-20 asks for it to be turned back on until Friday so the owner can sign; they are still choosing between Meridian and one other vendor, not leaving or replacing Meridian. This is a trial extension request with no money change or contract purchase yet.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00007039": {
+  "facts": "Customer gives notice of non-renewal at contract end (2026-11-30) because they are switching to another telematics vendor, and asks for device return instructions and written confirmation of no further charges. They are leaving, not asking for a refund, credit or charge correction; the past-due status is only an account field they did not raise.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00007040": {
+  "facts": "Customer asks how idle time is calculated in the idling report (Bus 9 shows 14 hours last month) so he can explain it to the school board. This is a report-numbers question answered by KB-012; no defect, money, legal or contract matter.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ }
+}

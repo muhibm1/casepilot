@@ -41,6 +41,13 @@ export class ProposalStore {
     mkdirSync(this.auditDir, { recursive: true });
   }
 
+  /** Checks a write against the policy without queuing it; returns the rules it would trip. */
+  async check(req: WriteRequest): Promise<PolicyViolation[]> {
+    const c = await this.sf.getCaseById(req.caseId);
+    if (!c) return [{ rule: "case_not_found", message: `No case with id ${req.caseId}.` }];
+    return checkWrite(this.policy, c, req);
+  }
+
   /** Validates a write and, if clean, records it as pending. A refused write is audited too, with the rules it tripped. */
   async propose(req: WriteRequest, rationale: string, evidence: string[], actor = "agent"): Promise<ProposeResult> {
     const c = await this.sf.getCaseById(req.caseId);

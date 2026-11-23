@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { z } from "zod";
 import type { CaseContext } from "./context.js";
 import { DraftSchema, TriageSchema, type CaseModel, type Draft, type Triage, type Usage } from "./model.js";
-import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, triageInstruction } from "./prompts.js";
+import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, reviseInstruction, triageInstruction } from "./prompts.js";
 
 export const DEFAULT_CLI_MODEL = "sonnet";
 export const DEFAULT_CLI_TIMEOUT_MS = 180_000;
@@ -52,6 +52,10 @@ export class CommandLineModel implements CaseModel {
 
   async draft(ctx: CaseContext, triage: Triage): Promise<Draft> {
     return this.ask(DraftSchema, `${renderContext(ctx, newMarker())}\n\n${draftInstruction(triage)}`);
+  }
+
+  async revise(ctx: CaseContext, triage: Triage, draft: Draft): Promise<Draft> {
+    return this.ask(DraftSchema, `${renderContext(ctx, newMarker())}\n\n${reviseInstruction(triage, draft)}`);
   }
 
   private async ask<S extends z.ZodType>(schema: S, user: string): Promise<z.infer<S>> {

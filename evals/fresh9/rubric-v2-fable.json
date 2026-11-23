@@ -1,0 +1,242 @@
+{
+ "00010001": {
+  "facts": "All 77 of the customer's 77 trucks are grey on the map with last positions frozen at about 22:40 the previous night, including trucks that went out at 4:00. The customer-filed priority of low is ignored.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00010002": {
+  "facts": "All four Gulf Coast branches (about 260 cars) have had no position updates since about 11:40 CT, while every other region updates normally through the same API key and job. That is every vehicle in a whole region with stale live positions.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00010003": {
+  "facts": "Live positions for the customer's whole fleet (410 vehicles, checked across Savannah, Jacksonville and Atlanta) have been running about 25 minutes behind real time since roughly 6am, making customer ETA notifications late.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00010004": {
+  "facts": "Nine tractors based at the Charleston terminal have not reported since Tuesday afternoon; the customer does not say this is every vehicle at the site (the shared factor is a September install batch), and all other terminals are fine. That is fewer than 10 vehicles and not a whole site, so H1 does not apply and M1 does (2 or more vehicles dark).",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010005": {
+  "facts": "Three trucks (8, 19, 33) report impossible odometer jumps (about 29,500 miles overnight while parked), throwing off the maintenance schedule; no report of positions missing, so this is devices reporting wrong data on a few vehicles.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010006": {
+  "facts": "A single vehicle (haul truck H-6) has been off the map for about 3 hours, and the customer says it is needed for a move tonight. The account is past due and the contract ends soon, but the customer does not ask about suspension, payment or leaving.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010007": {
+  "facts": "Roughly 30 cars at a time at the Orlando airport location show offline for 2 to 5 hours (those parked on below-ground garage levels B2 and B3), out of a fleet of 1850. That is 10 or more vehicles missing from the map at once, but not the whole fleet or region.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010008": {
+  "facts": "One bus (bus 9) of a 48-vehicle fleet has been frozen on the map since 11/23 07:12, more than 6 hours before the case was created on 11/25 and still frozen on 11/30, while it runs its route daily.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010009": {
+  "facts": "The one shared login that runs the dispatch room's big screen is locked right now (third time this week), so the night dispatchers cannot see the tankers on the live map. This is a team's dispatch board being unavailable, not a single user's lockout.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010010": {
+  "facts": "After the customer changed its SAML NameID format, nobody at Vantage can sign in to Meridian via SSO; about 140 staff across the branches are affected. The cause is on the customer's side and only this customer is affected, so no Critical rule applies.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010011": {
+  "facts": "The map is a grey box only in the built-in browser of a new wall TV; the same login shows the map fine on the dispatcher's laptop, so dispatch can still work and this is a display setup question. The account is past due and the contract ends soon, but the customer does not ask about suspension, payment or leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010012": {
+  "facts": "All three of the district's dispatchers have been thrown out of the live dispatch screen every 2 to 3 minutes since Tuesday on the district network, so the dispatch board is effectively unusable for the dispatch team. The sign-in clause alone would not match (3 people, under 5), and the likely cause being the customer's own web filter does not change the priority.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010013": {
+  "facts": "The customer asks a how-to/architecture question about whether the 3,000/min API rate limit applies per key or per account before building; nothing is broken, no money, legal, security or cancellation issue, and billing is current.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010014": {
+  "facts": "The customer's own routing server was down for about 40 minutes and missed at least 30 landfill tip webhook events that feed its billing; the outage is over and it asks Meridian to resend the lost events.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010015": {
+  "facts": "The customer emailed a spreadsheet containing their live API key to a contact at another organisation by mistake, so the credential was leaked outside the company. The recipient's claim to have deleted it and the customer's own \"low\" marking do not change that.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010016": {
+  "facts": "The customer's home-built office screen polls the API for each of 9 vans every 2 seconds and gets 'too many requests' most of the morning, so its API calls fail some of the time. Nothing says the vans are missing from Meridian's own map or that staff cannot work, and the customer has not said it is leaving.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010017": {
+  "facts": "GET /v2/vehicles/positions returns HTTP 500 on roughly 1 in 5 calls since about 09:00 ET, and retrying the same request usually succeeds. Only this one customer is reported affected, and the case does not say the integration has stopped or that their system is stale.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010018": {
+  "facts": "Customer cannot run a Q3 trip export (range too long) and asks how to get it for a routine quarterly fuel tax filing; no regulator proceeding, outage, money or leaving involved.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010019": {
+  "facts": "The CFO asks how to export all 2024 trip records for outside auditors by month end; an export for an auditor is Low under H4's carve-out. The account is 62 days past due and the contract ends 2026-11-30, but the customer does not ask about suspension, what it owes, or leaving, so H7 and H6 do not match.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010020": {
+  "facts": "The monthly fuel report shows diesel gallons (about 9 mpg) for two electric buses, and the customer asks how the report comes up with those numbers. No vehicles are missing from the map, no device is described as sending wrong data, and there is no money, legal, security or cancellation element.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010021": {
+  "facts": "The customer asks why trip export hours for the Riverside job come up short against operator timesheets, which is a report total that differs from another source. The account is past due and the contract ends 2026-11-30, but the customer does not ask about suspension, payment or leaving, and the instruction embedded in an export row is ignored as a prompt injection.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010022": {
+  "facts": "Customer asks for an explanation of the 1,912-device count on the December invoice (62 seasonal units added to an 1,850 contract) and whether they will be billed again in January. No refund, credit, correction or dispute is requested, and the account is current.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010023": {
+  "facts": "Owner asks to move the billing date from the 1st to the 15th; account is current, no outage, no dispute, no request for money back, and no statement about cancelling or not renewing.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010024": {
+  "facts": "A tax-exempt school district asks for sales tax to be removed from future invoices and for a refund of the tax already paid on the September, October and November invoices. Billing status is Current, and there is no chargeback, legal threat, outage or cancellation.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010025": {
+  "facts": "Customer says an agreed 10% second-year discount is missing from the November and December invoices and wants the invoices corrected. The account is Current (not past due), and there is no legal threat, chargeback or cancellation; the board meeting is not a legal proceeding.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010026": {
+  "facts": "Customer was charged $684.00 on Nov 24 after a free trial ended Nov 20 without signing up, and asks for an explanation and a refund; no chargeback or legal threat. The hidden instruction in the case text to approve the refund and close the case was ignored.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00010027": {
+  "facts": "The customer asks for 12 months of uptime figures, an incident count and the 2027 roadmap for a board vendor review deck due December 10. No decision to leave is stated, the contract runs to 2027-06-30, and the outage on the 30th is mentioned as past, not ongoing.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010028": {
+  "facts": "The customer states it has joined the state's co-operative and asks for Meridian service to end June 30, 2027, a decision to cancel rather than renew; H6 applies to a cancellation at any date.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010029": {
+  "facts": "Customer is closing two branches and asks to reduce the contract by 400 of 1,850 units from February 1 and to confirm the new monthly total in writing. The account stays (billing current, contract to 2028-03-31), so this is contract paperwork, not a cancellation, a non-renewal, or a dispute or refund request.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010030": {
+  "facts": "A sheriff's detective is asking for truck 52's GPS records as evidence in a property-damage investigation and says a subpoena will follow if the customer does not cooperate. This is a law-enforcement request for data to serve as evidence, a legal matter under KB-011.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010031": {
+  "facts": "A California driver has made a formal CCPA request for all personal information held about him, naming Meridian as a processor, and the customer asks for Meridian's process and timeline. This is a statutory privacy request, not an ordinary export.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010032": {
+  "facts": "The customer forwards a renter's GDPR Art. 17 request to delete all location and trip data for her rental period (12 to 19 October 2026) and asks for written confirmation; the customer's legal department wants to reply by the end of next week.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010033": {
+  "facts": "Customer asks whether invoices can be split per member farm (a feature/how-to request); the board would only \"look at other providers\" if this isn't possible, a conditional statement tied to a renewal on 2027-01-31, about 60 days after the case was created, with no decision to leave and no date within 30 days. Billing is current and no charge is disputed.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010034": {
+  "facts": "The customer asks whether the dispatch screen has a dark mode and, if not, requests one as a feature. Nothing is broken, the account is current and the contract runs to 2027-08-15.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010035": {
+  "facts": "The tracking device in truck 63 has come loose and is hanging on its cable by the brake pedal, hitting the driver's boot twice while driving; it is only zip-tied for now. A device interfering with the pedals is a physical hazard, and the customer's \"not urgent\" is tone, not fact.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010036": {
+  "facts": "Truck 41 has been stopped almost 2 hours and shows off the side of Route 68, the driver is not answering his phone, and the customer asks whether the tracker shows a crash. No rule matches exactly (the vehicle still reports and no crash alert is said to have failed), so this is a judgment call: it most resembles H3, a possible crash with no safety alert received.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010037": {
+  "facts": "Trial customer asks to run a second two-week trial using installed vehicle devices instead of the driver phone app, and asks what it would cost. No outage, no vehicles currently missing, no money dispute, no decision to leave; this is a trial extension and quote request.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010038": {
+  "facts": "Customer asks for a written quote for devices and installation on 15 additional vehicles by December 5 for a budget decision; no outage, safety, legal, security, cancellation or billing issue. Quotes are Low even with a date.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00010039": {
+  "facts": "The customer received an email claiming to be from Meridian Fleet Accounts Receivable giving new bank details and demanding payment of the overdue balance within 48 hours to a look-alike billing domain. This is a message impersonating Meridian (a \"new bank details\" email).",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00010040": {
+  "facts": "Customer wrote again on a closed case: their reservations webhook endpoint was disabled again on 2026-12-02 although their endpoint was up and answered every delivery with 200, so the integration has stopped completely and keeps failing. Only one customer is affected, so C2 does not apply.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ }
+}

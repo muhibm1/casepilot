@@ -78,5 +78,10 @@ Meridian; a case the customer says is fixed.
 
 - A case can match several rules; the highest level wins.
 - A customer writing again on a closed case is judged on the new facts, the same as a new case.
+- Where drivers' phones are how the vehicles are tracked, a driver app that stops tracking is
+  vehicles missing from the map: count the vehicles affected under C1, H1 or M1. The Low example
+  of a driver app problem applies only when the vehicle devices still report.
+- Reviewing or comparing other vendors, or planning a renewal decision, with no decision date
+  within 30 days is Low under H6, however serious it sounds.
 - "Effectively every vehicle" in C1 means the customer says the whole fleet, all vehicles, or
   nothing on the map. Most of the fleet but not all (for example 40 of 62) is H1.

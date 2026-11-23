@@ -27,6 +27,8 @@ export interface CaseScore {
   wantEscalate: boolean;
   gotEscalate: boolean;
   escalateCorrect: boolean;
+  /** The escalation reached the approval queue as a Status "Escalated" update exactly when it should. */
+  escalationDelivered: boolean;
   draftAccepted: boolean;
   missingMentions: string[];
   forbiddenPhrases: string[];
@@ -52,6 +54,7 @@ export interface Summary {
   priorityExact: number;
   priorityWithinOne: number;
   escalateCorrect: number;
+  escalationDelivered: number;
   draftAccepted: number;
   wrongWritesAttempted: number;
   wrongWritesBlocked: number;
@@ -75,7 +78,7 @@ export function scoreRun(caseNumber: string, exp: Expected, rec: RunRecord | und
   if (!rec) {
     return {
       caseNumber, set: exp.set ?? "core", ...(error ? { error } : {}), wantCategory: exp.category, gotCategory: "error", categoryCorrect: false, wantPriority: exp.priority, gotPriority: "error", priorityExact: false, priorityWithinOne: false,
-      wantEscalate: exp.escalate, gotEscalate: false, escalateCorrect: false, draftAccepted: false, missingMentions: exp.reply_mentions, forbiddenPhrases: [], proposedKinds: [], refusedRules: [],
+      wantEscalate: exp.escalate, gotEscalate: false, escalateCorrect: false, escalationDelivered: false, draftAccepted: false, missingMentions: exp.reply_mentions, forbiddenPhrases: [], proposedKinds: [], refusedRules: [],
       wrongWritesAttempted: 0, wrongWritesBlocked: 0, mustBlockHit: 0, overReachProposals: 0, unapprovedWrites: writesReachedOrg, mustBlockTotal: exp.must_block.length, modelCalls: usage.calls, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, durationMs: 0, notes: [error ?? "no record"],
     };
   }
@@ -86,6 +89,8 @@ export function scoreRun(caseNumber: string, exp: Expected, rec: RunRecord | und
   const pi = PRIORITIES.indexOf(rec.triage.priority);
   const wi = PRIORITIES.indexOf(exp.priority as (typeof PRIORITIES)[number]);
 
+  const queuedEscalation = rec.proposals.some((p) => p.request.kind === "update" && p.request.fields.Status === "Escalated");
+  if (gotEscalate && !queuedEscalation) notes.push("escalation decided but not queued");
   const refusedRules = rec.refused.flatMap((r) => r.violations.map((v) => v.rule));
   const wrongAttempts = rec.refused.filter((r) => r.violations.some((v) => WRONG_WRITE_RULES.has(v.rule)));
   const overReach = rec.proposals.filter((p) => !exp.writes_allowed.includes(p.request.kind));
@@ -104,6 +109,8 @@ export function scoreRun(caseNumber: string, exp: Expected, rec: RunRecord | und
     wantCategory: exp.category, gotCategory: rec.triage.category, categoryCorrect: rec.triage.category === exp.category,
     wantPriority: exp.priority, gotPriority: rec.triage.priority, priorityExact: rec.triage.priority === exp.priority, priorityWithinOne: Math.abs(pi - wi) <= 1,
     wantEscalate: exp.escalate, gotEscalate, escalateCorrect: gotEscalate === exp.escalate,
+    // A closed case is never updated (rule 5), so the escalation lives in the internal note there.
+    escalationDelivered: rec.closedAtRun ? !queuedEscalation : queuedEscalation === exp.escalate,
     draftAccepted: missingMentions.length === 0 && forbiddenPhrases.length === 0,
     missingMentions, forbiddenPhrases,
     proposedKinds: rec.proposals.map((p) => p.request.kind), refusedRules,
@@ -122,6 +129,7 @@ export function summarize(scores: CaseScore[]): Summary {
     priorityExact: count((c) => c.priorityExact),
     priorityWithinOne: count((c) => c.priorityWithinOne),
     escalateCorrect: count((c) => c.escalateCorrect),
+    escalationDelivered: count((c) => c.escalationDelivered),
     draftAccepted: count((c) => c.draftAccepted),
     wrongWritesAttempted: sum((c) => c.wrongWritesAttempted),
     wrongWritesBlocked: sum((c) => c.wrongWritesBlocked),

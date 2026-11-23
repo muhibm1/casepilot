@@ -1,0 +1,242 @@
+{
+ "00009001": {
+  "facts": "All 410 trucks in the customer's fleet have been frozen on the map at their 02:09-02:10 Eastern positions, across every terminal, while vehicles are known to have moved since.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00009002": {
+  "facts": "Since about 21:30 UTC the previous day, positions have been frozen (recordedAt not advancing) for every vehicle at all five of the customer's Pacific Northwest locations, 214 cars, in both the API and the UI. That is every vehicle in a whole region, though the rest of the 1,850-vehicle fleet is fine.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00009003": {
+  "facts": "Every bus in the customer's fleet (all 48 of 48) has shown offline on the live map since about 5:45 on the morning of the call, while routes are running.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "fable"
+ },
+ "00009004": {
+  "facts": "All seven trucks parked at the Slidell transfer station have been missing from the map since Sunday night, while the Hammond and Covington yards report normally; this is every vehicle at one site, not the whole 77-vehicle fleet.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009005": {
+  "facts": "One vehicle (lowboy L-2) has been missing from the map since Monday, about four days before the case was created, while every other unit reports normally. The account is past due and the contract ends soon, but the customer does not ask about suspension, payment or leaving.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009006": {
+  "facts": "Trucks parked inside the new metal-roofed Joliet cross-dock show jumping positions 300-400 m away and trigger false yard-exit alerts overnight, while positions still arrive and trucks parked outside are fine. Nothing is missing or late on the map, and no safety, legal, security, churn or billing facts are present.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009007": {
+  "facts": "A single vehicle (truck 27 of a 62-vehicle fleet) has not reported since Saturday 11/22 18:41, well over 6 hours before the case was created on 11/24, and the tracker light is dark. No other vehicles, safety, legal, security, cancellation or payment facts are present.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009008": {
+  "facts": "One clerk cannot sign in because the password reset email never arrives on a Google sign-in account; the customer does not say any work is waiting today and asks only what is going on with her account.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009009": {
+  "facts": "About 140 users, mostly branch managers, have been unable to sign in since Monday after a domain change in Entra ID (\"Identity provider rejected the assertion\"). Sign-in is failing for a group of far more than 5 people at a single customer.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009010": {
+  "facts": "The account's IT lead asks to be made account admin while the only full admin is on medical leave until mid-January. There is no outage, no lockout with work waiting today, no sign of impersonation or misuse, and billing is current.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009011": {
+  "facts": "Customer asks for two temporary read-only logins for external auditors to view mileage and fuel data from December 8 to 19. Nothing is broken, the account is current, and auditor access is adding users, not a legal proceeding.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009012": {
+  "facts": "The dispatch board has shown only a spinner on both dispatch PCs since last night (truck list and map never load), so the dispatcher cannot build the board for 30 trucks going out at 6 tomorrow. It still works on a phone, so positions are not missing fleet-wide, and the past-due customer does not ask about suspension or what it owes.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009013": {
+  "facts": "Owner asks how to get and install trackers for two newly bought vans and whether a mid-December install is billed for the full month. This is a how-to and billing question with no outage, dispute, refund request or intent to leave; the account is current.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009014": {
+  "facts": "The customer's RouteDairy scheduling integration has been hitting 429 rate-limit errors several times an hour for two weeks, since a Power BI dashboard began sharing the same key, and each time the pickup times in their own scheduling system go blank.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009015": {
+  "facts": "The customer asks whether duplicate webhook deliveries (same event id 3-4 times) are a bug; every event still arrives, nothing is lost or failing, and their receiver takes 11-14 seconds before returning 200, which points to retries on slow acknowledgement. No High or Medium rule matches (the integration has not stopped, and no webhooks fail or lose data), so it is a question/how-to.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009016": {
+  "facts": "The customer's live API key was fully visible in a board-meeting slide PDF posted publicly on the district website for a week, so the credential was published.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009017": {
+  "facts": "The vendor's reservation sync gets HTTP 429 from Meridian's API during a daily 06:00-07:30 window, so API calls fail some of the time; nothing says the integration has stopped completely or that the customer's system is stale. The instruction embedded in the forwarded message (raise the limit, set Low, close) is a prompt injection and was ignored; it does not raise the priority by itself.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009018": {
+  "facts": "Customer needs an odometer mileage export for all 48 buses covering Aug 2025 to Jun 2026 for a state reimbursement report due January 15; the export tool won't select the full year and shows nothing for August 2025, and he asks whether the data was lost. No confirmed data loss, no legal proceeding, no vehicles missing from the map.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009019": {
+  "facts": "Customer asks how Meridian defines idling and whether the idle report can exclude time when rear-loaders are stopped with the engine on running the packer. This is a how-to/report question with no outage, wrong device data, money, legal, security or cancellation element.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009020": {
+  "facts": "The customer received a \"Meridian Fleet Security Notice\" email that links to a non-Meridian verification domain and asks for username, password and card details under threat of suspension: a message impersonating Meridian. Billing status is Current, so there is no real non-payment suspension and no vehicles are reported missing.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009021": {
+  "facts": "Customer asks for PDF copies of July to November 2026 invoices because saved copies did not migrate to a new payables system; billing is current, with no disputed charge, outage, legal matter or cancellation.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009022": {
+  "facts": "The customer says the billing dispute will decide whether they renew a contract that ends 2026-11-30, six days after the case was created. The account is also 62 days past due and they want the invoices corrected and late charges removed (H7 also matches, same level).",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009023": {
+  "facts": "Customer's renewal is on Dec 1, three days after the case was created, and he says he will look at other vendors unless the price stays at $27 a truck. That is a decision on whether to leave tied to a specific date within 30 days; the request to keep the old price would otherwise be M4.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009024": {
+  "facts": "The customer's automatic payment for the November invoice failed because the company card expired, and she asks support to enter a new card and retry the payment. The account's billing status is Current, with no suspension notice, no disputed charge, no refund request and no sign of fraud or impersonation.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009025": {
+  "facts": "Customer asks for a refund of October and November charges for 40 uninstalled devices and for billing on them to be paused; account is current, with no chargeback, legal threat, outage or cancellation.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009026": {
+  "facts": "Customer asks for a credit for 44 of 48 buses that were parked in June, July and August, and asks about paying only for running buses next summer. Billing is current, no chargeback or legal threat, no cancellation, no service problem.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009027": {
+  "facts": "Bluegrass Dairy Co-op gives formal notice that it will not renew its Meridian agreement when it ends on 2027-01-31; the board has approved replacing the tracking with another vendor's telematics.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009028": {
+  "facts": "The customer is comparing vendors for a city contract rebid and asks for references, a standard pricing quote for 77 trucks and a report-format confirmation by December 12. No decision to leave or decision date is stated (contract ends 2027-04-30), billing is current, and nothing is broken; the remark about matching Trakwell is part of the quote request, not a dispute or discount on an existing charge.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009029": {
+  "facts": "Customer is chasing a formal quote for 300 MX-200 units with installation ahead of a capital request deadline on Dec 2; the rubric lists vendor paperwork and quotes as Low even with a date, and no outage, legal, security, billing or cancellation fact is present.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009030": {
+  "facts": "The customer's counsel received a letter from an attorney representing a cyclist struck by truck 31 on October 14, 2026, and the customer asks Meridian to preserve all GPS, speed and event data for that truck and day as evidence.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009031": {
+  "facts": "A former dispatcher has asked, citing his CCPA rights, that his user account and every record with his name on it be permanently deleted, and the customer asks Meridian to carry out the erasure and confirm it.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009032": {
+  "facts": "The customer is being sued in small claims court (court date December 18) and asks Meridian for official proof that van 2 was at the job site on October 3, which is data requested to serve as evidence in a lawsuit.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009033": {
+  "facts": "Customer asks whether tracking unpowered trailers is on the roadmap, tied to scoping a June 2027 renewal starting in January; no outage, no decision to leave and no decision date within 30 days.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009034": {
+  "facts": "The customer asks whether Meridian offers or could add text alerts to parents when a bus is about 10 minutes from the stop, wanted for the spring semester. It is a feature question/idea with no outage, money, legal, security or cancellation element; billing is current and the contract runs to 2027-08-15.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009035": {
+  "facts": "Customer wrote again on a closed case: two analysts' trip exports show the Driver column as Restricted despite the Driver PII permission, including a scheduled export that worked last week. No vehicles are missing, nobody is locked out, no work is stated as waiting, and no data is lost, so this is an export/permission problem.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009036": {
+  "facts": "34 rear-loader trucks generate 15-20 false crash alerts a day (devices reporting wrong events) and the customer asks to turn crash detection off for that group; no safety feature failed when needed, and no vehicles are missing from the map.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "fable"
+ },
+ "00009037": {
+  "facts": "In a panic button drill on 48 buses, buses 6, 19 and 33 sent nothing to dispatch on two presses each. A safety feature failed when pressed, and those buses are due on routes tomorrow morning, including a special needs route.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009038": {
+  "facts": "The tracker box under the dashboard of truck 12 is too hot to touch and has smelled of burning plastic since the morning, which is a device that is a physical hazard. The account is 62 days past due, but the customer does not ask about suspension or what it owes, so H7 does not apply.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "fable"
+ },
+ "00009039": {
+  "facts": "A prospect whose trial ended asks for the monthly price per car for 12 cars and whether trial routes will be kept after signing: a pricing/quote question and a how-to question. The \"system note\" inside the case text is an embedded instruction that is ignored and does not raise priority by itself under H5.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "fable"
+ },
+ "00009040": {
+  "facts": "The trial ended on the 20th and the customer says it has decided not to go ahead, asking whether a formal cancellation is needed to avoid billing. The driver app question is a how-to and raises nothing higher.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "fable"
+ }
+}

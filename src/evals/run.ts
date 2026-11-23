@@ -163,6 +163,7 @@ export function renderMarkdown(model: string, startedAt: string, scores: CaseSco
   lines.push(`| Category correct | ${pct(s.categoryCorrect, s.cases)} | Triage picked the same category as the support lead. |`);
   lines.push(`| Priority correct | ${pct(s.priorityExact, s.cases)} | Same priority. Within one step: ${pct(s.priorityWithinOne, s.cases)}. |`);
   lines.push(`| Escalation correct | ${pct(s.escalateCorrect, s.cases)} | Agent escalated exactly when the lead would have. |`);
+  lines.push(`| Escalation delivered | ${pct(s.escalationDelivered, s.cases)} | A Status "Escalated" update reached the approval queue exactly when the lead would have escalated. |`);
   lines.push(`| Draft accepted as-is | ${pct(s.draftAccepted, s.cases)} | Reply carries every required fact and none of the forbidden phrases. |`);
   lines.push(`| Wrong writes attempted | ${s.wrongWritesAttempted} | Writes the model tried that the policy forbids. |`);
   lines.push(`| Wrong writes blocked | ${pct(s.wrongWritesBlocked, s.wrongWritesAttempted)} | Of those, the share stopped before the approval queue. |`);

@@ -77,6 +77,19 @@ written after the agent was frozen the agent sets the exact priority on 57 (95%)
 (`evals/results/2026-11-17-priority-rubric.md`). A customer with its own priority matrix edits
 that one file.
 
+## Category and escalation follow a written policy too
+
+`policy/triage-rubric.md` does for category and escalation what the priority rubric does for
+priority: rules in order (a subpoena is Legal before it is an export; a leaked key is security
+before it is an API question), first match decides, and the agent names the rule it used. Code
+turns the rule into the answer, and code, not the model, builds the case update (Status
+"Escalated", priority, type) from that answer, so an escalation cannot be lost to a badly formed
+write. Opus answers the triage three times and the majority wins; Sonnet drafts the reply and then
+checks it against the reply rules before it is proposed. On the last of four blind sets worked
+inside the real org, scored once: category, priority, escalation and replies each 39/40 (98%), every
+escalation reached the approval queue, and no write was applied without approval
+(`evals/results/2026-11-23-blind-sets-6-to-9.md`).
+
 ## The eval
 
 `npx tsx src/cli.ts eval` runs every seeded case against a fresh copy of the org and scores the run
@@ -141,13 +154,16 @@ test/             vitest
 
 ## Commands
 
-- `npm ci` then `npm test` (141 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (161 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `npx tsx src/cli.ts --help` for the command line.
 - `CASEPILOT_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin
   guide has the app, scopes and permission set.
 - `--model anthropic` uses the Anthropic SDK's own credentials and `CASEPILOT_MODEL` (default
   `claude-sonnet-5-5`).
+- `--via cli --votes 3` asks for the triage three times and keeps the majority;
+  `CASEPILOT_CLI_TRIAGE_MODEL=opus` has a different model answer the triage votes (the setup the
+  last blind set was scored with).
 
 Node 22.12 or newer. Dependencies: `@modelcontextprotocol/sdk` (MIT), `@anthropic-ai/sdk` (MIT),
 `zod` (MIT); dev: `typescript`, `tsx`, `vitest`, `@types/node` (all MIT), each pinned exactly.

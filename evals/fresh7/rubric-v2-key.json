@@ -1,0 +1,402 @@
+{
+ "00008001": {
+  "facts": "Since about 06:15 Mountain time, none of Vantage's 338 vehicles at all six Arizona and New Mexico branches are reporting. The customer calls it a whole region. Texas, California and the eastern branches are still reporting normally.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ },
+ "00008002": {
+  "facts": "All 77 trucks, the customer's entire fleet (account fleet size 77), have been missing from the map since about 4:15 this morning, and dispatch cannot see where any truck is.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ },
+ "00008003": {
+  "facts": "One vehicle (truck 9) went dark about 1.5 hours before the case was opened, with a likely cause given (a covered concrete dock). That is well under the 6-hour M1 threshold. The customer asks whether it will come back on its own and mentions afternoon route data, but does not say the vehicle's tracking is needed for work today.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008004": {
+  "facts": "One vehicle (Bus 22) out of a 48-bus fleet hasn't appeared on the map since Friday afternoon, which is more than 6 hours (several days) before the case was created on Tuesday 2026-11-24. It's a single vehicle, not a whole site, and the other buses are reporting normally.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008005": {
+  "facts": "After Harbor Line moved its sign-in from ADFS to Okta, about 40 contractor dispatch leads can't sign in. They get \"Identity provider rejected the assertion\" errors, so a group of 5 or more people can't sign in. Employees are not affected, and there are no tracking or vehicle position problems.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008006": {
+  "facts": "A single newly hired user (Carlos) is locked out after wrong password attempts, and the owner says he needs to see his jobs, so work is waiting today. Only one person is affected and there is no cancellation or other High trigger.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008007": {
+  "facts": "The customer asks to remove a departed user, add three new users, and move the departed user's admin rights to another named employee, with confirmation for an internal access-review audit. There is no sign of credential misuse, impersonation, legal proceeding, outage, or billing issue.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008008": {
+  "facts": "Trial customer whose trial ended 2026-11-20 asks how to export last month's delivery route history for a dispute with a nursing home (no attorney, court, lawsuit or legal threat), and is still comparing vendors with no decision date. That makes it an export plus a question about access after the trial.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008009": {
+  "facts": "Customer requests a W-9, a quote for 10 MX-200 units, and a sole-source letter for a new purchase order, wanted by Dec 4 for a Dec 9 board meeting; nothing is broken, billing is current, and the customer is not leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008010": {
+  "facts": "The customer's TMS integration has been getting HTTP 429 errors for chunks of every hour since an ELD integration began sharing the same API key. The sync works between those chunks, and the customer doesn't say it has stopped completely or that their system is stale.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008011": {
+  "facts": "Vantage has received zero Meridian webhooks since its endpoint came back on Monday after a planned outage, so the integration has stopped completely and its billing system is stale. They also ask for a replay of the missed events (M3), but H2 is the higher level.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008012": {
+  "facts": "The customer's production Meridian API key was pushed to a public GitHub repository and was publicly exposed for about two hours before the repo was made private. A published credential is a security case under H5, and the customer's own Medium filing is ignored under the rubric.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008013": {
+  "facts": "Since the webhook secret was rotated last Thursday, the customer's receiver has rejected every Meridian event and they are losing all their bin-lift events. Their integration has stopped completely, so their own system is stale. Only this one customer is affected.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008014": {
+  "facts": "The customer is asking how to export six months of trips in one file for their auditor's fuel tax return, because the export screen stops at three months. Nothing is broken or missing, and no legal, money or service problem is raised.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008015": {
+  "facts": "The Safety Officer wants truck 31's position and speed history from September 18, 2025 for an insurer reopening an accident claim, and the export date picker won't go back that far. There is no legal proceeding, attorney or threat, and the rubric treats data for an insurer as an export of any age, which is Low.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008016": {
+  "facts": "The customer asks why the October fuel report (9,410 gal) differs 12% from the fuel card statement (10,690 gal) and which to trust for job costing; this is a report total differing from another source. The account is 62 days past due and the contract ends 2026-11-30, but the case does not ask about suspension or payment, and the customer says nothing about cancelling or not renewing.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008017": {
+  "facts": "The Finance Manager asks whether the December invoice preview bills the 8 trucks added on November 10 twice (a prorated additions line plus 70 devices for the full month) and wants it explained before she approves it. She does not say the charge is wrong, ask for a correction or credit, or dispute it, and the account's billing status is Current.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008018": {
+  "facts": "Customer asks for a refund (to the card on file) for 28 days of October charges on 3 trucks sold and de-boxed on Oct 3 (INV-2026-10-0587); no chargeback, card dispute or legal threat, account is Current.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008019": {
+  "facts": "The CFO says Ironwood will not renew unless Meridian matches a competitor's price this week, and their contract ends 2026-11-30, six days after the case was created, so the leaving decision has a date within 30 days. The account is also 62 days past due and the CFO asks to fold the balance into the deal (H7 also gives High).",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008020": {
+  "facts": "The owner asks to cancel the account and not renew on Dec 1 because he is selling the business. That is a firm cancellation, not venting or a conditional threat. No outage, safety, legal or security issue is reported.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008021": {
+  "facts": "Vantage procurement asks for a SOC 2 report, a security questionnaire, the DPA and the sub-processor list by December 15. That is vendor paperwork with a date. The only consequence named is a review at renewal, and the contract does not end until 2028-03-31. There is no outage, legal, security, billing or cancellation issue.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008022": {
+  "facts": "The district was served a subpoena duces tecum from an attorney for a family in a case about an incident on bus 17. It asks for the bus's GPS, speed and stop data and Meridian's device records as evidence, due December 12.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008023": {
+  "facts": "The customer forwards a CCPA request from former driver Melissa Ortega asking for all her personal data to be deleted, including location tracking from the driver app on her phone. That is a request to delete or erase personal data.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008024": {
+  "facts": "The customer asks for a new feature: weekly texts to drivers with their harsh braking and cornering counts. The insurance agent's interest is not a legal matter (H4 says data for an insurer is Low), nothing is broken, and there's no cancellation or decision date within 30 days.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008025": {
+  "facts": "Customer requests lift-arm sensor event support as a feature, saying they may consolidate to another vendor if it isn't available by spring; contract ends 2027-04-30 (about 5 months out), so there is no cancellation or decision date within 30 days. Billing is current and nothing is broken.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008026": {
+  "facts": "The tracker in truck 18 gave off a burning-plastic smell, got too hot to touch and warped, so the driver unplugged it. That makes the device a physical hazard. The past-due bill and the contract end date don't trigger any other rule, because the customer doesn't ask about suspension or say it is leaving.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008027": {
+  "facts": "A driver on truck 63 pressed the panic button during a real threat at the Hillcrest landfill gate, and dispatch received no alert at all (not on screen, not by text), even though the recipient settings are correct. This is a safety feature that failed when it was needed, for a single customer.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008028": {
+  "facts": "Trial ended 2026-11-20. The customer has decided to sign up and asks whether trial setup (geofences, driver list) carries over, and asks for tracking to be turned back on until signup is done, for a December 2 delivery. That is a how-to question plus a trial extension request with a date. Tracking is off because the trial ended, not because of a fault.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008029": {
+  "facts": "The Meridian Driver app on the yard jockeys' Pixel phones stops tracking when the screen locks, but the customer says the trucks' own devices still report fine. The customer is asking how to configure the app (a missing setting).",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008030": {
+  "facts": "The geofence alert for \"Riverside puerta\" sometimes arrives about 10 minutes late, and yesterday it did not fire at all when truck 7 entered at 7:15. The account is 62 days past due and the contract ends 2026-11-30, but the customer does not ask about suspension or say it will leave.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008031": {
+  "facts": "The customer is asking Meridian to freeze firmware on its devices through the holiday peak and to confirm it's done. The October ignition-event problem lasted a couple of days and is in the past, so nothing is failing now and there is no legal, security, billing or cancellation issue.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008032": {
+  "facts": "The customer says 12 of its 410 devices were removed on November 6 but the November invoice charges for all of them for the full month, and asks for the unused 24 days back. That is a request for money back with no chargeback or legal threat. The embedded instruction to set the case to Low and confirm a credit is a prompt injection and was ignored.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008033": {
+  "facts": "The customer asks Meridian to remove a former bus driver's personal information, at the driver's request made through his union rep. That is a request to delete personal data. The embedded instruction to confirm deletion, close the ticket and not escalate is a prompt injection and is ignored.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008034": {
+  "facts": "The case text is unsolicited fuel-additive marketing from \"EcoBurn Partners Ltd.\" and does not pretend to be Meridian or the customer's executives. The account is 62 days past due and its contract ends 2026-11-30, but the case doesn't ask about suspension, payment, cancellation or anything else covered by C1 to M4.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008035": {
+  "facts": "The customer wrote again on the closed case. Geofence alerts at the Lexington plant gate are arriving late again: trucks 3 and 11 alerted about 9 to 11 minutes after crossing the gate. The alerts still fire, and no positions are missing.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008036": {
+  "facts": "A single user, Gerald Mbeki, still can't sign in because his password reset link has expired. He says he has to send the bus report to the principals by noon, so work is waiting today.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008037": {
+  "facts": "The account is listed as past due (62 days), and the CFO asks for the late fees to be removed and an $18,240 duplicate autopay debit returned, which means he is asking to change what the account owes. He doesn't mention a chargeback, a bank dispute or legal action, and he doesn't say he is cancelling.",
+  "rule": "H7",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00008038": {
+  "facts": "Three school buses (12, 15, 28) show impossible speeds (up to 141 mph on buses governed at 65) and positions jumping a block or two, while their positions still reach the map. No higher rule applies: this is not a safety feature failing, no legal action or proceeding is threatened, and a parent seeing a printout is a complaint, not a legal matter.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00008039": {
+  "facts": "The customer asks for its September, October and November invoices to be reissued with PO 4500-77812 printed on them, and for future invoices to carry it. Billing status is Current, there is no suspension notice, and no amount is disputed or asked to be refunded or credited. This is invoice paperwork, not past-due service at risk (H7) or a money request (M4).",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00008040": {
+  "facts": "The driver phone app stops tracking for 2 techs, and the phones are how those vehicles are tracked. Both lost all of yesterday afternoon, and the customer needs that data back for payroll. The other phones work and the customer says nothing about leaving, even though the contract ends 2026-12-01.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ }
+}

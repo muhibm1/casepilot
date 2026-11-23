@@ -6,10 +6,10 @@ import type { Triage } from "./model.js";
 /** The written priority policy (policy/priority-rubric.md), from its first rule section on, as the agent reads it. */
 export const PRIORITY_RUBRIC = loadRubric(join(REPO_ROOT, "policy", "priority-rubric.md"));
 
-export function loadRubric(path: string): string {
+export function loadRubric(path: string, title = "Priority rubric"): string {
   const text = readFileSync(path, "utf8");
   const at = text.indexOf("## How to apply it");
-  return "Priority rubric (follow it exactly; it is the team's written policy):\n\n" + (at >= 0 ? text.slice(at) : text).trim();
+  return `${title} (follow it exactly; it is the team's written policy):\n\n` + (at >= 0 ? text.slice(at) : text).trim();
 }
 
 const LEVEL: Record<string, Triage["priority"]> = { C: "Critical", H: "High", M: "Medium", L: "Low" };

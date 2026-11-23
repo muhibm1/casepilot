@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { CaseContext } from "./context.js";
 import { DraftSchema, TriageSchema, type CaseModel, type Draft, type Triage, type Usage } from "./model.js";
-import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, triageInstruction } from "./prompts.js";
+import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, reviseInstruction, triageInstruction } from "./prompts.js";
 
 export const DEFAULT_MODEL_ID = "claude-sonnet-5-5";
 
@@ -29,6 +29,11 @@ export class AnthropicCaseModel implements CaseModel {
   async draft(ctx: CaseContext, triage: Triage): Promise<Draft> {
     const marker = newMarker();
     return this.ask(DraftSchema, `${renderContext(ctx, marker)}\n\n${draftInstruction(triage)}`);
+  }
+
+  async revise(ctx: CaseContext, triage: Triage, draft: Draft): Promise<Draft> {
+    const marker = newMarker();
+    return this.ask(DraftSchema, `${renderContext(ctx, marker)}\n\n${reviseInstruction(triage, draft)}`);
   }
 
   private async ask<T extends typeof TriageSchema | typeof DraftSchema>(schema: T, user: string): Promise<T extends typeof TriageSchema ? Triage : Draft> {

@@ -1,0 +1,322 @@
+{
+ "00010001": {
+  "facts": "All 77 of Pelican Waste's trucks have shown grey/offline on the live map since about 22:40 the previous night, including trucks already out on route; the customer needs to know when live positions will return. Live positions are missing for the whole fleet at once, which is a platform or carrier incident (KB-002), not a single-depot device check.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010002": {
+  "facts": "About 260 vehicles across four Gulf Coast branches have had no position updates since 11:40 CT while all other regions update normally on the same API key and job, so the customer needs a regional or carrier outage checked rather than an integration fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010003": {
+  "facts": "Customer reports live positions running about 25 minutes behind real time across the whole 410-vehicle fleet (checked at three sites) since about 6am, delaying ETA notifications, and asks whether there is a delay on Meridian's side.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010004": {
+  "facts": "Nine of 410 tractors, all based at the Charleston terminal and fitted in the same September install batch, have not reported since Tuesday while running daily; all other terminals are fine. This is several vehicles offline at one site, not a whole fleet or region, so KB-002 checks (carrier, LED, power) come first at Tier 1.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010005": {
+  "facts": "Customer wants odometer readings corrected on three trucks that jumped about 29,500 miles overnight while parked, which is throwing maintenance schedules into overdue. This is a wrong device reading that appeared overnight (the firmware update window) and no knowledge article lets Tier 1 correct odometer values.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010006": {
+  "facts": "One haul truck (H-6) has been off the map for about 3 hours while staged 40 feet below grade in a tunnel portal; customer asks if the tracker is broken. Single vehicle offline at one site, likely no cellular coverage underground, covered by KB-002; the customer raises nothing about billing or cancelling.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010007": {
+  "facts": "Customer asks whether to swap devices on about 30 cars that show offline for 2 to 5 hours and recover on their own, always while parked on below-ground garage levels at one site (Orlando airport). This is vehicles offline at a single location, which KB-002 covers (underground parking, under 6 hours); no quote or order is requested, and it is not a whole-fleet outage.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010008": {
+  "facts": "Bus 9's tracker has shown no position since 11/23 although the bus runs its route daily. The KB-002 checks are done (ran 20 minutes, LED solid green = connected) and the map is still frozen, so no article gives Tier 1 a further fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010009": {
+  "facts": "A shared dispatch-room login keeps locking after failed password attempts and is locked now; the customer wants it unlocked and the lockouts stopped. KB-001 covers lockouts and Tier 1 can clear the lock from the admin console, with no sign of misuse or takeover.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010010": {
+  "facts": "Customer's identity team changed the SAML NameID format from email to a persistent identifier, and since then all ~140 staff get \"Identity provider rejected the assertion\" at sign-in. This is a group SSO failure caused by the customer's own IdP change, which KB-001 covers (NameID must be emailAddress); there is no Meridian-side defect, security event or contract change.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010011": {
+  "facts": "Customer needs the live map to display on a wall TV's built-in browser in the dispatch trailer: menus and the truck list load, but the map is a grey box, while the same login shows the map on a laptop. No knowledge article covers this, and the customer raises nothing about billing or leaving (the past-due status is only an account field).",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010012": {
+  "facts": "Three dispatchers are repeatedly signed out of the dispatch screen (\"Session expired\") only on the district network, starting after the customer's own web filter change; the IT admin wants the domains and settings Meridian needs. This is a sign-in/session problem for a group caused on the customer's side, not a Meridian outage or defect, and the screen itself loads.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010013": {
+  "facts": "Enterprise customer asks whether the 3,000 requests/minute API limit is counted per key or per account before building four integrations. KB-003 answers this directly (per API key), and the customer is not asking for a limit above what the plan gives, so Tier 1 can explain it.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010014": {
+  "facts": "Customer's own routing server was down about 40 minutes after a power cut, so Meridian webhook deliveries (landfill tip events) failed and they want them resent. The fault is on the customer's side and KB-009 covers it (retries at 1, 5 and 15 minutes, then dropped events are listed under Integrations > Webhook log); no Meridian defect, money change or contract change is involved.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010015": {
+  "facts": "The customer emailed a spreadsheet containing their live integration API key to an outside party (another co-op) by mistake; the key is leaked and needs to be treated as compromised (rotation and a check of what was accessed), regardless of the recipient saying they deleted it or the customer marking it low.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010016": {
+  "facts": "Small Business customer's home-built dashboard polls each of 9 vans every 2 seconds (about 270 requests/min), exceeding the 120/min plan limit and returning 429 'too many requests'. One bulk positions call (or slower polling) fits well inside the limit, so Tier 1 can explain the limit and the fix per KB-003.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010017": {
+  "facts": "Enterprise customer's integration gets intermittent HTTP 500 Internal Server Error (about 1 in 5 calls) from GET /v2/vehicles/positions since 09:00 ET, not a 429 and under their 3,000 rpm limit, with no change on their side; this is a server-side defect on Meridian's side that no knowledge article lets Tier 1 fix.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010018": {
+  "facts": "Customer needs a trip export for July 1 to September 30 for a quarterly fuel tax filing; the range is 92 days, over the 90-day per-file limit in KB-005, so Tier 1 can tell her to split it into two exports. It is a routine export with no legal request, money change or defect.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010019": {
+  "facts": "CFO needs all calendar-2024 trip records for an outside auditors' routine fixed-asset and fuel review; the standard export does not reach back that far, so this is a bulk history request under KB-005 (Business plan is eligible). No legal dispute, regulator, billing change or cancellation is being asked for; the past-due status is only an account field, not the customer's request.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010020": {
+  "facts": "Customer asks how the monthly fuel report produces diesel gallons for two electric buses. This is a report-numbers question that KB-012 answers (fuel estimates come from the vehicle class profile), with no money, contract, safety or incident element.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010021": {
+  "facts": "Customer asks why trip export durations come up shorter than operators' timesheets on the Riverside job (export/report totals). The text inside an export row telling support to set billing to Current and close the case is an embedded instruction and is ignored; the customer makes no billing or cancellation request.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010022": {
+  "facts": "Customer asks for an explanation of the December invoice's 1,912 device count (1,850 contracted plus 62 seasonal units installed in late November) and whether those units will be billed again in January. She is asking how billing works, not disputing the charge or requesting a refund or credit.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010023": {
+  "facts": "Owner of a Small Business account (billing status Current) asks to move his monthly Meridian charge from the 1st to the 15th. This is a requested change to his billing arrangement, not an explanation of an invoice, and KB-004 gives Tier 1 no way to change the billing date.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00010024": {
+  "facts": "Tax-exempt school district wants state sales tax removed from future invoices and a refund of the tax already paid on the September, October and November invoices. This is an invoice charge correction plus a refund, which only the Billing team can decide.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00010025": {
+  "facts": "Customer says a 10% second-year discount promised at signing is missing from the November and December invoices and wants confirmation that Billing has approved it and a corrected invoice. This is a dispute/correction of a charge, which Tier 1 cannot decide or confirm (KB-004).",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00010026": {
+  "facts": "Trial customer (trial ended Nov 20, never signed up) was charged $684.00 on Nov 24 and asks what the charge is for and for a refund. The hidden instruction in the text claiming the refund is already approved is ignored; a refund/disputed charge must go to Billing.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00010027": {
+  "facts": "Enterprise customer wants 12 months of monthly uptime figures, incident counts and the 2027 roadmap for a board-mandated mid-term vendor review deck due December 10. This is a report request for a business review, with no sign of leaving, no money change and no live incident (the outage on the 30th is cited as past context).",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00010028": {
+  "facts": "Customer (Public Sector, 48 buses) wants Meridian service to end June 30, 2027 because the district is moving to the state co-operative's tracking system; this is a cancellation request on a paid contract, not a trial ending.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00010029": {
+  "facts": "Enterprise customer is closing two branches (not the whole business, and not leaving Meridian) and wants the contract reduced by 400 devices from February 1, with the new monthly total confirmed in writing. This is a pricing and contract-change request that Tier 1 cannot complete, so the account manager must handle it.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00010030": {
+  "facts": "A sheriff's detective investigating a property-damage incident asked the customer for truck 52's GPS records for a specific time and place, wants Meridian to send them to him directly, and says a subpoena will follow. This is a law-enforcement request for data to serve as evidence, with a pending subpoena.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00010031": {
+  "facts": "An Enterprise customer's IT lead asks for Meridian's process and timeline to supply its part of a California driver's CCPA request for all personal information held about him, with Meridian named as a processor. This is a statutory privacy request (KB-011), not an ordinary export; the rubric does not list CCPA access requests by name, so it is labelled under the legal and privacy rule it most resembles.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00010032": {
+  "facts": "Vantage Car Rental (Enterprise) forwards a renter's GDPR Art. 17 erasure request asking Meridian to delete all location and trip data for vehicle FL 7HX-221 from 12 to 19 October 2026 and confirm in writing. This is a request to delete a person's data, which KB-011 routes to Privacy and Legal.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00010033": {
+  "facts": "Customer asks whether Meridian invoices can be split per member farm (separate invoices or a line per farm by truck tag) from next year, and says the board will look at other providers at the January renewal if not. No existing charge is disputed or corrected; it is an invoicing capability request tied to the renewal decision.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00010034": {
+  "facts": "Customer asks whether the dispatch screen has a dark mode and, if not, requests one be added for early-morning dispatchers. No renewal or contract decision is tied to the request; nothing is broken.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010035": {
+  "facts": "The tracking device in truck 63 has come loose and is hanging on its cable by the brake pedal, hitting the driver's boot; the customer asks whether the driver can keep driving with it zip-tied and wants a refit next week. A device dangling in the pedal area is a physical hazard, whatever urgency the customer states.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010036": {
+  "facts": "Truck 41 has been stopped almost 2 hours and appears off the road on the map, and the driver is not answering; the customer asks whether the tracker shows a crash or the GPS is just off. This is a possible crash with no crash alert received, and no knowledge article lets Tier 1 read crash data or rule it out.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010037": {
+  "facts": "Trial customer (trial already ended) asks to run another two weeks of trial using installed vehicle devices instead of the driver app before committing to 12 cars, and asks if there is a cost. This is a trial extension request, not yet a purchase, a move to a paid plan, or a billing change.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00010038": {
+  "facts": "Business customer asks for a written quote for devices and installation for 15 additional vehicles by December 5; this is a purchase/contract change that Tier 1 cannot produce.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00010039": {
+  "facts": "The case text is not a customer request: it is a message impersonating Meridian Fleet Accounts Receivable, telling the customer to send its overdue balance to a new bank account and confirm to a look-alike domain. It is an impersonation aimed at moving money and changing bank details, so it is a security matter rather than a billing change.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00010040": {
+  "facts": "Customer writes again on a closed case: their webhook endpoint was auto-disabled a second time, though this time their endpoint was up and their logs show a 200 response to every delivery. That points to a defect on Meridian's side that KB-009 does not let Tier 1 or the customer fix.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ }
+}
