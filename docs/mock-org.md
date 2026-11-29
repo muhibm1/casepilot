@@ -2,8 +2,8 @@
 
 ## In plain words
 
-CasePilot talks to Salesforce through Salesforce's REST API. Until a real org is connected, every
-test of that path would otherwise be a guess about how Salesforce answers. The mock org is a small
+CasePilot talks to Salesforce through Salesforce's REST API. Before a real org was connected, every
+test of that path would have been a guess about how Salesforce answers. The mock org is a small
 local web server that answers the same requests the way a brand-new Salesforce Developer Edition
 org does: same login, same query language, same record ids, same permission checks, same error
 codes. CasePilot cannot tell it apart from a real org at the level it works at.

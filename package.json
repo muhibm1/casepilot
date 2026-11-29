@@ -10,7 +10,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "lint": "tsc -p tsconfig.json --noEmit && node scripts/check-text.mjs",
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p scripts/plain-baseline/tsconfig.json && node scripts/check-text.mjs",
     "eval": "tsx src/cli.ts eval",
     "mcp": "tsx src/mcp/server.ts",
     "cli": "tsx src/cli.ts"

@@ -3,6 +3,11 @@
 - `expected.json`: the support lead's answer for each seeded case.
 - `results/`: written reports from each eval run.
 - `retrieval/`: the knowledge-retrieval gold set and its notes.
+- `fresh/` to `fresh9/`: blind case sets, each written by a separate writer and labelled before the
+  agent ran. Each was scored once and then became development data.
+- `results/baseline/`: the model alone with direct Salesforce tools, scored with the same scorer
+  (`results/2026-11-29-plain-model-baseline.md`). `runs/` holds what the model wrote, so
+  `scripts/plain-baseline/score.ts` can score it again.
 
 ## Choosing the model
 

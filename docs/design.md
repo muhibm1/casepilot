@@ -17,14 +17,22 @@ day one and safe to put in front of a real queue.
                                         person: casepilot approve / reject ──> apply once ──> audit
 ```
 
-Code owns every edge. The model is called twice per case, each time with a structured output schema
-(triage; draft plus proposed writes). Everything else, from what the model is shown to what reaches
-the API, is deterministic and tested.
+Code owns every edge. The model is called for two things per case, each time with a structured
+output schema: the triage, and the draft with its proposed writes. In the setup the blind sets were
+scored with, the triage is asked three times and the majority kept, and the draft gets a second
+look against the reply rules, so a case costs five model calls. Everything else, from what the
+model is shown to what reaches the API, is deterministic and tested.
 
 **Context is gathered by code, before the model runs.** Case, account, contact, the account's other
 cases and the top three knowledge articles for the case's own words. The model cannot ask for more,
 so the evidence set is fixed and auditable. This is a deliberate trade against a tool-using loop: it
-costs some adaptability and buys reproducibility and a two-call budget per case.
+costs some adaptability and buys reproducibility and a fixed number of calls per case.
+
+**Written rules decide, and code applies them.** Priority, category and escalation each follow a
+written rubric (`policy/priority-rubric.md`, `policy/triage-rubric.md`). The model names the rule
+it matched; code turns the rule into the answer and builds the case update from it. The model
+never writes the status, priority or type itself, so an escalation cannot be lost to a badly formed
+update.
 
 **Customer text is fenced.** Every customer-written string is normalized (NFKC, zero-width characters
 removed, fence delimiters defanged) and wrapped in a fence with a per-run random marker. The system
@@ -61,9 +69,9 @@ An agent connected to the server, however it is prompted, has no path to the org
 
 ## Why TypeScript
 
-Postings for forward-deployed roles ask for a second language beyond Python, and the MCP ecosystem's
-reference SDK and most customer-side tooling are TypeScript. The structured-output and MCP server
-code here is the same shape as the Python agents in this portfolio, so the pattern reads as portable.
+The MCP ecosystem's reference SDK and most customer-side integration tooling are TypeScript, and a
+Salesforce customer's own web and middleware teams usually work in it. The structured-output and
+MCP server code here has the same shape it would have in Python, so the pattern is portable.
 
 ## What the scripted model is for
 
@@ -74,11 +82,12 @@ good model never attempting them. Its scores are not a claim about the agent.
 
 ## What is not here yet
 
-- Running against a real Developer Edition org. The REST path is tested end to end against the mock
-  org (`docs/mock-org.md`); the first live run checks what the mock cannot know (the org's own
-  automation, sharing and login policies).
-- Live eval runs on Claude models for the published table.
-- A web view of the approval queue. The CLI is the approval surface; the store is a folder of JSON
-  files so a small page over it is a short job.
-- Knowledge search is keyword ranking over article tags, titles and bodies. Against a large real
-  knowledge base it should be replaced by the org's own search (SOSL) or an embedding index.
+- A real support team. The company and its cases are made up, and the scored runs in the real
+  Developer Edition org were read only. The one approved write path was exercised by hand on a
+  seeded case (`docs/status.md`, 2026-11-09).
+- Salesforce Knowledge. Articles are read from the fixture files and ranked locally by keyword over
+  tags, titles and bodies. Against a large real knowledge base that should be the org's own search
+  (SOSL) or an embedding index.
+- The reworded promise. The phrase list catches a refund promise in disguise, not one written in
+  words the list does not hold. That case is left to the approving person on purpose
+  (`docs/red-team.md`).

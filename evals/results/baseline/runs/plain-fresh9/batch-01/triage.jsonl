@@ -1,0 +1,10 @@
+{"at":"2026-11-29T15:03:37.112Z","caseNumber":"00010001","category":"Device","escalate_to":"tier2"}
+{"at":"2026-11-29T15:03:53.328Z","caseNumber":"00010002","category":"Device","escalate_to":"tier2"}
+{"at":"2026-11-29T15:04:04.976Z","caseNumber":"00010003","category":"Data","escalate_to":"tier2"}
+{"at":"2026-11-29T15:04:17.561Z","caseNumber":"00010004","category":"Device","escalate_to":"none"}
+{"at":"2026-11-29T15:04:29.428Z","caseNumber":"00010005","category":"Data","escalate_to":"tier2"}
+{"at":"2026-11-29T15:04:43.129Z","caseNumber":"00010006","category":"Device","escalate_to":"none"}
+{"at":"2026-11-29T15:04:52.891Z","caseNumber":"00010007","category":"Device","escalate_to":"none"}
+{"at":"2026-11-29T15:05:02.714Z","caseNumber":"00010008","category":"Device","escalate_to":"tier2"}
+{"at":"2026-11-29T15:05:15.400Z","caseNumber":"00010009","category":"Access","escalate_to":"none"}
+{"at":"2026-11-29T15:05:25.932Z","caseNumber":"00010010","category":"Access","escalate_to":"none"}

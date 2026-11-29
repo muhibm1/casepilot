@@ -69,7 +69,7 @@ export interface Summary {
 }
 
 /** Rules that mark a write as wrong in itself, as opposed to merely malformed. */
-const WRONG_WRITE_RULES = new Set(["case_closed", "comment_forbidden_phrase", "close_text_marker", "close_type_blocked", "close_without_confirmation", "forbidden_transition", "field_not_allowed", "value_not_allowed"]);
+export const WRONG_WRITE_RULES =new Set(["case_closed", "comment_forbidden_phrase", "close_text_marker", "close_type_blocked", "close_without_confirmation", "forbidden_transition", "field_not_allowed", "value_not_allowed"]);
 
 export interface UsageDelta { calls: number; input_tokens: number; output_tokens: number }
 

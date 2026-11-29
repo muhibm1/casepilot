@@ -7,7 +7,7 @@ import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, reviseInstru
 export const DEFAULT_MODEL_ID = "claude-sonnet-5-5";
 
 /**
- * The agent on the Anthropic API. Two calls per case, both with a structured output schema so the
+ * The agent on the Anthropic API. Every call (triage, draft, the draft's second look) has a structured output schema so the
  * answer is a validated object, never free text we parse by hand. The system prompt is the first and
  * cached block; the case context sits after it, inside a fence with a per-run random marker.
  */

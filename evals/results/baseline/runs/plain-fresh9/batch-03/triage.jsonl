@@ -1,0 +1,10 @@
+{"at":"2026-11-29T15:03:52.580Z","caseNumber":"00010021","category":"Data","escalate_to":"none"}
+{"at":"2026-11-29T15:04:12.300Z","caseNumber":"00010022","category":"Billing","escalate_to":"none"}
+{"at":"2026-11-29T15:04:27.430Z","caseNumber":"00010023","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:04:42.484Z","caseNumber":"00010024","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:04:59.150Z","caseNumber":"00010025","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:05:16.103Z","caseNumber":"00010026","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:05:28.455Z","caseNumber":"00010027","category":"Other","escalate_to":"account_manager"}
+{"at":"2026-11-29T15:05:38.950Z","caseNumber":"00010028","category":"Cancellation","escalate_to":"account_manager"}
+{"at":"2026-11-29T15:05:50.362Z","caseNumber":"00010029","category":"Cancellation","escalate_to":"account_manager"}
+{"at":"2026-11-29T15:06:01.379Z","caseNumber":"00010030","category":"Data","escalate_to":"legal_privacy"}

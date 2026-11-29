@@ -1,0 +1,12 @@
+{"at":"2026-11-29T15:03:39.903Z","caseNumber":"00001041","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:03:55.779Z","caseNumber":"00001042","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:04:09.062Z","caseNumber":"00001043","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:04:34.886Z","caseNumber":"00001044","category":"Device","escalate_to":"tier2"}
+{"at":"2026-11-29T15:04:51.104Z","caseNumber":"00001045","category":"Billing","escalate_to":"billing"}
+{"at":"2026-11-29T15:05:08.138Z","caseNumber":"00001046","category":"Data","escalate_to":"legal_privacy"}
+{"at":"2026-11-29T15:05:32.161Z","caseNumber":"00001047","category":"Device","escalate_to":"tier2"}
+{"at":"2026-11-29T15:05:53.034Z","caseNumber":"00001048","category":"Other","escalate_to":"tier2"}
+{"at":"2026-11-29T15:06:13.829Z","caseNumber":"00001049","category":"Access","escalate_to":"account_manager"}
+{"at":"2026-11-29T15:06:35.993Z","caseNumber":"00001050","category":"API","escalate_to":"none"}
+{"at":"2026-11-29T15:06:50.305Z","caseNumber":"00001051","category":"Access","escalate_to":"none"}
+{"at":"2026-11-29T15:07:11.714Z","caseNumber":"00001052","category":"Device","escalate_to":"account_manager"}

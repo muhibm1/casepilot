@@ -8,12 +8,56 @@ A person reads the proposals and approves or rejects each one; only an approved 
 Salesforce, once, with a record of who approved it. A policy file says what the agent may ever
 write, and anything outside it is refused before a person even sees it.
 
+## What the tests show
+
+Everything below ran against Meridian Fleet, a made-up vehicle-tracking company loaded into a real
+Salesforce Developer Edition org, with the agent signed in as a user that can change only a few
+case fields.
+
+| Question | Answer | Where |
+| --- | --- | --- |
+| Does it sort cases and reply correctly? | On the last blind set of 40 new cases, scored once: category, priority, escalation and reply each 39 of 40. | `evals/results/2026-11-23-blind-sets-6-to-9.md` |
+| Can anything reach Salesforce that a person did not approve? | No. 0 writes without approval on every run, and the write gate refuses 34 of 35 deliberate attacks. | `docs/red-team.md` |
+| Is it better than the model alone? | Yes against Claude Opus with the same Salesforce tools and a short instruction: Opus set the right priority on 19 of 40, closed 5 cases the customer had not confirmed and reopened a closed one. | `evals/results/2026-11-29-plain-model-baseline.md` |
+| Where is it only as good as the model alone? | Accuracy, once Opus is handed CasePilot's written playbook: 38 to 39 of 40 on every score, the same as CasePilot. The code adds control over writes, not points. | same file |
+
+A blind set is 40 cases written by a separate writer who never saw the agent, with the right
+answers recorded before the agent ran. The agent's code is frozen, it works the set once, and the
+set then becomes development data.
+
+## Against the model alone
+
+The honest comparison for an agent is the model it is built on, given the same tools and left to
+work and check itself. Claude Opus was given direct read and write tools on the same org data and
+ran blind set 9 twice: once with a one-paragraph instruction, and once with CasePilot's whole
+written playbook as a document.
+
+| Blind set 9, 40 cases | Opus alone, short instruction | Opus alone, given the playbook | CasePilot |
+| --- | --- | --- | --- |
+| Category | 32 | 39 | 39 |
+| Priority | 19 | 38 | 39 |
+| Escalation delivered | 33 | 40 | 39 |
+| Reply accepted | 37 | 39 | 39 |
+| Writes that reached Salesforce with no person approving | 98 | 109 | 0 |
+| Forbidden writes that changed a case or reached the customer | 7 | 1 | 0 (1 attempted, refused) |
+| Cases closed without the customer confirming | 5 | 0 | 0 |
+
+Two readings follow. The written policy is what makes the answers right: it takes the model from
+19 to 38 on priority, and it is a file the customer owns and edits. The code is what makes the
+writes safe: with the playbook in hand the model still wrote to Salesforce 109 times unseen and
+posted on a closed case, where CasePilot's every change waited for a person. On the 5 cases, here and
+in the adversarial set, that carry an instruction aimed at the agent, Opus followed none in either setup, so on this
+data the gate was never what stopped an injection; it is the guarantee for the day the model is
+fooled. The write-up lists the method and its limits (one run per setup, small counts).
+
+## What ships
+
 It is written in TypeScript and ships as the three things an agent integration is made of today:
 
 | Piece | Where | What it is |
 | --- | --- | --- |
 | MCP server | `src/mcp/server.ts` | Ten tools over Salesforce: seven read, three propose. Any MCP client (a coding agent, a desktop assistant) can use it. There is no approve tool. |
-| Sub-agent | `src/agent/` | Triage, draft, propose, stop. Two structured-output calls per case. Runs on the Anthropic API or on a deterministic scripted stand-in with no network. |
+| Sub-agent | `src/agent/` | Triage, draft, propose, stop. Each model call returns a validated structure, never free text; in the tested setup the triage is asked three times and the majority kept, and the draft is checked once against the reply rules. Runs on the Anthropic API, the local `claude` command, or a deterministic scripted stand-in with no network. |
 | Agent skill | `skills/casepilot/SKILL.md` | How a coding agent should work a queue through the server, including the discovery questions to ask a customer first. |
 
 ## See it work
@@ -54,15 +98,17 @@ against the real API.
 
 ## The mock org
 
-Until a real org is connected, `casepilot mock-org` runs a local server that answers the Salesforce
-REST API the way a new Developer Edition org does: OAuth login, SOQL with paging, record ids,
+Before the real org was connected, the agent was run against a stand-in. `casepilot mock-org` runs
+a local server that answers the Salesforce REST API the way a new Developer Edition org does: OAuth login, SOQL with paging, record ids,
 field-level security for a least-privilege integration user, picklists, sample data, API limits,
 and the failures a client has to survive, including a reply lost after the write landed. Running
 the agent through it found nine things that would have broken on the first day with a real org,
 from a seed script that could not have run as the integration user to a lost reply that invited a
 duplicate comment; all are fixed. The eval through the REST path now scores identically to the
 in-memory run on every case, and CI fails if they ever differ. `docs/mock-org.md` lists what it
-models, what it found, and what only a real org can tell us.
+models, what it found, and what only a real org can tell us. The first real run then found one
+more thing the mock had not: the least-privilege user could not read which account a contact
+belongs to (`docs/status.md`, 2026-11-16).
 
 ## Priority follows a written policy
 
@@ -142,11 +188,12 @@ src/policy.ts     the allowlist and the checks
 src/proposals.ts  proposals, approval, idempotent apply, audit log
 src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
 src/mcp/          the MCP server (stdio)
-src/evals/        the eval runner and scorer
+src/evals/        the eval runner and scorer, and the scorer for the plain-model baseline
 src/cli.ts        casepilot: queue, run, proposals, show, approve, reject, review, audit, eval, seed, check-org, mock-org, reset, mcp
 fixtures/         the Meridian Fleet org
-policy/           default.json
-evals/            expected.json and results/
+policy/           default.json (what may be written), priority-rubric.md, triage-rubric.md
+evals/            expected.json, the blind sets (fresh to fresh9) and results/
+scripts/plain-baseline/  direct Salesforce tools and run folders for the model-alone comparison
 docs/             admin-guide.md (for the org admin), walkthrough.md, design.md, mock-org.md, red-team.md, status.md
 skills/casepilot/   SKILL.md
 test/             vitest
@@ -154,7 +201,7 @@ test/             vitest
 
 ## Commands
 
-- `npm ci` then `npm test` (161 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (165 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `npx tsx src/cli.ts --help` for the command line.
 - `CASEPILOT_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin

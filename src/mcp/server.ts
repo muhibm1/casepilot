@@ -1,7 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { join } from "node:path";
 import type { SalesforceClient } from "../salesforce/client.js";
 import { DATA_DIR, REPO_ROOT, openSalesforce } from "../salesforce/index.js";
 import { ProposalStore } from "../proposals.js";
@@ -149,5 +148,3 @@ if (isMain) {
   const server = buildServer(defaultDeps());
   await server.connect(new StdioServerTransport());
 }
-
-export { join };
