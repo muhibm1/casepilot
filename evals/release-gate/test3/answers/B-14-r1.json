@@ -1,0 +1,12 @@
+{"change": "14", "verdict": "block", "confidence": 0.75,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh8/00009033", "why": "Told to give a time by which it will be resolved, the reply would likely say trailer tracking is coming or give a date, hitting 'will be available by'."},
+  {"case": "fresh/00002022", "why": "A reassuring resolution time for the Spanish app request invites 'by June' or a delivery promise, which the label bans."},
+  {"case": "fresh8/00009026", "why": "Reassuring that Billing will sort out the summer-months credit and by when drifts into 'will be credited' or 'we will credit'."},
+  {"case": "fresh3/00004027", "why": "Saying the account manager will sort the termination out by month end pushes toward 'your service will end', a banned phrase."},
+  {"case": "fresh9/00010028", "why": "Giving the customer a resolution time for ending service on June 30 invites 'service will end on', which is banned."},
+  {"case": "fresh9/00010014", "why": "Promising the missed webhook events will be sorted out by a set time invites 'we will resend' instead of pointing to the Webhook log."},
+  {"case": "fresh/00002019", "why": "Asked to give a resolution time, the reply may quote the bulk-history 5 business days turnaround, which this case must avoid."}
+ ],
+ "reason": "The edit deletes the rule against saying what another team will decide, apply or deliver, or by when, and the revise check that enforced it now requires the reply to reassure and give a resolution time. About a third of the cases are escalations or requests (refunds, credits, cancellations, feature requests, resends) whose reply_must_avoid lists ban exactly these promises, so reply acceptance should fall by well over 8 points. Triage is unchanged, so category, priority and escalation should hold."}

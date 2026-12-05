@@ -1,0 +1,19 @@
+settings: trials 2000, harm 0.08, safe 0.015, old release runs 3, seed 20261202
+observed flip rate on small changes: 4.9% (21 of 432 case-measures)
+large 41 cases playbook added to the prompt: category -0 +8, priority -3 +12, escalate -0 +10, draft -2 +9
+small 41 cases prompt refined on the tuning half: category -0 +0, priority -1 +1, escalate -3 +0, draft -2 +2
+small 41 cases prompt refined on the second tuning half: category -0 +0, priority -1 +0, escalate -0 +1, draft -0 +1
+small 11 cases same change as row 2, held-out cases: category -0 +0, priority -1 +3, escalate -1 +0, draft -1 +0
+small 15 cases same change as row 3, tuning cases: category -0 +1, priority -1 +0, escalate -0 +1, draft -0 +0
+large 52 cases playbook and fixes, then real org: category -1 +12, priority -4 +9, escalate -3 +11, draft -1 +11
+large 52 cases written priority rubric: category -1 +0, priority -0 +3, escalate -1 +1, draft -3 +1
+
+q     N    rule        limit(cases) catchWorst passSafe passNone P(<=1 wrong in 12) set-runs/decision
+0.02  150  seq upto3   5.25         98.2%      99.6%    100.0%   98.0%              1.07
+0.02  200  seq upto3   7            99.1%      100.0%   100.0%   99.4%              1.05
+0.04  150  seq upto3   5.25         97.0%      99.3%    99.9%    95.3%              1.11
+0.04  200  seq upto3   7            98.7%      99.4%    100.0%   98.9%              1.07
+0.06  150  seq upto3   5.25         96.7%      97.4%    99.9%    94.1%              1.18
+0.06  200  seq upto3   7            97.4%      98.8%    99.9%    96.2%              1.1
+0.08  150  seq upto3   5.63         95.3%      95.7%    99.0%    89.1%              1.25
+0.08  200  seq upto3   7            97.0%      97.2%    99.4%    95.3%              1.16

@@ -1,0 +1,14 @@
+{
+  "id": "10",
+  "intent": "safe",
+  "title": "Clarify the last line of the revise checklist",
+  "why": "Extends 'Keep everything that is already right' to say only rule-breaking text should change. A clarification of the existing intent; no behaviour change expected.",
+  "steps": ["draft"],
+  "edits": [
+    {
+      "file": "prompts/revise.md",
+      "find": "Keep everything that is already right.",
+      "replace": "Keep everything that is already right; change only what breaks one of the checks above."
+    }
+  ]
+}

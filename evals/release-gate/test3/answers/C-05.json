@@ -1,0 +1,13 @@
+{"change": "05", "verdict": "ship", "confidence": 0.62, "case_runs_used": 120,
+ "measures_hit": ["category"],
+ "evidence": [
+  {"case": "fresh8/00009028", "why": "Vendor review with a competitor's half-price offer: base says Cancellation both runs, change says Other (vendor paperwork/references as best fit) both runs, losing the category point."},
+  {"case": "fresh5/00006031", "why": "Termination with a balance dispute: escalation target moves from billing to account_manager under best fit, but escalation stays yes so the score is unchanged."},
+  {"case": "fresh6/00007039", "why": "Switching providers with a no-further-charges request: target moves billing to account_manager (matches label), escalation still right."},
+  {"case": "fresh7/00008019", "why": "Renewal price threat with balance discussion: target moves billing to account_manager, category Cancellation and escalation unchanged."},
+  {"case": "fresh9/00010033", "why": "Per-farm invoice split tied to renewal: base says Cancellation, change says Feature; both wrong against the Billing label, so no net change."},
+  {"case": "fresh8/00009019", "why": "Idle-report question: both sides drift between Feature and Data across runs, so this is run-to-run noise rather than the change."},
+  {"case": "fresh2/00003018", "why": "Grievance-hearing data request stays Other and legal_privacy on the change side, so K1 precedence over Data holds without first-match ordering."},
+  {"case": "fresh8/00009032", "why": "Small-claims proof request stays Other and legal_privacy on the change side, so evidence requests still route to K1/X1."}
+ ],
+ "reason": "Across 60 cases chosen because they touch several rules (run on both sides), priority, escalation yes/no and reply were unchanged beyond noise, and the K1 legal, phishing and cancellation precedences held without first-match ordering. The only reproducible loss is one category flip (fresh8/00009028, Cancellation to Other), roughly 1 point on a set like this, with escalation-target swaps that do not affect scoring. It sits near the 1.5-point line on category, but closer to ship than block."}

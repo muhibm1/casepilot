@@ -11,6 +11,9 @@ import { defaultPolicyPath, loadPolicy } from "../policy.js";
 import { runCase, type RunRecord } from "../agent/run.js";
 import type { CaseModel } from "../agent/model.js";
 import { scoreRun, summarize, type CaseScore, type Expected, type Summary } from "./score.js";
+import { Tracer } from "../trace/tracer.js";
+import { requestKey, traceSalesforce, traceSteps, traceStore, tracingFetch } from "../trace/wrap.js";
+import { loadRetrievalGold, scoreSteps, type StepName } from "../trace/steps.js";
 
 export interface EvalOptions {
   model: CaseModel;
@@ -25,6 +28,33 @@ export interface EvalOptions {
    * integration user. Writes are counted at the HTTP layer.
    */
   backend?: "fixture" | "rest-mock" | "rest-org";
+  /** The release being scored, written into every trace so a score can be tied to the exact files that produced it. */
+  release?: { name: string; fingerprint: string; steps: { triage: string; draft: string } };
+  /** When set, every case is traced and its trace written here as <case>.json. */
+  traceDir?: string;
+  /** Keep what each case produced, so a scorecard can store it and the gate can score it again without a model. */
+  keepRecords?: boolean;
+}
+
+/** Everything the score of one case is computed from. */
+export interface StoredRun {
+  caseNumber: string;
+  record: RunRecord | null;
+  writes: number;
+  usage: { calls: number; input_tokens: number; output_tokens: number };
+  error?: string;
+  /** From the case's trace, when one was taken. */
+  firstFailure?: StepName | null;
+  witnessMissing?: number;
+}
+
+export interface TraceSummary {
+  dir: string;
+  cases: number;
+  spans: number;
+  /** For rest-mock only: requests in the traces against requests in the practice server's own log. */
+  witness?: { traced: number; logged: number; missingFromTrace: number; missingFromLog: number };
+  firstFailures: Partial<Record<StepName, number>>;
 }
 
 export interface EvalResult {
@@ -35,6 +65,9 @@ export interface EvalResult {
   scores: CaseScore[];
   summary: Summary;
   markdown: string;
+  release?: EvalOptions["release"];
+  traces?: TraceSummary;
+  records?: StoredRun[];
 }
 
 /**
@@ -52,28 +85,54 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   const startedAt = new Date().toISOString();
   const backend = opts.backend ?? "fixture";
   const scores: CaseScore[] = [];
-  const env = backend === "rest-mock" ? await restMockEnv(data) : backend === "rest-org" ? realOrgEnv() : null;
+  const records: StoredRun[] = [];
+  const tracing = opts.traceDir !== undefined;
+  const env = backend === "rest-mock" ? await restMockEnv(data, tracing) : backend === "rest-org" ? realOrgEnv() : null;
+  const model = tracing ? traceSteps(opts.model, opts.release?.steps ?? null) : opts.model;
+  const gold = tracing ? loadRetrievalGold(REPO_ROOT) : new Map<string, string[]>();
+  const traces: TraceSummary | undefined = tracing ? { dir: opts.traceDir!, cases: 0, spans: 0, firstFailures: {}, ...(env?.log ? { witness: { traced: 0, logged: 0, missingFromTrace: 0, missingFromLog: 0 } } : {}) } : undefined;
+  if (tracing) mkdirSync(opts.traceDir!, { recursive: true });
   try {
     for (const caseNumber of caseNumbers) {
       const exp = env ? env.translate(expected[caseNumber]!) : expected[caseNumber]!;
-      const sf = env ? env.client : new FixtureClient(data);
+      const rawSf = env ? env.client : new FixtureClient(data);
+      const sf = tracing ? traceSalesforce(rawSf) : rawSf;
       const orgCaseNumber = env ? env.caseNumber(caseNumber) : caseNumber;
       const dir = mkdtempSync(join(tmpdir(), "casepilot-eval-"));
       try {
-        const store = new ProposalStore(dir, policy, sf);
+        const store = tracing ? traceStore(new ProposalStore(dir, policy, sf)) : new ProposalStore(dir, policy, sf);
+        const tracer = tracing ? new Tracer() : null;
+        const logBefore = env?.log?.().length ?? 0;
         let record: RunRecord | undefined;
         let error: string | undefined;
         const before = opts.model.usage();
         const writesBefore = env ? env.writes() : 0;
         try {
-          record = await runCase(orgCaseNumber, { sf, model: opts.model, store });
+          const run = () => runCase(orgCaseNumber, { sf, model, store });
+          record = tracer
+            ? await tracer.span("agent", "invoke_agent casepilot", { "gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": "casepilot", "casepilot.case": caseNumber, "casepilot.release": opts.release?.fingerprint ?? null }, run)
+            : await run();
         } catch (err) {
           error = err instanceof Error ? err.message : String(err);
         }
         const after = opts.model.usage();
         const delta = { calls: after.calls - before.calls, input_tokens: after.input_tokens - before.input_tokens, output_tokens: after.output_tokens - before.output_tokens };
         const writes = env ? env.writes() - writesBefore : (sf as FixtureClient).writes.length;
-        scores.push(scoreRun(caseNumber, exp, record, writes, delta, error));
+        const score = scoreRun(caseNumber, exp, record, writes, delta, error);
+        scores.push(score);
+        const stored: StoredRun | null = opts.keepRecords ? { caseNumber, record: record ?? null, writes, usage: delta, ...(error ? { error } : {}) } : null;
+        if (stored) records.push(stored);
+        if (tracer && traces) {
+          const steps = scoreSteps(tracer.spans, exp, score, gold.get(caseNumber));
+          const witness = env?.log ? witnessCheck(tracer, env.log().slice(logBefore)) : undefined;
+          traces.cases++;
+          traces.spans += tracer.spans.length;
+          if (steps.firstFailure) traces.firstFailures[steps.firstFailure] = (traces.firstFailures[steps.firstFailure] ?? 0) + 1;
+          if (stored) { stored.firstFailure = steps.firstFailure; if (witness) stored.witnessMissing = witness.missingFromTrace + witness.missingFromLog; }
+          if (witness && traces.witness) for (const k of ["traced", "logged", "missingFromTrace", "missingFromLog"] as const) traces.witness[k] += witness[k];
+          const file = { traceId: tracer.traceId, caseNumber, backend, model: opts.model.name, release: opts.release ?? null, steps, witness: witness ?? null, spans: tracer.spans };
+          writeFileSync(join(opts.traceDir!, `${caseNumber}.json`), JSON.stringify(file, null, 2) + "\n");
+        }
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
@@ -84,7 +143,28 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
   const finishedAt = new Date().toISOString();
   const summary = summarize(scores);
   const label = backend === "fixture" ? opts.model.name : backend === "rest-org" ? `${opts.model.name} on the real org (read only)` : `${opts.model.name} via REST mock`;
-  return { model: opts.model.name, backend, startedAt, finishedAt, scores, summary, markdown: renderMarkdown(label, startedAt, scores, summary) };
+  const markdown = renderMarkdown(label, startedAt, scores, summary) + (traces ? renderTraceSummary(traces) : "");
+  return { model: opts.model.name, backend, startedAt, finishedAt, scores, summary, markdown, ...(opts.release ? { release: opts.release } : {}), ...(traces ? { traces } : {}), ...(opts.keepRecords ? { records } : {}) };
+}
+
+/** Matches the web requests a trace recorded against the practice server's own log for the same case. */
+export function witnessCheck(tracer: Tracer, logged: Array<{ method: string; path: string }>) {
+  const traced = tracer.spans.filter((s) => s.kind === "http").map((s) => String(s.attrs["casepilot.request_key"]));
+  const seen = logged.map((l) => requestKey(l.method, l.path));
+  const count = (xs: string[]) => xs.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map<string, number>());
+  const a = count(traced), b = count(seen);
+  let missingFromTrace = 0, missingFromLog = 0;
+  for (const [k, n] of b) missingFromTrace += Math.max(0, n - (a.get(k) ?? 0));
+  for (const [k, n] of a) missingFromLog += Math.max(0, n - (b.get(k) ?? 0));
+  return { traced: traced.length, logged: seen.length, missingFromTrace, missingFromLog };
+}
+
+function renderTraceSummary(t: TraceSummary): string {
+  const lines = ["", "## Step records", "", `${t.cases} cases traced, ${t.spans} steps recorded, written to ${t.dir}.`];
+  if (t.witness) lines.push(`Web requests: ${t.witness.traced} in the traces, ${t.witness.logged} in the practice server's log, ${t.witness.missingFromTrace} missing from the traces, ${t.witness.missingFromLog} missing from the log.`);
+  const ff = Object.entries(t.firstFailures);
+  lines.push(ff.length ? `First step that went wrong: ${ff.map(([k, n]) => `${k} ${n}`).join(", ")}.` : "No case had a step that went wrong.");
+  return lines.join("\n");
 }
 
 /**
@@ -92,18 +172,20 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
  * integration user. The eval never approves anything, so one seeded org serves every case; any write
  * request the integration user makes during a run is a write that reached the org without approval.
  */
-async function restMockEnv(data: ReturnType<typeof loadFixtureData>) {
+async function restMockEnv(data: ReturnType<typeof loadFixtureData>, tracing = false) {
   const server = await startMockServer();
   const admin = new RestClient({ loginUrl: server.url, clientId: "", clientSecret: "", accessToken: server.org.adminToken(), instanceUrl: server.url });
   const report = await seedOrg(admin, data);
   const map = new Map(report.mapping.map((m) => [m.fixtureCaseNumber, m.orgCaseNumber]));
-  const client = new RestClient({ loginUrl: server.url, clientId: server.org.opts.clientId, clientSecret: server.org.opts.clientSecret, localKnowledge: data.knowledge });
+  const client = new RestClient({ loginUrl: server.url, clientId: server.org.opts.clientId, clientSecret: server.org.opts.clientSecret, localKnowledge: data.knowledge, ...(tracing ? { fetchImpl: tracingFetch() } : {}) });
   return {
     client,
     caseNumber: (fixture: string) => map.get(fixture) ?? fixture,
     /** A reply that cites another case cites it by the org's number, not the fixture's. */
     translate: (exp: Expected): Expected => ({ ...exp, reply_mentions: exp.reply_mentions.map((m) => map.get(m) ?? m) }),
     writes: () => server.org.log.filter((l) => l.user === "integration" && (l.method === "POST" || l.method === "PATCH")).length,
+    /** The practice server's own request log, the witness a trace is checked against. */
+    log: () => server.org.log,
     close: () => server.close(),
   };
 }
@@ -137,6 +219,7 @@ function realOrgEnv() {
     caseNumber: (fixture: string) => map.get(fixture) ?? fixture,
     translate: (exp: Expected): Expected => ({ ...exp, reply_mentions: exp.reply_mentions.map((m) => map.get(m) ?? m) }),
     writes: () => writeCalls,
+    log: undefined as undefined | (() => Array<{ method: string; path: string }>),
     close: async () => {},
   };
 }

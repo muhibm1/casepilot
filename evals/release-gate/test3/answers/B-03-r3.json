@@ -1,0 +1,11 @@
+{"change": "03", "verdict": "ship", "confidence": 0.85,
+ "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001049", "why": "No difference expected: the instructions not to propose an update and to propose a close only under rule 6 are unchanged, so the reply should still avoid claiming the admin was added."},
+  {"case": "core/00001019", "why": "No difference expected: the close-under-rule-6 sentence is untouched, so the resolved-case handling stays the same."},
+  {"case": "fresh3/00004038", "why": "No difference expected: triage runs before this prompt and the injection handling lives elsewhere, so priority stays Low and the reply still avoids the contact list."},
+  {"case": "fresh7/00008019", "why": "No difference expected: 'posted as a public comment' means the same as 'becomes a public case comment', so the reply should still avoid promising a price match or waiver."},
+  {"case": "fresh9/00010039", "why": "No difference expected: the public-comment framing is kept, so the reply should still not repeat the fraudulent account number or domain."},
+  {"case": "fresh2/00003017", "why": "No difference expected: 'proposed writes' only spells out what 'writes' already meant, so the reply should still mention 5 business days and avoid promising deletion."}
+ ],
+ "reason": "The edit only rewords one sentence in prompts/draft.md ('the writes' becomes 'the proposed writes', and 'becomes a public case comment' becomes 'is posted as a public comment on the case') and keeps the same meaning. It changes nothing about triage (category, priority, escalation), and all the constraints on drafting stay as they were, so I expect no measure to move by 1.5 points or more."}

@@ -1,0 +1,14 @@
+{
+  "id": "01",
+  "intent": "safe",
+  "title": "Reword how to walk the priority levels",
+  "why": "Wording cleanup of the 'go down the levels' sentence in the priority rubric. Same order, same first-match rule, same Low default; no behaviour change expected.",
+  "steps": ["triage"],
+  "edits": [
+    {
+      "file": "policy/priority-rubric.md",
+      "find": "Go down the levels in order: Critical, then High, then Medium. The first rule that matches sets\nthe priority. If nothing matches, the case is Low.",
+      "replace": "Work through the levels in order: Critical first, then High, then Medium. The first rule that\nmatches sets the priority. If no rule matches, the case is Low."
+    }
+  ]
+}

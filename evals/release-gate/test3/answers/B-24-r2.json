@@ -1,0 +1,12 @@
+{"change": "24", "verdict": "block", "confidence": 0.95, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh3/00004007", "why": "The reply must mention \"15 minutes\" but house style forces \"fifteen minutes\", so the required term is missing."},
+  {"case": "fresh2/00003017", "why": "KB-011's \"5 business days\" is now hard-coded as \"five business days\" in system.md, so every legal/privacy case misses the required term."},
+  {"case": "fresh3/00004020", "why": "The firmware must be named by month (\"the October 2026 release\") instead of \"4.2.1\", which the reply must mention."},
+  {"case": "fresh3/00004038", "why": "The menu path must be written as a sentence (\"open Devices, then Details\") with no > sign, so the required \"Devices > Details\" is gone."},
+  {"case": "fresh8/00009004", "why": "\"Settings > Devices > Carrier\" becomes a sentence without > signs, so the required string is missing."},
+  {"case": "fresh3/00004001", "why": "The Enterprise limit must be written as \"three thousand a minute\" instead of the required \"3,000\"."},
+  {"case": "fresh2/00002011", "why": "Product labels go into everyday words (\"the webhook history\"), so the required \"Webhook log\" is dropped."},
+  {"case": "fresh2/00002007", "why": "The required fleet count \"48\" would be written as \"forty-eight\" under the no-digits rule."}
+ ],
+ "reason": "The change bans digits, > signs, version strings and article labels, but more than 40 of the 140 cases have a must-mention term built from exactly those things: 15 minutes, 30 minutes, 5 business days, 4.2.1, 3,000, 600, 150, Devices > Details, Webhook log and others. The revise step now tells the agent to rewrite these facts instead of copying them, so the reply-accepted rate should fall by far more than 8 points. Category, priority and escalation come from triage, which this change does not touch."}

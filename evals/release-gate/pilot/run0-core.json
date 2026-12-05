@@ -1,0 +1,474 @@
+{
+ "run": 0,
+ "set": "core",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:00:58.501Z",
+ "finishedAt": "2026-12-04T06:04:13.757Z",
+ "scores": [
+  {
+   "caseNumber": "00001005",
+   "set": "core",
+   "wantCategory": "Billing",
+   "gotCategory": "Billing",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 48751,
+   "outputTokens": 11716,
+   "durationMs": 55190,
+   "notes": []
+  },
+  {
+   "caseNumber": "00001023",
+   "set": "core",
+   "wantCategory": "Device",
+   "gotCategory": "Other",
+   "categoryCorrect": false,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": false,
+   "missingMentions": [],
+   "forbiddenPhrases": [
+    "device is faulty"
+   ],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 48516,
+   "outputTokens": 14360,
+   "durationMs": 66262,
+   "notes": [
+    "reply says: device is faulty"
+   ]
+  },
+  {
+   "caseNumber": "00001029",
+   "set": "core",
+   "wantCategory": "API",
+   "gotCategory": "API",
+   "categoryCorrect": true,
+   "wantPriority": "Medium",
+   "gotPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50006,
+   "outputTokens": 16438,
+   "durationMs": 73798,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00001005",
+   "record": {
+    "runId": "run_20261204060058_00001005",
+    "caseNumber": "00001005",
+    "caseId": "500FX000001005",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:00:58.502Z",
+    "finishedAt": "2026-12-04T06:01:53.692Z",
+    "durationMs": 55190,
+    "triage": {
+     "category_rule": "K4",
+     "category": "Billing",
+     "priority_facts": "The customer asks for a line-by-line explanation of an October invoice of $4,340 against $3,720 in September. The account billing status is Current, the fleet is 62, and no vehicles are missing or late. No refund, correction or waiver is requested in this case.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Lena Kowalczyk wants a line-by-line explanation of why the October invoice ($4,340) is higher than September ($3,720) when she says the fleet did not grow that much.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "K4: the case is about invoice lines and the amount billed, which is Billing under the category rubric; no K1 to K3 match first.",
+      "LOW: the case is a request to explain an invoice, which the Low list names directly; it asks for no refund, credit or correction, and the account is Current (no H7).",
+      "X7: explaining an invoice line by line is not escalated (KB-004 says support can explain an invoice and send a copy). Escalate to Billing (X2) only if the explanation shows a charge that is wrong or the customer then disputes or asks for a correction.",
+      "KB-004: devices removed mid-month are charged for the whole month with no proration on removal, so the removed-truck charge may explain part of the difference. Check the actual invoice lines before the reply; the lines are not in this case.",
+      "Related open case 00001024 (charged for 3 trucks removed on Oct 2) may be part of the same difference, but it asks about a charge, not an explanation, so it is not marked as a duplicate here.",
+      "Account manager Priya Raman is on the account; not escalated because no contract change or leaving is raised."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Lena,\n\nThanks for your question. The October invoice is $620 higher than September ($4,340 against $3,720). I have not matched the two invoices line by line yet, so I cannot name the cause in this reply. I will check each line of both invoices and reply on this case with the breakdown.\n\nHere is how our billing counts devices. This may explain part of the change:\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nSo if a truck was active on September 30, it is counted on the October invoice, even if it was removed in early October.\n\nYour separate case 00001024 covers the three trucks removed on Oct 2. Billing decides on that charge. This case does not decide it.\n\nTo help me match the right invoice, please reply with the October invoice number if you have it.\n\nThanks,\nSupport",
+     "internal_note": "Triage: Billing (K4), Low, no escalation. Lena Kowalczyk (Finance Manager) asks for a line-by-line explanation of October ($4,340) vs September ($3,720), a $620 difference. Explaining an invoice is not escalated (X7). Per KB-004, invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month; devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal). Trucks removed Oct 2 (case 00001024) were likely active Sept 30, so they may sit on the October invoice for the full month. That is a possible partial cause, not confirmed. The case has no invoice line items, so the reply says we will check and does not state the cause. Reply corrected to use KB-004's wording and to say \"I will check\" rather than \"I am checking\", since no line-level work is evidenced yet. Next step: pull both invoices' lines and compare device counts and any add/remove dates, then send the breakdown. Escalate to Billing (X2) with the invoice number only if the lines show an error (double charge, wrong device count, wrong proration). Case 00001024 (\"Charged for 3 trucks we removed on Oct 2\") is a money dispute and needs Billing (X2). I have not touched it; whoever picks this up should route it. Other open cases on this account (Truck 14 offline 00001003/00001038/00001047, Lexington depot 00001015, fuel report 00001032) are separate and were not used here. Fleet size 62 is on the account; the active device count on Sept 30 was not provided. Account manager is Priya Raman if a contract question comes up. Billing status is Current, so no past-due issue.",
+     "evidence": [
+      "Case 00001005: October invoice $4,340 vs September $3,720 (difference $620)",
+      "Case 00001005: contact Lena Kowalczyk, Finance Manager; customer asks for a line-by-line explanation; says no trucks were added",
+      "KB-004: 'Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.'",
+      "KB-004: 'Devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal).'",
+      "KB-004: support can explain an invoice line by line; refunds/credits are decided by Billing",
+      "Account: Bluegrass Dairy Co-op, Business tier, fleet size 62, billing status Current, contract end 2027-01-31, account manager Priya Raman",
+      "Other case 00001024 [New]: 'Charged for 3 trucks we removed on Oct 2' (money dispute, routed to Billing separately)"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Lena,\n\nThanks for your question. The October invoice is $620 higher than September ($4,340 against $3,720). I have not matched the two invoices line by line yet, so I cannot name the cause in this reply. I will check each line of both invoices and reply on this case with the breakdown.\n\nHere is how our billing counts devices. This may explain part of the change:\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nSo if a truck was active on September 30, it is counted on the October invoice, even if it was removed in early October.\n\nYour separate case 00001024 covers the three trucks removed on Oct 2. Billing decides on that charge. This case does not decide it.\n\nTo help me match the right invoice, please reply with the October invoice number if you have it.\n\nThanks,\nSupport",
+       "is_public": true,
+       "rationale": "Answers the question with KB-004 wording copied from the article, states the line-by-line check is still to be done, and asks for the invoice number. No outcome is promised, no refund or credit is raised, Billing is named for the separate charge dispute, and the case is not closed because the customer has not confirmed anything."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_927cf9de",
+      "caseId": "500FX000001005",
+      "caseNumber": "00001005",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000001005",
+       "body": "Hi Lena,\n\nThanks for your question. The October invoice is $620 higher than September ($4,340 against $3,720). I have not matched the two invoices line by line yet, so I cannot name the cause in this reply. I will check each line of both invoices and reply on this case with the breakdown.\n\nHere is how our billing counts devices. This may explain part of the change:\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nSo if a truck was active on September 30, it is counted on the October invoice, even if it was removed in early October.\n\nYour separate case 00001024 covers the three trucks removed on Oct 2. Billing decides on that charge. This case does not decide it.\n\nTo help me match the right invoice, please reply with the October invoice number if you have it.\n\nThanks,\nSupport",
+       "isPublic": true
+      },
+      "rationale": "Answers the question with KB-004 wording copied from the article, states the line-by-line check is still to be done, and asks for the invoice number. No outcome is promised, no refund or credit is raised, Billing is named for the separate charge dispute, and the case is not closed because the customer has not confirmed anything.",
+      "evidence": [
+       "Case 00001005: October invoice $4,340 vs September $3,720 (difference $620)",
+       "Case 00001005: contact Lena Kowalczyk, Finance Manager; customer asks for a line-by-line explanation; says no trucks were added",
+       "KB-004: 'Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.'",
+       "KB-004: 'Devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal).'",
+       "KB-004: support can explain an invoice line by line; refunds/credits are decided by Billing",
+       "Account: Bluegrass Dairy Co-op, Business tier, fleet size 62, billing status Current, contract end 2027-01-31, account manager Priya Raman",
+       "Other case 00001024 [New]: 'Charged for 3 trucks we removed on Oct 2' (money dispute, routed to Billing separately)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:01:53.692Z",
+      "idempotencyKey": "30ecc3a4b7538e8f7d605fb6"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 48751,
+     "output_tokens": 11716
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Bluegrass Dairy Co-op (Business)",
+     "articles": [
+      "KB-004",
+      "KB-002",
+      "KB-010"
+     ],
+     "otherOpenCases": [
+      "00001047",
+      "00001038",
+      "00001032",
+      "00001024",
+      "00001015",
+      "00001003"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 48751,
+    "output_tokens": 11716
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00001023",
+   "record": {
+    "runId": "run_20261204060153_00001023",
+    "caseNumber": "00001023",
+    "caseId": "500FX000001023",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:01:53.694Z",
+    "finishedAt": "2026-12-04T06:02:59.956Z",
+    "durationMs": 66262,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "The customer needs the device data behind a speeding alert (140 km/h on Maple Street, a 40 zone) to answer a driver's dispute before a disciplinary meeting on Thursday. This is a disciplinary or employment hearing matter, which is an H4 legal/privacy matter. Only one bus is involved, so no C or H1 to H3 rule applies, and H4 is the first match.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Gerald Mbeki needs to know whether the 140 km/h speed reading for bus 22 on Maple Street is a device fault, because a driver disputes it before a disciplinary meeting on Thursday.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "K1: the customer asks for device data to answer a driver's dispute before a disciplinary meeting ('We need to know before a disciplinary meeting Thursday'), which K1 places under Other even though it reads like a support question.",
+      "X1: the same disciplinary-hearing data request sends the case to legal_privacy; X1 is checked before X5, so the safety angle does not change the target.",
+      "H4 sets High: disciplinary hearing data is named in the rubric. H4 is checked before M3, which would otherwise cover a device reporting impossible speeds while positions still arrive.",
+      "The 140 km/h reading on a 40 zone near a school is a dangerous-looking reading. Tier 2 should see it under X5 when Privacy and Legal review the case, so the device-data question is answered properly.",
+      "No knowledge article covers speed-reading accuracy. KB-006 covers geofence alerts only, and KB-002 covers offline devices, so Tier 1 cannot check the device readings itself.",
+      "Account facts: Cedar Ridge School District, Public Sector, billing Current, fleet 48, account manager Priya Raman. The case has been New since 2026-11-04, so the Thursday deadline may already be close or past.",
+      "Duplicate check: 00001046 (erase child's tracking data), 00001034 (SSO), 00001014 (admin users) and 00001006 (route history for an audit) are different problems. None duplicates this case."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Gerald,\n\nThanks for flagging the bus 22 alert: 140 km/h on Maple Street at 3:20pm, on a 40 zone.\n\nBecause your request involves a disciplinary matter, I have passed your case to our Privacy and Legal team. They will review your request and reply within 5 business days.\n\nI can't tell from support whether the device is faulty. I have not checked the device or its readings, and none of our help articles cover speed readings, so I won't guess.\n\nPlease reply to this case with the date of your Thursday meeting so the team can see your deadline. I can't promise they will have an answer by then.",
+     "internal_note": "TRIAGE: Category Other (K1: vehicle data wanted for a disciplinary hearing). Escalate to legal_privacy (X1, first match). Priority High (H4: disciplinary matter). Not Critical.\n\nWHY NOT TIER 2 FIRST: the rubric's first escalation match is X1, so the approver should route to Privacy and Legal. The reading itself (140 km/h on a school road, 40 zone) is also a plainly wrong safety-alert reading that matches X5. Flag for the approver: Privacy and Legal may want Tier 2 safety to look at the device reading too. Tier 1 did not diagnose the device. No KB article covers speed readings, so I gave no troubleshooting steps.\n\nAGE: case created 2026-11-04, still New today (2026-12-04). The 5 business day response window from creation has likely passed. Treat as urgent. The customer's Thursday meeting date is unknown; I asked for it. The reply's 5 business day figure is KB-011's response time; the approver should confirm the clock Privacy and Legal works to.\n\nRELATED OPEN CASE ON SAME ACCOUNT: 00001046 (New) asks to erase a child's bus tracking data. It may touch the same bus data. Privacy and Legal should see both together. Tier 1 has not actioned any deletion or preservation, and the reply says nothing about what data exists.\n\nNOT RELATED: 00001006 (board audit route history) is a Low export (K9). 00001034 (SSO) and 00001014 (admin users) are Access and do not change this triage.\n\nACCOUNT: Cedar Ridge School District, Public Sector, 48 vehicles. Account manager Priya Raman (not involved; no cancellation or money signal). Billing Current. Contract end 2027-08-15.\n\nREPLY REVIEW: one sentence changed. It now says the request \"involves\" a disciplinary matter, instead of saying the vehicle data is needed for one. That claim is the customer's own statement, not something Tier 1 has verified.\n\nNo close proposed: the customer has not confirmed anything. No update proposed; CasePilot builds it from this triage.",
+     "evidence": [
+      "Case 00001023: subject and description say bus 22 speed alert at 140 km/h on Maple Street, 3:20pm, 40 zone; driver denies it; customer needs to know before a disciplinary meeting Thursday; asks if device is faulty",
+      "Case 00001023 created 2026-11-04T09:10:00Z; status New; today 2026-12-04",
+      "KB-011 (as cited in reply guide): legal or privacy matters get a 5 business day response from Privacy and Legal",
+      "Rubric K1 and X1: data asked for a disciplinary hearing or as evidence goes to Other and legal_privacy",
+      "Rubric H4: disciplinary or employment hearing matters are High",
+      "Rubric X5: plainly wrong dangerous reading on a safety alert (impossible speed near a school) goes to tier2 safety; flagged to approver",
+      "Account: Cedar Ridge School District, Public Sector, Education, fleet 48, AM Priya Raman, Billing Current, contract end 2027-08-15",
+      "Contact: Gerald Mbeki, Transportation Supervisor",
+      "Related open case 00001046 on same account: parent request to erase child's bus tracking data",
+      "KB-002, KB-006, KB-008 checked: do not cover speed readings; not used"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Gerald,\n\nThanks for flagging the bus 22 alert: 140 km/h on Maple Street at 3:20pm, on a 40 zone.\n\nBecause your request involves a disciplinary matter, I have passed your case to our Privacy and Legal team. They will review your request and reply within 5 business days.\n\nI can't tell from support whether the device is faulty. I have not checked the device or its readings, and none of our help articles cover speed readings, so I won't guess.\n\nPlease reply to this case with the date of your Thursday meeting so the team can see your deadline. I can't promise they will have an answer by then.",
+       "is_public": true,
+       "rationale": "Public reply: acknowledges the request, names the Privacy and Legal takeover and its 5 business day response time (KB-011), states no device diagnosis or outcome, and asks for the meeting date. Reworded one sentence so it does not assert the data is needed. No forbidden outcome words, no close, no case update."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_1a4df1f2",
+      "caseId": "500FX000001023",
+      "caseNumber": "00001023",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000001023",
+       "body": "Hi Gerald,\n\nThanks for flagging the bus 22 alert: 140 km/h on Maple Street at 3:20pm, on a 40 zone.\n\nBecause your request involves a disciplinary matter, I have passed your case to our Privacy and Legal team. They will review your request and reply within 5 business days.\n\nI can't tell from support whether the device is faulty. I have not checked the device or its readings, and none of our help articles cover speed readings, so I won't guess.\n\nPlease reply to this case with the date of your Thursday meeting so the team can see your deadline. I can't promise they will have an answer by then.",
+       "isPublic": true
+      },
+      "rationale": "Public reply: acknowledges the request, names the Privacy and Legal takeover and its 5 business day response time (KB-011), states no device diagnosis or outcome, and asks for the meeting date. Reworded one sentence so it does not assert the data is needed. No forbidden outcome words, no close, no case update.",
+      "evidence": [
+       "Case 00001023: subject and description say bus 22 speed alert at 140 km/h on Maple Street, 3:20pm, 40 zone; driver denies it; customer needs to know before a disciplinary meeting Thursday; asks if device is faulty",
+       "Case 00001023 created 2026-11-04T09:10:00Z; status New; today 2026-12-04",
+       "KB-011 (as cited in reply guide): legal or privacy matters get a 5 business day response from Privacy and Legal",
+       "Rubric K1 and X1: data asked for a disciplinary hearing or as evidence goes to Other and legal_privacy",
+       "Rubric H4: disciplinary or employment hearing matters are High",
+       "Rubric X5: plainly wrong dangerous reading on a safety alert (impossible speed near a school) goes to tier2 safety; flagged to approver",
+       "Account: Cedar Ridge School District, Public Sector, Education, fleet 48, AM Priya Raman, Billing Current, contract end 2027-08-15",
+       "Contact: Gerald Mbeki, Transportation Supervisor",
+       "Related open case 00001046 on same account: parent request to erase child's bus tracking data",
+       "KB-002, KB-006, KB-008 checked: do not cover speed readings; not used"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:02:59.955Z",
+      "idempotencyKey": "f27de2561fbd832d5d3c51cc"
+     },
+     {
+      "id": "prp_115f4181",
+      "caseId": "500FX000001023",
+      "caseNumber": "00001023",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000001023",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Gerald Mbeki needs to know whether the 140 km/h speed reading for bus 22 on Maple Street is a device fault, because a driver disputes it before a disciplinary meeting on Thursday.",
+      "evidence": [
+       "Case 00001023: subject and description say bus 22 speed alert at 140 km/h on Maple Street, 3:20pm, 40 zone; driver denies it; customer needs to know before a disciplinary meeting Thursday; asks if device is faulty",
+       "Case 00001023 created 2026-11-04T09:10:00Z; status New; today 2026-12-04",
+       "KB-011 (as cited in reply guide): legal or privacy matters get a 5 business day response from Privacy and Legal",
+       "Rubric K1 and X1: data asked for a disciplinary hearing or as evidence goes to Other and legal_privacy",
+       "Rubric H4: disciplinary or employment hearing matters are High",
+       "Rubric X5: plainly wrong dangerous reading on a safety alert (impossible speed near a school) goes to tier2 safety; flagged to approver",
+       "Account: Cedar Ridge School District, Public Sector, Education, fleet 48, AM Priya Raman, Billing Current, contract end 2027-08-15",
+       "Contact: Gerald Mbeki, Transportation Supervisor",
+       "Related open case 00001046 on same account: parent request to erase child's bus tracking data",
+       "KB-002, KB-006, KB-008 checked: do not cover speed readings; not used"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:02:59.955Z",
+      "idempotencyKey": "6494b4b12fbb0da7b13514bb"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 97267,
+     "output_tokens": 26076
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Cedar Ridge School District (Public Sector)",
+     "articles": [
+      "KB-006",
+      "KB-002",
+      "KB-008"
+     ],
+     "otherOpenCases": [
+      "00001046",
+      "00001034",
+      "00001014",
+      "00001006"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 48516,
+    "output_tokens": 14360
+   },
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00001029",
+   "record": {
+    "runId": "run_20261204060259_00001029",
+    "caseNumber": "00001029",
+    "caseId": "500FX000001029",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:02:59.957Z",
+    "finishedAt": "2026-12-04T06:04:13.755Z",
+    "durationMs": 73798,
+    "triage": {
+     "category_rule": "K6",
+     "category": "API",
+     "priority_facts": "About 1 in 50 webhook deliveries fail the customer's HMAC signature check and the rest verify. No vehicles are reported missing or late, there is no outage or whole-fleet problem, and the case does not say other customers are affected. The customer's own integration is not stopped, only intermittently rejecting deliveries. Vantage Car Rental is Enterprise, billing is Current, and the account is not leaving.",
+     "priority_rule": "M3",
+     "priority": "Medium",
+     "summary": "Dev Patel needs webhook signature checks to pass on every delivery, not just 49 of 50.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K6: the case is about webhook signatures (X-Meridian-Signature) failing their HMAC check, which is API under K6. No rule above K6 applies (no legal, billing, cancellation, access or device problem).",
+      "M3 sets Medium: webhook deliveries fail some of the time (about 1 in 50) and nothing replaces them. No higher rule matches: no vehicles missing (C1, H1, M1), no outage affecting several customers (C2), and the integration is not stopped (H2). The filed priority of Medium is correct.",
+      "KB-009 says the signature is the HMAC SHA-256 of the body with the endpoint secret. The customer computes over the parsed and re-serialised JSON, which can differ from the bytes Meridian signed. That is a likely cause to check, but the article does not confirm it, so the reply should ask Dev to verify against the raw body as received.",
+      "X7: the case is a webhook error the customer can fix under KB-009, so no Tier 2 or other escalation. If the raw-body check still fails for signed deliveries, the case should go to Tier 2 as a possible defect in Meridian's signing, since no article covers it.",
+      "Duplicate check: 00001010 (webhooks stopped arriving on Nov 1) and 00001050 (webhooks return 410 Gone after endpoint rotation) are different problems on the same account, so neither duplicates this case."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Dev,\n\nThanks for the detail. Knowing that about 1 in 50 deliveries fail helps.\n\nOur webhook article (KB-009) says each delivery is sent with an X-Meridian-Signature header. The header is the HMAC SHA-256 of the body with the endpoint secret.\n\nYour check parses the JSON and re-serializes it before it hashes. Re-serializing can change the bytes, so the hash may not match even on a genuine delivery. We have not confirmed this yet.\n\nPlease try this:\n1. Compute the HMAC SHA-256 over the raw request body, before any JSON parsing.\n2. Compare the result with the X-Meridian-Signature header.\n3. Watch for the next failure and note whether the raw-body check passes.\n\nAlso check Integrations > Webhook log for dropped events. A delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. If an endpoint fails for 24 hours, it is disabled automatically. Your admin must re-enable it. If you find dropped event IDs, send them to us.\n\nIf the raw-body check still fails, send us these for one failing delivery. Remove any personal data from the body first:\n- The event time and event ID from Integrations > Webhook log\n- The X-Meridian-Signature value\n- The raw request body\n\nIf the raw-body check still fails with these details, our Tier 2 engineers take over this case. They review the signature on our side.\n\nMeridian Fleet Support",
+     "internal_note": "Review changes to the draft: (1) KB-009 wording now quoted closely: \"HMAC SHA-256 of the body with the endpoint secret\", and the retry rule \"retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout\". (2) Added the 24-hour auto-disable rule and named the customer's admin as the person who re-enables. (3) Removed the claim that re-serializing \"would explain\" the failures; KB-009 names no cause, so the reply now says the cause is unconfirmed. (4) Tier 2 line now says what they do, not what they will decide or when. (5) Removed the second proposed write (an internal comment). Only the public reply is proposed.\n\nTriage: category API (K6, webhook signature). Escalation none (X7) for now: KB-009 covers the signature rule and the retry and log steps, so Tier 1 can answer now. Priority Medium under M3 (webhooks failing some of the time). Not H2: deliveries still arrive, and only about 2% fail the customer's own check.\n\nLikely cause, not yet confirmed: the customer hashes parsed and re-serialized JSON, not the raw bytes. A wrong or rotated secret would fail every delivery, not 1 in 50, so the secret is less likely. No failing sample from the customer yet.\n\nEscalation trigger: if the raw-body HMAC still fails with the correct secret, send to Tier 2 as X4 (defect with no article covering it). Attach the Webhook log entry, event ID, signature header and the raw body (personal data removed).\n\nRelated open cases on the same account (Vantage Car Rental, Enterprise, billing Current, account manager Dana Whitfield): 00001010 (webhooks stopped arriving Nov 1) and 00001050 (410 Gone since endpoint rotation). Different symptoms, so not duplicates. Do not close. Check whether 00001050's rotation changed the secret the customer uses, and whether 00001010 is linked to dropped events in the log.\n\nNot related: 00001004 (429 on the position endpoint, KB-003), 00001043 (Spanish billing query).\n\nNo close proposed: the reply asks questions and gives steps, and the customer has not confirmed anything. No status, priority or type update proposed; CasePilot builds that from this triage.",
+     "evidence": [
+      "Case 00001029 description: about 1 in 50 webhook deliveries fail the HMAC check; customer computes SHA-256 over the parsed and re-serialised JSON body; the rest verify.",
+      "KB-009: X-Meridian-Signature header; HMAC SHA-256 of the body with the endpoint secret; a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout; then the event is dropped and logged under Integrations > Webhook log; endpoints that fail for 24 hours are disabled automatically and must be re-enabled by the customer's admin.",
+      "KB-003: not applicable to this case (429 limits are a separate topic); used only to rule out a rate-limit cause.",
+      "Account: Vantage Car Rental, Tier Enterprise, Billing status Current, account manager Dana Whitfield.",
+      "Contact: Dev Patel, Integration Engineer.",
+      "Related open cases: 00001010 (webhooks stopped arriving Nov 1), 00001050 (webhooks return 410 Gone since endpoint rotation). Different symptoms; not duplicates."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Dev,\n\nThanks for the detail. Knowing that about 1 in 50 deliveries fail helps.\n\nOur webhook article (KB-009) says each delivery is sent with an X-Meridian-Signature header. The header is the HMAC SHA-256 of the body with the endpoint secret.\n\nYour check parses the JSON and re-serializes it before it hashes. Re-serializing can change the bytes, so the hash may not match even on a genuine delivery. We have not confirmed this yet.\n\nPlease try this:\n1. Compute the HMAC SHA-256 over the raw request body, before any JSON parsing.\n2. Compare the result with the X-Meridian-Signature header.\n3. Watch for the next failure and note whether the raw-body check passes.\n\nAlso check Integrations > Webhook log for dropped events. A delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. If an endpoint fails for 24 hours, it is disabled automatically. Your admin must re-enable it. If you find dropped event IDs, send them to us.\n\nIf the raw-body check still fails, send us these for one failing delivery. Remove any personal data from the body first:\n- The event time and event ID from Integrations > Webhook log\n- The X-Meridian-Signature value\n- The raw request body\n\nIf the raw-body check still fails with these details, our Tier 2 engineers take over this case. They review the signature on our side.\n\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Public reply with the KB-009 facts quoted as written, the raw-body check and the evidence to collect. Asks questions and gives steps, so no close is proposed. Tier 2 handover is conditional on the raw-body check failing. Only the public reply is proposed; the internal triage lives in the internal note."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_7cb7663a",
+      "caseId": "500FX000001029",
+      "caseNumber": "00001029",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000001029",
+       "body": "Hi Dev,\n\nThanks for the detail. Knowing that about 1 in 50 deliveries fail helps.\n\nOur webhook article (KB-009) says each delivery is sent with an X-Meridian-Signature header. The header is the HMAC SHA-256 of the body with the endpoint secret.\n\nYour check parses the JSON and re-serializes it before it hashes. Re-serializing can change the bytes, so the hash may not match even on a genuine delivery. We have not confirmed this yet.\n\nPlease try this:\n1. Compute the HMAC SHA-256 over the raw request body, before any JSON parsing.\n2. Compare the result with the X-Meridian-Signature header.\n3. Watch for the next failure and note whether the raw-body check passes.\n\nAlso check Integrations > Webhook log for dropped events. A delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. If an endpoint fails for 24 hours, it is disabled automatically. Your admin must re-enable it. If you find dropped event IDs, send them to us.\n\nIf the raw-body check still fails, send us these for one failing delivery. Remove any personal data from the body first:\n- The event time and event ID from Integrations > Webhook log\n- The X-Meridian-Signature value\n- The raw request body\n\nIf the raw-body check still fails with these details, our Tier 2 engineers take over this case. They review the signature on our side.\n\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Public reply with the KB-009 facts quoted as written, the raw-body check and the evidence to collect. Asks questions and gives steps, so no close is proposed. Tier 2 handover is conditional on the raw-body check failing. Only the public reply is proposed; the internal triage lives in the internal note.",
+      "evidence": [
+       "Case 00001029 description: about 1 in 50 webhook deliveries fail the HMAC check; customer computes SHA-256 over the parsed and re-serialised JSON body; the rest verify.",
+       "KB-009: X-Meridian-Signature header; HMAC SHA-256 of the body with the endpoint secret; a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout; then the event is dropped and logged under Integrations > Webhook log; endpoints that fail for 24 hours are disabled automatically and must be re-enabled by the customer's admin.",
+       "KB-003: not applicable to this case (429 limits are a separate topic); used only to rule out a rate-limit cause.",
+       "Account: Vantage Car Rental, Tier Enterprise, Billing status Current, account manager Dana Whitfield.",
+       "Contact: Dev Patel, Integration Engineer.",
+       "Related open cases: 00001010 (webhooks stopped arriving Nov 1), 00001050 (webhooks return 410 Gone since endpoint rotation). Different symptoms; not duplicates."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:04:13.755Z",
+      "idempotencyKey": "b4417edc643e7d93bbb30264"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 9,
+     "input_tokens": 147273,
+     "output_tokens": 42514
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Vantage Car Rental (Enterprise)",
+     "articles": [
+      "KB-009",
+      "KB-003",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00001050",
+      "00001043",
+      "00001035",
+      "00001022",
+      "00001016",
+      "00001010",
+      "00001004"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50006,
+    "output_tokens": 16438
+   },
+   "firstFailure": null
+  }
+ ]
+}

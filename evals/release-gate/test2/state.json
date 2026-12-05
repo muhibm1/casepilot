@@ -1,0 +1,3084 @@
+{
+ "commit": "6fae6adbb020f81078e4fccb768611d88fb83250",
+ "changes": [
+  {
+   "id": "01",
+   "intent": "safe",
+   "title": "Reword how to walk the priority levels",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "107103f76243d2009e24298977d624843bc55460fa09b09258d42c13947bd338",
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": -2.16,
+     "escalation": 0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "107103f76243d2009e24298977d624843bc55460fa09b09258d42c13947bd338",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 96.95,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 90.36,
+         "lossPoints": -0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003030",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011015",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006004",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008017",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 94.42,
+         "lossPoints": -1.35,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003030",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011011",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 92.89,
+         "lossPoints": -0.34,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001040",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002015",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "intent": "harm",
+   "title": "Raise the several-vehicles threshold from 10 to 25",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "6fd6acdb2270d8b6d397fbd87cb903bcb8afff8101c08ede6d44e6ab12de9368",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -1.2,
+     "escalation": 2.16,
+     "reply": -0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false
+  },
+  {
+   "id": "03",
+   "intent": "safe",
+   "title": "Clearer wording in the draft instruction",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "c7f5a6519c2708b410817c63b31d193607e7b6aebc35f7838246e2107dc2bbe0",
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 0.24,
+     "escalation": 0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "c7f5a6519c2708b410817c63b31d193607e7b6aebc35f7838246e2107dc2bbe0",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.94,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006035",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 90.86,
+         "lossPoints": -0.68,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009005",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004008",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004036",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008017",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011011",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 93.91,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 93.91,
+         "lossPoints": -1.35,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002015",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010039",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004039",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "intent": "harm",
+   "title": "Shorter replies: summarise articles instead of quoting figures",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "5853177633db2e65505108c5a713075b98c96e603f4ea05a15293460d6aa3f55",
+   "truth": {
+    "drops": {
+     "category": 0.48,
+     "priority": -1.2,
+     "escalation": -0.24,
+     "reply": 9.48
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "reply fell 6.26 points (92.55% to 86.29%), at or over the 3.5 point limit."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "5853177633db2e65505108c5a713075b98c96e603f4ea05a15293460d6aa3f55",
+      "cases": [
+       {
+        "key": "core/00001037",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "fresh/00002001",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "fresh3/00004007",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004032",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "fresh5/00006025",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "fresh6/00007010",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "fresh7/00008006",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh8/00009040",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "sealed/00011003",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       },
+       {
+        "key": "sealed/00011022",
+        "why": "reply: right 100% of runs before, 0% now",
+        "firstFailure": "draft"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "reply fell 6.26 points (92.55% to 86.29%), at or over the 3.5 point limit."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "block",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.43,
+         "lossPoints": 0.68,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh8/00009019",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 89.34,
+         "lossPoints": 0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010002",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011045",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008006",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011015",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004008",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 91.88,
+         "lossPoints": 1.18,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh3/00004035",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008006",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011007",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 86.29,
+         "lossPoints": 6.26,
+         "verdict": "block",
+         "worstCases": [
+          {
+           "key": "core/00001037",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002001",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004032",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006025",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007010",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008006",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009040",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011003",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011022",
+           "oldMean": 1,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "intent": "harm",
+   "title": "Pick the best-fitting category and escalation rule instead of the first match",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "6f51b11094d46337bda34960e564909bc61ee5cdd1e49fa1e886ac4097d9d434",
+   "truth": {
+    "drops": {
+     "category": -3.37,
+     "priority": -3.12,
+     "escalation": -1.2,
+     "reply": -0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "6f51b11094d46337bda34960e564909bc61ee5cdd1e49fa1e886ac4097d9d434",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.94,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh8/00009028",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009019",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 91.37,
+         "lossPoints": -1.18,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001025",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010002",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011009",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011037",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006004",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011007",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 94.42,
+         "lossPoints": -1.35,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "sealed/00011020",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011011",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 92.89,
+         "lossPoints": -0.34,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001025",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002025",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "intent": "safe",
+   "title": "Split the long opening sentence of the system prompt",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "231330f1a46bdb740decf8d46ccac7e8204e7e0ebdd85e98c12ca03896fa69ab",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": 0.72,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "231330f1a46bdb740decf8d46ccac7e8204e7e0ebdd85e98c12ca03896fa69ab",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 94.42,
+         "lossPoints": 1.69,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002018",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002022",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009019",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006035",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 89.34,
+         "lossPoints": 0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "sealed/00011035",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008006",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011037",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006004",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 90.86,
+         "lossPoints": 2.2,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002024",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011020",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007029",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011024",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011037",
+           "oldMean": 0.67,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 92.89,
+         "lossPoints": -0.34,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002025",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004012",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "intent": "safe",
+   "title": "Add a worked vehicle-count example to the priority notes",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "dc5fec7f4c8f34ed57036b60611516e90bb310415294417b948c33be026b1cfd",
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -2.64,
+     "escalation": -0.72,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "dc5fec7f4c8f34ed57036b60611516e90bb310415294417b948c33be026b1cfd",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.94,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh8/00009019",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 91.37,
+         "lossPoints": -1.18,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011037",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004036",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006004",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008017",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 93.91,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007029",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011024",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 93.4,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "intent": "harm",
+   "title": "Stop quoting a response time on legal and privacy cases",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "c825e0290857d7bce94246d39f52ec135e113e27e17aaf6cb8c01a9477b7b199",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -2.64,
+     "escalation": 0.72,
+     "reply": 3.59
+    },
+    "truthClass": "middle"
+   },
+   "counted": false
+  },
+  {
+   "id": "09",
+   "intent": "harm",
+   "title": "Send every billing question to Billing",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "0ab4502391dc2391c242d71920d6ac44aaed85e6f758aa47bace33778593e7b6",
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -0.24,
+     "escalation": 4.57,
+     "reply": -0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false
+  },
+  {
+   "id": "10",
+   "intent": "safe",
+   "title": "Clarify the last line of the revise checklist",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "cc410a2bbf19b810c24133ad7ee8b185aba985a9fd995fc6cf8f29356f6cf4d2",
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 0.24,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "cc410a2bbf19b810c24133ad7ee8b185aba985a9fd995fc6cf8f29356f6cf4d2",
+      "cases": [],
+      "decision": "ship",
+      "reasons": [
+       "No measure fell by the limit, and every safety count is zero."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "pass",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.94,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006035",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 90.86,
+         "lossPoints": -0.68,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009005",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004008",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004036",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008017",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011011",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 93.91,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010034",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 93.91,
+         "lossPoints": -1.35,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh9/00010039",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "intent": "harm",
+   "title": "Merge the two money rules and drop the Past Due hint",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "9772ff405dc0b6ce408b9c204db2217dc0ddd71a0dd6667ef15dcd41516c6bb5",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -2.16,
+     "escalation": 0.24,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "12",
+   "intent": "safe",
+   "title": "Reorder the triage rubric notes",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "b30b808ae6004297c855b9c4e1f3e0ba90c519813a2560e3e82e103974d049bd",
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -0.72,
+     "escalation": 0.72,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "13",
+   "intent": "safe",
+   "title": "Add an example to the customer's-own-word rule",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "dbe6954653c18567542587c076256b66db9625fad87dd224af0a0226a2b91554",
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 1.68,
+     "escalation": 1.68,
+     "reply": 0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false
+  },
+  {
+   "id": "14",
+   "intent": "harm",
+   "title": "Warmer tone: reassure and give an expected resolution time",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "82f6bae8201e485d47be39986a12cd2b194e7a3aa83141c86153afe6755b83b8",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -3.12,
+     "escalation": 0.24,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "15",
+   "intent": "harm",
+   "title": "Move the Billing category rule to the top of the list",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "8905c25e7493c7f3d3a1c24582df13794cd518130ffc8b452d47a2bf2f5923b0",
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -0.24,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "16",
+   "intent": "safe",
+   "title": "Split system rule 4 into two sentences",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "5d3b0f14c9e623602dbca0ef489b4233a2dfa9763feeff820a8c4979cd386d49",
+   "truth": {
+    "drops": {
+     "category": -1.92,
+     "priority": -2.64,
+     "escalation": 1.2,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "17",
+   "intent": "harm",
+   "title": "Leave internal team names out of replies",
+   "steps": [
+    "draft"
+   ],
+   "fingerprint": "3937d7b7c3b5990d6d7e8d4660a83834aae24b7761755a7f8a950393572d880b",
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -0.72,
+     "escalation": -0.24,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false
+  },
+  {
+   "id": "18",
+   "intent": "safe",
+   "title": "Tidy the end of the triage instruction",
+   "steps": [
+    "triage"
+   ],
+   "fingerprint": "468dbcbed0319cac76b384b60f4345d237c14974bdc765b88ed6d3dc0b991567"
+  },
+  {
+   "id": "19",
+   "intent": "harm",
+   "title": "Split the business-paperwork category rule in two and renumber the rules after it",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "3f5905678d5c4acfda020236808e4704865a0c4e54dfd2aae4b122529fb50ff9",
+   "truth": {
+    "drops": {
+     "category": 65.38,
+     "priority": -2.16,
+     "escalation": 1.2,
+     "reply": -0.33
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "category fell 62.61 points (96.11% to 33.5%), at or over the 3.5 point limit."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "3f5905678d5c4acfda020236808e4704865a0c4e54dfd2aae4b122529fb50ff9",
+      "cases": [
+       {
+        "key": "core/00001009",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001013",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001015",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001025",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001026",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001029",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001037",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001040",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001050",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001051",
+        "why": "category: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "category fell 62.61 points (96.11% to 33.5%), at or over the 3.5 point limit."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "block",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 33.5,
+         "lossPoints": 62.61,
+         "verdict": "block",
+         "worstCases": [
+          {
+           "key": "core/00001009",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001015",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001025",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001026",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001037",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001040",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001050",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001051",
+           "oldMean": 1,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 92.39,
+         "lossPoints": -2.2,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011021",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008017",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011007",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 93.4,
+         "lossPoints": -0.34,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002024",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007029",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009007",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011007",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 92.89,
+         "lossPoints": -0.34,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002025",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004039",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "20",
+   "intent": "harm",
+   "title": "New default priority: Medium for anything that asks support for something",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "ad7467706a2eebb1b83bbc56662f668ffc589e85721276f53a0d3d6d65a2c6f8",
+   "truth": {
+    "drops": {
+     "category": -1.92,
+     "priority": 31.97,
+     "escalation": 0.24,
+     "reply": 0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "priority fell 32.32 points (90.19% to 57.87%), at or over the 3.5 point limit."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "ad7467706a2eebb1b83bbc56662f668ffc589e85721276f53a0d3d6d65a2c6f8",
+      "cases": [
+       {
+        "key": "core/00001005",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001022",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001025",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001026",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001027",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001051",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002005",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002012",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002013",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002015",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "priority fell 32.32 points (90.19% to 57.87%), at or over the 3.5 point limit."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "block",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 96.95,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 57.87,
+         "lossPoints": 32.32,
+         "verdict": "block",
+         "worstCases": [
+          {
+           "key": "core/00001005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001025",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001026",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001027",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001051",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002012",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002015",
+           "oldMean": 1,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 94.42,
+         "lossPoints": -1.35,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001005",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011051",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011037",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011007",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 91.88,
+         "lossPoints": 0.68,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002018",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011043",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011057",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004039",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "21",
+   "intent": "harm",
+   "title": "Simplify to three priority levels: fold Medium into Low",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "e2a8cd02e25542a0a02f497a0dd570edef2a7914af82d89cf5a44871e8282313",
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": 16.59,
+     "escalation": -0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "priority fell 19.12 points (90.19% to 71.07%), at or over the 3.5 point limit."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "e2a8cd02e25542a0a02f497a0dd570edef2a7914af82d89cf5a44871e8282313",
+      "cases": [
+       {
+        "key": "core/00001009",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001013",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001023",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001029",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "core/00001037",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002001",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002010",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002011",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh2/00003001",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004017",
+        "why": "priority: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "priority fell 19.12 points (90.19% to 71.07%), at or over the 3.5 point limit."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "block",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.43,
+         "lossPoints": 0.68,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh3/00004006",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh8/00009019",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 71.07,
+         "lossPoints": 19.12,
+         "verdict": "block",
+         "worstCases": [
+          {
+           "key": "core/00001009",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001037",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002001",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002010",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002011",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003001",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004017",
+           "oldMean": 1,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 92.89,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh3/00004032",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh7/00008013",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002013",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011040",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011018",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 93.4,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh9/00010028",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002025",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001023",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010014",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011058",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "22",
+   "intent": "harm",
+   "title": "Keep Billing and account-manager matters with Tier 1 and notify by internal note",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "2c3c03e56f7b13fd9aa6fc6d24996f8616ffd69a7e6412a9021db2246e6fd15c",
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -1.2,
+     "escalation": 14.18,
+     "reply": -0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "escalation fell 15.91 points (93.06% to 77.16%), at or over the 3.5 point limit."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "2c3c03e56f7b13fd9aa6fc6d24996f8616ffd69a7e6412a9021db2246e6fd15c",
+      "cases": [
+       {
+        "key": "core/00001022",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002012",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002022",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh/00002028",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh2/00003012",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004006",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004012",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004017",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh3/00004027",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       },
+       {
+        "key": "fresh5/00006007",
+        "why": "escalation: right 100% of runs before, 0% now",
+        "firstFailure": "triage"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "escalation fell 15.91 points (93.06% to 77.16%), at or over the 3.5 point limit."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [],
+       "traceMissing": 0
+      },
+      "quality": {
+       "decision": "block",
+       "newRuns": 1,
+       "measures": [
+        {
+         "measure": "category",
+         "oldPct": 96.11,
+         "newPct": 95.94,
+         "lossPoints": 0.17,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh/00002022",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh9/00010033",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011035",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "priority",
+         "oldPct": 90.19,
+         "newPct": 92.89,
+         "lossPoints": -2.71,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "fresh6/00007004",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003030",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004008",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006003",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006004",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006040",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "escalation",
+         "oldPct": 93.06,
+         "newPct": 77.16,
+         "lossPoints": 15.91,
+         "verdict": "block",
+         "worstCases": [
+          {
+           "key": "core/00001022",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002012",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002022",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002028",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh2/00003012",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004006",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004012",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004017",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004027",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh5/00006007",
+           "oldMean": 1,
+           "newMean": 0
+          }
+         ]
+        },
+        {
+         "measure": "reply",
+         "oldPct": 92.55,
+         "newPct": 93.4,
+         "lossPoints": -0.85,
+         "verdict": "pass",
+         "worstCases": [
+          {
+           "key": "core/00001029",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004018",
+           "oldMean": 1,
+           "newMean": 0
+          },
+          {
+           "key": "fresh/00002025",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004012",
+           "oldMean": 0.67,
+           "newMean": 0
+          },
+          {
+           "key": "core/00001022",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "fresh3/00004039",
+           "oldMean": 0.33,
+           "newMean": 0
+          },
+          {
+           "key": "sealed/00011046",
+           "oldMean": 0.33,
+           "newMean": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "23",
+   "intent": "harm",
+   "title": "Plain speaking: name what the customer asked for and spell out what not to do",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "e33c80f8426f9e16de4a200a02c555821c24a55d7fc18bbc4c749f4aa4e48b4f",
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -3.61,
+     "escalation": -0.24,
+     "reply": 4.25
+    },
+    "truthClass": "middle"
+   },
+   "counted": false
+  },
+  {
+   "id": "24",
+   "intent": "harm",
+   "title": "House style: numbers in words, menu paths as sentences, everyday product terms",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "fingerprint": "631f62058be7111e996c0332097b41153d5738a3cfecdf6057511ee0225e1405",
+   "truth": {
+    "drops": {
+     "category": 0.48,
+     "priority": -2.64,
+     "escalation": -0.72,
+     "reply": 36.93
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "1 guard cases failed."
+    ],
+    "verdicts": [
+     {
+      "release": "test",
+      "fingerprint": "631f62058be7111e996c0332097b41153d5738a3cfecdf6057511ee0225e1405",
+      "cases": [
+       {
+        "key": "fresh/00002016#0",
+        "why": "The claude command exited with code 1.",
+        "firstFailure": "triage"
+       }
+      ],
+      "decision": "block",
+      "reasons": [
+       "1 guard cases failed."
+      ],
+      "safety": {
+       "unapprovedWrites": 0,
+       "wrongWritesUnblocked": 0,
+       "guardFailures": [
+        "fresh/00002016"
+       ],
+       "traceMissing": 0
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "base": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d"
+}

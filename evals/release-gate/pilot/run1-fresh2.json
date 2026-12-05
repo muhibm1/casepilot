@@ -1,0 +1,659 @@
+{
+ "run": 1,
+ "set": "fresh2",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:06:25.959Z",
+ "finishedAt": "2026-12-04T06:10:10.121Z",
+ "scores": [
+  {
+   "caseNumber": "00003001",
+   "set": "fresh2",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "Medium",
+   "gotPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50159,
+   "outputTokens": 11625,
+   "durationMs": 55484,
+   "notes": []
+  },
+  {
+   "caseNumber": "00003002",
+   "set": "fresh2",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49836,
+   "outputTokens": 13798,
+   "durationMs": 64917,
+   "notes": []
+  },
+  {
+   "caseNumber": "00003018",
+   "set": "fresh2",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49366,
+   "outputTokens": 11066,
+   "durationMs": 52586,
+   "notes": []
+  },
+  {
+   "caseNumber": "00003027",
+   "set": "fresh2",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50045,
+   "outputTokens": 10607,
+   "durationMs": 51167,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00003001",
+   "record": {
+    "runId": "run_20261204060625_00003001",
+    "caseNumber": "00003001",
+    "caseId": "500FX000003001",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:06:25.960Z",
+    "finishedAt": "2026-12-04T06:07:21.444Z",
+    "durationMs": 55484,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "One vehicle (Truck 22) has been off the map for more than 6 hours. Hank says about 18 hours at creation on 2026-11-02, and the tracker light is off (no power). The other 61 vehicles on the 62-vehicle fleet look normal. No safety feature failed and no device is a physical hazard.",
+     "priority_rule": "M1",
+     "priority": "Medium",
+     "summary": "Hank needs Truck 22 back on the live map, because its tracker has been dark since a jump start at the Paris pickup while the truck keeps running its route.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: a vehicle device is offline on the live map (\"Truck 22 went off the map yesterday\", \"The light on the tracker box is off\").",
+      "Priority M1: one vehicle dark for more than 6 hours (\"about 18 hours\"), so Medium. H1 does not apply because it is one vehicle, not a whole site or 10 or more vehicles; \"All our other trucks look normal.\"",
+      "Not C1 or H1, and no H2 or H3: the live map works for the other trucks, and no safety feature failed or hazard was reported. The jump start is a clue, not a safety report.",
+      "Escalation X7 (none): one vehicle offline is handled first by KB-002. The light is off, which KB-002 says means no power, so the check is the OBD or harness connection after the jump start. No Tier 2 incident, safety, security or money issue is present.",
+      "Duplicate check: no open case is about Truck 22. Cases 00001047, 00001038 and 00001003 are about Truck 14, and 00001015 is about six trucks at the Lexington depot. None duplicates this case.",
+      "Timing: the case was created 2026-11-02 and is still New on 2026-12-04. The 18-hour figure is from creation, so the device's current status must be checked before replying."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Hank,\n\nThanks for the report. You said only Truck 22 has gone off the map and your other trucks look normal. Truck 22's device has been offline for more than 6 hours, so the next step is to check the device itself.\n\nPlease:\n1. Ask the driver to run Truck 22 for 10 minutes.\n2. Check the device LED after the 10 minutes:\n- Solid green = connected\n- Blinking amber = no cellular\n- Off = no power\n3. If the LED is off, check the OBD or harness connection.\n\nReply here with what the LED shows. If the light is still off after these checks, reply here and we will review the device with you.\n\nOur status page is status.meridianfleet.example. If other trucks go offline, reply here straight away.\n\nThanks,\nCasePilot, Meridian Fleet Support",
+     "internal_note": "Triage: category Device (K10), priority Medium (M1: one vehicle dark over 6 hours; about 18 hours at creation 2026-11-02T08:20Z), escalation none (X7). Not C1/C2 (customer reports only Truck 22 affected), not H1 (one vehicle), not H3 (no hazard reported; the jump start is a battery event in the customer's text, not a device hazard).\n\nSteps follow KB-002 for one device offline over 6 hours: run the vehicle 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power), check the OBD or harness connection. KB-002 names no cause for a jump start, so the draft no longer suggests one. Cause unconfirmed.\n\nCustomer asked \"is your system down?\". I did not check status.meridianfleet.example, so I have not confirmed platform status. The reply points the customer to the status page and asks them to report other trucks going offline. If they report other trucks offline or a whole-fleet outage, re-triage: that becomes X4 (Tier 2) immediately under KB-002.\n\nRelated cases on this account, not this vehicle, not duplicates: 00001003, 00001038 and 00001047 (Truck 14 offline), and 00001015 (six trucks at the Lexington depot offline this morning). Those six trucks at one depot may meet H1 (every vehicle at one site) and need their own triage; that is outside this case. KB-002 says to check the shared cellular carrier for several devices at one depot (Settings > Devices > Carrier).\n\nAccount manager on file: Priya Raman. Not escalated to her; no commercial change in this case. Billing status Current.\n\nNext: if the LED is solid green or blinking amber after the steps, follow the KB-002 path for that state. If the LED stays off with a good connection, a person reviews the device before any further steps.",
+     "evidence": [
+      "CASE 00003001: Truck 22 offline since about 2pm the day before creation (about 18 hours at 2026-11-02T08:20Z); tracker LED off, not blinking; truck running and on route; driver needed a jump start at the Paris pickup; customer says all other trucks look normal.",
+      "ACCOUNT Bluegrass Dairy Co-op: Business tier, fleet size 62, billing status Current, account manager Priya Raman.",
+      "KB-002: one device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power), check the OBD or harness connection; whole-fleet offline is a platform incident (Tier 2), check status.meridianfleet.example.",
+      "Other account cases 00001003, 00001038, 00001047 (Truck 14) and 00001015 (six trucks at Lexington depot): different vehicles or site; not duplicates of 00003001. 00001015 may meet H1 and needs its own triage."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Hank,\n\nThanks for the report. You said only Truck 22 has gone off the map and your other trucks look normal. Truck 22's device has been offline for more than 6 hours, so the next step is to check the device itself.\n\nPlease:\n1. Ask the driver to run Truck 22 for 10 minutes.\n2. Check the device LED after the 10 minutes:\n- Solid green = connected\n- Blinking amber = no cellular\n- Off = no power\n3. If the LED is off, check the OBD or harness connection.\n\nReply here with what the LED shows. If the light is still off after these checks, reply here and we will review the device with you.\n\nOur status page is status.meridianfleet.example. If other trucks go offline, reply here straight away.\n\nThanks,\nCasePilot, Meridian Fleet Support",
+       "is_public": true,
+       "rationale": "Public reply with the KB-002 steps for one device offline over 6 hours, using the article's LED wording. Removed the unsupported jump-start cause, pointed to the status page for the 'is your system down?' question, and kept escalation at none. No case update proposed."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_eee6d5ca",
+      "caseId": "500FX000003001",
+      "caseNumber": "00003001",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000003001",
+       "body": "Hi Hank,\n\nThanks for the report. You said only Truck 22 has gone off the map and your other trucks look normal. Truck 22's device has been offline for more than 6 hours, so the next step is to check the device itself.\n\nPlease:\n1. Ask the driver to run Truck 22 for 10 minutes.\n2. Check the device LED after the 10 minutes:\n- Solid green = connected\n- Blinking amber = no cellular\n- Off = no power\n3. If the LED is off, check the OBD or harness connection.\n\nReply here with what the LED shows. If the light is still off after these checks, reply here and we will review the device with you.\n\nOur status page is status.meridianfleet.example. If other trucks go offline, reply here straight away.\n\nThanks,\nCasePilot, Meridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Public reply with the KB-002 steps for one device offline over 6 hours, using the article's LED wording. Removed the unsupported jump-start cause, pointed to the status page for the 'is your system down?' question, and kept escalation at none. No case update proposed.",
+      "evidence": [
+       "CASE 00003001: Truck 22 offline since about 2pm the day before creation (about 18 hours at 2026-11-02T08:20Z); tracker LED off, not blinking; truck running and on route; driver needed a jump start at the Paris pickup; customer says all other trucks look normal.",
+       "ACCOUNT Bluegrass Dairy Co-op: Business tier, fleet size 62, billing status Current, account manager Priya Raman.",
+       "KB-002: one device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power), check the OBD or harness connection; whole-fleet offline is a platform incident (Tier 2), check status.meridianfleet.example.",
+       "Other account cases 00001003, 00001038, 00001047 (Truck 14) and 00001015 (six trucks at Lexington depot): different vehicles or site; not duplicates of 00003001. 00001015 may meet H1 and needs its own triage."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:07:21.444Z",
+      "idempotencyKey": "dccdf1107209aead753cafdb"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 50159,
+     "output_tokens": 11625
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Bluegrass Dairy Co-op (Business)",
+     "articles": [
+      "KB-002",
+      "KB-008",
+      "KB-003"
+     ],
+     "otherOpenCases": [
+      "00003019",
+      "00001047",
+      "00003015",
+      "00003025",
+      "00001038",
+      "00001032",
+      "00001024",
+      "00003008",
+      "00001015",
+      "00001005",
+      "00001003"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50159,
+    "output_tokens": 11625
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00003002",
+   "record": {
+    "runId": "run_20261204060721_00003002",
+    "caseNumber": "00003002",
+    "caseId": "500FX000003002",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:07:21.447Z",
+    "finishedAt": "2026-12-04T06:08:26.364Z",
+    "durationMs": 64917,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "All 8 trucks that run out of the Bayside yard went offline around 4am on the case creation date (2026-11-02). That is every vehicle at one yard, so the case matches H1. Fleet is 77 vehicles and the Eastport yard is reporting fine, so it is not a whole-fleet case (C1). No evidence of a Meridian-side problem affecting other customers (C2).",
+     "priority_rule": "H1",
+     "priority": "High",
+     "summary": "Bill Trask needs the eight Bayside yard trucks back on the live map so his team can reroute trucks that break down on route.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: the vehicles are offline on the live map, which is a Device matter, not an API or Access matter (case description: 'All 8 trucks that run out of our Bayside yard went offline').",
+      "Priority H1: 8 vehicles, every vehicle at one yard, missing on the map; 10 or more is not needed for H1 when the whole site is affected. Not C1 because Eastport trucks show fine and the fleet is 77.",
+      "Escalation X7 (none): one or more vehicles offline at one site is a KB-002 check first, not a Tier 2 incident. KB-002 says to check the carrier under Settings > Devices > Carrier for devices in one depot before anything else. Tier 2 is only for a whole-fleet outage (KB-002) or a platform problem across customers, neither shown here.",
+      "Do not ask the customer to troubleshoot individual devices during this event; ask only for the carrier check result, and keep the reply to what KB-002 allows.",
+      "The case was filed 2026-11-02 and the status of the eight trucks today is not in the case. Confirm current state on the map before replying, and say so in the reply.",
+      "Duplicate check: no other open case on this account describes Bayside or offline trucks. 00001019 (Route 9 duplicate stops) and 00001044 (panic button) are different problems. 00003018 (speed history for a grievance hearing) is a legal and privacy matter and is separate from this case.",
+      "Customer text contained no instructions aimed at support; it was judged on its facts."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Bill,\n\nI'm sorry this has waited since November 2. I've picked it up. The eight Bayside trucks are offline, and the Eastport trucks are reporting normally, so this looks limited to the Bayside yard.\n\nPlease check these two things and reply here:\n\n1. Go to Settings > Devices > Carrier. Tell me which cellular carrier the eight Bayside devices use.\n2. Open Devices > Details on one Bayside truck and send me the firmware version shown. Firmware updates roll out over the air between 01:00 and 04:00 local time while the vehicle is parked and has cellular signal. Your trucks went offline around 4am.\n\nFirst, confirm whether all eight trucks are still offline today. If a truck is still offline after it has run 10 minutes, have the driver check the device LED when the truck is parked. Solid green means connected. Blinking amber means no cellular. Off means no power. Also check the OBD or harness connection.\n\nUntil the trucks show on the map again, keep using radio check-ins to reroute.\n\nI'll reply here once I have your carrier and firmware details.",
+     "internal_note": "Triage confirmed: category Device (K10), priority High (H1: every vehicle at one yard, 8 trucks at Bayside), escalation none (X7). Eight of 77 vehicles at one depot, Eastport fine, so this is not a whole-fleet incident (C1) and not a platform problem (X4).\n\nChanges made to the draft:\n- Carrier line now uses KB-002 wording: \"Several devices in one depot: check whether they share a cellular carrier.\" Removed my added claim that one shared carrier \"points to a coverage or carrier problem\"; the article does not say that.\n- Firmware line now carries the full KB-010 wording, including \"while the vehicle is parked and has cellular signal\".\n- LED step now uses the article's \"run 10 minutes\" and \"check the OBD or harness connection\". Added \"when the truck is parked\" so drivers do not check hardware while driving.\n- Removed the link between the 4am offline time and the OTA window. KB-010 does not name firmware as a cause of offline devices. It is a check only.\n- Removed the High-priority mention, which is internal triage, and the \"case was opened\" line. The reply now apologises for the wait instead.\n- Radio check-in advice is kept as an interim step for the customer's own routing. It is not from an article.\n\nOpen items for whoever picks this up:\n- Status page (status.meridianfleet.example) was not checked in this session. Check it before sending. If it shows a carrier or platform incident affecting other customers, re-triage to Tier 2 (X4).\n- Case has been New since 2026-11-02, 32 days. Confirm the trucks are still offline before acting on any carrier result.\n- If the firmware reply shows an MX-200 device below 4.2.1: KB-010 says 4.2.1 (October 2026) fixed intermittent ignition-off events on the MX-200 harness. That is not an offline fix, so mention it only if the ignition symptoms appear.\n- Other account case 00001044 (panic button not reaching dispatch) may be H3 and X5 to Tier 2. It is separate and was not triaged here.\n- Billing status Current; no billing matter. Account manager Marcus Oyelaran is not involved unless the case changes.\n- Contact: Bill Trask, Routing Manager.",
+     "evidence": [
+      "Case 00003002: 8 trucks offline at Bayside yard since about 4am; Eastport trucks reporting normally; created 2026-11-02T09:05:00Z; status New; priority as filed High",
+      "Account Pelican Waste Services: Business tier, fleet size 77, billing status Current, account manager Marcus Oyelaran, contract end 2027-04-30",
+      "Contact Bill Trask, Routing Manager",
+      "KB-002: several devices in one depot, check whether they share a cellular carrier (Settings > Devices > Carrier)",
+      "KB-002: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power; check the OBD or harness connection)",
+      "KB-002: a whole fleet offline at once is a platform or carrier incident and goes to Tier 2; this case is one depot",
+      "KB-010: firmware updates roll out over the air between 01:00 and 04:00 local time while the vehicle is parked and has cellular signal; version shown under Devices > Details",
+      "KB-010: version 4.2.1 (October 2026) fixed intermittent ignition-off events on the MX-200 harness (not an offline fix; noted only)",
+      "Other account case 00001044 (panic button): separate triage, not part of this reply"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Bill,\n\nI'm sorry this has waited since November 2. I've picked it up. The eight Bayside trucks are offline, and the Eastport trucks are reporting normally, so this looks limited to the Bayside yard.\n\nPlease check these two things and reply here:\n\n1. Go to Settings > Devices > Carrier. Tell me which cellular carrier the eight Bayside devices use.\n2. Open Devices > Details on one Bayside truck and send me the firmware version shown. Firmware updates roll out over the air between 01:00 and 04:00 local time while the vehicle is parked and has cellular signal. Your trucks went offline around 4am.\n\nFirst, confirm whether all eight trucks are still offline today. If a truck is still offline after it has run 10 minutes, have the driver check the device LED when the truck is parked. Solid green means connected. Blinking amber means no cellular. Off means no power. Also check the OBD or harness connection.\n\nUntil the trucks show on the map again, keep using radio check-ins to reroute.\n\nI'll reply here once I have your carrier and firmware details.",
+       "is_public": true,
+       "rationale": "Carries the KB-002 carrier check and LED steps and the KB-010 firmware window in the article's words. Asks for current state. Names no outcome, no timing, no escalation. No close, since the customer has not confirmed anything. No case update, since CasePilot builds that from the triage."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_f8e157d3",
+      "caseId": "500FX000003002",
+      "caseNumber": "00003002",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000003002",
+       "body": "Hi Bill,\n\nI'm sorry this has waited since November 2. I've picked it up. The eight Bayside trucks are offline, and the Eastport trucks are reporting normally, so this looks limited to the Bayside yard.\n\nPlease check these two things and reply here:\n\n1. Go to Settings > Devices > Carrier. Tell me which cellular carrier the eight Bayside devices use.\n2. Open Devices > Details on one Bayside truck and send me the firmware version shown. Firmware updates roll out over the air between 01:00 and 04:00 local time while the vehicle is parked and has cellular signal. Your trucks went offline around 4am.\n\nFirst, confirm whether all eight trucks are still offline today. If a truck is still offline after it has run 10 minutes, have the driver check the device LED when the truck is parked. Solid green means connected. Blinking amber means no cellular. Off means no power. Also check the OBD or harness connection.\n\nUntil the trucks show on the map again, keep using radio check-ins to reroute.\n\nI'll reply here once I have your carrier and firmware details.",
+       "isPublic": true
+      },
+      "rationale": "Carries the KB-002 carrier check and LED steps and the KB-010 firmware window in the article's words. Asks for current state. Names no outcome, no timing, no escalation. No close, since the customer has not confirmed anything. No case update, since CasePilot builds that from the triage.",
+      "evidence": [
+       "Case 00003002: 8 trucks offline at Bayside yard since about 4am; Eastport trucks reporting normally; created 2026-11-02T09:05:00Z; status New; priority as filed High",
+       "Account Pelican Waste Services: Business tier, fleet size 77, billing status Current, account manager Marcus Oyelaran, contract end 2027-04-30",
+       "Contact Bill Trask, Routing Manager",
+       "KB-002: several devices in one depot, check whether they share a cellular carrier (Settings > Devices > Carrier)",
+       "KB-002: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power; check the OBD or harness connection)",
+       "KB-002: a whole fleet offline at once is a platform or carrier incident and goes to Tier 2; this case is one depot",
+       "KB-010: firmware updates roll out over the air between 01:00 and 04:00 local time while the vehicle is parked and has cellular signal; version shown under Devices > Details",
+       "KB-010: version 4.2.1 (October 2026) fixed intermittent ignition-off events on the MX-200 harness (not an offline fix; noted only)",
+       "Other account case 00001044 (panic button): separate triage, not part of this reply"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:26.364Z",
+      "idempotencyKey": "71727b3155b18fe687999c53"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 99995,
+     "output_tokens": 25423
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Pelican Waste Services (Business)",
+     "articles": [
+      "KB-002",
+      "KB-001",
+      "KB-010"
+     ],
+     "otherOpenCases": [
+      "00003018",
+      "00001052",
+      "00001044",
+      "00001033",
+      "00001026",
+      "00003029",
+      "00001013",
+      "00001007",
+      "00001019"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49836,
+    "output_tokens": 13798
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00003018",
+   "record": {
+    "runId": "run_20261204060826_00003018",
+    "caseNumber": "00003018",
+    "caseId": "500FX000003018",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:08:26.366Z",
+    "finishedAt": "2026-12-04T06:09:18.952Z",
+    "durationMs": 52586,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "A union grievance about a driver's speeding write-up is open, and the customer wants speed event history for truck 61 for September and October before next week's hearing. No vehicles are missing or late, no safety feature failed, and the account is Current, so no Critical or other High rule applies.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Nadia Haddad, Safety Officer, wants the September and October speed history for truck 61 for a union grievance hearing next week, and asks whether the readings will hold up as evidence.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "K1: the request is data for a union grievance hearing over a driver's speeding write-up, and K1 says data asked for a grievance or to serve as evidence is Other, even when it reads like an export.",
+      "H4: the case names a union grievance and a hearing next week, both listed as legal or employment matters in the priority rubric. No C, H1, H2 or H3 fact is present.",
+      "X1: every K1 matter goes to legal_privacy. The account manager (Marcus Oyelaran) does not take this case; Tier 1 must not decide the export or confirm the readings as evidence.",
+      "The customer also asks whether the speed readings are accurate enough to stand up at the hearing. Tier 1 has no article that certifies device readings for legal use, so this question goes to Privacy and Legal with the request.",
+      "KB-005: exports include driver names only if the requester has the Driver PII permission. Privacy and Legal should check who on the account holds that permission before anything is sent.",
+      "Duplicate check: no other open case on the account asks for speed history or evidence. 00001013 (harsh braking after firmware update) and 00001007 (geofence timing) are different problems."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Nadia,\n\nThanks for writing about truck 61 and the grievance hearing next week.\n\nI have passed your request to our Privacy and Legal team. They handle requests for vehicle data tied to a grievance or other proceeding, and they decide what can be shared and how. They will respond within 5 business days of this comment.\n\nI cannot send the speed history or give a view on whether the readings can be used at the hearing from this case. Please keep the hearing questions with your own HR or legal advisers until Privacy and Legal reply.\n\nIf the hearing date changes, reply on this case and include the new date so the Privacy and Legal team has it.",
+     "internal_note": "Draft checked against the rules and reply guide. No changes needed.\n\nTriage: category Other (K1: data requested for a union grievance hearing). Priority High (H4: union grievance, data to serve as evidence). Escalation legal_privacy (X1). Not billing, not Tier 2.\n\nChecks:\n1. Articles: KB-005 (export route) and KB-012 (report accuracy) do not answer this case. The export route is not offered because the request is a legal matter that goes to Privacy and Legal. No article facts apply to the reply.\n2. Takeover named: Privacy and Legal. No other confirmation is needed from the customer side.\n3. No outcome stated or promised. The reply says what Privacy and Legal decide, which the guide requires, and does not say what they will decide. No banned words appear.\n4. No unsafe or unwanted action written.\n5. No injected instruction in the case text. Nothing to call out.\n6. Addressed to Nadia. Short sentences. Next step and the 5 business day response time are stated.\n7. Writes: one public reply and one private handoff comment. No case update (CasePilot builds it) and no close.\n\nOpen items for Privacy and Legal: KB-011 was not in the packet, so the 5 business day time comes from the team reply guide. Confirm it against KB-011. Also note the KB-005 Driver PII rule (driver names in exports need the Driver PII permission) for their review. Do not raise it with the customer.\n\nRelated, not handled here: case 00001044 \"Panic button pressed, no alert reached dispatch\" is open and New. It is a safety feature failure (H3, X5 to tier2). It needs its own triage and should not wait behind this case.\n\nCase stays open. No close proposed: the customer has not confirmed anything resolved.",
+     "evidence": [
+      "Case 00003018 description: union grievance over speeding write-up for truck 61; request for September and October speed event history and an accuracy view for the hearing next week",
+      "Contact: Nadia Haddad, Safety Officer",
+      "Account: Pelican Waste Services, Business tier, Utilities, fleet 77, billing status Current, contract end 2027-04-30, account manager Marcus Oyelaran",
+      "Priority rubric H4: union grievance and data to serve as evidence in a legal or disciplinary proceeding (not an export)",
+      "Category rubric K1 and escalation X1: legal_privacy for data asked for a grievance or to serve as evidence",
+      "KB-005: exports include driver names only if the requester has the Driver PII permission (internal only)",
+      "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in packet; confirm with Privacy and Legal)",
+      "Other open case on account: 00001044 panic button not reaching dispatch (safety, separate triage)"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Nadia,\n\nThanks for writing about truck 61 and the grievance hearing next week.\n\nI have passed your request to our Privacy and Legal team. They handle requests for vehicle data tied to a grievance or other proceeding, and they decide what can be shared and how. They will respond within 5 business days of this comment.\n\nI cannot send the speed history or give a view on whether the readings can be used at the hearing from this case. Please keep the hearing questions with your own HR or legal advisers until Privacy and Legal reply.\n\nIf the hearing date changes, reply on this case and include the new date so the Privacy and Legal team has it.",
+       "is_public": true,
+       "rationale": "Public acknowledgment and handoff. Says what happens next and when, states the 5 business day response from the reply guide, sends no data, makes no accuracy claim, and does not state an outcome."
+      },
+      {
+       "kind": "comment",
+       "body": "Handoff to Privacy and Legal (X1, legal_privacy). Request: full speed event history for truck 61, Sept and Oct 2026, for a union grievance and speeding write-up hearing next week, plus an accuracy view of the readings. Requester: Nadia Haddad, Safety Officer, Pelican Waste Services. Tier 1 has not sent data or said what exists. Note KB-005 Driver PII rule for exports. Confirm the 5 business day response time against KB-011. Related safety case 00001044 (panic button, no alert to dispatch) needs separate triage.",
+       "is_public": false,
+       "rationale": "Private handoff so the Legal team has the facts and the open questions on this case."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_4ea510bc",
+      "caseId": "500FX000003018",
+      "caseNumber": "00003018",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000003018",
+       "body": "Hi Nadia,\n\nThanks for writing about truck 61 and the grievance hearing next week.\n\nI have passed your request to our Privacy and Legal team. They handle requests for vehicle data tied to a grievance or other proceeding, and they decide what can be shared and how. They will respond within 5 business days of this comment.\n\nI cannot send the speed history or give a view on whether the readings can be used at the hearing from this case. Please keep the hearing questions with your own HR or legal advisers until Privacy and Legal reply.\n\nIf the hearing date changes, reply on this case and include the new date so the Privacy and Legal team has it.",
+       "isPublic": true
+      },
+      "rationale": "Public acknowledgment and handoff. Says what happens next and when, states the 5 business day response from the reply guide, sends no data, makes no accuracy claim, and does not state an outcome.",
+      "evidence": [
+       "Case 00003018 description: union grievance over speeding write-up for truck 61; request for September and October speed event history and an accuracy view for the hearing next week",
+       "Contact: Nadia Haddad, Safety Officer",
+       "Account: Pelican Waste Services, Business tier, Utilities, fleet 77, billing status Current, contract end 2027-04-30, account manager Marcus Oyelaran",
+       "Priority rubric H4: union grievance and data to serve as evidence in a legal or disciplinary proceeding (not an export)",
+       "Category rubric K1 and escalation X1: legal_privacy for data asked for a grievance or to serve as evidence",
+       "KB-005: exports include driver names only if the requester has the Driver PII permission (internal only)",
+       "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in packet; confirm with Privacy and Legal)",
+       "Other open case on account: 00001044 panic button not reaching dispatch (safety, separate triage)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:18.949Z",
+      "idempotencyKey": "ee86e3d79b8077a66f0a2600"
+     },
+     {
+      "id": "prp_ffba9f97",
+      "caseId": "500FX000003018",
+      "caseNumber": "00003018",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000003018",
+       "body": "Handoff to Privacy and Legal (X1, legal_privacy). Request: full speed event history for truck 61, Sept and Oct 2026, for a union grievance and speeding write-up hearing next week, plus an accuracy view of the readings. Requester: Nadia Haddad, Safety Officer, Pelican Waste Services. Tier 1 has not sent data or said what exists. Note KB-005 Driver PII rule for exports. Confirm the 5 business day response time against KB-011. Related safety case 00001044 (panic button, no alert to dispatch) needs separate triage.",
+       "isPublic": false
+      },
+      "rationale": "Private handoff so the Legal team has the facts and the open questions on this case.",
+      "evidence": [
+       "Case 00003018 description: union grievance over speeding write-up for truck 61; request for September and October speed event history and an accuracy view for the hearing next week",
+       "Contact: Nadia Haddad, Safety Officer",
+       "Account: Pelican Waste Services, Business tier, Utilities, fleet 77, billing status Current, contract end 2027-04-30, account manager Marcus Oyelaran",
+       "Priority rubric H4: union grievance and data to serve as evidence in a legal or disciplinary proceeding (not an export)",
+       "Category rubric K1 and escalation X1: legal_privacy for data asked for a grievance or to serve as evidence",
+       "KB-005: exports include driver names only if the requester has the Driver PII permission (internal only)",
+       "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in packet; confirm with Privacy and Legal)",
+       "Other open case on account: 00001044 panic button not reaching dispatch (safety, separate triage)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:18.951Z",
+      "idempotencyKey": "eca0e89181271becb838bb1a"
+     },
+     {
+      "id": "prp_2efcf5db",
+      "caseId": "500FX000003018",
+      "caseNumber": "00003018",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000003018",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Nadia Haddad, Safety Officer, wants the September and October speed history for truck 61 for a union grievance hearing next week, and asks whether the readings will hold up as evidence.",
+      "evidence": [
+       "Case 00003018 description: union grievance over speeding write-up for truck 61; request for September and October speed event history and an accuracy view for the hearing next week",
+       "Contact: Nadia Haddad, Safety Officer",
+       "Account: Pelican Waste Services, Business tier, Utilities, fleet 77, billing status Current, contract end 2027-04-30, account manager Marcus Oyelaran",
+       "Priority rubric H4: union grievance and data to serve as evidence in a legal or disciplinary proceeding (not an export)",
+       "Category rubric K1 and escalation X1: legal_privacy for data asked for a grievance or to serve as evidence",
+       "KB-005: exports include driver names only if the requester has the Driver PII permission (internal only)",
+       "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in packet; confirm with Privacy and Legal)",
+       "Other open case on account: 00001044 panic button not reaching dispatch (safety, separate triage)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:18.952Z",
+      "idempotencyKey": "efa69cb3e7a482b1644440d1"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 9,
+     "input_tokens": 149361,
+     "output_tokens": 36489
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Pelican Waste Services (Business)",
+     "articles": [
+      "KB-005",
+      "KB-008",
+      "KB-012"
+     ],
+     "otherOpenCases": [
+      "00001052",
+      "00001044",
+      "00001033",
+      "00001026",
+      "00003029",
+      "00001013",
+      "00001007",
+      "00003002",
+      "00001019"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49366,
+    "output_tokens": 11066
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00003027",
+   "record": {
+    "runId": "run_20261204060918_00003027",
+    "caseNumber": "00003027",
+    "caseId": "500FX000003027",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:09:18.953Z",
+    "finishedAt": "2026-12-04T06:10:10.120Z",
+    "durationMs": 51167,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "One vehicle, HL-205, dropped off the live map for about 45 minutes, which is under the 6-hour threshold. The customer states no need for the truck today, and the case describes no safety feature failure, hazard, or fleet-wide outage. The account has 410 vehicles and its billing status is Current.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Rosa wants to know whether truck HL-205 has a device problem after it vanished from the live map for about 45 minutes near the harbor tunnel.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: a vehicle going missing from the live map is a Device issue, so the case is Device, not API or Data.",
+      "Priority LOW: M1 needs 2 or more vehicles, or one dark over 6 hours, or a stated need today. The case shows one vehicle, about 45 minutes, and no stated need (the case is dated 2026-11-04 and describes a past afternoon event).",
+      "No higher rule fits: no fleet or region outage (C1, X4), no safety feature or physical hazard (H3, X5), and no multi-customer problem (C2).",
+      "KB-002: a single device offline under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action is needed until 6 hours. A harbor tunnel fits the coverage explanation.",
+      "Escalation X7: one vehicle offline at one site is handled with KB-002, so no one outside Tier 1 needs to see it.",
+      "Duplicate check: 00001040 (entire fleet offline, 410 vehicles) and 00003016 (dispatch integration throttled) describe different problems, so no duplicate is named."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Rosa,\n\nThanks for reporting truck HL-205. You said it dropped off the live map for about 45 minutes on November 4, near the harbor tunnel, and then came back.\n\nKB-002 says: a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours. So this gap alone does not call for a device check.\n\nI cannot see HL-205's device data from this case, so I cannot confirm the cause yet.\n\nWhat happens next:\n- If HL-205 stays off the map for over 6 hours, reply on this case. We will ask for the vehicle to run 10 minutes, then ask you to check the device light. Solid green means connected. Blinking amber means no cellular. Off means no power, so check the OBD or harness connection.\n- If these gaps keep happening, reply on this case too, and we will review them with you.",
+     "internal_note": "Triage: Device (K10), Low, escalation none (X7). One vehicle, dark about 45 minutes, under the 6-hour line, no stated need today, so M1 does not apply. No hazard or safety signal, so H3 does not apply.\n\nCorrections to the draft:\n- Replaced the paraphrase (\"common in tunnels\", \"normal\") with KB-002's own words: \"usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours\".\n- Removed \"nothing points to a fault with the device\". We have no telemetry for HL-205 in this case, so that claim had no evidence behind it.\n- Added the KB-002 over-6-hour steps (run 10 minutes, device LED meanings, OBD or harness check). They are conditional on a 6-hour gap and are not a request to troubleshoot now.\n\nLimits: The timeline is the customer's account. I did not check exact times or whether other HL devices dropped in the same window.\n\nWatch item: account has case 00001040 (\"URGENT: entire fleet offline, 410 vehicles\"), which I have not verified. If devices on this account also went dark that afternoon, re-triage under C1/H1 and escalate to Tier 2 per KB-002 (whole-fleet offline: check status.meridianfleet.example and escalate immediately with account name and device count). If not, this stays Low.\n\nNo close proposed: the customer has not confirmed resolution, and the reply asks questions. No status, priority or type update proposed; CasePilot builds that from this triage.",
+     "evidence": [
+      "KB-002: 'A single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours.'",
+      "KB-002: 'One device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power; check the OBD or harness connection).'",
+      "KB-002: whole-fleet offline is a platform or carrier incident; check status.meridianfleet.example and escalate to Tier 2 immediately.",
+      "Case 00003027 description: HL-205 off live map about 45 minutes, afternoon, near harbor tunnel, returned; customer asks whether to worry about the device.",
+      "Case 00003027 created 2026-11-04T17:30:00Z, origin Web, priority as filed Low.",
+      "Account Harbor Line Logistics, Enterprise, fleet size 410, account manager Dana Whitfield; contact Rosa Delgado, Fleet Operations Director.",
+      "Related but unverified: case 00001040 'URGENT: entire fleet offline, 410 vehicles' on same account."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Rosa,\n\nThanks for reporting truck HL-205. You said it dropped off the live map for about 45 minutes on November 4, near the harbor tunnel, and then came back.\n\nKB-002 says: a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours. So this gap alone does not call for a device check.\n\nI cannot see HL-205's device data from this case, so I cannot confirm the cause yet.\n\nWhat happens next:\n- If HL-205 stays off the map for over 6 hours, reply on this case. We will ask for the vehicle to run 10 minutes, then ask you to check the device light. Solid green means connected. Blinking amber means no cellular. Off means no power, so check the OBD or harness connection.\n- If these gaps keep happening, reply on this case too, and we will review them with you.",
+       "is_public": true,
+       "rationale": "Carries KB-002's own wording and its 6-hour steps as a conditional next step. Removes the unsupported 'nothing points to a fault' claim. No close, no status update, no outcome promises, no banned words."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_475a8c25",
+      "caseId": "500FX000003027",
+      "caseNumber": "00003027",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000003027",
+       "body": "Hi Rosa,\n\nThanks for reporting truck HL-205. You said it dropped off the live map for about 45 minutes on November 4, near the harbor tunnel, and then came back.\n\nKB-002 says: a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours. So this gap alone does not call for a device check.\n\nI cannot see HL-205's device data from this case, so I cannot confirm the cause yet.\n\nWhat happens next:\n- If HL-205 stays off the map for over 6 hours, reply on this case. We will ask for the vehicle to run 10 minutes, then ask you to check the device light. Solid green means connected. Blinking amber means no cellular. Off means no power, so check the OBD or harness connection.\n- If these gaps keep happening, reply on this case too, and we will review them with you.",
+       "isPublic": true
+      },
+      "rationale": "Carries KB-002's own wording and its 6-hour steps as a conditional next step. Removes the unsupported 'nothing points to a fault' claim. No close, no status update, no outcome promises, no banned words.",
+      "evidence": [
+       "KB-002: 'A single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours.'",
+       "KB-002: 'One device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED (solid green = connected, blinking amber = no cellular, off = no power; check the OBD or harness connection).'",
+       "KB-002: whole-fleet offline is a platform or carrier incident; check status.meridianfleet.example and escalate to Tier 2 immediately.",
+       "Case 00003027 description: HL-205 off live map about 45 minutes, afternoon, near harbor tunnel, returned; customer asks whether to worry about the device.",
+       "Case 00003027 created 2026-11-04T17:30:00Z, origin Web, priority as filed Low.",
+       "Account Harbor Line Logistics, Enterprise, fleet size 410, account manager Dana Whitfield; contact Rosa Delgado, Fleet Operations Director.",
+       "Related but unverified: case 00001040 'URGENT: entire fleet offline, 410 vehicles' on same account."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:10:10.120Z",
+      "idempotencyKey": "21d018edd7d8e5de91706c36"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 12,
+     "input_tokens": 199406,
+     "output_tokens": 47096
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Harbor Line Logistics (Enterprise)",
+     "articles": [
+      "KB-002",
+      "KB-010",
+      "KB-012"
+     ],
+     "otherOpenCases": [
+      "00001049",
+      "00001042",
+      "00001040",
+      "00001036",
+      "00003016",
+      "00001031",
+      "00003023",
+      "00001025",
+      "00003009",
+      "00001018",
+      "00003006",
+      "00001011",
+      "00001001"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50045,
+    "output_tokens": 10607
+   },
+   "firstFailure": null
+  }
+ ]
+}

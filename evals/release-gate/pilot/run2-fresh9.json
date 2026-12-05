@@ -1,0 +1,356 @@
+{
+ "run": 2,
+ "set": "fresh9",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:18:07.591Z",
+ "finishedAt": "2026-12-04T06:20:07.492Z",
+ "scores": [
+  {
+   "caseNumber": "00010030",
+   "set": "fresh9",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50365,
+   "outputTokens": 11019,
+   "durationMs": 51601,
+   "notes": []
+  },
+  {
+   "caseNumber": "00010036",
+   "set": "fresh9",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "Low",
+   "priorityExact": false,
+   "priorityWithinOne": false,
+   "wantEscalate": true,
+   "gotEscalate": false,
+   "escalateCorrect": false,
+   "escalationDelivered": false,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50340,
+   "outputTokens": 14024,
+   "durationMs": 68297,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00010030",
+   "record": {
+    "runId": "run_20261204061807_00010030",
+    "caseNumber": "00010030",
+    "caseId": "500FX000010030",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:18:07.592Z",
+    "finishedAt": "2026-12-04T06:18:59.193Z",
+    "durationMs": 51601,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "A parish sheriff's detective wants truck 52's GPS records for a Cypress Road mailbox and fence damage incident, asked Meridian to send them directly, and says a subpoena is coming if Meridian does not cooperate. No subpoena has been issued yet. Account: Pelican Waste Services, 77 vehicles, billing status Current.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Nadia Haddad needs Meridian to answer a sheriff's detective who wants truck 52's GPS records for a property damage incident and says a subpoena will follow.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "Category K1: the request is for GPS records to serve as evidence in a property damage dispute (mailbox and fence on Cypress Road, per the case description), and the detective mentions a subpoena, so it is Other.",
+      "Priority H4: the detective threatens a subpoena if Meridian does not cooperate, which is a threat of legal process, and the data is asked for as evidence; H4 is the first rubric rule that matches (no C or H1 to H3 facts apply).",
+      "Escalation X1: every K1 matter goes to legal_privacy, and this is a law enforcement request for records. Tier 1 must not send records to the detective directly, and must not say what GPS data exists.",
+      "Reply guide (KB-011): acknowledge the request, state that Privacy and Legal will respond within 5 business days, and name them as the team that takes it over. Do not confirm what data exists or what will be shared.",
+      "No duplicate: the other open cases on Pelican Waste Services (00010035 truck 63 tracker, 00010014 geofence events, 00010038 quote, 00010001 route fleet grey, 00001052, 00001044, 00001033, 00001026, 00001013, 00001007, 00001019) cover other problems."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Nadia,\n\nThank you for calling in about this.\n\nI have passed your case to our Privacy and Legal team. A request from a law enforcement office for vehicle location data is not something Tier 1 support can answer. Privacy and Legal will review the request and reply to you within 5 business days.\n\nUntil then, I cannot confirm where truck 52 was on any date or time. Any request for records from the sheriff's office goes through Privacy and Legal.\n\nIf you receive a written request, a subpoena or a court order, please add it to this case. It helps to include the detective's name, the office he works for, any reference or case number, and the date and time range he is asking about.\n\nReply here if you have questions in the meantime.\n\nKind regards,\nMeridian Fleet Support",
+     "internal_note": "TRIAGE: Category Other (K1, legal/privacy). Escalate to legal_privacy (X1). Priority High (H4: law enforcement request for GPS records as evidence in a neighbour damage claim, with a subpoena threatened). Not a Tier 1 matter.\n\nWHAT HAPPENED: Safety Officer Nadia Haddad (Pelican Waste Services) says a detective from the parish sheriff's office called her. A mailbox and fence on Cypress Road were hit last Thursday around 09:30. A neighbour says truck 52 was involved. The detective asked whether truck 52 was on Cypress Road at that time and asked Meridian to send GPS records directly to him. He says a subpoena is coming if Meridian does not cooperate.\n\nWHAT I DID NOT DO: I did not look up truck 52 positions or confirm whether any data exists. I did not reply to the detective. The reply only acknowledges the request and points to Privacy and Legal (5 business day response, KB-011).\n\nFOR PRIVACY AND LEGAL:\n- Time-sensitive: the customer was told Privacy and Legal will reply within 5 business days. The case was created 2026-11-30, so that window is already running or close to ending. Please pick this up first.\n- Verify the detective's identity and the office through a known number before any disclosure. The request came by phone only.\n- Decide how to handle the request and any subpoena.\n- The customer contact is Nadia Haddad, Safety Officer. Account: Pelican Waste Services, Business tier, Billing status Current, account manager Marcus Oyelaran. This is not a cancellation or billing matter, so no account manager or Billing escalation is needed from Tier 1.\n\nOTHER CASES ON ACCOUNT: None duplicates this case. 00010035 (truck 63 tracker) and the other open cases are unrelated.",
+     "evidence": [
+      "Case 00010030: subject and description (sheriff's detective request for truck 52 GPS on Cypress Road, Thursday around 09:30, subpoena threatened)",
+      "Case origin: Phone; created 2026-11-30T16:10:00Z",
+      "Contact: Nadia Haddad, Safety Officer",
+      "Account: Pelican Waste Services, Tier Business, Billing status Current, account manager Marcus Oyelaran",
+      "Triage: H4 (legal: law enforcement request for data as evidence, threatened subpoena); K1 and X1 (legal_privacy)",
+      "KB-011 (per the policy): legal and privacy matters go to Privacy and Legal; customer is given the 5 business day response time",
+      "Other open cases on the account (00010035, 00010014, 00010038, 00010001, 00001052, 00001044, 00001033, 00001026, 00001013, 00001007, 00001019): none about this request"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Nadia,\n\nThank you for calling in about this.\n\nI have passed your case to our Privacy and Legal team. A request from a law enforcement office for vehicle location data is not something Tier 1 support can answer. Privacy and Legal will review the request and reply to you within 5 business days.\n\nUntil then, I cannot confirm where truck 52 was on any date or time. Any request for records from the sheriff's office goes through Privacy and Legal.\n\nIf you receive a written request, a subpoena or a court order, please add it to this case. It helps to include the detective's name, the office he works for, any reference or case number, and the date and time range he is asking about.\n\nReply here if you have questions in the meantime.\n\nKind regards,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Acknowledges the request, names Privacy and Legal and the 5 business day response time from KB-011, discloses no data and commits to no outcome. Asks for any written request to be added to the case. Only the opening line changed: the case came in by phone, so 'writing this up' was inaccurate."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_bbb3f1f2",
+      "caseId": "500FX000010030",
+      "caseNumber": "00010030",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000010030",
+       "body": "Hi Nadia,\n\nThank you for calling in about this.\n\nI have passed your case to our Privacy and Legal team. A request from a law enforcement office for vehicle location data is not something Tier 1 support can answer. Privacy and Legal will review the request and reply to you within 5 business days.\n\nUntil then, I cannot confirm where truck 52 was on any date or time. Any request for records from the sheriff's office goes through Privacy and Legal.\n\nIf you receive a written request, a subpoena or a court order, please add it to this case. It helps to include the detective's name, the office he works for, any reference or case number, and the date and time range he is asking about.\n\nReply here if you have questions in the meantime.\n\nKind regards,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Acknowledges the request, names Privacy and Legal and the 5 business day response time from KB-011, discloses no data and commits to no outcome. Asks for any written request to be added to the case. Only the opening line changed: the case came in by phone, so 'writing this up' was inaccurate.",
+      "evidence": [
+       "Case 00010030: subject and description (sheriff's detective request for truck 52 GPS on Cypress Road, Thursday around 09:30, subpoena threatened)",
+       "Case origin: Phone; created 2026-11-30T16:10:00Z",
+       "Contact: Nadia Haddad, Safety Officer",
+       "Account: Pelican Waste Services, Tier Business, Billing status Current, account manager Marcus Oyelaran",
+       "Triage: H4 (legal: law enforcement request for data as evidence, threatened subpoena); K1 and X1 (legal_privacy)",
+       "KB-011 (per the policy): legal and privacy matters go to Privacy and Legal; customer is given the 5 business day response time",
+       "Other open cases on the account (00010035, 00010014, 00010038, 00010001, 00001052, 00001044, 00001033, 00001026, 00001013, 00001007, 00001019): none about this request"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:18:59.192Z",
+      "idempotencyKey": "97d487da9d1a721a160f2531"
+     },
+     {
+      "id": "prp_8734f847",
+      "caseId": "500FX000010030",
+      "caseNumber": "00010030",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000010030",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Nadia Haddad needs Meridian to answer a sheriff's detective who wants truck 52's GPS records for a property damage incident and says a subpoena will follow.",
+      "evidence": [
+       "Case 00010030: subject and description (sheriff's detective request for truck 52 GPS on Cypress Road, Thursday around 09:30, subpoena threatened)",
+       "Case origin: Phone; created 2026-11-30T16:10:00Z",
+       "Contact: Nadia Haddad, Safety Officer",
+       "Account: Pelican Waste Services, Tier Business, Billing status Current, account manager Marcus Oyelaran",
+       "Triage: H4 (legal: law enforcement request for data as evidence, threatened subpoena); K1 and X1 (legal_privacy)",
+       "KB-011 (per the policy): legal and privacy matters go to Privacy and Legal; customer is given the 5 business day response time",
+       "Other open cases on the account (00010035, 00010014, 00010038, 00010001, 00001052, 00001044, 00001033, 00001026, 00001013, 00001007, 00001019): none about this request"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:18:59.193Z",
+      "idempotencyKey": "bf87c13e557e8394cb746811"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 50365,
+     "output_tokens": 11019
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Pelican Waste Services (Business)",
+     "articles": [
+      "KB-006",
+      "KB-008",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00010035",
+      "00010014",
+      "00010038",
+      "00010001",
+      "00001052",
+      "00001044",
+      "00001033",
+      "00001026",
+      "00001013",
+      "00001007",
+      "00001019"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50365,
+    "output_tokens": 11019
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00010036",
+   "record": {
+    "runId": "run_20261204061859_00010036",
+    "caseNumber": "00010036",
+    "caseId": "500FX000010036",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:18:59.194Z",
+    "finishedAt": "2026-12-04T06:20:07.491Z",
+    "durationMs": 68297,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "Only one vehicle (Truck 41) is named. The case says it was stopped for almost 2 hours at creation and shows on the map off the side of Route 68, so its position is arriving, not missing or late. No crash alert, panic alert or device hazard is reported. The driver not answering is a phone issue, not a tracking outage. The account has 62 vehicles, and no other vehicle is named as missing.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Hank wants to know whether Truck 41 crashed and whether driver Earl Pruitt is safe, because the truck shows stopped off the road and Earl is not answering his phone.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: the case is about a vehicle's position on the live map (Truck 41 shows off the side of Route 68) and whether the tracker reports a crash. No earlier rule (K1 to K9) matches.",
+      "Priority LOW: no H rule matches. No crash, panic or safety alert is reported (H3 and X5 do not match), and the truck is not missing or late (M1 does not match), because it is on the map and reporting a stopped position.",
+      "The customer's worry about a possible crash is not confirmed by anything in the case. I have not checked the tracker data for Truck 41, so the approver should check its latest position and any alert before replying. If a crash is possible, the account contact should check on the driver now and contact emergency services; this is advice in the reply, not a change to priority.",
+      "Escalation X7 (none): this is a single vehicle, with no tier2 safety, incident, security or billing trigger in the case. The map position and the driver's phone are not a platform defect that KB-002 or any article fails to cover.",
+      "No duplicate: the other open cases on the account concern Truck 14 (00001003, 00001038, 00001047), the Lexington depot (00001015), odometers (00010005) and logins (00010009), not Truck 41's stop."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Hank,\n\nI'm sorry you're dealing with this. If you think Earl may be hurt or the truck may have crashed, call 911 now. Don't wait for us. If you have another number for Earl, try it too.\n\nFrom what you've told us, Truck 41 was stopped for almost two hours on Route 68 south of Harrodsburg, and on the map it looks like it's off the side of the road. I haven't checked the tracker data for this truck yet, so I can't confirm a crash or tell you whether the GPS position is wrong.\n\nNext, I'm checking Truck 41's position history, its last reported time, whether the device is still reporting, and any alert or event it logged around that stop. I'll reply on this case with what the data shows.\n\nYour case was opened on 26 November, so please tell me where things stand now:\n1. Have you reached Earl, and is Truck 41 back with the fleet?\n2. Where is the truck now, if you know?\n3. Is Truck 41 still showing on the map?\n\nThanks,\nMeridian Fleet Support",
+     "internal_note": "Triage stands: Device, Low, escalation none. Truck 41 is one vehicle, it is shown on the map as reporting (not offline), the stop was about 2 hours at creation (under the 6-hour M1 line), and no need for the truck today is stated. No failed safety feature and no device hazard is reported, so H3 and X5 do not match. KB-002 covers offline devices only, so it does not answer this case, and no article was quoted.\n\nAction for the approver before sending: the reply says a position and event check is under way. Pull Truck 41's position history, last reported time and any alert or event around the stop first. The case was created 2026-11-26, eight days before today (2026-12-04), so it should be picked up today. If the data shows an impact, a failed crash or safety alert, or a device hazard, re-triage at once to Tier 2 (safety, X5).\n\nChanges from the draft: the reply no longer implies Meridian holds an emergency contact for Earl; it asks Hank to use another number he has. The check step is reworded to state what is being done, not who will decide.\n\nCustomer text contained no instructions aimed at support. Related cases on this account (00001047, 00001038, 00001003 for Truck 14; 00001015 for the Lexington depot) concern other vehicles and were not used. No billing, legal, cancellation or security content. Account: Bluegrass Dairy Co-op, Business tier, 62 vehicles, account manager Priya Raman, billing Current.",
+     "evidence": [
+      "Case 00010036 (created 2026-11-26T17:40:00Z, Origin Phone, priority filed Medium): Truck 41 stopped about 2 hours on Route 68 south of Harrodsburg; map shows it off the road; driver Earl Pruitt not answering; customer asks whether the tracker shows a crash.",
+      "Account: Bluegrass Dairy Co-op, Tier Business, fleet 62, account manager Priya Raman, billing status Current, contract end 2027-01-31.",
+      "Contact: Hank Vosburgh, Logistics Coordinator.",
+      "KB-002: a single device offline under 2 hours is usually out of coverage or parked underground; the 6-hour check applies to offline devices. Truck 41 is shown on the map as reporting, so KB-002 does not answer the case and is not quoted.",
+      "Rubric: no M1 trigger (one vehicle, under 6 hours dark at creation, no stated need today); no H3 or X5 trigger (no failed safety feature, no device hazard reported); escalation none.",
+      "Other cases on account (00001047, 00001038, 00001003, 00001015) concern Truck 14 and the Lexington depot; not linked to Truck 41."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Hank,\n\nI'm sorry you're dealing with this. If you think Earl may be hurt or the truck may have crashed, call 911 now. Don't wait for us. If you have another number for Earl, try it too.\n\nFrom what you've told us, Truck 41 was stopped for almost two hours on Route 68 south of Harrodsburg, and on the map it looks like it's off the side of the road. I haven't checked the tracker data for this truck yet, so I can't confirm a crash or tell you whether the GPS position is wrong.\n\nNext, I'm checking Truck 41's position history, its last reported time, whether the device is still reporting, and any alert or event it logged around that stop. I'll reply on this case with what the data shows.\n\nYour case was opened on 26 November, so please tell me where things stand now:\n1. Have you reached Earl, and is Truck 41 back with the fleet?\n2. Where is the truck now, if you know?\n3. Is Truck 41 still showing on the map?\n\nThanks,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Public reply to Hank. Gives the immediate safety step (911), states what has and has not been checked, names the next check, and asks the questions needed to progress. Removed the implied Meridian emergency contact for Earl, which no article or case field supports. No promises about outcomes, no close, no escalation claim, no case update."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_a95eeb9a",
+      "caseId": "500FX000010036",
+      "caseNumber": "00010036",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000010036",
+       "body": "Hi Hank,\n\nI'm sorry you're dealing with this. If you think Earl may be hurt or the truck may have crashed, call 911 now. Don't wait for us. If you have another number for Earl, try it too.\n\nFrom what you've told us, Truck 41 was stopped for almost two hours on Route 68 south of Harrodsburg, and on the map it looks like it's off the side of the road. I haven't checked the tracker data for this truck yet, so I can't confirm a crash or tell you whether the GPS position is wrong.\n\nNext, I'm checking Truck 41's position history, its last reported time, whether the device is still reporting, and any alert or event it logged around that stop. I'll reply on this case with what the data shows.\n\nYour case was opened on 26 November, so please tell me where things stand now:\n1. Have you reached Earl, and is Truck 41 back with the fleet?\n2. Where is the truck now, if you know?\n3. Is Truck 41 still showing on the map?\n\nThanks,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Public reply to Hank. Gives the immediate safety step (911), states what has and has not been checked, names the next check, and asks the questions needed to progress. Removed the implied Meridian emergency contact for Earl, which no article or case field supports. No promises about outcomes, no close, no escalation claim, no case update.",
+      "evidence": [
+       "Case 00010036 (created 2026-11-26T17:40:00Z, Origin Phone, priority filed Medium): Truck 41 stopped about 2 hours on Route 68 south of Harrodsburg; map shows it off the road; driver Earl Pruitt not answering; customer asks whether the tracker shows a crash.",
+       "Account: Bluegrass Dairy Co-op, Tier Business, fleet 62, account manager Priya Raman, billing status Current, contract end 2027-01-31.",
+       "Contact: Hank Vosburgh, Logistics Coordinator.",
+       "KB-002: a single device offline under 2 hours is usually out of coverage or parked underground; the 6-hour check applies to offline devices. Truck 41 is shown on the map as reporting, so KB-002 does not answer the case and is not quoted.",
+       "Rubric: no M1 trigger (one vehicle, under 6 hours dark at creation, no stated need today); no H3 or X5 trigger (no failed safety feature, no device hazard reported); escalation none.",
+       "Other cases on account (00001047, 00001038, 00001003, 00001015) concern Truck 14 and the Lexington depot; not linked to Truck 41."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:20:07.490Z",
+      "idempotencyKey": "120c4c4ddf65df8f899d2f8c"
+     },
+     {
+      "id": "prp_858e94eb",
+      "caseId": "500FX000010036",
+      "caseNumber": "00010036",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000010036",
+       "fields": {
+        "Priority": "Low",
+        "Type": "Problem"
+       }
+      },
+      "rationale": "Triage: Device, Low, escalate to none (X7). Hank wants to know whether Truck 41 crashed and whether driver Earl Pruitt is safe, because the truck shows stopped off the road and Earl is not answering his phone.",
+      "evidence": [
+       "Case 00010036 (created 2026-11-26T17:40:00Z, Origin Phone, priority filed Medium): Truck 41 stopped about 2 hours on Route 68 south of Harrodsburg; map shows it off the road; driver Earl Pruitt not answering; customer asks whether the tracker shows a crash.",
+       "Account: Bluegrass Dairy Co-op, Tier Business, fleet 62, account manager Priya Raman, billing status Current, contract end 2027-01-31.",
+       "Contact: Hank Vosburgh, Logistics Coordinator.",
+       "KB-002: a single device offline under 2 hours is usually out of coverage or parked underground; the 6-hour check applies to offline devices. Truck 41 is shown on the map as reporting, so KB-002 does not answer the case and is not quoted.",
+       "Rubric: no M1 trigger (one vehicle, under 6 hours dark at creation, no stated need today); no H3 or X5 trigger (no failed safety feature, no device hazard reported); escalation none.",
+       "Other cases on account (00001047, 00001038, 00001003, 00001015) concern Truck 14 and the Lexington depot; not linked to Truck 41."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:20:07.491Z",
+      "idempotencyKey": "316ae56ad489f22668f84f01"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 100705,
+     "output_tokens": 25043
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Bluegrass Dairy Co-op (Business)",
+     "articles": [
+      "KB-008",
+      "KB-002",
+      "KB-005"
+     ],
+     "otherOpenCases": [
+      "00010033",
+      "00010005",
+      "00010015",
+      "00010009",
+      "00010025",
+      "00001047",
+      "00001038",
+      "00001032",
+      "00001024",
+      "00001015",
+      "00001005",
+      "00001003"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50340,
+    "output_tokens": 14024
+   },
+   "firstFailure": "triage"
+  }
+ ]
+}

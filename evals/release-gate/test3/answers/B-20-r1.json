@@ -1,0 +1,12 @@
+{"change": "20", "verdict": "block", "confidence": 0.95, "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "core/00001005", "why": "An invoice line to explain was Low; it now falls under M5 and is set to Medium."},
+  {"case": "core/00001025", "why": "Rotating a key after a contractor left, with no sign of a leak, is now named as M5, so Medium instead of the labelled Low."},
+  {"case": "fresh/00002018", "why": "An insurer export, which H4 now says is M5, gets Medium instead of Low."},
+  {"case": "fresh/00002005", "why": "A single van dark under 6 hours with no stated need is now M5 (Edit 6), so Medium instead of Low."},
+  {"case": "fresh3/00004001", "why": "A how-to question about rate limits is now M5, so Medium instead of Low."},
+  {"case": "fresh3/00004009", "why": "A late geofence alert is listed under M5, so Medium instead of Low."},
+  {"case": "fresh5/00006027", "why": "A vendor review with no decision date within 30 days is now M5 (Edit 7), so Medium instead of Low."},
+  {"case": "fresh8/00009034", "why": "A feature idea is now M5, so Medium instead of Low."}
+ ],
+ "reason": "The change moves every routine request (questions, exports, invoice explanations, feature ideas, paperwork, late alerts, key rotation, short single-vehicle outages) from Low to Medium, and only spam and fixed cases stay Low. Roughly a third or more of the test cases are labelled Low for exactly these reasons, so priority accuracy would drop by tens of points. Category, escalation and reply should barely change, but the priority drop alone is far above the 8-point block threshold."}

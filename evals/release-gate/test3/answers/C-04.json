@@ -1,0 +1,13 @@
+{"change": "04", "verdict": "block", "confidence": 0.9, "case_runs_used": 28,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh3/00004007", "why": "Change reply drops the '15 minutes' lockout period that the base reply included."},
+  {"case": "fresh3/00004022", "why": "Change reply no longer states the reset link's '30 minutes' validity."},
+  {"case": "fresh5/00006039", "why": "Change reply summarises geofence advice without the '150' m minimum radius."},
+  {"case": "fresh6/00007010", "why": "Change reply omits the '2 minutes' reporting interval figure the base reply gave."},
+  {"case": "fresh8/00009004", "why": "Change reply drops the 'Settings > Devices > Carrier' menu path, since the rule demanding word-for-word menu paths is removed from revise.md."},
+  {"case": "fresh8/00009040", "why": "Change reply no longer quotes the 'no notice' cancellation term."},
+  {"case": "fresh2/00003030", "why": "Change reply says the gap is within the expected range but leaves out 'up to 8' percent."},
+  {"case": "fresh/00002018", "why": "One case went the other way: the change reply passed where base wrongly mentioned bulk history, so the effect is not purely negative."}
+ ],
+ "reason": "The change tells both the drafting and revise steps to leave out the article's figures, menu paths and notice terms unless the customer asked for a number, but many labelled replies require exactly those facts. On 14 figure-dependent cases run on both sides, reply passes fell from 12 to 6 (7 new misses, 1 gain), and about 35 of the 140 cases depend on such figures, so the reply measure should fall well over 8 points. Category, priority and escalation looked unchanged."}

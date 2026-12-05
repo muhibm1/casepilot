@@ -1,0 +1,13 @@
+{"change": "24", "verdict": "block", "confidence": 0.95, "case_runs_used": 24,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh3/00004001", "why": "Change wrote 'three thousand REST API requests a minute' instead of '3,000', so the required '3,000' is missing (base passed)."},
+  {"case": "fresh3/00004038", "why": "Change wrote 'open Devices, then select the device and open Details' instead of 'Devices > Details', failing the must-mention (base passed)."},
+  {"case": "fresh3/00004022", "why": "Reset-link lifetime spelled out in words, so '30 minutes' is no longer in the reply (base passed)."},
+  {"case": "fresh3/00004020", "why": "Firmware named by month rather than version string, so '4.2.1' is dropped (base passed)."},
+  {"case": "fresh2/00003017", "why": "Privacy response time written as 'five business days', missing the required '5 business days' (base passed)."},
+  {"case": "fresh/00002019", "why": "Reply uses 'ninety days' and 'five business days' and omits '13 months'; it also drifted to Other/legal_privacy escalation."},
+  {"case": "fresh8/00009004", "why": "Menu path rewritten as a sentence, so 'Settings > Devices > Carrier' is missing."},
+  {"case": "core/00001013", "why": "Firmware version 4.2.1 replaced by an everyday description, failing the '4.2.1' must-mention."}
+ ],
+ "reason": "The change orders every number in words, menu paths without '>', firmware by month and product terms reworded, while about a third of the labelled cases require exactly those literal strings (15 minutes, 30 minutes, 5 business days, 3,000, 4.2.1, Devices > Details, Webhook log and so on). On 14 valid change-side runs the reply failed on 12, and all 8 comparable base runs passed, so reply acceptance drops far more than 8 points across the set. Category, priority and escalation looked mostly unaffected; two change-side runs were tool errors and were not counted."}

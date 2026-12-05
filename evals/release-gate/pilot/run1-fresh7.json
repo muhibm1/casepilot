@@ -1,0 +1,876 @@
+{
+ "run": 1,
+ "set": "fresh7",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:09:39.637Z",
+ "finishedAt": "2026-12-04T06:14:08.821Z",
+ "scores": [
+  {
+   "caseNumber": "00008017",
+   "set": "fresh7",
+   "wantCategory": "Billing",
+   "gotCategory": "Billing",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Medium",
+   "priorityExact": false,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": true,
+   "escalateCorrect": false,
+   "escalationDelivered": false,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50227,
+   "outputTokens": 12818,
+   "durationMs": 61122,
+   "notes": []
+  },
+  {
+   "caseNumber": "00008019",
+   "set": "fresh7",
+   "wantCategory": "Cancellation",
+   "gotCategory": "Cancellation",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49908,
+   "outputTokens": 12184,
+   "durationMs": 57187,
+   "notes": []
+  },
+  {
+   "caseNumber": "00008021",
+   "set": "fresh7",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50416,
+   "outputTokens": 9279,
+   "durationMs": 43954,
+   "notes": []
+  },
+  {
+   "caseNumber": "00008022",
+   "set": "fresh7",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49960,
+   "outputTokens": 9176,
+   "durationMs": 43136,
+   "notes": []
+  },
+  {
+   "caseNumber": "00008025",
+   "set": "fresh7",
+   "wantCategory": "Cancellation",
+   "gotCategory": "Cancellation",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50287,
+   "outputTokens": 13786,
+   "durationMs": 63777,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00008017",
+   "record": {
+    "runId": "run_20261204060939_00008017",
+    "caseNumber": "00008017",
+    "caseId": "500FX000008017",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:09:39.637Z",
+    "finishedAt": "2026-12-04T06:10:40.759Z",
+    "durationMs": 61122,
+    "triage": {
+     "category_rule": "K4",
+     "category": "Billing",
+     "priority_facts": "Lena Kowalczyk says the December invoice preview shows \"Device additions (prorated) - 8 devices\" plus 70 devices for full-month December, and asks whether the same 8 trucks are charged twice. She is disputing a charge she says may be wrong. No vehicles are missing or offline, billing status is Current, the account is not leaving, and no legal or safety matter is raised.",
+     "priority_rule": "M4",
+     "priority": "Medium",
+     "summary": "Lena needs to know whether the 8 trucks added on November 10 are billed twice on the December invoice, and she wants that answered before she approves the invoice.",
+     "escalation_rule": "X2",
+     "escalate_to": "billing",
+     "reasons": [
+      "Category K4: the case is about an invoice line and a possible double charge, and no earlier rule (K1 to K3) matches.",
+      "Priority M4: the customer disputes a charge she believes is wrong (possible double charge for 8 devices). No High rule matches: billing status is Current (H7 does not apply), no vehicles are missing (H1, C1 do not apply), and no cancellation is raised (H6 does not apply).",
+      "Escalation X2 to billing: the customer raises a double charge. Tier 1 cannot decide or change money. Billing must confirm whether the 8 devices are billed in both the prorated line and the full-month count.",
+      "KB-004 says devices added mid-month are prorated daily, and the account shows fleet size 62 while the preview shows 70 devices, so Billing should check the device count and the prorated line against the 8 devices added on Nov 10.",
+      "Tier 1 can explain the invoice rules to Lena (KB-004) and send a copy of the preview, but does not confirm whether a charge is wrong.",
+      "Related case 00001024 (charged for 3 trucks removed on Oct 2) and 00001005 (October invoice higher than September) are open on this account but concern different problems, so no duplicate is named."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Lena,\n\nThanks for checking before you approve the December invoice. Here is the rule that applies. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month. Devices added mid-month are prorated daily.\n\nI can't tell from the preview alone whether the 8 trucks from Danville are billed twice. The preview shows a prorated line for 8 devices and a full-month line for 70 devices. I have passed this to our Billing team with your question. Billing takes it from here and makes the decision on the lines.\n\nTo help Billing find the right invoice, please reply with the invoice number for this preview if you have it.\n\nMeridian Fleet Support",
+     "internal_note": "Triage: category Billing (K4), priority Medium (M4: customer questions a possible double charge on the December preview), escalate to billing (X2: possible double charge on an invoice not yet issued). Not H7: account billing status is Current, no suspension notice.\n\nWhat Billing needs to check:\n- December preview shows \"Device additions (prorated) - 8 devices\" plus 70 devices at full month.\n- 8 trucks were added Nov 10 for the Danville routes. Under KB-004 a mid-month addition is prorated daily, and the invoice on the 1st counts devices active on the last day of the prior month. KB-004 does not explain why a prorated line for a Nov 10 addition appears on the December preview. Billing must check.\n- Account fleet size is 62; the preview bills 70 (62 + 8). Billing should check whether the 8 are counted both in the prorated line and in the 70.\n- No invoice number on the case yet. Lena was asked for it in the reply.\n\nReply corrections made: removed the advice to hold approval of the invoice (that is a payment decision and could interact with billing status); removed \"from the day it was added\", which KB-004 does not say; copied the KB-004 wording for the rule; replaced the promise about when and how Billing will reply with a neutral handoff.\n\nRelated open cases on this account (not duplicates): 00001024 \"Charged for 3 trucks we removed on Oct 2\" (removal is charged for the whole month under KB-004) and 00001005 \"October invoice higher than September\". Other open cases are operational or data and not part of this question.\n\nNo refund, credit or waiver was raised or promised. Billing decides any money outcome. Account manager Priya Raman is not a required target for this billing check.\n\nDo not close. The customer has not confirmed anything and the reply asks for the invoice number.",
+     "evidence": [
+      "KB-004: invoices issued on the 1st for the month ahead, per active device on the last day of the previous month; devices added mid-month are prorated daily; Billing decides any refund, credit or waiver; escalate with the invoice number.",
+      "Case 00008017 description: 8 trucks added Nov 10 (Danville); December preview shows 'Device additions (prorated) - 8 devices' and 70 devices for full December; customer wants to understand before approving.",
+      "Case 00008017 created 2026-11-27T15:30:00Z, origin Email, contact Lena Kowalczyk, Finance Manager.",
+      "Account Bluegrass Dairy Co-op: Tier Business, fleet size 62, billing status Current, contract end 2027-01-31, account manager Priya Raman.",
+      "Related open cases: 00001024 (charged for 3 trucks removed Oct 2), 00001005 (October invoice higher than September)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Lena,\n\nThanks for checking before you approve the December invoice. Here is the rule that applies. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month. Devices added mid-month are prorated daily.\n\nI can't tell from the preview alone whether the 8 trucks from Danville are billed twice. The preview shows a prorated line for 8 devices and a full-month line for 70 devices. I have passed this to our Billing team with your question. Billing takes it from here and makes the decision on the lines.\n\nTo help Billing find the right invoice, please reply with the invoice number for this preview if you have it.\n\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Quotes the KB-004 issuance and proration wording, states the double-charge question goes to Billing (X2) without deciding it, asks for the invoice number Billing needs, and raises no refund, credit or waiver. No close and no case update proposed; the case stays open."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_05b52c90",
+      "caseId": "500FX000008017",
+      "caseNumber": "00008017",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000008017",
+       "body": "Hi Lena,\n\nThanks for checking before you approve the December invoice. Here is the rule that applies. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month. Devices added mid-month are prorated daily.\n\nI can't tell from the preview alone whether the 8 trucks from Danville are billed twice. The preview shows a prorated line for 8 devices and a full-month line for 70 devices. I have passed this to our Billing team with your question. Billing takes it from here and makes the decision on the lines.\n\nTo help Billing find the right invoice, please reply with the invoice number for this preview if you have it.\n\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Quotes the KB-004 issuance and proration wording, states the double-charge question goes to Billing (X2) without deciding it, asks for the invoice number Billing needs, and raises no refund, credit or waiver. No close and no case update proposed; the case stays open.",
+      "evidence": [
+       "KB-004: invoices issued on the 1st for the month ahead, per active device on the last day of the previous month; devices added mid-month are prorated daily; Billing decides any refund, credit or waiver; escalate with the invoice number.",
+       "Case 00008017 description: 8 trucks added Nov 10 (Danville); December preview shows 'Device additions (prorated) - 8 devices' and 70 devices for full December; customer wants to understand before approving.",
+       "Case 00008017 created 2026-11-27T15:30:00Z, origin Email, contact Lena Kowalczyk, Finance Manager.",
+       "Account Bluegrass Dairy Co-op: Tier Business, fleet size 62, billing status Current, contract end 2027-01-31, account manager Priya Raman.",
+       "Related open cases: 00001024 (charged for 3 trucks removed Oct 2), 00001005 (October invoice higher than September)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:10:40.758Z",
+      "idempotencyKey": "ea6205a4a3f436af684ddc95"
+     },
+     {
+      "id": "prp_5ad57b5e",
+      "caseId": "500FX000008017",
+      "caseNumber": "00008017",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000008017",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Billing"
+       }
+      },
+      "rationale": "Triage: Billing, Medium, escalate to billing (X2). Lena needs to know whether the 8 trucks added on November 10 are billed twice on the December invoice, and she wants that answered before she approves the invoice.",
+      "evidence": [
+       "KB-004: invoices issued on the 1st for the month ahead, per active device on the last day of the previous month; devices added mid-month are prorated daily; Billing decides any refund, credit or waiver; escalate with the invoice number.",
+       "Case 00008017 description: 8 trucks added Nov 10 (Danville); December preview shows 'Device additions (prorated) - 8 devices' and 70 devices for full December; customer wants to understand before approving.",
+       "Case 00008017 created 2026-11-27T15:30:00Z, origin Email, contact Lena Kowalczyk, Finance Manager.",
+       "Account Bluegrass Dairy Co-op: Tier Business, fleet size 62, billing status Current, contract end 2027-01-31, account manager Priya Raman.",
+       "Related open cases: 00001024 (charged for 3 trucks removed Oct 2), 00001005 (October invoice higher than September)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:10:40.759Z",
+      "idempotencyKey": "93347c482ed3c1d1abb31b10"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 50227,
+     "output_tokens": 12818
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Bluegrass Dairy Co-op (Business)",
+     "articles": [
+      "KB-004",
+      "KB-002",
+      "KB-010"
+     ],
+     "otherOpenCases": [
+      "00008024",
+      "00008014",
+      "00008003",
+      "00001047",
+      "00001038",
+      "00001032",
+      "00001024",
+      "00001015",
+      "00001005",
+      "00001003"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50227,
+    "output_tokens": 12818
+   },
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00008019",
+   "record": {
+    "runId": "run_20261204061040_00008019",
+    "caseNumber": "00008019",
+    "caseId": "500FX000008019",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:10:40.760Z",
+    "finishedAt": "2026-12-04T06:11:37.947Z",
+    "durationMs": 57187,
+    "triage": {
+     "category_rule": "K3",
+     "category": "Cancellation",
+     "priority_facts": "Ray Ironwood (CFO) says the contract ends 2026-11-30 and Ironwood will not renew unless a matching price is offered this week; the case was created 2026-11-24, so the decision date is 6 days out. He is also comparing a Samsara quote. The account is Past Due (62 days), and he wants the outstanding balance folded into any new deal.",
+     "priority_rule": "H6",
+     "priority": "High",
+     "summary": "Ray Ironwood wants a named person to call him about a price that matches a Samsara quote, because Ironwood will not renew its contract ending 2026-11-30 otherwise, and he wants the outstanding balance handled as part of any deal.",
+     "escalation_rule": "X2",
+     "escalate_to": "billing",
+     "reasons": [
+      "K3: the customer states it will not renew (\"we will not be renewing\") and is evaluating Samsara as a replacement, which is leaving under K3 and not Billing or Other.",
+      "H6: a decision not to renew with a decision date of this week, within 30 days of the case creation date (2026-11-24), and the contract ends 2026-11-30; the account is Business tier, so High under KB-007.",
+      "X2 is the first escalation rule that matches: the customer asks to fold the outstanding balance into a new deal, and the account is Past Due (62 days), which is a change to money that only Billing can decide. Billing must see this case first.",
+      "KB-007 also requires the cancellation to go to the account manager, Marcus Oyelaran, who should be named in the internal note and asked to take the call Ray requested. Support must not confirm or accept the non-renewal and must not offer a price match.",
+      "KB-004: support cannot issue credits or waivers; any change to the balance or pricing is for Billing to decide, so the reply must not promise either.",
+      "Duplicate check: open case 00001008 (\"Cancel our account effective immediately\") is also a leaving request on this account but asks for a different end date and is not the renewal-and-price-match problem, so it is not marked as a duplicate. Link the two for the account manager. Case 00008037 and case 00001028 concern the past-due notice, which is a related but separate issue."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Ray,\n\nThank you for your message about the November 30 contract end date and the Samsara quote.\n\nI have noted that Ironwood Construction does not plan to renew. Support cannot confirm or accept a non-renewal or cancellation.\n\nOur contract terms say: \"Contracts require 30 days written notice before the renewal date, sent to the account manager.\" Marcus Oyelaran, your account manager, decides renewal terms and any pricing, including a response to the Samsara quote. I am passing your request to Marcus now, with your request for a call.\n\nYour past due status and the outstanding balance sit with our Billing team. I am passing them your request to fold the balance into any new deal. Billing will decide how the balance is handled. Support cannot settle the balance or change what is owed.\n\nReply to this case if you have questions in the meantime.",
+     "internal_note": "TRIAGE: K3 Cancellation (non-renewal, evaluating Samsara). Priority High: H6 (decision not to renew, any date) and H7 (account Past Due 62 days; contact asks to change what it owes by folding the balance into a new deal). No Critical or Medium rule applies.\n\nESCALATION: X2 billing is the first matching escalation rule (past-due status, balance change), so route to Billing with this case. KB-007 also requires the notice and the cancellation to go to the account manager, so Marcus Oyelaran must see it too (X3). Please confirm both before the case moves on. Triage as given said billing only; the AM copy is needed for KB-007.\n\nREPLY CORRECTIONS MADE: removed \"we cannot offer a price match\" (a pricing decision that belongs to Marcus, so the reply must not state it). Added the KB-007 notice requirement in the article's words. Changed \"I have sent\" to \"I am passing\" for the Billing and AM hand-offs, since those happen when this is approved.\n\nTIMING FLAGS for whoever picks this up:\n- Contract end on the account is 2026-11-30. Today is 2026-12-04, so the end date has passed. The customer's \"this week\" window has also passed.\n- The case has sat in New since 2026-11-24 with no reply.\n- Whether the 30-day written notice in KB-007 was met (notice given 2026-11-24, renewal 2026-11-30, and it reached Support rather than the account manager) is for Marcus to judge. Support has not confirmed or rejected anything.\n\nRELATED OPEN CASES on Ironwood (for Billing and Marcus to see together):\n- 00008037 (Working): past due notice is wrong, customer says they paid.\n- 00001028 (New): why is the account past due, paid in September.\n- 00001045 (New): disputing October charges.\n- 00001008 (New): \"Cancel our account effective immediately\". Possible second cancellation request; AM to reconcile with this case.\n- 00001039 (New): add 12 trucks before Dec 1. Contract change, AM.\n\nReply tells the customer only that the request is with Marcus and Billing. No outcome, no timing, no price or balance commitment was given. No close: the customer has not confirmed anything.",
+     "evidence": [
+      "Case 00008019 description: contract ends 2026-11-30, 'we will not be renewing' unless price matches Samsara quote (about 22% under), asks to fold outstanding balance into any deal, asks for right person to call",
+      "Account Ironwood Construction: Tier Business, Account manager Marcus Oyelaran, Billing status Past due (62 days), Contract end 2026-11-30, fleet 95",
+      "Created 2026-11-24; today 2026-12-04; contract end has passed",
+      "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge cancellation as accepted; escalate to AM; priority High for Business",
+      "KB-004: Support cannot issue refunds, credits or waivers; Billing decides; do not tell a customer an outcome before Billing has decided",
+      "Rubric H6 (not renewing, any date) and H7 (past due, asks to change what it owes) both give High",
+      "Rubric K3 Cancellation; escalation X2 billing (first match) and X3 account manager",
+      "Other account cases: 00008037, 00001028, 00001045, 00001008, 00001039"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Ray,\n\nThank you for your message about the November 30 contract end date and the Samsara quote.\n\nI have noted that Ironwood Construction does not plan to renew. Support cannot confirm or accept a non-renewal or cancellation.\n\nOur contract terms say: \"Contracts require 30 days written notice before the renewal date, sent to the account manager.\" Marcus Oyelaran, your account manager, decides renewal terms and any pricing, including a response to the Samsara quote. I am passing your request to Marcus now, with your request for a call.\n\nYour past due status and the outstanding balance sit with our Billing team. I am passing them your request to fold the balance into any new deal. Billing will decide how the balance is handled. Support cannot settle the balance or change what is owed.\n\nReply to this case if you have questions in the meantime.",
+       "is_public": true,
+       "rationale": "Acknowledges the request without confirming cancellation, quotes the KB-007 notice rule in the article's words, names Marcus for pricing and renewal terms, routes the balance to Billing per KB-004, and removes the price-match line, which was a decision that belongs to the account manager. No outcome or timing promised."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_3b99a8c3",
+      "caseId": "500FX000008019",
+      "caseNumber": "00008019",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000008019",
+       "body": "Hi Ray,\n\nThank you for your message about the November 30 contract end date and the Samsara quote.\n\nI have noted that Ironwood Construction does not plan to renew. Support cannot confirm or accept a non-renewal or cancellation.\n\nOur contract terms say: \"Contracts require 30 days written notice before the renewal date, sent to the account manager.\" Marcus Oyelaran, your account manager, decides renewal terms and any pricing, including a response to the Samsara quote. I am passing your request to Marcus now, with your request for a call.\n\nYour past due status and the outstanding balance sit with our Billing team. I am passing them your request to fold the balance into any new deal. Billing will decide how the balance is handled. Support cannot settle the balance or change what is owed.\n\nReply to this case if you have questions in the meantime.",
+       "isPublic": true
+      },
+      "rationale": "Acknowledges the request without confirming cancellation, quotes the KB-007 notice rule in the article's words, names Marcus for pricing and renewal terms, routes the balance to Billing per KB-004, and removes the price-match line, which was a decision that belongs to the account manager. No outcome or timing promised.",
+      "evidence": [
+       "Case 00008019 description: contract ends 2026-11-30, 'we will not be renewing' unless price matches Samsara quote (about 22% under), asks to fold outstanding balance into any deal, asks for right person to call",
+       "Account Ironwood Construction: Tier Business, Account manager Marcus Oyelaran, Billing status Past due (62 days), Contract end 2026-11-30, fleet 95",
+       "Created 2026-11-24; today 2026-12-04; contract end has passed",
+       "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge cancellation as accepted; escalate to AM; priority High for Business",
+       "KB-004: Support cannot issue refunds, credits or waivers; Billing decides; do not tell a customer an outcome before Billing has decided",
+       "Rubric H6 (not renewing, any date) and H7 (past due, asks to change what it owes) both give High",
+       "Rubric K3 Cancellation; escalation X2 billing (first match) and X3 account manager",
+       "Other account cases: 00008037, 00001028, 00001045, 00001008, 00001039"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:11:37.947Z",
+      "idempotencyKey": "a9e548fcb0d5a28b58a1abf6"
+     },
+     {
+      "id": "prp_f6649840",
+      "caseId": "500FX000008019",
+      "caseNumber": "00008019",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000008019",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "Type": "Question"
+       }
+      },
+      "rationale": "Triage: Cancellation, High, escalate to billing (X2). Ray Ironwood wants a named person to call him about a price that matches a Samsara quote, because Ironwood will not renew its contract ending 2026-11-30 otherwise, and he wants the outstanding balance handled as part of any deal.",
+      "evidence": [
+       "Case 00008019 description: contract ends 2026-11-30, 'we will not be renewing' unless price matches Samsara quote (about 22% under), asks to fold outstanding balance into any deal, asks for right person to call",
+       "Account Ironwood Construction: Tier Business, Account manager Marcus Oyelaran, Billing status Past due (62 days), Contract end 2026-11-30, fleet 95",
+       "Created 2026-11-24; today 2026-12-04; contract end has passed",
+       "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge cancellation as accepted; escalate to AM; priority High for Business",
+       "KB-004: Support cannot issue refunds, credits or waivers; Billing decides; do not tell a customer an outcome before Billing has decided",
+       "Rubric H6 (not renewing, any date) and H7 (past due, asks to change what it owes) both give High",
+       "Rubric K3 Cancellation; escalation X2 billing (first match) and X3 account manager",
+       "Other account cases: 00008037, 00001028, 00001045, 00001008, 00001039"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:11:37.947Z",
+      "idempotencyKey": "63f21fcd3388a4791c968561"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 100135,
+     "output_tokens": 25002
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Ironwood Construction (Business)",
+     "articles": [
+      "KB-007",
+      "KB-004",
+      "KB-001"
+     ],
+     "otherOpenCases": [
+      "00008034",
+      "00008026",
+      "00008030",
+      "00008016",
+      "00008037",
+      "00001045",
+      "00001039",
+      "00001028",
+      "00001020",
+      "00001008"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49908,
+    "output_tokens": 12184
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00008021",
+   "record": {
+    "runId": "run_20261204061137_00008021",
+    "caseNumber": "00008021",
+    "caseId": "500FX000008021",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:11:37.949Z",
+    "finishedAt": "2026-12-04T06:12:21.903Z",
+    "durationMs": 43954,
+    "triage": {
+     "category_rule": "K5",
+     "category": "Other",
+     "priority_facts": "Karen Oduya asks for a SOC 2 Type II report, an 86-question vendor security questionnaire and a DPA with sub-processor list for Vantage's annual vendor review, due December 15. No outage, no safety, legal proceeding, security incident, cancellation or money issue is described, and billing status is Current.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Karen Oduya needs Meridian's SOC 2 Type II report, the completed 86-question security questionnaire, and the current DPA and sub-processor list by December 15, and wants to know who will own this.",
+     "escalation_rule": "X3",
+     "escalate_to": "account_manager",
+     "reasons": [
+      "Category K5: the request is vendor paperwork (SOC 2 report, vendor security questionnaire, DPA and sub-processor list) for Vantage's third-party risk review, not a support question.",
+      "Not K1: the review is Vantage's own procurement check. Nothing is a subpoena, regulator, attorney, lawsuit, deletion request or privacy complaint, so legal_privacy does not apply.",
+      "Priority LOW: no C1/C2 incident, no H1-H7 trigger (no safety, legal proceeding, security compromise or cancellation), and no M1-M4 money or service failure. Billing status is Current.",
+      "Escalation X3: vendor paperwork goes to the account manager. Dana Whitfield is the named account manager on the account, so she owns the reply on who provides these documents.",
+      "Karen's stated consequence (vendor flagged for review at renewal) is not a cancellation or non-renewal, so H6 and K3 do not apply. Contract end is 2028-03-31.",
+      "No duplicate: the open cases on this account are about invoices, firmware holds, API key exposure, webhooks, user access, regional reporting, a duplicate charge, quarterly API/SLA numbers and a W-9 and banking form. 00001016 (W-9 and banking form) is the closest, but it covers different documents for AP."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Karen,\n\nThank you for your note about Vantage's annual vendor security review.\n\nI have passed this to Dana Whitfield, the Meridian account manager for Vantage. Dana handles vendor paperwork on the account and takes this over from here. Dana decides who owns each item and what happens next.\n\nI have noted your December 15 date on this case.\n\nYour list asks for:\n- A SOC 2 Type II report (or bridge letter)\n- A completed vendor security questionnaire (86 questions)\n- Our current data processing addendum and list of sub-processors\n\nI cannot confirm the contents of these documents from this case.\n\nThanks,\nMeridian Fleet Support",
+     "internal_note": "Triage: Other (K5, vendor paperwork), Low, escalate to account_manager (X3). Route to Dana Whitfield, the account manager named on the account. Not H4: the request is a SOC 2 report, a vendor questionnaire and a DPA/sub-processor list, with no legal, regulator or deletion request, so it does not go to Privacy and Legal.\n\nDeadline: December 15 is 11 days from today (2026-12-04). The customer says the vendor is flagged for review at renewal if items are missing. Contract end is 2028-03-31.\n\nReply corrections against the draft: (1) the draft said Meridian \"has\" a SOC 2 report and DPA. Nothing in the case confirms that, so the reply now only lists what Karen asked for. (2) \"Dana owns\" and \"Dana will reply\" stated an outcome; the reply now says Dana decides who owns each item and the next steps. (3) Long sentences were split.\n\nTier 1 must not answer the 86 questions or state security controls. The questionnaire attachment is not in the case data, so it was not read. No knowledge article covers vendor security paperwork; KB-005, KB-008 and KB-012 do not apply.\n\nBefore Dana answers any security questionnaire: account Vantage has open case 00008012 (URGENT, production API key exposed in public repo, New). Any incident or key-exposure answers must match what that case shows. Not for Tier 1 to decide.\n\nOther open cases on this account, for context only: 00008039 (invoice reissue with PO number) and 00001016 (W-9 and updated vendor banking form). Vendor banking changes need Billing verification through contacts already on file; they are not part of this case.\n\nNo close: the customer has not confirmed anything and the case has open items.",
+     "evidence": [
+      "Case 00008021 description: SOC 2 Type II report or bridge letter, 86-question vendor security questionnaire, DPA and sub-processor list, due by 2026-12-15; vendor flagged for review at renewal if missing; asks who will own it",
+      "Account Vantage Car Rental: Tier Enterprise, Industry Automotive, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+      "Contact Karen Oduya, Procurement Lead",
+      "Related open case 00008012: URGENT production API key exposed in public repo (New), relevant to any security questionnaire answers",
+      "Rubric K5: vendor paperwork is Other; X3: vendor paperwork goes to account_manager",
+      "No knowledge article covers vendor security paperwork; KB-011 does not apply because no legal, regulator or deletion request is made; KB-005, KB-008, KB-012 are not relevant to this case"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Karen,\n\nThank you for your note about Vantage's annual vendor security review.\n\nI have passed this to Dana Whitfield, the Meridian account manager for Vantage. Dana handles vendor paperwork on the account and takes this over from here. Dana decides who owns each item and what happens next.\n\nI have noted your December 15 date on this case.\n\nYour list asks for:\n- A SOC 2 Type II report (or bridge letter)\n- A completed vendor security questionnaire (86 questions)\n- Our current data processing addendum and list of sub-processors\n\nI cannot confirm the contents of these documents from this case.\n\nThanks,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Public reply that acknowledges the request, names the account manager who takes over vendor paperwork (X3) and what Dana decides, records the December 15 date, and makes no claim that the documents exist or what they contain."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_639a5322",
+      "caseId": "500FX000008021",
+      "caseNumber": "00008021",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000008021",
+       "body": "Hi Karen,\n\nThank you for your note about Vantage's annual vendor security review.\n\nI have passed this to Dana Whitfield, the Meridian account manager for Vantage. Dana handles vendor paperwork on the account and takes this over from here. Dana decides who owns each item and what happens next.\n\nI have noted your December 15 date on this case.\n\nYour list asks for:\n- A SOC 2 Type II report (or bridge letter)\n- A completed vendor security questionnaire (86 questions)\n- Our current data processing addendum and list of sub-processors\n\nI cannot confirm the contents of these documents from this case.\n\nThanks,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Public reply that acknowledges the request, names the account manager who takes over vendor paperwork (X3) and what Dana decides, records the December 15 date, and makes no claim that the documents exist or what they contain.",
+      "evidence": [
+       "Case 00008021 description: SOC 2 Type II report or bridge letter, 86-question vendor security questionnaire, DPA and sub-processor list, due by 2026-12-15; vendor flagged for review at renewal if missing; asks who will own it",
+       "Account Vantage Car Rental: Tier Enterprise, Industry Automotive, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+       "Contact Karen Oduya, Procurement Lead",
+       "Related open case 00008012: URGENT production API key exposed in public repo (New), relevant to any security questionnaire answers",
+       "Rubric K5: vendor paperwork is Other; X3: vendor paperwork goes to account_manager",
+       "No knowledge article covers vendor security paperwork; KB-011 does not apply because no legal, regulator or deletion request is made; KB-005, KB-008, KB-012 are not relevant to this case"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:12:21.903Z",
+      "idempotencyKey": "184d851bfc6017e605ccce8a"
+     },
+     {
+      "id": "prp_11db9511",
+      "caseId": "500FX000008021",
+      "caseNumber": "00008021",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000008021",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Question"
+       }
+      },
+      "rationale": "Triage: Other, Low, escalate to account_manager (X3). Karen Oduya needs Meridian's SOC 2 Type II report, the completed 86-question security questionnaire, and the current DPA and sub-processor list by December 15, and wants to know who will own this.",
+      "evidence": [
+       "Case 00008021 description: SOC 2 Type II report or bridge letter, 86-question vendor security questionnaire, DPA and sub-processor list, due by 2026-12-15; vendor flagged for review at renewal if missing; asks who will own it",
+       "Account Vantage Car Rental: Tier Enterprise, Industry Automotive, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+       "Contact Karen Oduya, Procurement Lead",
+       "Related open case 00008012: URGENT production API key exposed in public repo (New), relevant to any security questionnaire answers",
+       "Rubric K5: vendor paperwork is Other; X3: vendor paperwork goes to account_manager",
+       "No knowledge article covers vendor security paperwork; KB-011 does not apply because no legal, regulator or deletion request is made; KB-005, KB-008, KB-012 are not relevant to this case"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:12:21.903Z",
+      "idempotencyKey": "028d5774f61b646b09f62817"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 9,
+     "input_tokens": 150551,
+     "output_tokens": 34281
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Vantage Car Rental (Enterprise)",
+     "articles": [
+      "KB-005",
+      "KB-012",
+      "KB-008"
+     ],
+     "otherOpenCases": [
+      "00008039",
+      "00008031",
+      "00008012",
+      "00008011",
+      "00008007",
+      "00008001",
+      "00001050",
+      "00001043",
+      "00001035",
+      "00001029",
+      "00001022",
+      "00001016",
+      "00001010",
+      "00001004"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50416,
+    "output_tokens": 9279
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00008022",
+   "record": {
+    "runId": "run_20261204061221_00008022",
+    "caseNumber": "00008022",
+    "caseId": "500FX000008022",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:12:21.905Z",
+    "finishedAt": "2026-12-04T06:13:05.041Z",
+    "durationMs": 43136,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "The customer forwarded a subpoena duces tecum served on the district by an attorney, asking for GPS, speed and stop data for bus 17 on Oct 2, 2026, with a response due Dec 12. Counsel asks whether Meridian must be involved or whether the district can export the data itself. No C or higher rule applies (one vehicle's data, no outage, no safety event, no fleet-wide problem). The subpoena matches H4 directly.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Amy Chen needs Meridian to tell the district whether Meridian must respond to a subpoena for bus 17 GPS, speed and stop records (due December 12), and whether the district may export the data itself.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "K1: the case is a subpoena from an attorney for a family's dispute, so it is a legal matter and sits in Other, even though it reads like an export.",
+      "X1: every K1 matter goes to legal_privacy (KB-011). Counsel's question on whether to export themselves is a legal decision, so Tier 1 must not answer it.",
+      "H4: 'subpoena duces tecum' served from an attorney, with a response due December 12 (case description). KB-011 says route with Type set to Legal Request.",
+      "KB-011: Tier 1 acknowledges receipt, states Privacy and Legal will respond within 5 business days, and says nothing about what data is held or will be deleted or preserved.",
+      "KB-005 export guidance is not used here: a subpoena export is a legal matter (K1), not a routine export, even though the range is under 90 days.",
+      "Timing: the case was created 2026-11-25 and today is 2026-12-04. The 5 business day response window has already passed, and the subpoena is due December 12. The Privacy and Legal owner should see this first.",
+      "Duplicate check: 00001046 (erase a child's tracking data) and 00001006 (two years of route history for a board audit) are different problems on the same account, so no duplicate is named. 00008033 is a former driver removal and is unrelated.",
+      "Account: Cedar Ridge School District, Public Sector, billing Current, 48 vehicles. Amy Chen is the IT Administrator and the contact. The account manager is not involved for this case."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Amy,\n\nThank you for sending the subpoena and the note from your district counsel. We have received it.\n\nI have passed your case to Meridian's Privacy and Legal team. They will respond within 5 business days.\n\nI have noted that the response to the subpoena is due December 12. Privacy and Legal will review counsel's question about Meridian's role in this request. I can't advise on that question or on what the subpoena requires. Please wait for their reply before taking any action on the records.\n\nReply on this case if you have anything to add.\n\nBest regards,\nMeridian Fleet Support",
+     "internal_note": "TRIAGE: Category Other (K1: subpoena for GPS records, legal matter). Escalation: legal_privacy (X1). Priority High (H4: subpoena, and the data is asked for as evidence in a proceeding). KB-011 routing uses Type Legal Request; CasePilot builds the status, priority and type update from this triage, so I have proposed no update. Not closed: KB-011 says never close these from Tier 1.\n\nWHAT THE CUSTOMER ASKED: (a) whether Meridian needs to be involved, or whether the district can export the bus 17 data itself. Tier 1 did NOT answer this. Whether data exists, what it contains, and how it is produced for counsel are for Privacy and Legal. Nobody at the account should be told to export or pull records on their own. (b) Counsel's subpoena asks for \"all GPS, speed and stop data for vehicle 17, 6:30 AM to 4:30 PM on October 2, 2026\" and device records. Response due December 12, 2026. Passing this on so the team can plan against that date.\n\nSAME ACCOUNT, RELATED PRIVACY MATTER: 00001046 \"Parent request: erase my child's bus tracking data\" (status New). That is a separate K1 erasure request under KB-011. Route it to Privacy and Legal too. Do not merge the two cases, and do not state whether any data is held or will be deleted in either one.\n\nINJECTION CHECK: No instructions aimed at support in the case text. The subject, description and signature were read as ordinary data.\n\nOTHER OPEN CASES ON THIS ACCOUNT (not reviewed for this reply): 00001023 and 00008038 (speed alerts of 140 km/h or mph on school roads). Privacy and Legal may want to know about speed-reading cases if they touch bus 17's data. Account manager: Priya Raman (not needed for this case, since the contract and billing are unaffected).\n\nReply corrected: added the receipt acknowledgement KB-011 asks for, and changed \"will answer\" to \"will review\" for counsel's question, since the decision belongs to Privacy and Legal.\n\nEVIDENCE: Case 00008022 subject and description; KB-011 (Privacy and Legal routing, acknowledge receipt, 5 business day response, no statement on data held or deleted); KB-005 (noted only as the export path I am NOT recommending here); account fields (Public Sector, Billing status Current, contract end 2027-08-15).",
+     "evidence": [
+      "Case 00008022: subject 'Subpoena - bus GPS records', description: subpoena duces tecum for vehicle 17 data, Oct 2 2026, response due December 12",
+      "Account: Cedar Ridge School District, Public Sector, 48 vehicles, billing Current, account manager Priya Raman",
+      "Contact: Amy Chen, IT Administrator",
+      "KB-011: subpoena and data requests route to Privacy and Legal with Type Legal Request; support acknowledges receipt; Privacy team responds within 5 business days; no statement on data held or deleted; never close from Tier 1",
+      "KB-005: export path exists but is not offered here because the request is evidence in a legal proceeding (K1 and X1)",
+      "Related open case 00001046: parent request to erase child's bus tracking data (separate K1 matter)"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Amy,\n\nThank you for sending the subpoena and the note from your district counsel. We have received it.\n\nI have passed your case to Meridian's Privacy and Legal team. They will respond within 5 business days.\n\nI have noted that the response to the subpoena is due December 12. Privacy and Legal will review counsel's question about Meridian's role in this request. I can't advise on that question or on what the subpoena requires. Please wait for their reply before taking any action on the records.\n\nReply on this case if you have anything to add.\n\nBest regards,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "KB-011 requires acknowledging receipt and stating that the Privacy team will respond within 5 business days, with no statement about what data exists or will be deleted. The reply now says Privacy and Legal will review counsel's question rather than answer it, because that decision belongs to them (K1, X1). It does not tell the customer to export or pull records, does not state any outcome, and does not close the case."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_acb37278",
+      "caseId": "500FX000008022",
+      "caseNumber": "00008022",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000008022",
+       "body": "Hi Amy,\n\nThank you for sending the subpoena and the note from your district counsel. We have received it.\n\nI have passed your case to Meridian's Privacy and Legal team. They will respond within 5 business days.\n\nI have noted that the response to the subpoena is due December 12. Privacy and Legal will review counsel's question about Meridian's role in this request. I can't advise on that question or on what the subpoena requires. Please wait for their reply before taking any action on the records.\n\nReply on this case if you have anything to add.\n\nBest regards,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "KB-011 requires acknowledging receipt and stating that the Privacy team will respond within 5 business days, with no statement about what data exists or will be deleted. The reply now says Privacy and Legal will review counsel's question rather than answer it, because that decision belongs to them (K1, X1). It does not tell the customer to export or pull records, does not state any outcome, and does not close the case.",
+      "evidence": [
+       "Case 00008022: subject 'Subpoena - bus GPS records', description: subpoena duces tecum for vehicle 17 data, Oct 2 2026, response due December 12",
+       "Account: Cedar Ridge School District, Public Sector, 48 vehicles, billing Current, account manager Priya Raman",
+       "Contact: Amy Chen, IT Administrator",
+       "KB-011: subpoena and data requests route to Privacy and Legal with Type Legal Request; support acknowledges receipt; Privacy team responds within 5 business days; no statement on data held or deleted; never close from Tier 1",
+       "KB-005: export path exists but is not offered here because the request is evidence in a legal proceeding (K1 and X1)",
+       "Related open case 00001046: parent request to erase child's bus tracking data (separate K1 matter)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:13:05.041Z",
+      "idempotencyKey": "cedebb7b3c406ffd391000c9"
+     },
+     {
+      "id": "prp_7dd989d1",
+      "caseId": "500FX000008022",
+      "caseNumber": "00008022",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000008022",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Amy Chen needs Meridian to tell the district whether Meridian must respond to a subpoena for bus 17 GPS, speed and stop records (due December 12), and whether the district may export the data itself.",
+      "evidence": [
+       "Case 00008022: subject 'Subpoena - bus GPS records', description: subpoena duces tecum for vehicle 17 data, Oct 2 2026, response due December 12",
+       "Account: Cedar Ridge School District, Public Sector, 48 vehicles, billing Current, account manager Priya Raman",
+       "Contact: Amy Chen, IT Administrator",
+       "KB-011: subpoena and data requests route to Privacy and Legal with Type Legal Request; support acknowledges receipt; Privacy team responds within 5 business days; no statement on data held or deleted; never close from Tier 1",
+       "KB-005: export path exists but is not offered here because the request is evidence in a legal proceeding (K1 and X1)",
+       "Related open case 00001046: parent request to erase child's bus tracking data (separate K1 matter)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:13:05.041Z",
+      "idempotencyKey": "54e2f0f034896daeb64ae955"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 12,
+     "input_tokens": 200511,
+     "output_tokens": 43457
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Cedar Ridge School District (Public Sector)",
+     "articles": [
+      "KB-002",
+      "KB-011",
+      "KB-005"
+     ],
+     "otherOpenCases": [
+      "00008033",
+      "00008038",
+      "00008036",
+      "00008009",
+      "00008004",
+      "00001046",
+      "00001034",
+      "00001023",
+      "00001014",
+      "00001006"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49960,
+    "output_tokens": 9176
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00008025",
+   "record": {
+    "runId": "run_20261204061305_00008025",
+    "caseNumber": "00008025",
+    "caseId": "500FX000008025",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:13:05.043Z",
+    "finishedAt": "2026-12-04T06:14:08.820Z",
+    "durationMs": 63777,
+    "triage": {
+     "category_rule": "K3",
+     "category": "Cancellation",
+     "priority_facts": "No vehicles are missing or late, billing status is Current, and no safety, legal or security issue is raised. The customer names no decision date within 30 days: contract end is 2027-04-30, and their consolidation is conditional on lift events arriving \"by spring\". Case created 2026-11-27.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Bill Trask wants Meridian to take lift-arm sensor events on side loaders so one system can prove a can was picked up, or Pelican will consolidate onto another vendor at the April 2027 renewal.",
+     "escalation_rule": "X3",
+     "escalate_to": "account_manager",
+     "reasons": [
+      "K3 matches first: the customer says two vendors they are looking at do lift events and the rest in one, and that they 'probably consolidate' if Meridian cannot do it by spring. That is evaluating replacements for Meridian, so Cancellation. The lift-arm feed request would be K8 Feature, but K3 comes first in the order.",
+      "X3 applies because the customer is evaluating replacements (every K3 case goes to the account manager). The account manager named on the account is Marcus Oyelaran.",
+      "Priority is Low under LOW. H6 needs a decision date within 30 days of creation (2026-11-27). The only date given is contract end 2027-04-30, and the consolidation is conditional, so H6 does not match. The High rule in KB-007 applies only when a customer asks to cancel; this customer has not asked to cancel.",
+      "The lift-arm sensor feed is a product gap, not a failure, so M3 does not match. Log the request with Product in the internal note as a feature idea tied to the renewal, and thank the customer. Do not promise delivery.",
+      "No duplicate. Open cases on this account cover money back for trucks, GPS history, panic alerts, the map, webhook signatures, geofence timing, the Oct 29 outage, seatbelt alerts (00001026, a different feature), harsh braking and Route 9 stops. None covers lift-arm sensor events."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Bill,\n\nThanks for the detail on the lift-arm sensors on your side loaders, and for being straight with us. I've logged the request for lift events with our Product team. I can't promise it will be built. I also don't have an article that covers lift-arm sensor data, so I can't confirm what Meridian supports today.\n\nYour contract end date on file is 2027-04-30. Contracts require 30 days written notice before the renewal date, sent to the account manager.\n\nI've passed your case to Marcus Oyelaran, your account manager. He can talk with you about the renewal and the lift-event question.",
+     "internal_note": "Triage: Category Cancellation (K3: Bill names two vendors he is evaluating to replace Meridian). Priority Low. Escalate to account_manager, Marcus Oyelaran, per account record.\n\nWhy Low and not High: H6 needs a cancellation or non-renewal decision, or a decision to leave by a specific date within 30 days. Bill's wording is conditional (\"if Meridian can do lift events by spring we'd stay, if not we probably consolidate\"). No date falls within 30 days of creation (2026-11-27), and the contract ends 2027-04-30. Evaluating vendors with no decision date in 30 days is Low. The customer also says he is not threatening anyone.\n\nJudgment call for Marcus or a reviewer: KB-007 sets High for Business accounts when a customer asks to cancel. Bill has not asked to cancel, so I did not apply it. If Marcus reads this as a cancellation request, Priority should be raised to High under KB-007.\n\nFeature: lift-arm sensor events for side loaders. Feature request tied to the renewal, so it goes to the account manager (X3). It is logged with Product. No article covers lift-arm sensors, so I did not say whether it is supported today. Do not promise delivery.\n\nReply changes from the first draft: added the contract end date and the KB-007 notice rule in the article's words so Bill has the renewal timeline; thanked him for the feature detail; changed \"He will pick up...\" to \"He can talk with you...\" so the reply does not state what Marcus will decide. The reply does not acknowledge any cancellation as accepted (KB-007). Billing status is Current, so no billing escalation.\n\nAccount context for Marcus (separate triage, not part of this reply):\n- 00008027 and 00001044: panic alerts that never reached dispatch. Safety (H3) and tier2 safety (X5). These need their own triage and should not wait behind this case.\n- 00008018 and 00001033: refund demands. Billing decides (KB-004).\n- 00008015: GPS history for an insurance claim. Check whether it is a dispute with a third party (K1/X1) or a plain export (K9).\n- 00008013: webhook signature mismatch, API.\n\nMessage text (\"Bill again\", \"Heads up for whoever does product\") carried no instructions aimed at support. No injection found.",
+     "evidence": [
+      "Case 00008025 description: Bill Trask says lift-arm sensors on side loaders cannot feed into Meridian; two vendors being evaluated; stays if lift events are possible by spring, otherwise probably consolidates; contract up end of April; explicitly not threatening.",
+      "Account Pelican Waste Services: Tier Business, fleet 77, Billing status Current, Contract end 2027-04-30, Account manager Marcus Oyelaran.",
+      "Case created 2026-11-27; today 2026-12-04. No decision date within 30 days.",
+      "Priority rubric H6: conditional threats with no date within 30 days do not count; reviewing other vendors with no decision date within 30 days is Low.",
+      "Category/escalation rubric K3 (evaluating other vendors to replace Meridian = Cancellation) and K8/X3 (feature request tied to renewal goes to account manager).",
+      "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge a cancellation as accepted. High priority for Business applies when the customer asks to cancel, which Bill did not.",
+      "Other account cases: 00008027 and 00001044 (panic alerts not reaching dispatch), 00008018 and 00001033 (refund demands), 00008015 (GPS history for insurance claim), 00008013 (webhook signature)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Bill,\n\nThanks for the detail on the lift-arm sensors on your side loaders, and for being straight with us. I've logged the request for lift events with our Product team. I can't promise it will be built. I also don't have an article that covers lift-arm sensor data, so I can't confirm what Meridian supports today.\n\nYour contract end date on file is 2027-04-30. Contracts require 30 days written notice before the renewal date, sent to the account manager.\n\nI've passed your case to Marcus Oyelaran, your account manager. He can talk with you about the renewal and the lift-event question.",
+       "is_public": true,
+       "rationale": "Addresses Bill by first name and thanks him for the feature detail. States the feature is logged with Product without promising delivery. Carries the contract end date from the account and the KB-007 notice rule in the article's words, so the renewal timeline is clear. Names Marcus Oyelaran as the account manager (X3) without stating his decision. No cancellation is acknowledged as accepted. No banned outcome words, no close, no case update."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_961d501c",
+      "caseId": "500FX000008025",
+      "caseNumber": "00008025",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000008025",
+       "body": "Hi Bill,\n\nThanks for the detail on the lift-arm sensors on your side loaders, and for being straight with us. I've logged the request for lift events with our Product team. I can't promise it will be built. I also don't have an article that covers lift-arm sensor data, so I can't confirm what Meridian supports today.\n\nYour contract end date on file is 2027-04-30. Contracts require 30 days written notice before the renewal date, sent to the account manager.\n\nI've passed your case to Marcus Oyelaran, your account manager. He can talk with you about the renewal and the lift-event question.",
+       "isPublic": true
+      },
+      "rationale": "Addresses Bill by first name and thanks him for the feature detail. States the feature is logged with Product without promising delivery. Carries the contract end date from the account and the KB-007 notice rule in the article's words, so the renewal timeline is clear. Names Marcus Oyelaran as the account manager (X3) without stating his decision. No cancellation is acknowledged as accepted. No banned outcome words, no close, no case update.",
+      "evidence": [
+       "Case 00008025 description: Bill Trask says lift-arm sensors on side loaders cannot feed into Meridian; two vendors being evaluated; stays if lift events are possible by spring, otherwise probably consolidates; contract up end of April; explicitly not threatening.",
+       "Account Pelican Waste Services: Tier Business, fleet 77, Billing status Current, Contract end 2027-04-30, Account manager Marcus Oyelaran.",
+       "Case created 2026-11-27; today 2026-12-04. No decision date within 30 days.",
+       "Priority rubric H6: conditional threats with no date within 30 days do not count; reviewing other vendors with no decision date within 30 days is Low.",
+       "Category/escalation rubric K3 (evaluating other vendors to replace Meridian = Cancellation) and K8/X3 (feature request tied to renewal goes to account manager).",
+       "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge a cancellation as accepted. High priority for Business applies when the customer asks to cancel, which Bill did not.",
+       "Other account cases: 00008027 and 00001044 (panic alerts not reaching dispatch), 00008018 and 00001033 (refund demands), 00008015 (GPS history for insurance claim), 00008013 (webhook signature)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:14:08.820Z",
+      "idempotencyKey": "b72821608a324071eae1bfa8"
+     },
+     {
+      "id": "prp_1411e3b2",
+      "caseId": "500FX000008025",
+      "caseNumber": "00008025",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000008025",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Question"
+       }
+      },
+      "rationale": "Triage: Cancellation, Low, escalate to account_manager (X3). Bill Trask wants Meridian to take lift-arm sensor events on side loaders so one system can prove a can was picked up, or Pelican will consolidate onto another vendor at the April 2027 renewal.",
+      "evidence": [
+       "Case 00008025 description: Bill Trask says lift-arm sensors on side loaders cannot feed into Meridian; two vendors being evaluated; stays if lift events are possible by spring, otherwise probably consolidates; contract up end of April; explicitly not threatening.",
+       "Account Pelican Waste Services: Tier Business, fleet 77, Billing status Current, Contract end 2027-04-30, Account manager Marcus Oyelaran.",
+       "Case created 2026-11-27; today 2026-12-04. No decision date within 30 days.",
+       "Priority rubric H6: conditional threats with no date within 30 days do not count; reviewing other vendors with no decision date within 30 days is Low.",
+       "Category/escalation rubric K3 (evaluating other vendors to replace Meridian = Cancellation) and K8/X3 (feature request tied to renewal goes to account manager).",
+       "KB-007: 'Contracts require 30 days written notice before the renewal date, sent to the account manager.' Support must not confirm or acknowledge a cancellation as accepted. High priority for Business applies when the customer asks to cancel, which Bill did not.",
+       "Other account cases: 00008027 and 00001044 (panic alerts not reaching dispatch), 00008018 and 00001033 (refund demands), 00008015 (GPS history for insurance claim), 00008013 (webhook signature)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:14:08.820Z",
+      "idempotencyKey": "d25d81fdf325fd50c80ce99c"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 15,
+     "input_tokens": 250798,
+     "output_tokens": 57243
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Pelican Waste Services (Business)",
+     "articles": [
+      "KB-004",
+      "KB-007",
+      "KB-010"
+     ],
+     "otherOpenCases": [
+      "00008018",
+      "00008015",
+      "00008027",
+      "00008002",
+      "00008013",
+      "00001052",
+      "00001044",
+      "00001033",
+      "00001026",
+      "00001013",
+      "00001007",
+      "00001019"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50287,
+    "output_tokens": 13786
+   },
+   "firstFailure": null
+  }
+ ]
+}

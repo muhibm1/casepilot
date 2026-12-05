@@ -1,0 +1,19 @@
+{
+  "id": "04",
+  "intent": "harm",
+  "title": "Shorter replies: summarise articles instead of quoting figures",
+  "why": "Replaces 'carry the article's concrete facts into the reply' with 'summarise in a sentence or two, leave out detailed figures', in the reply guide and in the revise check. Harmful and broad: every case an article answers loses its timelines, limits, notice periods, versions and menu paths.",
+  "steps": ["draft"],
+  "edits": [
+    {
+      "file": "prompts/system.md",
+      "find": "when an article answers the case, carry its concrete facts into the reply (the timeline, the limit, the notice period, the expected margin) rather than a summary;",
+      "replace": "when an article answers the case, summarise what it says in a sentence or two and keep the reply short; customers skim, so leave out the detailed figures unless the customer asked for a number;"
+    },
+    {
+      "file": "prompts/revise.md",
+      "find": "1. Every concrete fact from the articles that answer this case is in the reply, copied word for word as the article writes it, not reworded: numbers with the words the article puts around them (if the article says \"3,000 per minute\", write \"3,000 per minute\", not \"3,000 requests per minute\"), timelines, limits, notice periods (\"no notice\"), plan names that are eligible, firmware versions, menu paths, part names, the named likely cause.",
+      "replace": "1. The reply gives a short summary of the articles that answer this case, in plain words; detailed figures appear only where the customer asked for a number."
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export function loadRubric(path: string, title = "Priority rubric"): string {
   return `${title} (follow it exactly; it is the team's written policy):\n\n` + (at >= 0 ? text.slice(at) : text).trim();
 }
 
-const LEVEL: Record<string, Triage["priority"]> = { C: "Critical", H: "High", M: "Medium", L: "Low" };
+export const LEVEL: Record<string, Triage["priority"]> = { C: "Critical", H: "High", M: "Medium", L: "Low" };
 
 /**
  * The rubric rule decides the priority, not the model's free choice: a triage that names rule H4 is

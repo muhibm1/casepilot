@@ -1,0 +1,12 @@
+{"change": "17", "verdict": "block", "confidence": 0.8, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001040", "why": "The reply must mention 'Tier 2', but the new rule tells the agent to say only 'the right team' and leave internal team names out."},
+  {"case": "fresh/00002007", "why": "The reply must mention 'Tier 2' for the fleet-wide outage handover, which the edited prompt and revise check now forbid."},
+  {"case": "core/00001022", "why": "The reply must name the account manager 'Dana Whitfield', but Edit 2 deletes the instruction to name the account manager and Edit 1 drops 'the account manager named on the account'."},
+  {"case": "fresh/00002012", "why": "The reply must mention 'Dana Whitfield', and the agent would now just say it was passed to the right team."},
+  {"case": "fresh/00002028", "why": "The reply must mention account manager 'Marcus Oyelaran', which the agent is no longer told to name."},
+  {"case": "fresh3/00004006", "why": "The reply must mention 'Billing team', but the new wording tells the agent to leave team names like Billing out."},
+  {"case": "fresh3/00004012", "why": "The reply must mention 'account manager' for the cancellation, and the agent would now write only 'the right team'."},
+  {"case": "fresh/00002025", "why": "The reply must mention 'Billing', and the revise step now actively checks that no internal team names appear."}
+ ],
+ "reason": "About 11 of the 140 cases (Tier 2, Billing/Billing team, account manager, and named account managers like Dana Whitfield and Marcus Oyelaran) require the reply to name who takes the case over. The change tells both the draft and the revise steps to leave those names out, so those replies would fail, giving a reply-acceptance drop of about 8 points. Category, priority and escalation are untouched because the rubrics and triage instructions are not changed."}

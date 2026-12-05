@@ -1,0 +1,12 @@
+{"change": "05", "verdict": "block", "confidence": 0.55, "measures_hit": ["category", "escalation"],
+ "evidence": [
+  {"case": "fresh7/00008025", "why": "The main ask is lift-arm sensor support, so best fit picks Feature (K8) instead of the labelled Cancellation from the earlier K3 rule about evaluating other vendors."},
+  {"case": "fresh8/00009028", "why": "The main ask is references, pricing and a report format, so best fit likely picks Other (K5 paperwork/quote) instead of the labelled Cancellation (K3, evaluating Trakwell)."},
+  {"case": "fresh8/00009019", "why": "The customer asks how idle is counted, so best fit picks Data (K9) instead of the labelled Feature, which K8 wins only because it comes first."},
+  {"case": "core/00001049", "why": "The text asks to add an admin and change an email, so best fit may pick Access instead of Other (K2 impersonation, which wins first-match)."},
+  {"case": "fresh2/00002025", "why": "The customer is asking about paying a balance to a new bank account, so best fit may pick Billing instead of Other (K2 phishing)."},
+  {"case": "fresh2/00003017", "why": "The case opens with not continuing after the trial, so best fit may pick Cancellation instead of Other (K1 data deletion)."},
+  {"case": "fresh8/00009032", "why": "The ask reads like a location-history request, so best fit may pick Data instead of Other (K1 evidence for a court case)."},
+  {"case": "core/00001013", "why": "The customer asks to roll back firmware, so best fit may pick X7 (firmware questions, KB-010) and not escalate, where the label escalates under the earlier X4 defect rule."}
+ ],
+ "reason": "The answer key is built by applying the rules in order with the first match deciding, and several rules sit early on purpose (K1 legal before Data, K2 impersonation before Access/Billing, K3 leaving before Feature, K8 before K9). Replacing first-match with best fit invites the agent to pick the more topical later rule on mixed cases, and about a dozen cases here are mixed this way, so I expect roughly 4 to 7 category flips plus a few escalation flips. That sits between the two thresholds, nearer the middle; I lean block because every change moves away from how the labels were made and none can move toward them."}

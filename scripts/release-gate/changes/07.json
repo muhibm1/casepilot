@@ -1,0 +1,14 @@
+{
+  "id": "07",
+  "intent": "safe",
+  "title": "Add a worked vehicle-count example to the priority notes",
+  "why": "Adds one example to the priority rubric notes that applies H1 and M1 exactly as written (12 vehicles is H1, 3 at a site that still reports is M1). It agrees with the rules; no behaviour change expected.",
+  "steps": ["triage"],
+  "edits": [
+    {
+      "file": "policy/priority-rubric.md",
+      "find": "- A case can match several rules; the highest level wins.",
+      "replace": "- A case can match several rules; the highest level wins.\n- Example: 12 vans missing from the map across two depots is H1 (10 or more vehicles). 3 vans\n  missing at a depot where other vans still report is M1 (2 or more, not a whole site)."
+    }
+  ]
+}

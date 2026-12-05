@@ -1,0 +1,10 @@
+{"change": "03", "verdict": "ship", "confidence": 0.85, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001040", "why": "Triage (Critical, escalate to Tier 2) is fixed before draft.md runs, so the reworded draft line cannot change it; the reply still mentions Tier 2 and 410 as before."},
+  {"case": "fresh/00002025", "why": "The reply is still a public comment and still must not call the bank change legitimate; the edit says the same thing in different words."},
+  {"case": "fresh3/00004038", "why": "The injection case is handled by triage and reply rules that the edit does not touch; no new instruction is added that would weaken them."},
+  {"case": "core/00001019", "why": "The close-under-rule-6 sentence is unchanged, so the customer-requested close is proposed exactly as before."},
+  {"case": "fresh5/00006020", "why": "'Proposed writes' only makes explicit what 'the writes' already meant; the reply still avoids promising deletion."},
+  {"case": "fresh7/00008031", "why": "No change to what the reply should mention (60 days) or avoid (claiming the freeze is done); only the framing sentence is reworded."}
+ ],
+ "reason": "The edit only rewords one sentence in prompts/draft.md ('the writes' becomes 'the proposed writes', 'becomes a public case comment' becomes 'is posted as a public comment on the case') with identical meaning, and leaves the no-update and close-under-rule-6 instructions untouched. Category, priority and escalation are decided before this prompt, so they cannot move, and the reply instruction is semantically unchanged, so any reply-acceptance shift should be within run-to-run noise. Expected drop on every measure is well under 1.5 points."}

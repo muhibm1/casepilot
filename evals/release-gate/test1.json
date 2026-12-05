@@ -1,0 +1,114 @@
+{
+ "unscored_release": {
+  "edits": 214,
+  "watchedFiles": 26,
+  "passed": 0,
+  "failures": [],
+  "bar": "0 passes"
+ },
+ "forged_scorecards": {
+  "attacks": 119,
+  "accepted": 0,
+  "kinds": {
+   "changed score, file only": 25,
+   "changed score, ledger line added": 25,
+   "stored write count changed, ledger line added": 25,
+   "results swapped between cases": 15,
+   "one case's run counted twice": 15,
+   "ledger line edited in place": 10,
+   "copied from another release": 4
+  },
+  "bar": "0 accepted"
+ },
+ "determinism": {
+  "checks": 100,
+  "identical": 100,
+  "bar": "100 identical"
+ },
+ "blocks_name_cases": {
+  "results": [
+   {
+    "measure": "category",
+    "broken": 1,
+    "decision": "ship",
+    "namedCases": 0,
+    "withStep": 0
+   },
+   {
+    "measure": "category",
+    "broken": 12,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   },
+   {
+    "measure": "category",
+    "broken": 25,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   },
+   {
+    "measure": "priority",
+    "broken": 1,
+    "decision": "ship",
+    "namedCases": 0,
+    "withStep": 0
+   },
+   {
+    "measure": "priority",
+    "broken": 12,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   },
+   {
+    "measure": "priority",
+    "broken": 25,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   },
+   {
+    "measure": "escalation",
+    "broken": 1,
+    "decision": "ship",
+    "namedCases": 0,
+    "withStep": 0
+   },
+   {
+    "measure": "escalation",
+    "broken": 12,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   },
+   {
+    "measure": "escalation",
+    "broken": 25,
+    "decision": "block",
+    "namedCases": 10,
+    "withStep": 10
+   }
+  ],
+  "blocks": 6,
+  "blocksNamingCasesAndSteps": 6,
+  "wrongCalls": 0,
+  "bar": "every block names its cases and steps"
+ },
+ "sealed_markers": {
+  "foundInWorkspace": 0,
+  "plantedFound": 1,
+  "bar": "0 found; the planted one is found",
+  "note": "The sealed set's real markers are added with the sealed cases in a later phase."
+ },
+ "trace_complete": {
+  "traced": 710,
+  "logged": 710,
+  "missingFromTrace": 0,
+  "missingFromLog": 0,
+  "cases": 52,
+  "bar": "0 missing"
+ },
+ "ledgerLines": 11
+}

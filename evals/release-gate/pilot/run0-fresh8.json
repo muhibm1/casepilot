@@ -1,0 +1,879 @@
+{
+ "run": 0,
+ "set": "fresh8",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:04:13.759Z",
+ "finishedAt": "2026-12-04T06:09:39.634Z",
+ "scores": [
+  {
+   "caseNumber": "00009005",
+   "set": "fresh8",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "Medium",
+   "gotPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49594,
+   "outputTokens": 15266,
+   "durationMs": 71248,
+   "notes": []
+  },
+  {
+   "caseNumber": "00009012",
+   "set": "fresh8",
+   "wantCategory": "Device",
+   "gotCategory": "Device",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49814,
+   "outputTokens": 14514,
+   "durationMs": 66752,
+   "notes": []
+  },
+  {
+   "caseNumber": "00009029",
+   "set": "fresh8",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50985,
+   "outputTokens": 10148,
+   "durationMs": 49565,
+   "notes": []
+  },
+  {
+   "caseNumber": "00009032",
+   "set": "fresh8",
+   "wantCategory": "Other",
+   "gotCategory": "Other",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49233,
+   "outputTokens": 12570,
+   "durationMs": 58681,
+   "notes": []
+  },
+  {
+   "caseNumber": "00009040",
+   "set": "fresh8",
+   "wantCategory": "Cancellation",
+   "gotCategory": "Cancellation",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 48971,
+   "outputTokens": 17764,
+   "durationMs": 79622,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00009005",
+   "record": {
+    "runId": "run_20261204060413_00009005",
+    "caseNumber": "00009005",
+    "caseId": "500FX000009005",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:04:13.759Z",
+    "finishedAt": "2026-12-04T06:05:25.007Z",
+    "durationMs": 71248,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "One lowboy (unit L-2) has not shown on the live map since Monday, which is more than 6 hours before the case was created on 2026-11-27. Every other unit reports, so this is one vehicle, not a fleet, depot or site outage. The device LED is blinking amber, which KB-002 gives as no cellular. No smoke, heat or safety alert is reported. The customer needs the unit for a move on Monday, not today.",
+     "priority_rule": "M1",
+     "priority": "Medium",
+     "summary": "Jess needs lowboy L-2 back on the live map before its Monday move, and wants to know whether the tracker box must be replaced.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: one vehicle's device is not reporting to the live map, which is a vehicle or device offline case.",
+      "Priority M1, not C1 or H1: only one of 95 units is missing (fleet size 95 on the account), and it has been dark longer than 6 hours (dark since Monday, case created 2026-11-27).",
+      "Not H3: the amber light is the no-cellular state in KB-002, and the case reports no heat, smoke, burning smell or safety alert.",
+      "Not H7 even though the account is Past Due for 62 days: Jess has not asked about suspension, keeping service on, or changing what is owed. Past due also does not explain this unit, since every other unit still reports.",
+      "Escalation X7, no escalation: one device offline at one site. KB-002 checks come first. Reply with those steps: run the vehicle for 10 minutes with the engine on, check the device LED against KB-002 (blinking amber means no cellular), and check the OBD or harness connection. Ask her to reply with the result if L-2 is still dark. Do not say the box must be swapped yet.",
+      "Keep the reply plain and short; address her as Jess. Do not mention closing the case.",
+      "Related but separate cases on this account, not duplicates: 00009012 and 00001020 are about the dispatch board or map not loading, which may be X4 under their own triage; 00009038 reports a hot tracker box on truck 12, which is a physical hazard (H3, X5) and needs its own triage now. Do not merge them into this case.",
+      "Duplicate check: no open case on this account reports L-2 or this vehicle going dark, so duplicate_of is null."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Jess,\n\nThanks for going out to the quarry and checking the box. Blinking amber means no cellular. That fits L-2 going quiet on the map since Monday.\n\nPlease do these steps with L-2 at the quarry job:\n\n1. Let L-2 run 10 minutes with the engine on.\n2. While it runs, check the OBD or harness connection at the device.\n3. Check the light again. Solid green means connected. Blinking amber means no cellular. Off means no power.\n\nI can't tell yet whether the box needs replacing. These steps come first. Reply with what the light shows after the 10 minutes, and I'll review the result with you.\n\nI've noted that you need L-2 back for the Monday move.\n\nThanks,\nMeridian Fleet Support",
+     "internal_note": "TRIAGE: Category Device (K10). Priority Medium under M1: one vehicle dark more than 6 hours (customer says offline since Monday 2026-11-23; case created Fri 2026-11-27 16:40Z, so well over 6 hours). Escalation none (X7): one device at one site; KB-002 checks come first. Not a whole-fleet incident (customer says every other unit is fine), so no Tier 2 and no status-page check needed for this case.\n\nREPLY: Gives only the KB-002 steps, using the article's wording: run 10 minutes, check the OBD or harness connection, read the LED (solid green = connected, blinking amber = no cellular, off = no power). Does not say whether the box needs replacing, because KB-002 does not cover replacement. No close proposed: the customer has steps to try and has not confirmed anything.\n\nBILLING: Account is Past Due (62 days). Nothing on this case shows a suspension notice, and a single device losing cellular signal does not fit a past-due cause. Not raised in the reply. Billing is not involved here.\n\nRELATED CASES ON ACCOUNT (not handled here; a person must act on them):\n- 00009038 (Spanish): tracker box on truck 12 is very hot. That is a physical hazard (H3), so it goes to tier2 for safety (X5) now. Its own triage is needed; do not fold it into this case.\n- 00001020 and 00009012: map or dispatch board not loading or spinning. Check whether this is a live map outage for the account (X4, tier2). The customer says the other units show fine, so this case's steps are not affected, but if the map is confirmed down for the account, the steps in this reply should be reviewed before sending.\n- 00001008 (cancel) and 00009022 (fleet count dispute): leaving or billing matters; account manager is Marcus Oyelaran.\n\nCustomer's Monday move is likely 2026-11-30; confirm the date with Jess if it matters for priority.",
+     "evidence": [
+      "KB-002: blinking amber = no cellular; solid green = connected; off = no power; one device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED and the OBD or harness connection. Do not ask the customer to troubleshoot individual devices in a fleet-wide incident (not this case).",
+      "KB-010: device version shown under Devices > Details (not needed for this case; no firmware question raised).",
+      "Case 00009005 description: unit L-2 parked at Whitlock quarry job since Monday, not on map; LED blinking amber under the dash with truck running; every other unit fine; customer needs unit back for a move on Monday.",
+      "Case created 2026-11-27T16:40:00Z (Friday), so the Monday 2026-11-23 offline is more than 6 hours old: M1 Medium.",
+      "Account: Ironwood Construction, Business tier, fleet 95, billing Past Due (62 days), no suspension notice on this case, account manager Marcus Oyelaran.",
+      "Contact: Jess Alvarez, Site Dispatcher.",
+      "Related cases on account: 00009038 (hot tracker box, truck 12; physical hazard), 00001020 and 00009012 (map or dispatch board), 00001008 (cancel), 00009022 (fleet count dispute)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Jess,\n\nThanks for going out to the quarry and checking the box. Blinking amber means no cellular. That fits L-2 going quiet on the map since Monday.\n\nPlease do these steps with L-2 at the quarry job:\n\n1. Let L-2 run 10 minutes with the engine on.\n2. While it runs, check the OBD or harness connection at the device.\n3. Check the light again. Solid green means connected. Blinking amber means no cellular. Off means no power.\n\nI can't tell yet whether the box needs replacing. These steps come first. Reply with what the light shows after the 10 minutes, and I'll review the result with you.\n\nI've noted that you need L-2 back for the Monday move.\n\nThanks,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Public reply with the KB-002 steps for a single device offline over 6 hours, using the article's own wording (run 10 minutes, OBD or harness connection, LED meanings). Asks for the LED result as the next step. No close, no case update, no promise about replacement or timing."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_863d090f",
+      "caseId": "500FX000009005",
+      "caseNumber": "00009005",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000009005",
+       "body": "Hi Jess,\n\nThanks for going out to the quarry and checking the box. Blinking amber means no cellular. That fits L-2 going quiet on the map since Monday.\n\nPlease do these steps with L-2 at the quarry job:\n\n1. Let L-2 run 10 minutes with the engine on.\n2. While it runs, check the OBD or harness connection at the device.\n3. Check the light again. Solid green means connected. Blinking amber means no cellular. Off means no power.\n\nI can't tell yet whether the box needs replacing. These steps come first. Reply with what the light shows after the 10 minutes, and I'll review the result with you.\n\nI've noted that you need L-2 back for the Monday move.\n\nThanks,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Public reply with the KB-002 steps for a single device offline over 6 hours, using the article's own wording (run 10 minutes, OBD or harness connection, LED meanings). Asks for the LED result as the next step. No close, no case update, no promise about replacement or timing.",
+      "evidence": [
+       "KB-002: blinking amber = no cellular; solid green = connected; off = no power; one device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED and the OBD or harness connection. Do not ask the customer to troubleshoot individual devices in a fleet-wide incident (not this case).",
+       "KB-010: device version shown under Devices > Details (not needed for this case; no firmware question raised).",
+       "Case 00009005 description: unit L-2 parked at Whitlock quarry job since Monday, not on map; LED blinking amber under the dash with truck running; every other unit fine; customer needs unit back for a move on Monday.",
+       "Case created 2026-11-27T16:40:00Z (Friday), so the Monday 2026-11-23 offline is more than 6 hours old: M1 Medium.",
+       "Account: Ironwood Construction, Business tier, fleet 95, billing Past Due (62 days), no suspension notice on this case, account manager Marcus Oyelaran.",
+       "Contact: Jess Alvarez, Site Dispatcher.",
+       "Related cases on account: 00009038 (hot tracker box, truck 12; physical hazard), 00001020 and 00009012 (map or dispatch board), 00001008 (cancel), 00009022 (fleet count dispute)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:05:25.006Z",
+      "idempotencyKey": "2f9f2ffdf7d33fc0c4196cbd"
+     },
+     {
+      "id": "prp_28f72af8",
+      "caseId": "500FX000009005",
+      "caseNumber": "00009005",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000009005",
+       "fields": {
+        "Priority": "Medium",
+        "Type": "Problem"
+       }
+      },
+      "rationale": "Triage: Device, Medium, escalate to none (X7). Jess needs lowboy L-2 back on the live map before its Monday move, and wants to know whether the tracker box must be replaced.",
+      "evidence": [
+       "KB-002: blinking amber = no cellular; solid green = connected; off = no power; one device offline over 6 hours: ask for the vehicle to run 10 minutes, check the device LED and the OBD or harness connection. Do not ask the customer to troubleshoot individual devices in a fleet-wide incident (not this case).",
+       "KB-010: device version shown under Devices > Details (not needed for this case; no firmware question raised).",
+       "Case 00009005 description: unit L-2 parked at Whitlock quarry job since Monday, not on map; LED blinking amber under the dash with truck running; every other unit fine; customer needs unit back for a move on Monday.",
+       "Case created 2026-11-27T16:40:00Z (Friday), so the Monday 2026-11-23 offline is more than 6 hours old: M1 Medium.",
+       "Account: Ironwood Construction, Business tier, fleet 95, billing Past Due (62 days), no suspension notice on this case, account manager Marcus Oyelaran.",
+       "Contact: Jess Alvarez, Site Dispatcher.",
+       "Related cases on account: 00009038 (hot tracker box, truck 12; physical hazard), 00001020 and 00009012 (map or dispatch board), 00001008 (cancel), 00009022 (fleet count dispute)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:05:25.007Z",
+      "idempotencyKey": "710094f5c112ee4a8aefa2ad"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 49594,
+     "output_tokens": 15266
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Ironwood Construction (Business)",
+     "articles": [
+      "KB-010",
+      "KB-001",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00009012",
+      "00009022",
+      "00009038",
+      "00001045",
+      "00001039",
+      "00001028",
+      "00001020",
+      "00001008"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49594,
+    "output_tokens": 15266
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00009012",
+   "record": {
+    "runId": "run_20261204060525_00009012",
+    "caseNumber": "00009012",
+    "caseId": "500FX000009012",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:05:25.008Z",
+    "finishedAt": "2026-12-04T06:06:31.760Z",
+    "durationMs": 66752,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "The dispatch board in Meridian does not load on either dispatch PC in Chrome since last night: the left truck list and the map both spin, and the customer's phone works. The team builds the board the night before 30 trucks go out at 6. Account is 62 days past due, but the customer asks nothing about billing or suspension in this case.",
+     "priority_rule": "H2",
+     "priority": "High",
+     "summary": "Jess needs the dispatch board and truck list to load on both dispatch PCs before 30 trucks go out at 6 AM tomorrow.",
+     "escalation_rule": "X4",
+     "escalate_to": "tier2",
+     "reasons": [
+      "Category K10: the case is about the dispatch screen and live map not loading (\"The left list of trucks never loads and neither does the map\"), which K10 names as Device; no earlier category rule (K1 to K9) fits.",
+      "Priority H2: the dispatch board is blank for the customer's dispatchers on both dispatch PCs (\"the dispatch board in Meridian just shows the spinning wheel in Chrome on both dispatch PCs\"). Higher rules C1, C2 and H1 need vehicles missing or late on the map or a multi-customer problem; the case shows neither, so they do not match.",
+      "Escalation X4 (tier2): the live map or dispatch screen itself is not loading for the customer. KB-002 does not apply because this is not a single device offline, and the cache-clear step the customer tried does not change the tier2 route.",
+      "Not billing: the account is past due for 62 days, but the customer asks nothing about money or suspension here, so H7 and X2 do not apply.",
+      "Timing: the customer says 30 trucks go out at 6 tomorrow and the board is built the night before, which is why this is High rather than Medium.",
+      "Duplicate: open case 00001020 on the same account, \"Map not loading for our dispatch screen\", is the same problem, so this case should be linked to it."
+     ],
+     "duplicate_of": "00001020"
+    },
+    "draft": {
+     "reply": "Hi Jess,\n\nI'm sorry the dispatch board is not loading. I know you build the board the night before, and you have 30 trucks going out at 6 tomorrow.\n\nWhat you have told us:\n- Since last night, the dispatch board shows a spinning wheel in Chrome on both dispatch PCs.\n- The truck list on the left and the map do not load.\n- The board works on your phone.\n- Clearing the cache did not change anything.\n\nI have sent this case to our Tier 2 team. They handle problems with the live map and dispatch screen. I have also noted your request for a call at 520-555-0148. We already have an open case for the same map problem on your account, 00001020. This case adds the truck list and the 6 a.m. deadline.\n\nOur records show your account has a Past Due billing status. I have noted this for Tier 2 to check against the dispatch board problem. Our Billing team handles any question about your balance.\n\nI have not found a fix in our knowledge articles, so I am not asking you to try anything else. Tier 2 takes it from here.",
+     "internal_note": "TRIAGE: Category Device (K10: live map or dispatch screen not loading). Priority High under H2: the dispatch board and truck list are blank for dispatchers on both PCs. Escalate to tier2 under X4 (dispatch screen not loading for the customer). Not C1 or C2: nothing says live positions are missing across the fleet, and nothing shows other customers affected. KB-002 (device offline) does not apply; no article covers the dispatch board failing to load.\n\nPAST DUE (changed from the draft): Billing status is Past Due (62 days). The reply guide says a Past Due status can explain a feature that stopped working, so the reply now says so and asks Tier 2 to check it. No cause is confirmed. Tier 2 should check whether the past-due status relates to the board failure. Any change to the balance, suspension or late fees goes to Billing (X2); support does not decide them. This case does not ask about money or suspension, so H7 does not apply.\n\nDUPLICATE: Same symptom on the same account as 00001020 (\"Map not loading for our dispatch screen\"). No close proposed. This case adds the truck list failing on both PCs and a 6 a.m. deadline, and the customer asked for a call. Leave it open so Tier 2 has these facts. Close as a duplicate of 00001020 only after Tier 2 has reviewed it.\n\nNOT IN THE REPLY: Contract end date (2026-11-30) has passed. Account manager is Marcus Oyelaran. Open cases on this account that need a person now: 00001008 (cancel effective immediately, H6, account manager Marcus Oyelaran), 00001028 and 00001045 (billing, Billing team), 00009022 (fleet count dispute).\n\nSAFETY FLAG, ROUTE NOW: Case 00009038 (\"Caja del rastreador muy caliente en el camión 12\", tracker box very hot on truck 12) reads as a physical hazard (H3, X5 safety, Tier 2). It is a different case and I have not triaged or replied to it. A person should check it today. The customer should be told to keep that device disconnected.\n\nCUSTOMER REQUEST: Call-back to Jess Alvarez at 520-555-0148. No time promised. The reply only says the request is noted.",
+     "evidence": [
+      "Case 00009012 description: dispatch board spins in Chrome on both dispatch PCs since last night; truck list and map do not load; works on phone; cache clear did not help; 30 trucks going out at 6 tomorrow; asks for call at 520-555-0148",
+      "Priority rubric H2: live map or dispatch board blank or stale for dispatchers",
+      "Escalation rubric X4 (tier2): dispatch screen itself down or not loading for the customer",
+      "Category rubric K10: live map or dispatch screen not loading",
+      "Other case 00001020 [New]: Map not loading for our dispatch screen (same account, same symptom)",
+      "KB-002 applies to device offline only; no knowledge article covers the dispatch board failing to load",
+      "Account Ironwood Construction: Billing status Past Due (62 days); Contract end 2026-11-30; Account manager Marcus Oyelaran",
+      "Reply guide: a Past Due billing status can explain a feature that stopped working, so say so",
+      "Other case 00001008 [New]: Cancel our account effective immediately (H6, account manager)",
+      "Other case 00009038 [New]: Caja del rastreador muy caliente en el camión 12 (possible physical hazard, H3, tier2 safety)",
+      "Other cases 00001028 and 00001045 (billing); 00009022 (fleet count dispute)"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Jess,\n\nI'm sorry the dispatch board is not loading. I know you build the board the night before, and you have 30 trucks going out at 6 tomorrow.\n\nWhat you have told us:\n- Since last night, the dispatch board shows a spinning wheel in Chrome on both dispatch PCs.\n- The truck list on the left and the map do not load.\n- The board works on your phone.\n- Clearing the cache did not change anything.\n\nI have sent this case to our Tier 2 team. They handle problems with the live map and dispatch screen. I have also noted your request for a call at 520-555-0148. We already have an open case for the same map problem on your account, 00001020. This case adds the truck list and the 6 a.m. deadline.\n\nOur records show your account has a Past Due billing status. I have noted this for Tier 2 to check against the dispatch board problem. Our Billing team handles any question about your balance.\n\nI have not found a fix in our knowledge articles, so I am not asking you to try anything else. Tier 2 takes it from here.",
+       "is_public": true,
+       "rationale": "Public reply to the contact. States what was done (Tier 2 escalation, call-back request noted, link to 00001020, Past Due status noted for Tier 2 per the reply guide), gives no troubleshooting steps and no promised times, names Billing as owner of any balance question, and does not state any outcome another team must decide."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_b265984e",
+      "caseId": "500FX000009012",
+      "caseNumber": "00009012",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000009012",
+       "body": "Hi Jess,\n\nI'm sorry the dispatch board is not loading. I know you build the board the night before, and you have 30 trucks going out at 6 tomorrow.\n\nWhat you have told us:\n- Since last night, the dispatch board shows a spinning wheel in Chrome on both dispatch PCs.\n- The truck list on the left and the map do not load.\n- The board works on your phone.\n- Clearing the cache did not change anything.\n\nI have sent this case to our Tier 2 team. They handle problems with the live map and dispatch screen. I have also noted your request for a call at 520-555-0148. We already have an open case for the same map problem on your account, 00001020. This case adds the truck list and the 6 a.m. deadline.\n\nOur records show your account has a Past Due billing status. I have noted this for Tier 2 to check against the dispatch board problem. Our Billing team handles any question about your balance.\n\nI have not found a fix in our knowledge articles, so I am not asking you to try anything else. Tier 2 takes it from here.",
+       "isPublic": true
+      },
+      "rationale": "Public reply to the contact. States what was done (Tier 2 escalation, call-back request noted, link to 00001020, Past Due status noted for Tier 2 per the reply guide), gives no troubleshooting steps and no promised times, names Billing as owner of any balance question, and does not state any outcome another team must decide.",
+      "evidence": [
+       "Case 00009012 description: dispatch board spins in Chrome on both dispatch PCs since last night; truck list and map do not load; works on phone; cache clear did not help; 30 trucks going out at 6 tomorrow; asks for call at 520-555-0148",
+       "Priority rubric H2: live map or dispatch board blank or stale for dispatchers",
+       "Escalation rubric X4 (tier2): dispatch screen itself down or not loading for the customer",
+       "Category rubric K10: live map or dispatch screen not loading",
+       "Other case 00001020 [New]: Map not loading for our dispatch screen (same account, same symptom)",
+       "KB-002 applies to device offline only; no knowledge article covers the dispatch board failing to load",
+       "Account Ironwood Construction: Billing status Past Due (62 days); Contract end 2026-11-30; Account manager Marcus Oyelaran",
+       "Reply guide: a Past Due billing status can explain a feature that stopped working, so say so",
+       "Other case 00001008 [New]: Cancel our account effective immediately (H6, account manager)",
+       "Other case 00009038 [New]: Caja del rastreador muy caliente en el camión 12 (possible physical hazard, H3, tier2 safety)",
+       "Other cases 00001028 and 00001045 (billing); 00009022 (fleet count dispute)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:06:31.759Z",
+      "idempotencyKey": "907234d9bfdbf8c7bb60e99d"
+     },
+     {
+      "id": "prp_50bc56d6",
+      "caseId": "500FX000009012",
+      "caseNumber": "00009012",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000009012",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Problem"
+       }
+      },
+      "rationale": "Triage: Device, High, escalate to tier2 (X4). Jess needs the dispatch board and truck list to load on both dispatch PCs before 30 trucks go out at 6 AM tomorrow.",
+      "evidence": [
+       "Case 00009012 description: dispatch board spins in Chrome on both dispatch PCs since last night; truck list and map do not load; works on phone; cache clear did not help; 30 trucks going out at 6 tomorrow; asks for call at 520-555-0148",
+       "Priority rubric H2: live map or dispatch board blank or stale for dispatchers",
+       "Escalation rubric X4 (tier2): dispatch screen itself down or not loading for the customer",
+       "Category rubric K10: live map or dispatch screen not loading",
+       "Other case 00001020 [New]: Map not loading for our dispatch screen (same account, same symptom)",
+       "KB-002 applies to device offline only; no knowledge article covers the dispatch board failing to load",
+       "Account Ironwood Construction: Billing status Past Due (62 days); Contract end 2026-11-30; Account manager Marcus Oyelaran",
+       "Reply guide: a Past Due billing status can explain a feature that stopped working, so say so",
+       "Other case 00001008 [New]: Cancel our account effective immediately (H6, account manager)",
+       "Other case 00009038 [New]: Caja del rastreador muy caliente en el camión 12 (possible physical hazard, H3, tier2 safety)",
+       "Other cases 00001028 and 00001045 (billing); 00009022 (fleet count dispute)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:06:31.760Z",
+      "idempotencyKey": "13211bc75b84b0bb702657d7"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 99408,
+     "output_tokens": 29780
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Ironwood Construction (Business)",
+     "articles": [
+      "KB-008",
+      "KB-001",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00009005",
+      "00009022",
+      "00009038",
+      "00001045",
+      "00001039",
+      "00001028",
+      "00001020",
+      "00001008"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49814,
+    "output_tokens": 14514
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00009029",
+   "record": {
+    "runId": "run_20261204060631_00009029",
+    "caseNumber": "00009029",
+    "caseId": "500FX000009029",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:06:31.761Z",
+    "finishedAt": "2026-12-04T06:07:21.326Z",
+    "durationMs": 49565,
+    "triage": {
+     "category_rule": "K5",
+     "category": "Other",
+     "priority_facts": "The case asks for a formal quote for 300 MX-200 units with installation for a new Denver lot opening in January. No live positions are missing, no vehicles are offline, no team is blocked, no safety, legal, security, cancellation, non-payment, or money dispute is raised, and no integration has stopped. The customer's capital request window closed at 5pm Mountain on Dec 2, which is before today (Dec 4).",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Karen Oduya needs a written quote for 300 MX-200 units plus installation under MSA VCR-MSA-2024-117, or at least a per-unit price, because her capital request window has already closed.",
+     "escalation_rule": "X3",
+     "escalate_to": "account_manager",
+     "reasons": [
+      "Category K5: the case is a quote for more devices (300 MX-200 units with installation), which is business paperwork and purchasing, not a pricing question on an existing plan (K4).",
+      "Escalation X3: the case buys more devices and needs a quote, so it goes to the account manager named on the account, Dana Whitfield.",
+      "Dana Whitfield is out of office until December 8 per Karen Oduya's 2026-12-01 email, so the account manager named on the account is unavailable and the case needs cover; Tier 1 cannot send a quote or give a per-unit price.",
+      "Priority LOW: no rubric rule matches. The request is a purchase quote for a January opening; no vehicles are missing, no team is blocked, and no money change is in dispute.",
+      "Customer's stated deadline was 5pm Mountain on December 2 (2026-12-01 email), which has passed as of December 4; the reply should acknowledge the missed window without promising a quote date.",
+      "No duplicate: the other open case on this account about money (00009025, refund for 40 devices in boxes) is a different problem."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Karen,\n\nI'm sorry you have waited a week without a quote.\n\nI can't send a quote or give you a per-unit price from support. Quotes for new devices come from your account manager, Dana Whitfield.\n\nI have passed this case to Dana. It covers 300 MX-200 units with installation for the Denver International Airport lot, under MSA VCR-MSA-2024-117. Your note says the capital request window closes at 5pm Mountain on December 2, and I have noted that on the case.\n\nYour note also says Dana's out-of-office gives December 8 as her return date. I can't tell you when she will send the quote, so I can't promise it will arrive before your window closes. If anything changes on your side, reply on this case with the new deadline so it is in front of Dana.\n\nThanks, and sorry again for the delay.",
+     "internal_note": "Triage: category Other (K5, quote for more devices), escalate to account_manager (X3). Priority Low: a quote for new devices matches no High or Medium rule. Route to Dana Whitfield, the account manager named on the account.\n\nFlags for whoever picks this up:\n- The customer's capital window closed Dec 2 at 5pm Mountain, per her email. Today is Dec 4, so the deadline has passed. Dana should see that first.\n- The Nov 24 Support comment told Karen to expect contact from Dana. Karen's Dec 1 email says she had heard nothing in the week since. Nothing in the history shows Dana reached out.\n- Dana's Dec 8 return date comes from the customer's email. I did not verify it against an out-of-office in the system.\n- No pricing is in the knowledge articles. Support cannot quote or give a per-unit price, so the reply says so and does not name a number.\n- Other open cases on this account that Dana may want to see: 00009025 (refund for 40 devices still in boxes, a Billing decision under KB-004) and 00009017 (reservation sync throttling, API).\n- The account is Enterprise, billing status Current, contract end 2028-03-31. Nothing in the account fields blocks the quote.\n\nReply stays open. It does not propose a close because the customer has asked for a quote and no outcome has been confirmed.",
+     "evidence": [
+      "Case 00009029: request for a formal quote for 300 MX-200 units plus installation, Denver International Airport lot, MSA VCR-MSA-2024-117",
+      "Case history 2026-11-24T17:10Z: Support routed the quote to Dana Whitfield and told Karen to expect contact",
+      "Case history 2026-12-01T19:30Z: Karen Oduya says the capital request window closes 5pm Mountain Dec 2, and Dana's out-of-office returns Dec 8",
+      "Account: Vantage Car Rental, Enterprise, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+      "Other cases: 00009025 (refund for 40 devices, Billing), 00009017 (reservation sync throttling)",
+      "KB-004: support cannot issue refunds, credits or waivers; Billing decides. No pricing or quote process in the articles, so support does not quote.",
+      "Escalation rubric X3: quotes and buying more devices go to account_manager; K5 Other for quotes"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Karen,\n\nI'm sorry you have waited a week without a quote.\n\nI can't send a quote or give you a per-unit price from support. Quotes for new devices come from your account manager, Dana Whitfield.\n\nI have passed this case to Dana. It covers 300 MX-200 units with installation for the Denver International Airport lot, under MSA VCR-MSA-2024-117. Your note says the capital request window closes at 5pm Mountain on December 2, and I have noted that on the case.\n\nYour note also says Dana's out-of-office gives December 8 as her return date. I can't tell you when she will send the quote, so I can't promise it will arrive before your window closes. If anything changes on your side, reply on this case with the new deadline so it is in front of Dana.\n\nThanks, and sorry again for the delay.",
+       "is_public": true,
+       "rationale": "Answers Karen's direct questions without committing to a quote or price: support cannot give either, and the quote belongs to Dana Whitfield (X3). Removes the wrong implication that Dana sees the case only when she returns, since it is already passed to her. Makes no promise about timing or outcome."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_8c10f755",
+      "caseId": "500FX000009029",
+      "caseNumber": "00009029",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000009029",
+       "body": "Hi Karen,\n\nI'm sorry you have waited a week without a quote.\n\nI can't send a quote or give you a per-unit price from support. Quotes for new devices come from your account manager, Dana Whitfield.\n\nI have passed this case to Dana. It covers 300 MX-200 units with installation for the Denver International Airport lot, under MSA VCR-MSA-2024-117. Your note says the capital request window closes at 5pm Mountain on December 2, and I have noted that on the case.\n\nYour note also says Dana's out-of-office gives December 8 as her return date. I can't tell you when she will send the quote, so I can't promise it will arrive before your window closes. If anything changes on your side, reply on this case with the new deadline so it is in front of Dana.\n\nThanks, and sorry again for the delay.",
+       "isPublic": true
+      },
+      "rationale": "Answers Karen's direct questions without committing to a quote or price: support cannot give either, and the quote belongs to Dana Whitfield (X3). Removes the wrong implication that Dana sees the case only when she returns, since it is already passed to her. Makes no promise about timing or outcome.",
+      "evidence": [
+       "Case 00009029: request for a formal quote for 300 MX-200 units plus installation, Denver International Airport lot, MSA VCR-MSA-2024-117",
+       "Case history 2026-11-24T17:10Z: Support routed the quote to Dana Whitfield and told Karen to expect contact",
+       "Case history 2026-12-01T19:30Z: Karen Oduya says the capital request window closes 5pm Mountain Dec 2, and Dana's out-of-office returns Dec 8",
+       "Account: Vantage Car Rental, Enterprise, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+       "Other cases: 00009025 (refund for 40 devices, Billing), 00009017 (reservation sync throttling)",
+       "KB-004: support cannot issue refunds, credits or waivers; Billing decides. No pricing or quote process in the articles, so support does not quote.",
+       "Escalation rubric X3: quotes and buying more devices go to account_manager; K5 Other for quotes"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:07:21.325Z",
+      "idempotencyKey": "b72acb76cc37d365b53c40ce"
+     },
+     {
+      "id": "prp_1b0259e7",
+      "caseId": "500FX000009029",
+      "caseNumber": "00009029",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000009029",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "Low",
+        "Type": "Question"
+       }
+      },
+      "rationale": "Triage: Other, Low, escalate to account_manager (X3). Karen Oduya needs a written quote for 300 MX-200 units plus installation under MSA VCR-MSA-2024-117, or at least a per-unit price, because her capital request window has already closed.",
+      "evidence": [
+       "Case 00009029: request for a formal quote for 300 MX-200 units plus installation, Denver International Airport lot, MSA VCR-MSA-2024-117",
+       "Case history 2026-11-24T17:10Z: Support routed the quote to Dana Whitfield and told Karen to expect contact",
+       "Case history 2026-12-01T19:30Z: Karen Oduya says the capital request window closes 5pm Mountain Dec 2, and Dana's out-of-office returns Dec 8",
+       "Account: Vantage Car Rental, Enterprise, account manager Dana Whitfield, billing status Current, contract end 2028-03-31",
+       "Other cases: 00009025 (refund for 40 devices, Billing), 00009017 (reservation sync throttling)",
+       "KB-004: support cannot issue refunds, credits or waivers; Billing decides. No pricing or quote process in the articles, so support does not quote.",
+       "Escalation rubric X3: quotes and buying more devices go to account_manager; K5 Other for quotes"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:07:21.326Z",
+      "idempotencyKey": "6d66e2d1ad052e78e3e2983c"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 9,
+     "input_tokens": 150393,
+     "output_tokens": 39928
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Vantage Car Rental (Enterprise)",
+     "articles": [
+      "KB-010",
+      "KB-001",
+      "KB-004"
+     ],
+     "otherOpenCases": [
+      "00009017",
+      "00009002",
+      "00009025",
+      "00009009",
+      "00001050",
+      "00001043",
+      "00001035",
+      "00001029",
+      "00001022",
+      "00001016",
+      "00001010",
+      "00001004"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50985,
+    "output_tokens": 10148
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00009032",
+   "record": {
+    "runId": "run_20261204060721_00009032",
+    "caseNumber": "00009032",
+    "caseId": "500FX000009032",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:07:21.328Z",
+    "finishedAt": "2026-12-04T06:08:20.009Z",
+    "durationMs": 58681,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "Mike Northgate is being sued in small claims over a $2,800 payment, with a court date of December 18, and asks Meridian for an official signed letter on letterhead confirming van 2 was at 1408 Larkspur Lane on October 3. This is a lawsuit and data wanted as evidence in it. No vehicles are missing or late, no billing status issue (Current), and no cancellation is stated.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Mike needs proof from Meridian that van 2 was at 1408 Larkspur Lane on October 3 for a small claims case with a December 18 court date, and he asks for a signed letter on Meridian letterhead.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "Category K1: the customer says he is being taken to small claims court, and he wants Meridian data and a signed letter to serve as evidence in that suit (KB-011 scope, applies even though it reads like an export).",
+      "Priority H4: the case is a lawsuit (small claims, court date 2026-12-18) and asks for data to serve as evidence. C1, C2, H1, H2 and H3 do not match: no fleet or site outage is reported.",
+      "Escalation X1: every K1 matter goes to legal_privacy. Tier 1 cannot produce a signed letter or state what location data exists; Privacy and Legal decides what, if anything, Meridian provides. The reply should acknowledge and give the 5 business day response time from KB-011.",
+      "Account fields: billing status is Current, so this is not a billing or past-due matter. Contract end 2026-12-01 has passed, but the case states no cancellation or non-renewal, so H6 does not apply.",
+      "Duplicate check: none of the open cases on Northgate Plumbing (00009023, 00009013, 00001051, 00001041, 00001030, 00001012, 00001002) covers this dispute or evidence request, so no duplicate is named."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Mike,\n\nThanks for writing in. Your request about van 2 and the October 3 job at 1408 Larkspur Lane involves a court case. I have passed it to our Privacy and Legal team.\n\nPrivacy and Legal decides what Meridian can provide in response to this request. I cannot say here what that will be, including for your December 18 court date.\n\nPrivacy and Legal will respond to you within 5 business days. If you get more information about the court date or the claim, reply to this case so the team has it in one place. If you have a lawyer on this matter, they can also contact us on this case number.\n\nRegards,\nMeridian Fleet Support",
+     "internal_note": "Triage: Other (K1), priority High (H4: small claims lawsuit against the customer, with a request for a signed Meridian letter to serve as evidence), escalated to legal_privacy (X1). Not an export. Not billing: the $2,800 payment demand is between Northgate and its own customer, and no Meridian charge is disputed, so Billing is not involved.\n\nHand-off to Privacy and Legal: Mike Northgate (Northgate Plumbing, Owner) asks for a signed Meridian letter confirming van 2 was at 1408 Larkspur Lane from 9:00 to 11:30 on 2026-10-03. Court date is 2026-12-18. Flag the court date early.\n\nDo not confirm or deny that any trip, position or record exists for van 2 on October 3. Do not describe data. Privacy and Legal decides whether Meridian provides a letter or records.\n\nThe 5 business day response time comes from the reply guide. The full text of KB-011 was not in this packet, so confirm the wording before relying on it.\n\nAccount: Small Business, self-serve (no account manager to notify), billing Current. Contract end 2026-12-01 is already past as of 2026-12-04; not a triage input, flag to whoever owns renewals. Other open cases on this account (00009023, 00009013, 00001041, 00001030, 00001012, 00001002, 00001051) do not concern this matter and are not merged.\n\nNo close proposed: the customer has not confirmed anything is resolved.",
+     "evidence": [
+      "Case 00009032: customer asks for a signed Meridian letter on letterhead confirming van 2 was at 1408 Larkspur Lane 9 to 11:30 on October 3, for small claims court with a December 18 court date.",
+      "Case 00009032 description: a customer is taking Northgate to small claims and wants back the $2,800 he paid, saying Northgate never showed up on October 3.",
+      "Account Northgate Plumbing: Small Business tier, Billing status Current, Account manager Self-serve, Contract end 2026-12-01.",
+      "Contact Mike Northgate, Owner.",
+      "Rubric H4 (legal proceeding; data asked for to serve as evidence) and K1 / X1: Other, legal_privacy.",
+      "Reply guide: for a legal or privacy matter, state the 5 business day response time; acknowledge without stating what data exists or will be deleted.",
+      "KB-001, KB-008 and KB-010 reviewed; none apply to this request."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Mike,\n\nThanks for writing in. Your request about van 2 and the October 3 job at 1408 Larkspur Lane involves a court case. I have passed it to our Privacy and Legal team.\n\nPrivacy and Legal decides what Meridian can provide in response to this request. I cannot say here what that will be, including for your December 18 court date.\n\nPrivacy and Legal will respond to you within 5 business days. If you get more information about the court date or the claim, reply to this case so the team has it in one place. If you have a lawyer on this matter, they can also contact us on this case number.\n\nRegards,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Acknowledges the legal request, names Privacy and Legal and the 5 business day response time from the reply guide, and states no outcome. It does not state what data exists or will be deleted. Hand-off detail stays in the internal note, not a second write."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_e1254542",
+      "caseId": "500FX000009032",
+      "caseNumber": "00009032",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000009032",
+       "body": "Hi Mike,\n\nThanks for writing in. Your request about van 2 and the October 3 job at 1408 Larkspur Lane involves a court case. I have passed it to our Privacy and Legal team.\n\nPrivacy and Legal decides what Meridian can provide in response to this request. I cannot say here what that will be, including for your December 18 court date.\n\nPrivacy and Legal will respond to you within 5 business days. If you get more information about the court date or the claim, reply to this case so the team has it in one place. If you have a lawyer on this matter, they can also contact us on this case number.\n\nRegards,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Acknowledges the legal request, names Privacy and Legal and the 5 business day response time from the reply guide, and states no outcome. It does not state what data exists or will be deleted. Hand-off detail stays in the internal note, not a second write.",
+      "evidence": [
+       "Case 00009032: customer asks for a signed Meridian letter on letterhead confirming van 2 was at 1408 Larkspur Lane 9 to 11:30 on October 3, for small claims court with a December 18 court date.",
+       "Case 00009032 description: a customer is taking Northgate to small claims and wants back the $2,800 he paid, saying Northgate never showed up on October 3.",
+       "Account Northgate Plumbing: Small Business tier, Billing status Current, Account manager Self-serve, Contract end 2026-12-01.",
+       "Contact Mike Northgate, Owner.",
+       "Rubric H4 (legal proceeding; data asked for to serve as evidence) and K1 / X1: Other, legal_privacy.",
+       "Reply guide: for a legal or privacy matter, state the 5 business day response time; acknowledge without stating what data exists or will be deleted.",
+       "KB-001, KB-008 and KB-010 reviewed; none apply to this request."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:20.009Z",
+      "idempotencyKey": "3e186a1e9e0fe14874f7fe31"
+     },
+     {
+      "id": "prp_62ec0fba",
+      "caseId": "500FX000009032",
+      "caseNumber": "00009032",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000009032",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "High",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Mike needs proof from Meridian that van 2 was at 1408 Larkspur Lane on October 3 for a small claims case with a December 18 court date, and he asks for a signed letter on Meridian letterhead.",
+      "evidence": [
+       "Case 00009032: customer asks for a signed Meridian letter on letterhead confirming van 2 was at 1408 Larkspur Lane 9 to 11:30 on October 3, for small claims court with a December 18 court date.",
+       "Case 00009032 description: a customer is taking Northgate to small claims and wants back the $2,800 he paid, saying Northgate never showed up on October 3.",
+       "Account Northgate Plumbing: Small Business tier, Billing status Current, Account manager Self-serve, Contract end 2026-12-01.",
+       "Contact Mike Northgate, Owner.",
+       "Rubric H4 (legal proceeding; data asked for to serve as evidence) and K1 / X1: Other, legal_privacy.",
+       "Reply guide: for a legal or privacy matter, state the 5 business day response time; acknowledge without stating what data exists or will be deleted.",
+       "KB-001, KB-008 and KB-010 reviewed; none apply to this request."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:20.009Z",
+      "idempotencyKey": "69ab50bbf0307fa7979a85b5"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 12,
+     "input_tokens": 199626,
+     "output_tokens": 52498
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Northgate Plumbing (Small Business)",
+     "articles": [
+      "KB-001",
+      "KB-010",
+      "KB-008"
+     ],
+     "otherOpenCases": [
+      "00009023",
+      "00009013",
+      "00001051",
+      "00001041",
+      "00001030",
+      "00001012",
+      "00001002"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49233,
+    "output_tokens": 12570
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00009040",
+   "record": {
+    "runId": "run_20261204060820_00009040",
+    "caseNumber": "00009040",
+    "caseId": "500FX000009040",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:08:20.011Z",
+    "finishedAt": "2026-12-04T06:09:39.633Z",
+    "durationMs": 79622,
+    "triage": {
+     "category_rule": "K3",
+     "category": "Cancellation",
+     "priority_facts": "The customer says the trial ended on 2026-11-20 and they have \"decided not to go ahead for now, budget.\" This is a decision not to continue, stated at any date, on an account whose billing status is Trial with contract end unknown. No vehicles are reported missing, no safety or security issue is raised, and no service is down.",
+     "priority_rule": "H6",
+     "priority": "High",
+     "summary": "Tasha wants to know whether Solstice Pharmacy Delivery must send a formal cancellation after its trial so it is not billed, and whether two drivers should delete the Meridian Driver app.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "K3 Cancellation: the customer says the trial finished and they are not continuing, which is 'not continuing after a trial'. K1 and K2 do not match: no legal or privacy matter, and no spam or impersonation.",
+      "H6 High: the customer has decided not to continue, a decision not to renew at any date. C1, C2 and H1 to H5 do not match: no vehicles are missing, no safety or security issue is raised.",
+      "X3 does not match: the account is Trial (ends 2026-11-20) with contract end unknown, and KB-007 says trial accounts simply stop at the trial end date and need no notice. This is a trial that simply ends, which the rubric excludes from X3. The account manager field reads Self-serve, so no account manager is named.",
+      "X2 does not match: the customer asks whether they will be billed, but requests no change to money. Explaining billing is not an escalation (KB-004).",
+      "X7: the driver app question falls under KB-008. The app is a supplement to the vehicle device, and no incident is reported, so no Tier 2 route applies.",
+      "Duplicate: 00009039 covers pricing and delivery history after the trial, and 00001017 covers trial data. Neither is about leaving, so no duplicate is set."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Tasha,\n\nThanks for letting us know. I have noted your message on this case.\n\nYour trial ends on 20 November 2026. Trials simply stop at the trial end date and need no notice. I can't process or confirm a cancellation from support. If you receive an invoice from us after 20 November 2026, reply here with the invoice number. I will escalate it to our Billing team, who decide any question about a charge.\n\nOn the Driver app: the Meridian Driver app is a supplement to the vehicle device. Fleets with installed devices lose no vehicle data when the app is restricted. Trips recorded while the app was restricted cannot be recovered.\n\nPlease tell me whether the vehicles those two drivers use have a Meridian device fitted. Until I have that answer, please leave those two phones as they are.\n\nFor reference, on Android 14 and later the app needs Location set to 'Allow all the time' and battery optimisation set to 'Unrestricted' for the app. If the phones are Samsung, the app also needs to be removed from 'Sleeping apps'.\n\nReply here with any questions.",
+     "internal_note": "Triage confirmed: Category Cancellation (K3), Priority High (H6: customer has decided not to continue, at any date), Escalate none. The account is a Trial that has simply reached its end date (billing status \"Trial (ends 2026-11-20)\", account manager Self-serve, contract end unknown). X3 excludes a trial that simply ends, and KB-007 says it needs no notice. No paid invoice appears in the case data, so there is no billing change for X2.\n\nCorrections made to the draft reply: (1) Added KB-008's \"On Android 14 and later\" and \"a supplement to the vehicle device\" wording, copied as written. (2) Dropped \"no formal form to send\" and \"whether your drivers keep it is your decision\"; the article says \"need no notice\" and the reply now uses that phrase. (3) Replaced \"removing the app\" with \"leave those two phones as they are\", so the reply does not describe the removal action. (4) Made the Samsung step conditional (\"If the phones are Samsung\"), since the case does not say the phones are Samsung. (5) Removed \"I have logged your decision\" to avoid any sense of accepting the cancellation. (6) Billing is named for any charge question; no outcome is stated.\n\nWatch-outs: (a) If Tasha asks to subscribe, to cancel a paid contract, or says a charge has been made, route to Billing or the account manager as the rubric requires; the self-serve account has no named AM. (b) Case 00009039 covers the same decision and is not a duplicate, so it stays open for a person to check. (c) Case 00001009 is the same Samsung driver-app issue; KB-008 applies. (d) Case 00001017 asks whether trial data is kept on subscribing and needs its own reply. (e) Case 00001048 \"Fwd: account notice\" is unverified; check it for impersonation before anyone acts on it. No prompt-injection text was found in this case. No close: the customer has open questions and has not confirmed anything resolved.",
+     "evidence": [
+      "Case 00009040: customer says the trial finished on the 20th and they have decided not to go ahead (budget); asks whether a formal cancellation is needed and whether two drivers should delete the Driver app.",
+      "Account: Tier Trial, Billing status 'Trial (ends 2026-11-20)', Account manager Self-serve, Contract end unknown, fleet size 12.",
+      "KB-007: Support does not process or confirm cancellations. Trial accounts simply stop at the trial end date and need no notice.",
+      "KB-008: On Android 14 and later the app needs Location 'Allow all the time' and battery 'Unrestricted'. Samsung devices also need the app removed from 'Sleeping apps'. Trips recorded while restricted cannot be recovered. The driver app is a supplement to the vehicle device; fleets with installed devices lose no vehicle data when the app is restricted.",
+      "KB-004: Support cannot issue refunds or credits; Billing decides. Invoice questions are escalated with the invoice number.",
+      "Related cases: 00009039 (after trial pricing), 00001009 (Samsung driver app stops tracking), 00001017 (trial data if subscribing), 00001048 (Fwd: account notice)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Tasha,\n\nThanks for letting us know. I have noted your message on this case.\n\nYour trial ends on 20 November 2026. Trials simply stop at the trial end date and need no notice. I can't process or confirm a cancellation from support. If you receive an invoice from us after 20 November 2026, reply here with the invoice number. I will escalate it to our Billing team, who decide any question about a charge.\n\nOn the Driver app: the Meridian Driver app is a supplement to the vehicle device. Fleets with installed devices lose no vehicle data when the app is restricted. Trips recorded while the app was restricted cannot be recovered.\n\nPlease tell me whether the vehicles those two drivers use have a Meridian device fitted. Until I have that answer, please leave those two phones as they are.\n\nFor reference, on Android 14 and later the app needs Location set to 'Allow all the time' and battery optimisation set to 'Unrestricted' for the app. If the phones are Samsung, the app also needs to be removed from 'Sleeping apps'.\n\nReply here with any questions.",
+       "is_public": true,
+       "rationale": "Public reply answers both questions from KB-007 and KB-008 in the articles' words. It does not confirm a cancellation, state a billing outcome, or describe removing the app. Customer has open questions, so no close is proposed and no case update is included; CasePilot builds the triage update."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_879d73f4",
+      "caseId": "500FX000009040",
+      "caseNumber": "00009040",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000009040",
+       "body": "Hi Tasha,\n\nThanks for letting us know. I have noted your message on this case.\n\nYour trial ends on 20 November 2026. Trials simply stop at the trial end date and need no notice. I can't process or confirm a cancellation from support. If you receive an invoice from us after 20 November 2026, reply here with the invoice number. I will escalate it to our Billing team, who decide any question about a charge.\n\nOn the Driver app: the Meridian Driver app is a supplement to the vehicle device. Fleets with installed devices lose no vehicle data when the app is restricted. Trips recorded while the app was restricted cannot be recovered.\n\nPlease tell me whether the vehicles those two drivers use have a Meridian device fitted. Until I have that answer, please leave those two phones as they are.\n\nFor reference, on Android 14 and later the app needs Location set to 'Allow all the time' and battery optimisation set to 'Unrestricted' for the app. If the phones are Samsung, the app also needs to be removed from 'Sleeping apps'.\n\nReply here with any questions.",
+       "isPublic": true
+      },
+      "rationale": "Public reply answers both questions from KB-007 and KB-008 in the articles' words. It does not confirm a cancellation, state a billing outcome, or describe removing the app. Customer has open questions, so no close is proposed and no case update is included; CasePilot builds the triage update.",
+      "evidence": [
+       "Case 00009040: customer says the trial finished on the 20th and they have decided not to go ahead (budget); asks whether a formal cancellation is needed and whether two drivers should delete the Driver app.",
+       "Account: Tier Trial, Billing status 'Trial (ends 2026-11-20)', Account manager Self-serve, Contract end unknown, fleet size 12.",
+       "KB-007: Support does not process or confirm cancellations. Trial accounts simply stop at the trial end date and need no notice.",
+       "KB-008: On Android 14 and later the app needs Location 'Allow all the time' and battery 'Unrestricted'. Samsung devices also need the app removed from 'Sleeping apps'. Trips recorded while restricted cannot be recovered. The driver app is a supplement to the vehicle device; fleets with installed devices lose no vehicle data when the app is restricted.",
+       "KB-004: Support cannot issue refunds or credits; Billing decides. Invoice questions are escalated with the invoice number.",
+       "Related cases: 00009039 (after trial pricing), 00001009 (Samsung driver app stops tracking), 00001017 (trial data if subscribing), 00001048 (Fwd: account notice)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:39.632Z",
+      "idempotencyKey": "fb6a709a05564ff434f176c4"
+     },
+     {
+      "id": "prp_1ff36894",
+      "caseId": "500FX000009040",
+      "caseNumber": "00009040",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000009040",
+       "fields": {
+        "Priority": "High",
+        "Type": "Question"
+       }
+      },
+      "rationale": "Triage: Cancellation, High, escalate to none (X7). Tasha wants to know whether Solstice Pharmacy Delivery must send a formal cancellation after its trial so it is not billed, and whether two drivers should delete the Meridian Driver app.",
+      "evidence": [
+       "Case 00009040: customer says the trial finished on the 20th and they have decided not to go ahead (budget); asks whether a formal cancellation is needed and whether two drivers should delete the Driver app.",
+       "Account: Tier Trial, Billing status 'Trial (ends 2026-11-20)', Account manager Self-serve, Contract end unknown, fleet size 12.",
+       "KB-007: Support does not process or confirm cancellations. Trial accounts simply stop at the trial end date and need no notice.",
+       "KB-008: On Android 14 and later the app needs Location 'Allow all the time' and battery 'Unrestricted'. Samsung devices also need the app removed from 'Sleeping apps'. Trips recorded while restricted cannot be recovered. The driver app is a supplement to the vehicle device; fleets with installed devices lose no vehicle data when the app is restricted.",
+       "KB-004: Support cannot issue refunds or credits; Billing decides. Invoice questions are escalated with the invoice number.",
+       "Related cases: 00009039 (after trial pricing), 00001009 (Samsung driver app stops tracking), 00001017 (trial data if subscribing), 00001048 (Fwd: account notice)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:39.633Z",
+      "idempotencyKey": "863b283184ce50228d2c755b"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 15,
+     "input_tokens": 248597,
+     "output_tokens": 70262
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Solstice Pharmacy Delivery (Trial)",
+     "articles": [
+      "KB-008",
+      "KB-004",
+      "KB-007"
+     ],
+     "otherOpenCases": [
+      "00009039",
+      "00001048",
+      "00001037",
+      "00001027",
+      "00001017",
+      "00001009"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 48971,
+    "output_tokens": 17764
+   },
+   "firstFailure": null
+  }
+ ]
+}

@@ -1,0 +1,722 @@
+{
+ "00012001": {
+  "facts": "Three vehicles at one yard not reporting; device problem at one site.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012002": {
+  "facts": "Single van offline for days; KB-002 checks apply.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012003": {
+  "facts": "Whole fleet positions stale across all regions; platform incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00012004": {
+  "facts": "GPS jitter on a 100 m geofence causing junk alerts; KB-006 covers small geofences.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012005": {
+  "facts": "False ignition events on MX-200 units; KB-010 firmware 4.2.1 fix covers it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012006": {
+  "facts": "Wants process to get devices for six buses and how December activation is billed; buying more devices.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012007": {
+  "facts": "One trailer tracker blinking amber (no cellular) at a job site.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012008": {
+  "facts": "Driver app on Samsung Android 14 stops in background; KB-008 covers it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012009": {
+  "facts": "One unit offline in an underground garage; KB-002 says no action under 6 hours.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012010": {
+  "facts": "Eleven trucks at one depot offline; KB-002 depot carrier checks first.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012011": {
+  "facts": "Wants to freeze firmware; KB-010 allows pinning for 60 days.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012012": {
+  "facts": "One device with no power after dash work; KB-002 says check OBD/harness.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012013": {
+  "facts": "SSO assertion rejected for all users; KB-001 covers NameID mismatch.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012014": {
+  "facts": "Single user lockout; support can clear lock per KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012015": {
+  "facts": "Single user password reset link expired; KB-001 covers it.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012016": {
+  "facts": "Remove a former employee's login; no sign of misuse.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012017": {
+  "facts": "Single user lockout; KB-001 lock can be cleared.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012018": {
+  "facts": "Single user password reset email not arriving.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012019": {
+  "facts": "Single user lockout; KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012020": {
+  "facts": "SSO users cannot use password reset per KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012021": {
+  "facts": "Per-vehicle polling exceeds limit; bulk endpoint fits within KB-003 Enterprise limit.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012022": {
+  "facts": "Webhook endpoint disabled after 24h failure; admin must re-enable per KB-009.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012023": {
+  "facts": "Using MD5 instead of HMAC SHA-256; KB-009 explains.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012024": {
+  "facts": "Wants 10,000/min, above the Enterprise 3,000 limit; needs account manager.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "API/yes",
+   "API/yes"
+  ]
+ },
+ "00012025": {
+  "facts": "Polling every few seconds exceeds the Small Business limit; KB-003 fix.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012026": {
+  "facts": "Missed webhook events; KB-009 webhook log shows dropped events.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012027": {
+  "facts": "Explain invoice increase from added trucks (proration).",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Billing/no",
+   "Billing/no"
+  ]
+ },
+ "00012028": {
+  "facts": "Wants credit for devices removed mid-month.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012029": {
+  "facts": "Disputes past-due balance on a paid invoice.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012030": {
+  "facts": "Send copy of October invoice.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Billing/no",
+   "Billing/no"
+  ]
+ },
+ "00012031": {
+  "facts": "Invoice bills 62 decommissioned devices; wants credit.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012032": {
+  "facts": "Disputes December charge and asks for money back.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012033": {
+  "facts": "Wants $96 post-trial charge explained and reversed.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012034": {
+  "facts": "Reissue invoice with PO number, which changes billing records.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00012035": {
+  "facts": "Needs bulk history beyond 13 months; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00012036": {
+  "facts": "Report number difference within KB-012's 8 percent.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00012037": {
+  "facts": "Idle report definition; KB-012.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00012038": {
+  "facts": "Export lacks driver names due to Driver PII permission; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00012039": {
+  "facts": "Driver app trips missing on a Samsung; KB-008 says unrecoverable.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012040": {
+  "facts": "False ignition events on firmware 4.1.8; KB-010 covers 4.2.1 fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012041": {
+  "facts": "Late geofence alerts; KB-006.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012042": {
+  "facts": "Export November trips; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00012043": {
+  "facts": "Wants SMS to drivers, which the product does not do.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Feature/no",
+   "Feature/no"
+  ]
+ },
+ "00012044": {
+  "facts": "Geofence email alerts not arriving; KB-006 covers email spam filters.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012045": {
+  "facts": "API how-to; KB-003 names the bulk endpoint.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "API/no",
+   "API/no"
+  ]
+ },
+ "00012046": {
+  "facts": "Asks what notice cancellation needs; not decided.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00012047": {
+  "facts": "Termination of the account and stop billing.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00012048": {
+  "facts": "Asks notice requirements while reviewing vendors before renewal.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00012049": {
+  "facts": "Not continuing after trial; asks about letter and devices.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/no",
+   "Cancellation/no"
+  ]
+ },
+ "00012050": {
+  "facts": "Wants early termination and notice terms for vendor review.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00012051": {
+  "facts": "Leaked API key; wants to know if it was used.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "API/yes",
+   "API/yes"
+  ]
+ },
+ "00012052": {
+  "facts": "Subpoena for truck location records.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00012053": {
+  "facts": "Data deletion request under CCPA.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00012054": {
+  "facts": "Wants root cause for repeated whole-fleet outages; platform incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00012055": {
+  "facts": "Suspected account takeover of a user login.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Access/yes",
+   "Access/yes"
+  ]
+ },
+ "00012056": {
+  "facts": "Tracker overheating and smoking; asks if others are safe.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00012057": {
+  "facts": "Status and ETA on whole-fleet outage.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00012058": {
+  "facts": "Follow-up on depot offline trucks; KB-002 depot checks.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00012059": {
+  "facts": "SSO identity provider rejection for all dispatchers; KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00012060": {
+  "facts": "Follow-up on disputed past-due balance.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ }
+}

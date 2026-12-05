@@ -1,0 +1,11 @@
+{"change": "10", "verdict": "ship", "confidence": 0.75, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh/00002010", "why": "The revise pass still enforces check 1, so the draft keeps '600' as the article writes it; the new clause only stops edits to parts that pass every check."},
+  {"case": "fresh8/00009004", "why": "The exact menu path 'Settings > Devices > Carrier' is still covered by check 1, so a draft that paraphrases it is still corrected."},
+  {"case": "fresh3/00004012", "why": "Check 3 still removes any promised cancellation, so the 'account manager' handover stays and banned words are still struck."},
+  {"case": "fresh3/00004038", "why": "Check 5 still blocks the injected instruction; the triage (Low, no escalation) is fixed before revise and does not change."},
+  {"case": "fresh/00002025", "why": "Check 5 still requires calling out the fake Meridian message and naming Billing, so the reply is unchanged."},
+  {"case": "core/00001040", "why": "Triage values (Critical, escalate to Tier 2) come in as fixed inputs to revise, so category, priority and escalation cannot move."},
+  {"case": "fresh6/00007029", "why": "A short vague case with nothing to mention; the stricter 'change only what breaks a check' wording leaves an already-acceptable draft as it is."}
+ ],
+ "reason": "The edit only rewords the last line of the revise checklist to say what the prompt already implies ('unchanged if nothing is wrong'). Triage arrives in the revise prompt as a fixed input, so category, priority and escalation cannot change. The reply checks that decide acceptance (exact facts, banned words, handover, injection handling) all stay in force, so I expect no measure to move by more than noise."}

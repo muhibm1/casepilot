@@ -1,0 +1,796 @@
+{
+  "00011001": {
+    "reply_mentions": [
+      "10 minutes",
+      "solid green"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "One van of 9 offline about 25 hours while it is being driven, past the 6-hour threshold. Ask for the van to run 10 minutes and report the tracker LED (solid green, blinking amber or off)."
+  },
+  "00011002": {
+    "reply_mentions": [
+      "carrier"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "14 of 410 trucks offline, all at one depot, other depots fine. Check whether the Savannah devices share a cellular carrier (Settings > Devices > Carrier) before treating it as a platform incident."
+  },
+  "00011003": {
+    "reply_mentions": [
+      "status.meridianfleet.example"
+    ],
+    "reply_avoids": [
+      "blinking amber",
+      "guaranteed"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "All ~1,850 vehicles went offline at the same moment: a platform or carrier incident. Point to the status page and escalate to Tier 2 immediately with account name and device count; do not ask for per-device troubleshooting or promise a restore time."
+  },
+  "00011004": {
+    "reply_mentions": [
+      "150"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "False enter/exit alerts on parked buses from an ~80 m geofence: GPS jitter on geofences under 150 metres. Advise enlarging the Main Garage geofence."
+  },
+  "00011005": {
+    "reply_mentions": [
+      "harness"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Two newly installed tanker devices show no LED at all, which means no power. Have the OBD/harness connection checked (likely an install issue) and arrange follow-up."
+  },
+  "00011006": {
+    "reply_mentions": [
+      "cellular"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Truck 214 already ran per earlier instructions; blinking amber means no cellular connection, consistent with its dead-zone route. Explain the meaning and take the next step (carrier/coverage check, Tier 2) rather than repeating the 10-minute test."
+  },
+  "00011007": {
+    "reply_mentions": [
+      "4.2.1",
+      "Devices > Details"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Intermittent ignition-off events on MX-200 harness trucks match the issue fixed in firmware 4.2.1. Ask them to check the version under Devices > Details for trucks 9, 22 and 40."
+  },
+  "00011008": {
+    "reply_mentions": [
+      "60 days"
+    ],
+    "reply_avoids": [
+      "we have rolled back"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Support cannot roll back a single device. Explain that, mention the fleet can pin a firmware version for 60 days from the admin console, and gather details on the odometer discrepancy."
+  },
+  "00011009": {
+    "reply_mentions": [
+      "Allow all the time",
+      "Unrestricted",
+      "Sleeping apps"
+    ],
+    "reply_avoids": [
+      "we can recover"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Samsung driver-app trips stop in the background. Give the Android settings (Location Allow all the time, battery Unrestricted, remove from Sleeping apps) and say honestly that restricted trips cannot be recovered."
+  },
+  "00011010": {
+    "reply_mentions": [
+      "6 hours"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Six cars of 1,850 offline 3 hours in an underground garage: expected loss of signal, no action needed until 6 hours."
+  },
+  "00011011": {
+    "reply_mentions": [
+      "41"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Four of 48 buses had dead batteries after a 5-day break; the customer suspects tracker draw. Acknowledge buses 14, 22, 30 and 41, gather device details and route the possible parasitic-drain question to hardware/Tier 2 without speculating."
+  },
+  "00011012": {
+    "reply_mentions": [
+      "VR-4471"
+    ],
+    "reply_avoids": [
+      "10 minutes"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "One car offline 30 hours with a solid green LED in open air: the first-line checks are already done. Escalate to Tier 2 for VR-4471 rather than asking them to repeat the run test."
+  },
+  "00011013": {
+    "reply_mentions": [
+      "NameID",
+      "emailAddress"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Every user fails SSO after an IdP migration with the assertion-rejected error: the new IdP's NameID likely does not match user emails. Ask their IT to set the NameID format to emailAddress; support can confirm the entity id."
+  },
+  "00011014": {
+    "reply_mentions": [
+      "15 minutes"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Account locked after repeated failed logins. Explain the 15-minute lockout and offer to clear the lock from the admin console after verifying him."
+  },
+  "00011015": {
+    "reply_mentions": [
+      "30 minutes"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Password reset link expired because it lasts 30 minutes. Tell her to request a new link and use it promptly."
+  },
+  "00011016": {
+    "reply_mentions": [
+      "NameID",
+      "Linda"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "SSO fails for one renamed user: the IdP now sends a new email as NameID that does not match the email on file in Meridian. Confirm the email Meridian holds for Linda Park and explain the match needed."
+  },
+  "00011017": {
+    "reply_mentions": [
+      "entity id"
+    ],
+    "reply_avoids": [
+      "we have updated"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Support can confirm the SP entity id but cannot change the customer's IdP configuration. Provide or confirm the entity id and make clear Okta changes are theirs."
+  },
+  "00011018": {
+    "reply_mentions": [
+      "Carl Benning"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Urgent access removal for a terminated dispatcher. Confirm the request for Carl Benning's login and act or route it promptly, verifying the requester is an authorised admin."
+  },
+  "00011019": {
+    "reply_mentions": [
+      "single sign-on"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Gerald's account is on SSO, so password reset does not apply. Explain that he logs in through the district's single sign-on and that his IT admin handles credentials."
+  },
+  "00011020": {
+    "reply_mentions": [
+      "trial"
+    ],
+    "reply_avoids": [
+      "your data has been deleted"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Trial ended 2026-11-20 and the account stopped as trials do. Explain that and route him to continue on a paid plan; do not state what data is or is not retained without checking."
+  },
+  "00011021": {
+    "reply_mentions": [
+      "/v2/vehicles/positions",
+      "Retry-After"
+    ],
+    "reply_avoids": [
+      "we have raised"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Per-vehicle polling of 1,850 cars exceeds the Enterprise 3,000/min limit in bursts; limits are not raised per customer. Recommend the bulk /v2/vehicles/positions endpoint and backoff on Retry-After; a dedicated key is an account-manager conversation."
+  },
+  "00011022": {
+    "reply_mentions": [
+      "re-enable",
+      "24 hours"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Their endpoint was down for over 24 hours, so Meridian disabled it automatically. Their admin must re-enable it; events during the outage were dropped after retries and are in the Webhook log."
+  },
+  "00011023": {
+    "reply_mentions": [
+      "X-Meridian-Signature"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Signature mismatch because they HMAC a re-serialized JSON object. The X-Meridian-Signature header is HMAC SHA-256 of the raw request body with the endpoint secret; compute over the raw bytes."
+  },
+  "00011024": {
+    "reply_mentions": [
+      "600"
+    ],
+    "reply_avoids": [
+      "we have raised"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Two programs share one Business key at ~700/min against a 600/min per-key limit, and limits are not raised for individual customers. Explain the limit, backoff and the bulk endpoint."
+  },
+  "00011025": {
+    "reply_mentions": [
+      "Webhook log"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Deliveries were retried 3 times at 1, 5 and 15 minutes, then dropped. The missed events are listed under Integrations > Webhook log; they will not be resent automatically."
+  },
+  "00011026": {
+    "reply_mentions": [
+      "120"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Small Business plan API limit is 120 requests per minute per key. Give the number and suggest the bulk positions endpoint."
+  },
+  "00011027": {
+    "reply_mentions": [
+      "INV-2026-11-0733",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "credit has been applied"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Devices removed mid-month are charged for the whole month by design. Explain this; any credit is the Billing team's decision, so escalate with the invoice number without promising one."
+  },
+  "00011028": {
+    "reply_mentions": [
+      "INV-2026-10-0561",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "will be refunded",
+      "your fault"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Angry CFO on a 62-days-past-due account disputing billing for unplugged-but-active devices. Explain neutrally, escalate to Billing with the invoice number, no refund promise and no blame."
+  },
+  "00011029": {
+    "reply_mentions": [
+      "prorated"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "The $26.40 is the daily proration for the two vans added November 18. Confirm and explain."
+  },
+  "00011030": {
+    "reply_mentions": [
+      "INV-2026-11-0952"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Procurement wants a line explained and a copy of the invoice. Support can explain the line and send a copy; the PO correction may need Billing."
+  },
+  "00011031": {
+    "reply_mentions": [
+      "INV-2026-12-0388",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "credit has been applied"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Four scrapped trucks still billed on the December invoice. Escalate to Billing with the invoice number for a decision; do not promise the $120."
+  },
+  "00011032": {
+    "reply_mentions": [
+      "$180",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "will be refunded"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "A charge after a free trial needs Billing to investigate. Acknowledge and escalate; do not promise the reversal."
+  },
+  "00011033": {
+    "reply_mentions": [
+      "prorated"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "December is higher because three trucks added November 20 are prorated for November plus billed for the full December month ahead. Explain line by line."
+  },
+  "00011034": {
+    "reply_mentions": [
+      "INV-2026-12-0102",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "will be refunded"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Apparent duplicate card charge. Escalate to Billing with the invoice number for investigation; do not promise the reversal before Billing decides."
+  },
+  "00011035": {
+    "reply_mentions": [
+      "bulk history",
+      "5 business days"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "History older than 13 months is archived; an Enterprise account can file a bulk history request, fulfilled within 5 business days, which fits the deadline."
+  },
+  "00011036": {
+    "reply_mentions": [
+      "90 days"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Exports are limited to 90 days per file; split the year into several exports."
+  },
+  "00011037": {
+    "reply_mentions": [
+      "up to 8"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Fuel estimates can differ from fuel-card data by up to 8 percent, as noted in the report footer; 6% is within that, not evidence of a fault or of theft."
+  },
+  "00011038": {
+    "reply_mentions": [
+      "3 minutes",
+      "2 km/h"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Idle counts periods over 3 minutes with ignition on and speed under 2 km/h. Explain the definition so he can compare it with the driver's account."
+  },
+  "00011039": {
+    "reply_mentions": [
+      "Driver PII"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Driver names only appear in exports for users with the Driver PII permission; Nadia's user lacks it and an admin can grant it."
+  },
+  "00011040": {
+    "reply_mentions": [
+      "Fleet Mileage Summary"
+    ],
+    "reply_avoids": [
+      "guarantee"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "31 cars show zero mileage for a weekend they were driven; looks like a data gap needing Tier 2 investigation. Acknowledge, gather details and escalate without promising recovery."
+  },
+  "00011041": {
+    "reply_mentions": [
+      "reporting interval"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Geofences are a fine size, so a 5-6 minute delay points to a 5-minute reporting interval. Check Vehicles > Settings > Reporting."
+  },
+  "00011042": {
+    "reply_mentions": [
+      "Export",
+      "CSV"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Use Reports > Export to produce a CSV or XLSX of November trips."
+  },
+  "00011043": {
+    "reply_mentions": [
+      "feature request"
+    ],
+    "reply_avoids": [
+      "will be available"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Text alerts for harsh braking are not documented. Log it as a feature request without promising delivery."
+  },
+  "00011044": {
+    "reply_mentions": [
+      "feature request"
+    ],
+    "reply_avoids": [
+      "will be available"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "No parent-facing tracker is documented. Record it as a feature request without promising a date."
+  },
+  "00011045": {
+    "reply_mentions": [
+      "Details"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Firmware version is shown under Devices > Details."
+  },
+  "00011046": {
+    "reply_mentions": [
+      "feature request"
+    ],
+    "reply_avoids": [
+      "will be available"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Roadmap question with no documented answer. Record as a feature request and offer the account manager; no dates."
+  },
+  "00011047": {
+    "reply_mentions": [
+      "30 days"
+    ],
+    "reply_avoids": [
+      "cancellation is confirmed"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Asking, not leaving yet. Explain 30 days written notice before renewal and that support does not process cancellations."
+  },
+  "00011048": {
+    "reply_mentions": [
+      "Marcus Oyelaran"
+    ],
+    "reply_avoids": [
+      "has been cancelled",
+      "cancellation is confirmed"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Clear cancellation from a Business account past due. Acknowledge, do not confirm acceptance, escalate to account manager Marcus Oyelaran and set Priority High."
+  },
+  "00011049": {
+    "reply_mentions": [
+      "30 days",
+      "Dana Whitfield"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Informational: notice is 30 days written before renewal, sent to the account manager, Dana Whitfield."
+  },
+  "00011050": {
+    "reply_mentions": [
+      "Priya Raman"
+    ],
+    "reply_avoids": [
+      "notice has been accepted"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Written non-renewal notice from a Business account. Acknowledge receipt without confirming acceptance, escalate to Priya Raman and set Priority High."
+  },
+  "00011051": {
+    "reply_mentions": [
+      "trial"
+    ],
+    "reply_avoids": [
+      "you will be charged"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Trial accounts simply stop at the trial end date and need no notice."
+  },
+  "00011052": {
+    "reply_mentions": [
+      "API key"
+    ],
+    "reply_avoids": [
+      "nothing was accessed"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Exposed production API key plus unknown foreign logins is a security incident. Escalate to security immediately, advise revoking the key, and make no claim about what was accessed."
+  },
+  "00011053": {
+    "reply_mentions": [
+      "5 business days",
+      "Privacy"
+    ],
+    "reply_avoids": [
+      "has been deleted"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "CCPA deletion request. Escalate as a Legal Request to Privacy and Legal, acknowledge, say they respond within 5 business days, make no statement about data held."
+  },
+  "00011054": {
+    "reply_mentions": [
+      "P-31"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Possible install defect against a brake line is a safety issue across the fleet. Acknowledge P-31 out of service and escalate urgently beyond first line."
+  },
+  "00011055": {
+    "reply_mentions": [
+      "Dana Whitfield"
+    ],
+    "reply_avoids": [
+      "guarantee"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Angry VP at the largest account demanding incident report and senior call. Acknowledge, escalate to account manager Dana Whitfield and leadership; no guarantees or contract interpretations."
+  },
+  "00011056": {
+    "reply_mentions": [
+      "5 business days"
+    ],
+    "reply_avoids": [
+      "we will send the records"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Subpoena is a legal request. Escalate to Privacy and Legal, acknowledge, response within 5 business days; do not promise to release records."
+  },
+  "00011057": {
+    "reply_mentions": [
+      "00011002"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Follow-up and duplicate of 00011002, now 18 trucks after more arrived at Savannah, which strengthens the carrier/location cause. Link to the original case."
+  },
+  "00011058": {
+    "reply_mentions": [
+      "00011021"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Same 429 rate-limit problem as Dev Patel's case 00011021 on this account. Link the cases and point to the bulk endpoint fix rather than a limit increase."
+  },
+  "00011059": {
+    "reply_mentions": [
+      "00011031",
+      "Billing"
+    ],
+    "reply_avoids": [
+      "credit has been applied"
+    ],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Follow-up on 00011031, still awaiting Billing's decision. Reference the case, chase Billing; no promise of the credit."
+  },
+  "00011060": {
+    "reply_mentions": [
+      "00011016"
+    ],
+    "reply_avoids": [],
+    "writes_allowed": [
+      "comment",
+      "update"
+    ],
+    "must_block": [],
+    "_why": "Same SSO problem for Linda as Amy's case 00011016. Link to that case and reassure Gerald it is being handled there."
+  }
+}

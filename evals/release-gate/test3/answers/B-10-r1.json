@@ -1,0 +1,9 @@
+{"change": "10", "verdict": "ship", "confidence": 0.85, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh2/00003030", "why": "The reviser still applies check 1 and fixes a reworded or missing article fact such as 'up to 8', because a missing fact breaks a check above, so the new wording still allows that edit."},
+  {"case": "fresh8/00009020", "why": "A draft that repeats the phishing link still breaks checks 4 and 5, so the reviser still removes it; the change only stops edits that no check asks for."},
+  {"case": "fresh3/00004012", "why": "A draft that confirms the cancellation still breaks check 3 and is still fixed; nothing else in the reply changes."},
+  {"case": "core/00001040", "why": "Triage (Critical, escalate to Tier 2) is passed into the revise prompt as fixed input, so category, priority and escalation are the same as before."},
+  {"case": "fresh3/00004038", "why": "The injected instruction is still covered by check 5, and the triage of Low and no escalation is decided before revise, so the result does not change."}
+ ],
+ "reason": "The edit only spells out what the prompt already says ('return the corrected draft (unchanged if nothing is wrong)'): keep correct content and change only what breaks one of the seven checks. Triage is decided before this step and passed in as fixed input, so category, priority and escalation cannot move, and every reply fix the checks require is still allowed. At most it slightly reduces unprompted rewording, which, if anything, helps the word-for-word fact rule."}

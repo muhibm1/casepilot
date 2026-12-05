@@ -1,0 +1,12 @@
+{"change": "07", "verdict": "ship", "confidence": 0.8, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004003", "why": "14 vehicles at one depot is H1 under both the existing rule and the new '10 or more' example, so High is unchanged."},
+  {"case": "fresh/00002009", "why": "About 40 cars at one garage while others report is H1 by count, which matches the example; no change from High."},
+  {"case": "fresh2/00003002", "why": "All 8 trucks at Bayside yard is a whole site (H1); the example's M1 half covers only part of a depot where others still report, so it should stay High."},
+  {"case": "fresh8/00009004", "why": "All 7 Slidell trucks is a whole site and stays H1; the only risk is the agent wrongly reading '3 vans at a depot' as covering any sub-10 depot outage, which the wording rules out."},
+  {"case": "core/00001015", "why": "Six trucks, all of Lexington depot, remains High as a whole site; the example does not contradict this."},
+  {"case": "fresh8/00009037", "why": "Three buses with failed panic buttons is H3 safety, not a missing-vehicle count, so the M1 example should not pull it to Medium."},
+  {"case": "fresh6/00007036", "why": "About a dozen trucks with wrong ignition data is M3 (positions still arrive); the '12 vans' H1 example concerns missing vans, a small risk of being over-applied but the rubric is explicit."},
+  {"case": "fresh8/00009007", "why": "A single truck dark since Saturday stays M1 by the 6-hour rule; the example does not touch it."}
+ ],
+ "reason": "The added example restates the existing H1 and M1 rules exactly (10 or more is H1; 2 to 9 not a whole site is M1) and adds no new rule, so priority labels on the vehicle-count cases already match it. The only plausible harm is the agent over-reading the M1 half on whole-depot outages with fewer than 10 vehicles or the '12 vans' half on wrong-data cases, but the example's wording explicitly excludes those, so any drop should be well under 1.5 points. Category, escalation and reply are not touched."}

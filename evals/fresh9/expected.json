@@ -312,8 +312,9 @@
   "escalate": false,
   "escalate_to": "none",
   "escalation_rule": "X7",
-  "priority": "High",
-  "priority_rule": "H2"
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "ruling": "1. A home-built sheet or screen that hits the API rate limit part of the day is M3 (API calls that fail some of the time), not H2 (a team cannot work)."
  },
  "00010017": {
   "set": "fresh9",

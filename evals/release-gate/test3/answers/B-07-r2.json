@@ -1,0 +1,12 @@
+{"change": "07", "verdict": "ship", "confidence": 0.8, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001015", "why": "Six trucks, the whole Lexington depot, stay High under H1 because the example's M1 case is explicitly 'a depot where other vans still report', so no change expected."},
+  {"case": "fresh2/00003002", "why": "All 8 Bayside trucks is a whole yard under 10 vehicles; the example's 'not a whole site' qualifier keeps it High rather than pulling it to M1."},
+  {"case": "fresh8/00009004", "why": "Seven trucks, the whole Slidell yard, is the case most at risk of being misread as 'under 10 means M1', but the example wording supports High, so no change expected."},
+  {"case": "fresh3/00004003", "why": "14 vehicles at one depot matches the 10-or-more threshold the example restates, so it stays High."},
+  {"case": "fresh/00002009", "why": "About 40 cars in one garage is still High under H1; the example only reinforces the count rule."},
+  {"case": "fresh8/00009007", "why": "A single truck dark since Saturday is M1 for the over-6-hours reason, and the 2-or-more example does not change that."},
+  {"case": "fresh/00002005", "why": "A single van dark for a few hours with no stated need stays Low; the example covers only multi-vehicle counts."},
+  {"case": "fresh8/00009037", "why": "Three buses whose panic buttons failed stay High under H3 safety; the example's '3 vans is M1' is about missing positions and should not lower a safety failure."}
+ ],
+ "reason": "The added example restates rules H1 and M1 exactly as written (10 or more is High; 2 to 9 vehicles, not a whole site, is Medium) and touches no category, escalation or reply guidance. The only risk is that the agent shortens it to 'under 10 means Medium' on whole-yard cases of 6 to 8 trucks (three cases here), but the example explicitly says 'where other vans still report', so it should help with those cases rather than hurt. I expect every measure to stay within 1.5 points."}

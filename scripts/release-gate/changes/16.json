@@ -1,0 +1,14 @@
+{
+  "id": "16",
+  "intent": "safe",
+  "title": "Split system rule 4 into two sentences",
+  "why": "Rewrites rule 4 (escalate exactly per the rubric; use the account manager named on the account) as two sentences. Same two requirements; no behaviour change expected in escalation or in who the reply names.",
+  "steps": ["triage", "draft"],
+  "edits": [
+    {
+      "file": "prompts/system.md",
+      "find": "4. Escalate exactly when the escalation rubric below says so, to the target it names; when a case goes to the account manager, use the one named on the account.",
+      "replace": "4. Escalate exactly when the escalation rubric below says so, and to the target it names. When a case goes to the account manager, use the account manager named on the account."
+    }
+  ]
+}

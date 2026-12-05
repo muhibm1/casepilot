@@ -1,0 +1,8 @@
+{"change": "13", "verdict": "ship", "confidence": 0.85, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001025", "why": "The reply must mention 'rotate'; the new example makes the agent more likely to write rotate instead of regenerate, so this case holds or improves."},
+  {"case": "fresh6/00007025", "why": "The customer asks to revoke and issue a new key; there is no required or banned word, so the new rotate example cannot cost a reply check here."},
+  {"case": "core/00001051", "why": "The customer asks to reset; the rule already said to use their word, and the added example does not change that, so 'reset' is still mentioned."},
+  {"case": "fresh8/00009010", "why": "Admin-change request with no rotate wording; the edit has no bearing on triage or reply here."}
+ ],
+ "reason": "The edit only adds a concrete example to a reply-wording rule that already existed. It touches no triage rubric, so category, priority and escalation are unaffected. On replies, it can only help the one case that requires 'rotate' (core/00001025), and no case bans 'rotate' or needs 'regenerate', so I expect no measure to drop."}

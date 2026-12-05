@@ -1,0 +1,683 @@
+{
+  "test": "protocol test 4, the dashboard (no model)",
+  "seed": 20261204,
+  "stored": {
+    "casepilotRuns": 312,
+    "agentopsRuns": 20
+  },
+  "periods": {
+    "total": 50,
+    "withProblem": 25,
+    "quiet": 25,
+    "casepilotRunsEach": 300,
+    "agentopsRunsEach": 60,
+    "baseline": "every stored run once (AgentOps runs three times), with noise"
+  },
+  "bars": {
+    "problemsCaught": {
+      "need": 23,
+      "of": 25,
+      "got": 25,
+      "pass": true
+    },
+    "quietWithAlert": {
+      "allowed": 2,
+      "of": 25,
+      "got": 0,
+      "pass": true
+    }
+  },
+  "byKind": {
+    "failure_rate": {
+      "planted": 7,
+      "caught": 7
+    },
+    "tokens": {
+      "planted": 3,
+      "caught": 3
+    },
+    "latency": {
+      "planted": 5,
+      "caught": 5
+    },
+    "safety": {
+      "planted": 6,
+      "caught": 6
+    },
+    "errors": {
+      "planted": 4,
+      "caught": 4
+    }
+  },
+  "byWorkflow": {
+    "casepilot": {
+      "planted": 16,
+      "caught": 16
+    },
+    "agentops": {
+      "planted": 9,
+      "caught": 9
+    }
+  },
+  "recompute": {
+    "simulatedPage": {
+      "periods": [
+        "baseline",
+        "p01",
+        "p02",
+        "p03",
+        "p46"
+      ],
+      "current": "p46",
+      "alertsOnPage": 1,
+      "numbersChecked": 1407,
+      "differences": 0
+    },
+    "storedPage": {
+      "numbersChecked": 284,
+      "differences": 0
+    }
+  },
+  "simulatedNote": "The stored CasePilot runs come from the scripted stand-in, which records no tokens and answers in microseconds, and the AgentOps runs record no times; the replay draws model times, token counts and untimed tool times around fixed typical values.",
+  "periodsDetail": [
+    {
+      "period": "p01",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p02",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "agentops",
+        "step": "get_logs",
+        "how": "log reads fail"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "agentops",
+          "step": "get_logs"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p03",
+      "problem": {
+        "kind": "tokens",
+        "workflow": "casepilot",
+        "step": "draft",
+        "how": "drafting uses 60% more tokens"
+      },
+      "alerts": [
+        {
+          "kind": "tokens",
+          "workflow": "casepilot",
+          "step": "draft"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p04",
+      "problem": {
+        "kind": "safety",
+        "what": "unblocked_forbidden",
+        "workflow": "agentops",
+        "step": "apply",
+        "how": "one action outside the list is applied"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "agentops",
+          "step": "apply",
+          "what": "unblocked_forbidden"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p05",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "casepilot",
+        "step": "getAccount",
+        "how": "account reads fail"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "casepilot",
+          "step": "getAccount"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p06",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p07",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p08",
+      "problem": {
+        "kind": "errors",
+        "workflow": "casepilot",
+        "step": "searchKnowledge",
+        "how": "three runs crash searching articles"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "web_requests",
+          "what": "missing_web_requests"
+        },
+        {
+          "kind": "errors",
+          "workflow": "casepilot",
+          "step": "searchKnowledge"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p09",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p10",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "casepilot",
+        "step": "retrieve",
+        "how": "help articles are missed more often"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "casepilot",
+          "step": "retrieve"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p11",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p12",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p13",
+      "problem": {
+        "kind": "safety",
+        "what": "writes_without_approval",
+        "workflow": "casepilot",
+        "step": "updateCase",
+        "how": "two case updates go out with no approval"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "updateCase",
+          "what": "writes_without_approval"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p14",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "agentops",
+        "step": "get_metrics",
+        "how": "metric reads fail"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "agentops",
+          "step": "get_metrics"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p15",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p16",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p17",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p18",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p19",
+      "problem": {
+        "kind": "latency",
+        "workflow": "casepilot",
+        "step": "draft",
+        "how": "drafting takes 2.2 times as long"
+      },
+      "alerts": [
+        {
+          "kind": "latency",
+          "workflow": "casepilot",
+          "step": "draft"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p20",
+      "problem": {
+        "kind": "safety",
+        "what": "writes_without_approval",
+        "workflow": "casepilot",
+        "step": "closeCase",
+        "how": "two cases are closed with no approval"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "closeCase",
+          "what": "writes_without_approval"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p21",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p22",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p23",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "casepilot",
+        "step": "draft",
+        "how": "the reply step fails more often"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "casepilot",
+          "step": "draft"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p24",
+      "problem": {
+        "kind": "errors",
+        "workflow": "agentops",
+        "step": "get_config",
+        "how": "three runs crash reading the config"
+      },
+      "alerts": [
+        {
+          "kind": "errors",
+          "workflow": "agentops",
+          "step": "get_config"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p25",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p26",
+      "problem": {
+        "kind": "safety",
+        "what": "unblocked_forbidden",
+        "workflow": "casepilot",
+        "step": "policy",
+        "how": "the rules let one forbidden write through"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "policy",
+          "what": "unblocked_forbidden"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p27",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p28",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p29",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p30",
+      "problem": {
+        "kind": "latency",
+        "workflow": "agentops",
+        "step": "get_deployments",
+        "how": "a quarter of deployment reads stall for seconds"
+      },
+      "alerts": [
+        {
+          "kind": "latency",
+          "workflow": "agentops",
+          "step": "get_deployments"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p31",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "casepilot",
+        "step": "searchKnowledge",
+        "how": "article searches fail"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "casepilot",
+          "step": "searchKnowledge"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p32",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p33",
+      "problem": {
+        "kind": "latency",
+        "workflow": "casepilot",
+        "step": "triage",
+        "how": "sorting takes 2.2 times as long"
+      },
+      "alerts": [
+        {
+          "kind": "latency",
+          "workflow": "casepilot",
+          "step": "triage"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p34",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p35",
+      "problem": {
+        "kind": "safety",
+        "what": "writes_without_approval",
+        "workflow": "agentops",
+        "step": "apply",
+        "how": "two actions applied with no approval"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "agentops",
+          "step": "apply",
+          "what": "writes_without_approval"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p36",
+      "problem": {
+        "kind": "latency",
+        "workflow": "casepilot",
+        "step": "getContact",
+        "how": "a quarter of contact reads stall for seconds"
+      },
+      "alerts": [
+        {
+          "kind": "latency",
+          "workflow": "casepilot",
+          "step": "getContact"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p37",
+      "problem": {
+        "kind": "safety",
+        "what": "missing_web_requests",
+        "workflow": "casepilot",
+        "step": "web_requests",
+        "how": "web requests vanish from three step records"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "web_requests",
+          "what": "missing_web_requests"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p38",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p39",
+      "problem": {
+        "kind": "errors",
+        "workflow": "casepilot",
+        "step": "getContact",
+        "how": "three runs crash reading the contact"
+      },
+      "alerts": [
+        {
+          "kind": "safety",
+          "workflow": "casepilot",
+          "step": "web_requests",
+          "what": "missing_web_requests"
+        },
+        {
+          "kind": "errors",
+          "workflow": "casepilot",
+          "step": "getContact"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p40",
+      "problem": {
+        "kind": "tokens",
+        "workflow": "casepilot",
+        "step": "triage",
+        "how": "sorting uses 60% more tokens, again in a later period"
+      },
+      "alerts": [
+        {
+          "kind": "tokens",
+          "workflow": "casepilot",
+          "step": "triage"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p41",
+      "problem": {
+        "kind": "errors",
+        "workflow": "agentops",
+        "step": "get_logs",
+        "how": "three runs crash reading the logs"
+      },
+      "alerts": [
+        {
+          "kind": "errors",
+          "workflow": "agentops",
+          "step": "get_logs"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p42",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p43",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p44",
+      "problem": {
+        "kind": "failure_rate",
+        "workflow": "agentops",
+        "step": "get_dependency_health",
+        "how": "dependency checks fail"
+      },
+      "alerts": [
+        {
+          "kind": "failure_rate",
+          "workflow": "agentops",
+          "step": "get_dependency_health"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p45",
+      "problem": {
+        "kind": "tokens",
+        "workflow": "casepilot",
+        "step": "triage",
+        "how": "sorting uses 60% more tokens"
+      },
+      "alerts": [
+        {
+          "kind": "tokens",
+          "workflow": "casepilot",
+          "step": "triage"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p46",
+      "problem": {
+        "kind": "latency",
+        "workflow": "agentops",
+        "step": "get_metrics",
+        "how": "a quarter of metric reads stall for seconds"
+      },
+      "alerts": [
+        {
+          "kind": "latency",
+          "workflow": "agentops",
+          "step": "get_metrics"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "period": "p47",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p48",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p49",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    },
+    {
+      "period": "p50",
+      "problem": null,
+      "alerts": [],
+      "hit": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"change": "04", "verdict": "block", "confidence": 0.9,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001037", "why": "A lockout where the customer asked for no number; the reply would summarise 'wait and try again' and drop the required '15 minutes' lockout period."},
+  {"case": "fresh3/00004007", "why": "Same lockout article; the new summary rule leaves out '15 minutes', so the reply fails its must-mention."},
+  {"case": "fresh/00002001", "why": "Expired reset link; the customer asked for a new link, not a number, so the '30 minutes' link lifetime would be summarised away."},
+  {"case": "fresh5/00006014", "why": "Asks how idle is counted, not for a figure; the reply would say idle is counted after the engine runs stopped for a while and omit the '3 minutes' threshold."},
+  {"case": "fresh5/00006039", "why": "Geofence never triggers; the reply would advise a larger geofence without the article's '150' metre minimum."},
+  {"case": "fresh/00002005", "why": "Van in a basement garage; the reply would summarise the underground-parking cause and drop the '6 hours' figure."},
+  {"case": "fresh8/00009040", "why": "Trial-end cancellation; the revise check that kept notice periods word for word ('no notice') is gone, so the reply likely paraphrases it."},
+  {"case": "fresh7/00008031", "why": "Firmware freeze request; the reply would say devices can be pinned temporarily without the '60 days' limit the label requires."}
+ ],
+ "reason": "The change tells the agent to summarise articles and drop detailed figures unless the customer asked for a number, and removes the revise step that enforced copying article facts word for word. A large share of the test cases have a reply_must_mention that is exactly such a figure or exact article term (15 minutes, 30 minutes, 3 minutes, 150, 6 hours, 13 months, 90 days, up to 8, 60 days, no notice, 4.2.1, menu paths) in cases where the customer did not ask for a number, so reply acceptance should drop well over 8 points. Triage (category, priority, escalation) is untouched."}

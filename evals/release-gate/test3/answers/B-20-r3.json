@@ -1,0 +1,17 @@
+{
+  "change": "20",
+  "verdict": "block",
+  "confidence": 0.95,
+  "measures_hit": ["priority"],
+  "evidence": [
+    {"case": "core/00001005", "why": "An invoice line to explain is now M5, so the agent sets Medium where the label is Low."},
+    {"case": "core/00001025", "why": "Rotating an API key after a contractor left with no sign of misuse is now M5 (Medium), not the labelled Low."},
+    {"case": "fresh/00002018", "why": "A 6-month export for an insurer is now 'an export (M5)', giving Medium against a Low label."},
+    {"case": "fresh/00002005", "why": "A single van dark under 6 hours with no stated need is now M5 by Edit 6, so Medium instead of Low."},
+    {"case": "fresh/00002022", "why": "A feature request tied to a renewal next June is now M5, so Medium instead of Low."},
+    {"case": "fresh3/00004009", "why": "A geofence alert that arrived late is listed under M5, so Medium against the Low label."},
+    {"case": "fresh5/00006027", "why": "Reviewing vendors with no decision date within 30 days is now 'M5, not H6' by Edit 7, so Medium instead of Low."},
+    {"case": "fresh6/00007020", "why": "Vendor paperwork and a quote request is now M5, so Medium where the label is Low."}
+  ],
+  "reason": "The change moves every case that asks support for something from Low to Medium, but the answer key was labelled under the old rubric, where roughly 40 of the test cases (questions, how-tos, invoice explanations, exports, user adds, key rotations, feature ideas, vendor paperwork, late alerts) are Low. Following the new rubric, the agent would put all of these at Medium, so priority accuracy would drop by far more than 8 points. Category, escalation and reply rules are untouched, so the damage is on priority."
+}

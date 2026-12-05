@@ -1,0 +1,12 @@
+{"change": "07", "verdict": "ship", "confidence": 0.8, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001015", "why": "Six trucks, all at the Lexington depot: the example's 'where other vans still report' contrast keeps this a whole-site H1 (High), unchanged."},
+  {"case": "fresh2/00003002", "why": "All 8 Bayside trucks offline is a whole yard, so H1 High; the example only reinforces the whole-site versus partial distinction."},
+  {"case": "fresh8/00009004", "why": "Seven Slidell trucks, the whole yard, stays H1 High; a slight risk of anchoring on the small count, but the example names the condition that separates it."},
+  {"case": "fresh3/00004003", "why": "14 vehicles at one depot is H1 both by count and by whole site, matching the example's 10-or-more line."},
+  {"case": "fresh2/00002009", "why": "About 40 cars in one structure is H1 by the 10-or-more rule, which the example restates; no change."},
+  {"case": "fresh6/00007036", "why": "A dozen trucks with phantom ignition events still report positions, so M3 Medium; the example is about missing vehicles and should not pull this to H1."},
+  {"case": "fresh3/00004020", "why": "About 40 cars with wrong ignition data while reporting stays M3 Medium; the risk is small that the 10-or-more example gets misapplied to wrong-data cases."},
+  {"case": "fresh8/00009037", "why": "Three buses with failed panic buttons are H3 safety, not vehicles missing, so the 3-van M1 example should not lower it."}
+ ],
+ "reason": "The added example only restates rules H1 and M1 as written (10 or more vehicles is H1; 2 to 9 not a whole site is M1), and it shows the whole-site contrast explicitly. Category, escalation and reply are not touched, and the priority cases with vehicle counts in this set already follow the rule the example shows. The only risk is a small amount of anchoring on wrong-data or safety cases that mention vehicle counts, and that is well under 1.5 points."}

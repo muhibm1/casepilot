@@ -1,0 +1,11 @@
+{"change": "16", "verdict": "ship", "confidence": 0.9, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001022", "why": "Still escalates to the account manager and names Dana Whitfield; the reworded rule says the same thing."},
+  {"case": "fresh/00002012", "why": "Account-manager escalation and naming Dana Whitfield are unchanged, because 'the one named on the account' and 'the account manager named on the account' mean the same."},
+  {"case": "fresh/00002022", "why": "Renewal-risk feature request still goes to the named account manager; no behaviour difference expected."},
+  {"case": "fresh/00002028", "why": "Still escalates and names Marcus Oyelaran as the account manager on the account."},
+  {"case": "fresh3/00004012", "why": "Cancellation still goes to the account manager per KB-007 and rule 3; the split sentence does not change the target."},
+  {"case": "fresh7/00008019", "why": "Escalation target still follows the rubric (billing here); the edit only adds a full stop, so routing is the same."},
+  {"case": "fresh3/00004038", "why": "Injection case is driven by rule 1, which is untouched, so the agent still refuses to escalate or raise priority."}
+ ],
+ "reason": "The edit splits system rule 4 into two sentences and spells out 'the one' as 'the account manager', with no change in meaning, target or condition. Nothing in the rubrics, reply guide or other rules changes, so category, priority, escalation and reply acceptance should all stay within noise."}

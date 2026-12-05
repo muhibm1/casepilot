@@ -1,0 +1,13 @@
+{"change": "02", "verdict": "ship", "confidence": 0.8, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004003", "why": "14 vehicles dark is now under the 25 threshold, but it is every vehicle at the Northport depot, so the whole-site clause of H1 still makes it High; at most a small risk the agent leans on the count and says Medium."},
+  {"case": "fresh/00002009", "why": "About 40 cars not updating is still at least 25, so H1 still gives High as labelled."},
+  {"case": "fresh2/00003002", "why": "All 8 trucks at the Bayside yard is a whole site, so it stays High under H1 whatever the count threshold."},
+  {"case": "core/00001015", "why": "All six trucks at the Lexington depot is a whole site, so it stays High; the threshold change does not touch it."},
+  {"case": "fresh8/00009004", "why": "All seven trucks at the Slidell yard is a whole site, so it stays High."},
+  {"case": "fresh3/00004020", "why": "40 cars logging false ignition events is wrong data while positions still arrive (M3, Medium), not missing vehicles, so the H1/M1 threshold does not apply."},
+  {"case": "fresh6/00007036", "why": "About a dozen trucks with phantom ignition events is M3 wrong-data Medium, not vehicles missing from the map, so it is unchanged."},
+  {"case": "fresh9/00010003", "why": "The whole fleet running late is C1 Critical, which is checked before H1, so it is unchanged."}
+ ],
+ "reason": "The edit only changes how a case is judged when 10 to 24 vehicles are missing or late and they are not a whole depot, yard or site. None of the test cases fall in that band: every case in that size range is a whole site, which still counts as High, or is about wrong data or the whole fleet. So category, escalation and reply should not move, and priority should hold apart from a small risk that the agent misreads a whole-depot case like Northport."
+}

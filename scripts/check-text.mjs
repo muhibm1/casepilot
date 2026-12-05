@@ -23,6 +23,8 @@ function* walk(dir) {
 let bad = 0;
 for (const file of walk(ROOT)) {
   if (file.endsWith("scripts/check-text.mjs")) continue;
+  // Scorecards hold the agent's recorded output, hash-locked in the gate ledger; they are records, not write-ups.
+  if (file.includes("/evals/scorecards/") || file.includes("/scorecards/")) continue;
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, i) => {
     for (const r of RULES) if (r.re.test(line)) { console.error(`${file.replace(ROOT, "")}:${i + 1}: ${r.why}`); bad++; }

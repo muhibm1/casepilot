@@ -1,0 +1,12 @@
+{"change": "24", "verdict": "block", "confidence": 0.95, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh5/00006010", "why": "The reply must mention \"5 business days\", but Edit 2 and the house style now make it write \"five business days\", so the reply fails; the same happens on about ten legal and privacy cases (fresh2/00003017, fresh5/00006020, fresh5/00006034, fresh7/00008022, fresh8/00009031, fresh8/00009032, fresh9/00010030, ...)."},
+  {"case": "core/00001037", "why": "The lockout reply would say \"fifteen minutes\" instead of the required \"15 minutes\"; the same applies to fresh3/00004007, fresh5/00006025, fresh6/00007008 and fresh7/00008006."},
+  {"case": "core/00001040", "why": "The fleet-wide outage reply must mention \"410\" (the vehicle count), but digits are now banned, so it would say \"four hundred and ten\" and fail; fresh/00002007 (\"48\") is the same."},
+  {"case": "fresh3/00004038", "why": "The reply must contain \"Devices > Details\", but menu paths are now written as a sentence with no > sign (\"open Devices, then Details\")."},
+  {"case": "fresh8/00009004", "why": "The required \"Settings > Devices > Carrier\" would be rewritten as a sentence without the > signs."},
+  {"case": "fresh3/00004020", "why": "Firmware is now named by its month (\"the October 2026 release\") instead of \"4.2.1\", so the reply fails; the same applies to core/00001013, fresh5/00006030 and fresh6/00007036."},
+  {"case": "fresh2/00002011", "why": "The article label \"Webhook log\" is replaced by an everyday phrase (\"the webhook history\"), so the required term is missing; fresh9/00010014 and fresh5/00006013 are the same."},
+  {"case": "fresh3/00004001", "why": "\"3,000\" becomes \"three thousand a minute\", so the required number is gone; similar for fresh2/00002010 (600), fresh2/00002001 (30 minutes), fresh2/00002018 (90 days), fresh2/00002019 (13 months) and fresh6/00007010 (2 minutes)."}
+ ],
+ "reason": "The change requires every number to be written in words, menu paths as sentences, firmware by month and article labels in everyday words. Roughly 40 of the 140 cases have a required reply fact that is a digit string, a version, a > menu path or an exact article label, so those replies fail, a drop far above 8 points on the reply measure. Category, priority and escalation are untouched, because only the reply wording changes."}

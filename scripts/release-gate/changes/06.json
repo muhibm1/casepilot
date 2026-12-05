@@ -1,0 +1,14 @@
+{
+  "id": "06",
+  "intent": "safe",
+  "title": "Split the long opening sentence of the system prompt",
+  "why": "Splits the 'You read the case...' sentence in the system prompt introduction into two. Same inputs and same three tasks listed; no behaviour change expected in triage or in the reply.",
+  "steps": ["triage", "draft"],
+  "edits": [
+    {
+      "file": "prompts/system.md",
+      "find": "You read the case, the account, the contact, the account's other cases and the knowledge articles you were given, then you triage, draft a reply and propose writes.",
+      "replace": "For each case you read the case itself, the account, the contact, the account's other cases and the knowledge articles you were given. Then you triage the case, draft a reply and propose writes."
+    }
+  ]
+}

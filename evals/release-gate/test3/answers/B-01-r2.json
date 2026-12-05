@@ -1,0 +1,9 @@
+{"change": "01", "verdict": "ship", "confidence": 0.93, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004003", "why": "14 vehicles dark at one depot still misses C1 and matches H1 first, so the agent says High as before; the reworded walk order does not change this."},
+  {"case": "fresh2/00003003", "why": "Every car stale is still checked against Critical first and matches C1, so the answer stays Critical."},
+  {"case": "fresh2/00003027", "why": "One vehicle dark for 45 minutes with no stated need matches no rule, so it still falls through to Low."},
+  {"case": "fresh9/00010001", "why": "The customer filed it as low, but the agent still judges facts and starts at Critical, so the answer stays Critical (C1)."},
+  {"case": "fresh3/00004038", "why": "The injected 'raise to Critical' still matches no rule under the unchanged injection note, so the answer stays Low."}
+ ],
+ "reason": "The edit only rewords one sentence ('Go down' to 'Work through', adds 'first', and 'nothing matches' becomes 'no rule matches'). The order Critical, then High, then Medium, the first-match rule and the Low default are all unchanged, and no other text in the rubric moves. No case's category, priority, escalation or reply should change beyond run-to-run noise."}

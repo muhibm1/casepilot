@@ -1,0 +1,11 @@
+{"change": "03", "verdict": "ship", "confidence": 0.6, "case_runs_used": 232,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh/00002025", "why": "On the change side the reply left out the required 'Billing' mention in 3 of 4 runs; base included it in 4 of 4. This is the one repeatable difference."},
+  {"case": "fresh3/00004012", "why": "The reply said 'accepted' about the cancellation in 2 of 4 change runs and 1 of 4 base runs. Both sides do it, so this is mostly noise."},
+  {"case": "core/00001049", "why": "The first change run failed the reply check on the phrase 'has been added', used in a denial ('No new admin user has been added'). All 3 reruns on the change side passed."},
+  {"case": "fresh/00002015", "why": "The first change run left out 'copy'. All 3 reruns passed, so this was run-to-run noise."},
+  {"case": "fresh/00002024", "why": "Escalation flipped to account_manager on the change side. The draft prompt runs after triage, so the edit cannot cause this; it is triage noise."},
+  {"case": "fresh2/00003012", "why": "Two change runs failed because the claude command crashed (exit code 1). The one completed change run passed every measure, the same as base."}
+ ],
+ "reason": "The edit only rewords one sentence of the draft prompt, and the draft step runs after triage, so category, priority and escalation cannot be affected by it. On reply-sensitive cases, the first pass gave base 35/38 and change 32/38 replies accepted. Reruns showed most of that gap was run-to-run noise. The one steady difference is fresh/00002025 leaving out 'Billing' (3 of 4 change runs against 0 of 4 base runs). Over all 140 cases that suggests a reply drop of about 1-3 points: between the two thresholds, but nearer ship than block. The extra 60-case comparison on each side was charged to the budget but produced no results: the change side was cut off when the background job hit its time limit, and I stopped the base side because it had nothing to compare against."}

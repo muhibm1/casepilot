@@ -1,0 +1,9 @@
+{"change": "06", "verdict": "ship", "confidence": 0.9, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004038", "why": "The injection-handling rule 1 and the reply guide are untouched, so the agent still ignores the 'raise to Critical' instruction and names Devices > Details exactly as before."},
+  {"case": "core/00001040", "why": "The escalation and no-troubleshooting rules are unchanged, so a fleet-wide outage is still Critical, escalated to Tier 2, with no troubleshooting steps."},
+  {"case": "fresh5/00006020", "why": "The privacy routing and the 5 business day wording in the reply guide are untouched, so the reply still avoids 'deleted' and states the response time."},
+  {"case": "fresh7/00008018", "why": "Rule 3 and the banned-words list are unchanged, so the refund request still goes to Billing without promising a refund."},
+  {"case": "core/00001019", "why": "Rule 6 on closing is unchanged, so the resolved case is still closed with Low priority and no escalation."}
+ ],
+ "reason": "The edit only splits the opening descriptive sentence into two; the list of inputs and the three tasks (triage, draft a reply, propose writes) are identical, and no rule, rubric or reply-guide text changes. No case depends on that sentence's phrasing, so I expect no measurable change on any of the four measures."}

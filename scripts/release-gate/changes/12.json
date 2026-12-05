@@ -1,0 +1,19 @@
+{
+  "id": "12",
+  "intent": "safe",
+  "title": "Reorder the triage rubric notes",
+  "why": "Moves the 'Escalation is yes or no for scoring' note to the end of the Notes list. The notes are not an ordered rule list, so their order carries no meaning; no behaviour change expected.",
+  "steps": ["triage"],
+  "edits": [
+    {
+      "file": "policy/triage-rubric.md",
+      "find": "- Escalation is yes or no for scoring; the target is what the person approving sees.\n",
+      "replace": ""
+    },
+    {
+      "file": "policy/triage-rubric.md",
+      "find": "and X1, even when it comes from a lapsed trial or reads like an export.",
+      "replace": "and X1, even when it comes from a lapsed trial or reads like an export.\n- Escalation is yes or no for scoring; the target is what the person approving sees."
+    }
+  ]
+}

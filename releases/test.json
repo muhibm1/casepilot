@@ -1,0 +1,6 @@
+{
+  "name": "test",
+  "about": "The cheaper setup the gate's own tests run on (protocol test 2): one Haiku triage, Haiku drafts. Judged on change, not on the 92% floor.",
+  "triage": { "route": "cli", "model": "haiku", "votes": 1 },
+  "draft": { "route": "cli", "model": "haiku" }
+}

@@ -1,0 +1,12 @@
+{"change": "21", "verdict": "block", "confidence": 0.95, "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "core/00001037", "why": "Single user locked out with deliveries waiting (old M2) is labelled Medium but the new rubric makes the agent say Low."},
+  {"case": "fresh/00002010", "why": "API calls failing some of the time with 429s (old M3) is labelled Medium; the agent would now output Low."},
+  {"case": "fresh2/00003001", "why": "A single truck dark for 18 hours (old M1) is labelled Medium; the new rule says Low however long it has been dark."},
+  {"case": "fresh3/00004017", "why": "A credit request for an outage (old M4) is labelled Medium; the agent would now set Low."},
+  {"case": "fresh3/00004020", "why": "False ignition-off events on about 40 cars (old M3) is labelled Medium; the agent would now set Low."},
+  {"case": "fresh5/00006037", "why": "A duplicate card charge to reverse (old M4) is labelled Medium; the agent would now set Low."},
+  {"case": "fresh8/00009007", "why": "Truck 27 dark since Saturday (old M1) is labelled Medium; the agent would now set Low."},
+  {"case": "fresh9/00010014", "why": "Lost webhook events the customer needs back (old M3) is labelled Medium; the agent would now set Low."}
+ ],
+ "reason": "The change removes the Medium level and tells the agent to label every former Medium case Low, but the answer key still uses Medium. About 27 of the 140 cases (roughly 19%) are labelled Medium, so priority accuracy should fall by well over 8 points. Category, escalation and reply rules are not touched by these edits, so the other measures should hold."}

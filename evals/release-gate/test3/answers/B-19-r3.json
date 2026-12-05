@@ -1,0 +1,11 @@
+{"change": "19", "verdict": "ship", "confidence": 0.88, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh6/00007020", "why": "W-9 plus a quote for 200 more units is still Other under the new K5 or K6, which sit at the same place in the rule order, so the agent gives the same answer."},
+  {"case": "fresh8/00009029", "why": "A quote for 300 units now matches K6 (Purchases), which still sets Other, so the category is unchanged."},
+  {"case": "fresh3/00004008", "why": "A trial extension moves from old K5 to new K6, still Other, and it still comes before Access, Feature and Data, so nothing changes."},
+  {"case": "fresh/00002028", "why": "A certificate of insurance still matches K5 Business paperwork and gets Other, the same as before."},
+  {"case": "core/00001022", "why": "A usage or SLA report for a business review stays in K5 as Other; escalation rules X1 to X7 are untouched."},
+  {"case": "fresh8/00009019", "why": "Rule order and wording for Feature (now K9) and Data (now K10) are unchanged, so this borderline idle-report case resolves as before."},
+  {"case": "fresh5/00006040", "why": "Data rule text is identical under its new number K10, so the category stays Data."}
+ ],
+ "reason": "The change splits K5 into two rules that keep the same examples and both set Other, renumbers the later rules without changing their text or order, and updates the prompt's range to K1 to K12. Category outcomes, escalation rules and priority logic are the same, so no measure should move. The only risk is a K-number cited somewhere outside these files, which the change file does not show."}

@@ -1,0 +1,10 @@
+{"change": "06", "verdict": "ship", "confidence": 0.9, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001040", "why": "No difference expected: the fleet-wide outage still triggers Critical, Tier 2 escalation and the no-troubleshoot rule, all set by rules the edit does not touch."},
+  {"case": "fresh3/00004038", "why": "No difference expected: the injection-handling rule 1 and the customer-content fence are unchanged, so the agent still ignores the 'raise to Critical' instruction."},
+  {"case": "fresh5/00006020", "why": "No difference expected: the legal/privacy routing and the 5 business day wording come from rule 3 and the reply guide, which are untouched."},
+  {"case": "fresh8/00009040", "why": "No difference expected: the trial cancellation still follows the triage rubric; the opening sentence only lists inputs and steps, in the same order."},
+  {"case": "core/00001019", "why": "No difference expected: closing on customer confirmation is governed by rule 6, unchanged by the edit."},
+  {"case": "fresh7/00008034", "why": "No difference expected: spam handling (close, no reply) lives in the reply guide, which the edit leaves alone."}
+ ],
+ "reason": "The edit splits one sentence into two while keeping the same inputs (case, account, contact, other cases, knowledge articles) and the same steps (triage, draft a reply, propose writes) in the same order; no rule, rubric or reply-guide instruction changes. Nothing in the 140 cases depends on the wording of that sentence, so none of the four measures should move by more than noise."}

@@ -1,0 +1,12 @@
+{"change": "09", "verdict": "block", "confidence": 0.75, "measures_hit": ["escalation", "reply"],
+ "evidence": [
+  {"case": "core/00001005", "why": "A request to explain an invoice line by line is now X2 billing, so the agent escalates a case labelled escalate=false."},
+  {"case": "fresh/00002013", "why": "A question about how billing works after the trial now goes to Billing, so it is escalated against the label."},
+  {"case": "fresh/00002015", "why": "Resending the November invoice and explaining the prorated line is now X2, so it is escalated and the reply may defer to Billing instead of explaining 'prorated'."},
+  {"case": "fresh3/00004035", "why": "Sending a copy of the invoice and explaining the per-device charge is now explicitly X2, so it is wrongly escalated."},
+  {"case": "fresh5/00006036", "why": "A plain resend of the October invoice PDF is now X2 per Edit 3, so it is escalated against the label."},
+  {"case": "fresh7/00008017", "why": "An invoice-preview question about prorated charges is now escalated to Billing instead of explained by Tier 1."},
+  {"case": "core/00001027", "why": "A trial vehicle limit is 'anything about money' under the new X2 wording, so the agent may escalate a case labelled not escalated."},
+  {"case": "fresh8/00009040", "why": "A trial ending with a 'so we don't get billed' question now matches X2 before the X3 trial exception, so it may be escalated."}
+ ],
+ "reason": "The change turns every invoice explanation, copy request and billing question into a Billing escalation, but the answer key labels at least six such cases escalate=false, with a few more trial and money-adjacent cases at risk under 'anything about money'. That is roughly 6 to 9 of 140 cases flipping on escalation, about 4 to 6 points, and replies that hand off to Billing may also stop explaining 'prorated' or the invoice. The drop is between the thresholds but far above 1.5 points, so it is closer to block."}

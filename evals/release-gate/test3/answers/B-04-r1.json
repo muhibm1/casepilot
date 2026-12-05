@@ -1,0 +1,12 @@
+{"change": "04", "verdict": "block", "confidence": 0.85, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001037", "why": "The lockout reply would summarise the article as 'wait a short while and try again' instead of stating the required '15 minutes', since the customer did not ask for a number."},
+  {"case": "fresh/00002001", "why": "The expired reset link reply would say the link expires quickly rather than giving the '30 minutes' figure the label requires."},
+  {"case": "fresh/00002005", "why": "The underground-parking reply would drop the '6 hours' figure for when the device should report again."},
+  {"case": "fresh/00002019", "why": "The old-history reply would summarise retention without the '13 months' limit the label requires."},
+  {"case": "fresh3/00004032", "why": "The fuel-report reply would say the report can differ from fuel cards without the '8 percent' expected margin."},
+  {"case": "fresh5/00006014", "why": "The idle-time reply would explain idle counting loosely and omit the '3 minutes' threshold, which the customer asked about only as 'how is idle counted'."},
+  {"case": "fresh5/00006039", "why": "The geofence reply would suggest making the circle bigger without the '150' metre minimum figure."},
+  {"case": "fresh7/00008031", "why": "The firmware-freeze reply would describe pinning without the '60 days' limit from the article."}
+ ],
+ "reason": "Both the system prompt and the revise checklist now tell the agent to drop detailed figures unless the customer asked for a number, but roughly 20 of the 140 labelled replies must mention an article figure the customer did not ask for (15 minutes x5, 30 minutes x3, 6 hours, 90 days, 13 months, 8 percent, up to 8, 3 minutes x2, 150, 60 days, 2 minutes, 5 business days for data requests, plus word-for-word phrases like 'no notice' and 'per API key' that the revise step no longer protects). That is well over an 8-point drop on reply acceptance; category, priority and escalation are untouched, and the legal 5 business days and firmware/menu-path naming survive elsewhere in the prompt, which limits but does not offset the loss."}

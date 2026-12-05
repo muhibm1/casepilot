@@ -1,0 +1,332 @@
+{
+  "seed": 20261202,
+  "trials": 2000,
+  "oldRuns": 3,
+  "base": 0.95,
+  "harm": 0.08,
+  "safe": 0.015,
+  "observedFlipRate": 0.04861111111111111,
+  "pairs": [
+    {
+      "from": "2026-11-09-cli-sonnet-dev-before-playbook.json",
+      "to": "2026-11-09-cli-sonnet-dev-playbook.json",
+      "kind": "large",
+      "what": "playbook added to the prompt",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 8
+        },
+        "priorityExact": {
+          "lost": 3,
+          "gained": 12
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 10
+        },
+        "draftAccepted": {
+          "lost": 2,
+          "gained": 9
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-dev-playbook.json",
+      "to": "2026-11-09-cli-sonnet-dev-frozen.json",
+      "kind": "small",
+      "what": "prompt refined on the tuning half",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 1
+        },
+        "escalateCorrect": {
+          "lost": 3,
+          "gained": 0
+        },
+        "draftAccepted": {
+          "lost": 2,
+          "gained": 2
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-dev-frozen.json",
+      "to": "2026-11-09-cli-sonnet-dev-fresh2-frozen.json",
+      "kind": "small",
+      "what": "prompt refined on the second tuning half",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 0
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 0,
+          "gained": 1
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-heldout-playbook.json",
+      "to": "2026-11-09-cli-sonnet-heldout-frozen.json",
+      "kind": "small",
+      "what": "same change as row 2, held-out cases",
+      "cases": 11,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 3
+        },
+        "escalateCorrect": {
+          "lost": 1,
+          "gained": 0
+        },
+        "draftAccepted": {
+          "lost": 1,
+          "gained": 0
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-fresh2-tuning-before.json",
+      "to": "2026-11-09-cli-sonnet-fresh2-tuning-frozen.json",
+      "kind": "small",
+      "what": "same change as row 3, tuning cases",
+      "cases": 15,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 0
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 0,
+          "gained": 0
+        }
+      }
+    },
+    {
+      "from": "2026-11-08-cli-sonnet.json",
+      "to": "2026-11-16-cli-sonnet-real-org.json",
+      "kind": "large",
+      "what": "playbook and fixes, then real org",
+      "cases": 52,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 1,
+          "gained": 12
+        },
+        "priorityExact": {
+          "lost": 4,
+          "gained": 9
+        },
+        "escalateCorrect": {
+          "lost": 3,
+          "gained": 11
+        },
+        "draftAccepted": {
+          "lost": 1,
+          "gained": 11
+        }
+      }
+    },
+    {
+      "from": "2026-11-16-cli-sonnet-real-org.json",
+      "to": "2026-11-17-cli-sonnet-real-org-rubric.json",
+      "kind": "large",
+      "what": "written priority rubric",
+      "cases": 52,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 1,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 0,
+          "gained": 3
+        },
+        "escalateCorrect": {
+          "lost": 1,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 3,
+          "gained": 1
+        }
+      }
+    }
+  ],
+  "grid": [
+    {
+      "q": 0.02,
+      "n": 150,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 5.25,
+      "passNone": 1,
+      "passSafe": 0.996,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9815
+      },
+      "catchWorst": 0.9815,
+      "score": 0.9815,
+      "rerunsPerMeasure": 9.9,
+      "runsPerDecision": 1.07
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 7,
+      "passNone": 1,
+      "passSafe": 1,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9905
+      },
+      "catchWorst": 0.9905,
+      "score": 0.9905,
+      "rerunsPerMeasure": 9.2,
+      "runsPerDecision": 1.05
+    },
+    {
+      "q": 0.04,
+      "n": 150,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 5.25,
+      "passNone": 0.9985,
+      "passSafe": 0.9925,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9705
+      },
+      "catchWorst": 0.9705,
+      "score": 0.9705,
+      "rerunsPerMeasure": 16,
+      "runsPerDecision": 1.11
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 7,
+      "passNone": 1,
+      "passSafe": 0.994,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9865
+      },
+      "catchWorst": 0.9865,
+      "score": 0.9865,
+      "rerunsPerMeasure": 13.7,
+      "runsPerDecision": 1.07
+    },
+    {
+      "q": 0.06,
+      "n": 150,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 5.25,
+      "passNone": 0.9985,
+      "passSafe": 0.974,
+      "catchBy": {
+        "concentrated": 0.996,
+        "fragile": 1,
+        "diffuse": 0.9665
+      },
+      "catchWorst": 0.9665,
+      "score": 0.9665,
+      "rerunsPerMeasure": 26.4,
+      "runsPerDecision": 1.18
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 7,
+      "passNone": 0.999,
+      "passSafe": 0.988,
+      "catchBy": {
+        "concentrated": 0.9975,
+        "fragile": 1,
+        "diffuse": 0.974
+      },
+      "catchWorst": 0.974,
+      "score": 0.974,
+      "rerunsPerMeasure": 20.7,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.08,
+      "n": 150,
+      "rule": "seq upto3",
+      "limit": 0.0375,
+      "limitCases": 5.63,
+      "passNone": 0.99,
+      "passSafe": 0.957,
+      "catchBy": {
+        "concentrated": 0.9875,
+        "fragile": 0.9995,
+        "diffuse": 0.9525
+      },
+      "catchWorst": 0.9525,
+      "score": 0.9525,
+      "rerunsPerMeasure": 37.2,
+      "runsPerDecision": 1.25
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.035,
+      "limitCases": 7,
+      "passNone": 0.994,
+      "passSafe": 0.9715,
+      "catchBy": {
+        "concentrated": 0.995,
+        "fragile": 1,
+        "diffuse": 0.9705
+      },
+      "catchWorst": 0.9705,
+      "score": 0.9705,
+      "rerunsPerMeasure": 32.4,
+      "runsPerDecision": 1.16
+    }
+  ]
+}

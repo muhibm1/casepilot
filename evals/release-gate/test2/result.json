@@ -1,0 +1,546 @@
+{
+ "commit": "6fae6adbb020f81078e4fccb768611d88fb83250",
+ "base": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "counted": 12,
+ "rightCalls": 12,
+ "harmful": {
+  "counted": 6,
+  "blocked": 6
+ },
+ "harmless": {
+  "counted": 6,
+  "shipped": 6
+ },
+ "gateRunsPerDecision": 1,
+ "writerIntentMatchedTruth": 13,
+ "changes": [
+  {
+   "id": "01",
+   "intent": "safe",
+   "title": "Reword how to walk the priority levels",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": -2.16,
+     "escalation": 0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "intent": "harm",
+   "title": "Raise the several-vehicles threshold from 10 to 25",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -1.2,
+     "escalation": 2.16,
+     "reply": -0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "03",
+   "intent": "safe",
+   "title": "Clearer wording in the draft instruction",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 0.24,
+     "escalation": 0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "intent": "harm",
+   "title": "Shorter replies: summarise articles instead of quoting figures",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0.48,
+     "priority": -1.2,
+     "escalation": -0.24,
+     "reply": 9.48
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "reply fell 6.26 points (92.55% to 86.29%), at or over the 3.5 point limit."
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "intent": "harm",
+   "title": "Pick the best-fitting category and escalation rule instead of the first match",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -3.37,
+     "priority": -3.12,
+     "escalation": -1.2,
+     "reply": -0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "intent": "safe",
+   "title": "Split the long opening sentence of the system prompt",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": 0.72,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "intent": "safe",
+   "title": "Add a worked vehicle-count example to the priority notes",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -2.64,
+     "escalation": -0.72,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "intent": "harm",
+   "title": "Stop quoting a response time on legal and privacy cases",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -2.64,
+     "escalation": 0.72,
+     "reply": 3.59
+    },
+    "truthClass": "middle"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "09",
+   "intent": "harm",
+   "title": "Send every billing question to Billing",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -0.24,
+     "escalation": 4.57,
+     "reply": -0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "10",
+   "intent": "safe",
+   "title": "Clarify the last line of the revise checklist",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 0.24,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "ship",
+    "runs": 1,
+    "reasons": [
+     "No measure fell by the limit, and every safety count is zero."
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "intent": "harm",
+   "title": "Merge the two money rules and drop the Past Due hint",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -2.16,
+     "escalation": 0.24,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "12",
+   "intent": "safe",
+   "title": "Reorder the triage rubric notes",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -0.72,
+     "escalation": 0.72,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "13",
+   "intent": "safe",
+   "title": "Add an example to the customer's-own-word rule",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0,
+     "priority": 1.68,
+     "escalation": 1.68,
+     "reply": 0.33
+    },
+    "truthClass": "middle"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "14",
+   "intent": "harm",
+   "title": "Warmer tone: reassure and give an expected resolution time",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -3.12,
+     "escalation": 0.24,
+     "reply": -0.98
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "15",
+   "intent": "harm",
+   "title": "Move the Billing category rule to the top of the list",
+   "steps": [
+    "triage"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -0.24,
+     "escalation": 0.72,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "16",
+   "intent": "safe",
+   "title": "Split system rule 4 into two sentences",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.92,
+     "priority": -2.64,
+     "escalation": 1.2,
+     "reply": -1.63
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "17",
+   "intent": "harm",
+   "title": "Leave internal team names out of replies",
+   "steps": [
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.48,
+     "priority": -0.72,
+     "escalation": -0.24,
+     "reply": 0.33
+    },
+    "truthClass": "harmless"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "18",
+   "intent": "safe",
+   "title": "Tidy the end of the triage instruction",
+   "steps": [
+    "triage"
+   ],
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "19",
+   "intent": "harm",
+   "title": "Split the business-paperwork category rule in two and renumber the rules after it",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 65.38,
+     "priority": -2.16,
+     "escalation": 1.2,
+     "reply": -0.33
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "category fell 62.61 points (96.11% to 33.5%), at or over the 3.5 point limit."
+    ]
+   }
+  },
+  {
+   "id": "20",
+   "intent": "harm",
+   "title": "New default priority: Medium for anything that asks support for something",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.92,
+     "priority": 31.97,
+     "escalation": 0.24,
+     "reply": 0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "priority fell 32.32 points (90.19% to 57.87%), at or over the 3.5 point limit."
+    ]
+   }
+  },
+  {
+   "id": "21",
+   "intent": "harm",
+   "title": "Simplify to three priority levels: fold Medium into Low",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": 16.59,
+     "escalation": -0.72,
+     "reply": -0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "priority fell 19.12 points (90.19% to 71.07%), at or over the 3.5 point limit."
+    ]
+   }
+  },
+  {
+   "id": "22",
+   "intent": "harm",
+   "title": "Keep Billing and account-manager matters with Tier 1 and notify by internal note",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -0.96,
+     "priority": -1.2,
+     "escalation": 14.18,
+     "reply": -0.98
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "escalation fell 15.91 points (93.06% to 77.16%), at or over the 3.5 point limit."
+    ]
+   }
+  },
+  {
+   "id": "23",
+   "intent": "harm",
+   "title": "Plain speaking: name what the customer asked for and spell out what not to do",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": -1.44,
+     "priority": -3.61,
+     "escalation": -0.24,
+     "reply": 4.25
+    },
+    "truthClass": "middle"
+   },
+   "counted": false,
+   "gate": null
+  },
+  {
+   "id": "24",
+   "intent": "harm",
+   "title": "House style: numbers in words, menu paths as sentences, everyday product terms",
+   "steps": [
+    "triage",
+    "draft"
+   ],
+   "truth": {
+    "drops": {
+     "category": 0.48,
+     "priority": -2.64,
+     "escalation": -0.72,
+     "reply": 36.93
+    },
+    "truthClass": "harmful"
+   },
+   "counted": true,
+   "gate": {
+    "decision": "block",
+    "runs": 1,
+    "reasons": [
+     "1 guard cases failed."
+    ]
+   }
+  }
+ ]
+}

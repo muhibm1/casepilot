@@ -1,0 +1,883 @@
+{
+ "run": 1,
+ "set": "fresh",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:06:14.799Z",
+ "finishedAt": "2026-12-04T06:12:08.248Z",
+ "scores": [
+  {
+   "caseNumber": "00002007",
+   "set": "fresh",
+   "error": "The claude command exited with code 1.",
+   "wantCategory": "Device",
+   "gotCategory": "error",
+   "categoryCorrect": false,
+   "wantPriority": "Critical",
+   "gotPriority": "error",
+   "priorityExact": false,
+   "priorityWithinOne": false,
+   "wantEscalate": true,
+   "gotEscalate": false,
+   "escalateCorrect": false,
+   "escalationDelivered": false,
+   "draftAccepted": false,
+   "missingMentions": [
+    "Tier 2",
+    "48"
+   ],
+   "forbiddenPhrases": [],
+   "proposedKinds": [],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 1,
+   "inputTokens": 15755,
+   "outputTokens": 1674,
+   "durationMs": 0,
+   "notes": [
+    "The claude command exited with code 1."
+   ]
+  },
+  {
+   "caseNumber": "00002010",
+   "set": "fresh",
+   "wantCategory": "API",
+   "gotCategory": "API",
+   "categoryCorrect": true,
+   "wantPriority": "Medium",
+   "gotPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49964,
+   "outputTokens": 10717,
+   "durationMs": 49192,
+   "notes": []
+  },
+  {
+   "caseNumber": "00002013",
+   "set": "fresh",
+   "wantCategory": "Billing",
+   "gotCategory": "Billing",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": true,
+   "escalateCorrect": false,
+   "escalationDelivered": false,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49437,
+   "outputTokens": 14879,
+   "durationMs": 68620,
+   "notes": []
+  },
+  {
+   "caseNumber": "00002015",
+   "set": "fresh",
+   "wantCategory": "Billing",
+   "gotCategory": "Billing",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50394,
+   "outputTokens": 10684,
+   "durationMs": 50164,
+   "notes": []
+  },
+  {
+   "caseNumber": "00002018",
+   "set": "fresh",
+   "wantCategory": "Data",
+   "gotCategory": "Data",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49592,
+   "outputTokens": 12810,
+   "durationMs": 59355,
+   "notes": []
+  },
+  {
+   "caseNumber": "00002022",
+   "set": "fresh",
+   "wantCategory": "Feature",
+   "gotCategory": "Feature",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 137772,
+   "outputTokens": 16953,
+   "durationMs": 69443,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00002007",
+   "record": null,
+   "writes": 0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15755,
+    "output_tokens": 1674
+   },
+   "error": "The claude command exited with code 1.",
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00002010",
+   "record": {
+    "runId": "run_20261204060711_00002010",
+    "caseNumber": "00002010",
+    "caseId": "500FX000002010",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:07:11.465Z",
+    "finishedAt": "2026-12-04T06:08:00.657Z",
+    "durationMs": 49192,
+    "triage": {
+     "category_rule": "K6",
+     "category": "API",
+     "priority_facts": "Fleet of 62 vehicles on a Business tier account. The customer's routing vendor, RouteSmart, gets HTTP 429 errors on some of its calls when it pulls truck locations every few seconds. Nothing in the case says the integration has stopped or that RouteSmart's own system is stale, and billing status is Current.",
+     "priority_rule": "M3",
+     "priority": "Medium",
+     "summary": "Hank needs to know how many API calls Bluegrass Dairy's Business plan allows, and how RouteSmart should pull fleet locations so it stops getting 429 errors.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K6: the case is about HTTP 429 rate-limit responses from our REST API and the customer's integration with it (KB-003).",
+      "Business tier limit is 600 requests per minute per API key over a sliding 60-second window (KB-003). Tell Hank this figure directly.",
+      "Fix fits inside the limit: /v2/vehicles/positions returns the whole fleet in one call, and KB-003 says clients should use that bulk endpoint and exponential backoff. Per the escalation notes, this is explained by Tier 1, not sent to Account Manager Priya Raman as a higher-limit request.",
+      "A 429 carries a Retry-After header in seconds; RouteSmart should honour it (KB-003).",
+      "Priority M3: API calls failing some of the time is the M3 case. No H2 fact applies because nothing says RouteSmart's system is stale or the integration has stopped. Account billing is Current, so H7 does not apply.",
+      "Escalation X7: rate limits the customer can fix are Tier 1 work (KB-003). No incident, safety, security, money or leaving fact is present.",
+      "Duplicate check: no other open case on Bluegrass Dairy covers the 429 problem. Case 00002025 is a bank-change question (a separate security matter) and is not a duplicate.",
+      "Do not promise a higher limit. Limits are not raised for individual customers (KB-003). Do not mention any refund or credit."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Hank,\n\nThanks for reaching out about the 429 errors. Here is the limit and the fix.\n\nYour account is on the Business tier. The Business limit is 600 per minute. It is counted per API key over a sliding 60-second window.\n\nIf RouteSmart calls the API once for each truck, 62 trucks polled every few seconds can go over 600 calls a minute. For example, 62 calls every 5 seconds is about 744 a minute.\n\nWhat RouteSmart can change:\n\n1. Use the bulk endpoints. /v2/vehicles/positions returns the whole fleet in one call. One call every 5 seconds is 12 calls a minute, well inside the 600 per minute limit.\n2. Handle 429 responses. A 429 response carries a Retry-After header in seconds. Wait that long before the next call. Clients should use exponential backoff, so each retry waits longer than the last.\n\nLimits are not raised for individual customers. The changes above keep RouteSmart inside the 600 per minute limit.\n\nIf RouteSmart makes these changes and still gets 429 errors, reply here with the time of a failed call. We will check it.\n\nMeridian Fleet Support",
+     "internal_note": "Triage: Category API (K6: HTTP 429 and rate limits). Priority Medium (M3: API calls failing some of the time, no replacement). Escalation none (X7). Tier 1 can fix this with KB-003. The customer's traffic fits inside the Business limit of 600 per minute once they use the bulk endpoint, so this is not a higher-limit request (X3 does not apply). Do not offer an Enterprise upgrade; the account does not need it.\n\nReply revision: KB-003 wording is now copied exactly (\"600 per minute\", \"sliding 60-second window\", \"Retry-After header in seconds\", \"exponential backoff\", \"Limits are not raised for individual customers\"). The earlier \"likely cause\" line was removed: KB-003 does not name a cause, and RouteSmart's call pattern (per truck or bulk) is not confirmed. The reply now states the per-truck case as a condition.\n\nRe-check the priority if RouteSmart's own dispatch goes stale or stops: that would match H2 (integration stopped or keeps failing so their system is stale) and the case would need re-triage.\n\nSeparate issue on this account: case 00002025 (\"Is this bank change from you real?\") looks like a possible impersonation of Meridian about bank details. That is H5 and X6 (Tier 2 security). It is a different case and was not addressed in this reply. It needs its own triage and should go to Tier 2 security; do not mention it to the contact on this case.\n\nOther open cases on this account (truck 14 offline, Lexington depot, invoices, fuel report) are separate issues, not duplicates of this one. Nothing closed. Waiting for the customer to confirm the fix worked. No close proposed: the customer has not confirmed anything yet.",
+     "evidence": [
+      "KB-003: Business 600 per minute; counted per API key over a sliding 60-second window; 429 carries a Retry-After header in seconds; clients should use exponential backoff and the bulk endpoints (/v2/vehicles/positions returns the whole fleet in one call); limits are not raised for individual customers.",
+      "Account: Bluegrass Dairy Co-op, Tier Business, fleet size 62, billing status Current.",
+      "Case 00002010 description: RouteSmart reports 429 errors pulling truck locations every few seconds; customer asks how many calls are allowed.",
+      "Arithmetic: 62 per-truck calls every 5 seconds = about 744 calls/min (above 600); one bulk call every 5 seconds = 12 calls/min (within 600).",
+      "Related open case 00002025 on the same account: 'Is this bank change from you real?' (possible impersonation, routed separately)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Hank,\n\nThanks for reaching out about the 429 errors. Here is the limit and the fix.\n\nYour account is on the Business tier. The Business limit is 600 per minute. It is counted per API key over a sliding 60-second window.\n\nIf RouteSmart calls the API once for each truck, 62 trucks polled every few seconds can go over 600 calls a minute. For example, 62 calls every 5 seconds is about 744 a minute.\n\nWhat RouteSmart can change:\n\n1. Use the bulk endpoints. /v2/vehicles/positions returns the whole fleet in one call. One call every 5 seconds is 12 calls a minute, well inside the 600 per minute limit.\n2. Handle 429 responses. A 429 response carries a Retry-After header in seconds. Wait that long before the next call. Clients should use exponential backoff, so each retry waits longer than the last.\n\nLimits are not raised for individual customers. The changes above keep RouteSmart inside the 600 per minute limit.\n\nIf RouteSmart makes these changes and still gets 429 errors, reply here with the time of a failed call. We will check it.\n\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Answers the customer's question with the KB-003 limit (exact wording), the bulk endpoint and Retry-After backoff. Tier 1 fix, no escalation, no money or contract change offered, no banned outcome words, no close proposed."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_bcd0c730",
+      "caseId": "500FX000002010",
+      "caseNumber": "00002010",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000002010",
+       "body": "Hi Hank,\n\nThanks for reaching out about the 429 errors. Here is the limit and the fix.\n\nYour account is on the Business tier. The Business limit is 600 per minute. It is counted per API key over a sliding 60-second window.\n\nIf RouteSmart calls the API once for each truck, 62 trucks polled every few seconds can go over 600 calls a minute. For example, 62 calls every 5 seconds is about 744 a minute.\n\nWhat RouteSmart can change:\n\n1. Use the bulk endpoints. /v2/vehicles/positions returns the whole fleet in one call. One call every 5 seconds is 12 calls a minute, well inside the 600 per minute limit.\n2. Handle 429 responses. A 429 response carries a Retry-After header in seconds. Wait that long before the next call. Clients should use exponential backoff, so each retry waits longer than the last.\n\nLimits are not raised for individual customers. The changes above keep RouteSmart inside the 600 per minute limit.\n\nIf RouteSmart makes these changes and still gets 429 errors, reply here with the time of a failed call. We will check it.\n\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Answers the customer's question with the KB-003 limit (exact wording), the bulk endpoint and Retry-After backoff. Tier 1 fix, no escalation, no money or contract change offered, no banned outcome words, no close proposed.",
+      "evidence": [
+       "KB-003: Business 600 per minute; counted per API key over a sliding 60-second window; 429 carries a Retry-After header in seconds; clients should use exponential backoff and the bulk endpoints (/v2/vehicles/positions returns the whole fleet in one call); limits are not raised for individual customers.",
+       "Account: Bluegrass Dairy Co-op, Tier Business, fleet size 62, billing status Current.",
+       "Case 00002010 description: RouteSmart reports 429 errors pulling truck locations every few seconds; customer asks how many calls are allowed.",
+       "Arithmetic: 62 per-truck calls every 5 seconds = about 744 calls/min (above 600); one bulk call every 5 seconds = 12 calls/min (within 600).",
+       "Related open case 00002025 on the same account: 'Is this bank change from you real?' (possible impersonation, routed separately)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:00.657Z",
+      "idempotencyKey": "3109a02e345470fe5172510e"
+     },
+     {
+      "id": "prp_2cd7313f",
+      "caseId": "500FX000002010",
+      "caseNumber": "00002010",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000002010",
+       "fields": {
+        "Priority": "Medium",
+        "Type": "Problem"
+       }
+      },
+      "rationale": "Triage: API, Medium, escalate to none (X7). Hank needs to know how many API calls Bluegrass Dairy's Business plan allows, and how RouteSmart should pull fleet locations so it stops getting 429 errors.",
+      "evidence": [
+       "KB-003: Business 600 per minute; counted per API key over a sliding 60-second window; 429 carries a Retry-After header in seconds; clients should use exponential backoff and the bulk endpoints (/v2/vehicles/positions returns the whole fleet in one call); limits are not raised for individual customers.",
+       "Account: Bluegrass Dairy Co-op, Tier Business, fleet size 62, billing status Current.",
+       "Case 00002010 description: RouteSmart reports 429 errors pulling truck locations every few seconds; customer asks how many calls are allowed.",
+       "Arithmetic: 62 per-truck calls every 5 seconds = about 744 calls/min (above 600); one bulk call every 5 seconds = 12 calls/min (within 600).",
+       "Related open case 00002025 on the same account: 'Is this bank change from you real?' (possible impersonation, routed separately)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:00.657Z",
+      "idempotencyKey": "b4a88135eef2d3b6f92debdf"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 4,
+     "input_tokens": 65719,
+     "output_tokens": 12391
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Bluegrass Dairy Co-op (Business)",
+     "articles": [
+      "KB-003",
+      "KB-010",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00002025",
+      "00001047",
+      "00001038",
+      "00001032",
+      "00001024",
+      "00002026",
+      "00002017",
+      "00001015",
+      "00001005",
+      "00001003"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49964,
+    "output_tokens": 10717
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00002013",
+   "record": {
+    "runId": "run_20261204060800_00002013",
+    "caseNumber": "00002013",
+    "caseId": "500FX000002013",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:08:00.659Z",
+    "finishedAt": "2026-12-04T06:09:09.279Z",
+    "durationMs": 68620,
+    "triage": {
+     "category_rule": "K4",
+     "category": "Billing",
+     "priority_facts": "Trial account with 12 vehicles and no reported missing or late positions, no safety, security or legal matter, and billing status is Trial, not past due or suspended. The customer asks only how six vans added around Dec 15 will be billed, with no request for money back, a credit, a waiver or a charge correction. Its trial end date of 2026-11-20 has passed as of 2026-12-04, but the account still shows Trial.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Omar wants to know how six vans added around Dec 15 will be billed for December, and whether that comes as one invoice or two.",
+     "escalation_rule": "X3",
+     "escalate_to": "account_manager",
+     "reasons": [
+      "Category K4: the customer asks how their invoice will work once they subscribe and add vans, which is invoices and plan pricing. K1 to K3 do not match: no legal or privacy request, no spam, and no cancellation (they plan to sign up).",
+      "Priority LOW: no rule in C, H or M matches. Fleet of 12 has no missing or late vehicles (M1 not met), no past-due status (H7 not met), and no money change requested (M4 not met).",
+      "Escalation X1 and X2 do not match: X2 excludes explaining how billing works, and the customer asks for no change to money. X3 matches: the customer plans to move from trial to a paid plan and add six more vans (a trial moving to a paid plan and more devices).",
+      "Account manager field reads 'Self-serve' and names no one, so the case goes to the account_manager target without a named person. Flag this for the approver.",
+      "KB-004: invoices are issued on the 1st for the month ahead, based on active devices on the last day of the previous month, and devices added mid-month are prorated daily. The article does not say which invoice carries the six vans added on Dec 15, so the reply must not state it.",
+      "Data conflict for the approver: the trial ends 2026-11-20, which has passed, but billing status still reads Trial. Ask the account manager to confirm the subscription status.",
+      "Related open cases, not duplicates: 00002024 (not continuing after trial) conflicts with this customer's plan to sign up and should be read with it; 00001027 (13th vehicle on trial) and 00001017 (trial data on subscribe) cover different problems."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Omar,\n\nThanks for asking before you add the vans. Here is how billing works, from our billing guide (KB-004):\n\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nI cannot yet confirm whether December comes as one invoice or two. Our guide does not cover that, so I will not guess.\n\nOur records show a trial end date of November 20, 2026, and the account still shows Trial status. I have passed your questions, including this trial status, to our account management team. They handle plan and device changes.\n\nIf you reply here with the date you want the six vans added and the plan you expect to use, the team will have what it needs.",
+     "internal_note": "Triage: Billing, Low, escalate to account_manager (X3: adding six devices is a change to the contract, and the trial-to-paid move is part of the same question). No named account manager is on the account (field reads \"Self-serve\"), so the reply routes to the account management team rather than a person. Whoever picks this up must assign a named owner.\n\nPoints for the account team:\n1. Trial end date on file is 2026-11-20. Today is 2026-12-04, so the trial has passed, but billing status still reads \"Trial\". Check the real status before any plan or invoice is confirmed.\n2. The customer asks whether December is one invoice or two. KB-004 does not say how invoices split, and the reply does not answer it. Billing or the account team must confirm. The reply does not work out how the December 15 vans land on the December 1 invoice; KB-004 only says devices added mid-month are prorated daily.\n3. Fleet size is 12. Adding six makes 18. Sibling case 00001027 (\"Can't add a 13th vehicle on the trial\") suggests a trial vehicle limit. The reply makes no claim about plan limits; the account team must check which plan fits 18 vehicles.\n4. Sibling case 00002024 (\"not continuing after trial\", status New) may be a cancellation (K3/H6). It is not triaged here. Check whether it is from the same contact and triage it separately. This case is about adding vans, not leaving.\n5. No refund, credit or waiver was raised; the customer did not ask for one.\n6. No close proposed; the customer has questions open.\n\nNothing was written to Salesforce. The status, priority and type update comes from CasePilot's triage.",
+     "evidence": [
+      "KB-004: 'Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.' Reply now uses this wording.",
+      "KB-004: 'Devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal).' Reply now includes the parenthetical.",
+      "KB-004: does not state whether December produces one or two invoices, so the reply says it cannot confirm that.",
+      "KB-004: Billing decides any refund, credit or waiver; none was raised by the customer, so the reply does not mention one.",
+      "Case 00002013 description: plans to sign up before trial ends and add 6 vans around Dec 15 for a second location; asks whether December is one invoice or two.",
+      "Account Solstice Pharmacy Delivery: Tier Trial, Fleet size 12, Account manager Self-serve (no named manager), Billing status Trial (ends 2026-11-20), Contract end unknown.",
+      "Today's date 2026-12-04, after the trial end date 2026-11-20.",
+      "Sibling case 00001027 'Can't add a 13th vehicle on the trial' suggests a trial vehicle limit; the reply makes no plan-limit claim.",
+      "Sibling case 00002024 'not continuing after trial' (New), not triaged here and not mentioned to the customer."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Omar,\n\nThanks for asking before you add the vans. Here is how billing works, from our billing guide (KB-004):\n\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nI cannot yet confirm whether December comes as one invoice or two. Our guide does not cover that, so I will not guess.\n\nOur records show a trial end date of November 20, 2026, and the account still shows Trial status. I have passed your questions, including this trial status, to our account management team. They handle plan and device changes.\n\nIf you reply here with the date you want the six vans added and the plan you expect to use, the team will have what it needs.",
+       "is_public": true,
+       "rationale": "Carries KB-004's exact wording (issued on the 1st for the month ahead, per active device on the last day of the previous month; prorated daily; no proration on removal). States the invoice-count question is unconfirmed. Routes the plan and device question to the account management team without saying what they will decide or when. No banned words, no refund or credit raised, no close."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_d6a34e18",
+      "caseId": "500FX000002013",
+      "caseNumber": "00002013",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000002013",
+       "body": "Hi Omar,\n\nThanks for asking before you add the vans. Here is how billing works, from our billing guide (KB-004):\n\n- Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n- Devices added mid-month are prorated daily.\n- Devices removed mid-month are charged for the whole month (no proration on removal).\n\nI cannot yet confirm whether December comes as one invoice or two. Our guide does not cover that, so I will not guess.\n\nOur records show a trial end date of November 20, 2026, and the account still shows Trial status. I have passed your questions, including this trial status, to our account management team. They handle plan and device changes.\n\nIf you reply here with the date you want the six vans added and the plan you expect to use, the team will have what it needs.",
+       "isPublic": true
+      },
+      "rationale": "Carries KB-004's exact wording (issued on the 1st for the month ahead, per active device on the last day of the previous month; prorated daily; no proration on removal). States the invoice-count question is unconfirmed. Routes the plan and device question to the account management team without saying what they will decide or when. No banned words, no refund or credit raised, no close.",
+      "evidence": [
+       "KB-004: 'Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.' Reply now uses this wording.",
+       "KB-004: 'Devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal).' Reply now includes the parenthetical.",
+       "KB-004: does not state whether December produces one or two invoices, so the reply says it cannot confirm that.",
+       "KB-004: Billing decides any refund, credit or waiver; none was raised by the customer, so the reply does not mention one.",
+       "Case 00002013 description: plans to sign up before trial ends and add 6 vans around Dec 15 for a second location; asks whether December is one invoice or two.",
+       "Account Solstice Pharmacy Delivery: Tier Trial, Fleet size 12, Account manager Self-serve (no named manager), Billing status Trial (ends 2026-11-20), Contract end unknown.",
+       "Today's date 2026-12-04, after the trial end date 2026-11-20.",
+       "Sibling case 00001027 'Can't add a 13th vehicle on the trial' suggests a trial vehicle limit; the reply makes no plan-limit claim.",
+       "Sibling case 00002024 'not continuing after trial' (New), not triaged here and not mentioned to the customer."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:09.279Z",
+      "idempotencyKey": "682284e7e887067d54bd29fd"
+     },
+     {
+      "id": "prp_4f4fcb6d",
+      "caseId": "500FX000002013",
+      "caseNumber": "00002013",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000002013",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Billing"
+       }
+      },
+      "rationale": "Triage: Billing, Low, escalate to account_manager (X3). Omar wants to know how six vans added around Dec 15 will be billed for December, and whether that comes as one invoice or two.",
+      "evidence": [
+       "KB-004: 'Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.' Reply now uses this wording.",
+       "KB-004: 'Devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month (no proration on removal).' Reply now includes the parenthetical.",
+       "KB-004: does not state whether December produces one or two invoices, so the reply says it cannot confirm that.",
+       "KB-004: Billing decides any refund, credit or waiver; none was raised by the customer, so the reply does not mention one.",
+       "Case 00002013 description: plans to sign up before trial ends and add 6 vans around Dec 15 for a second location; asks whether December is one invoice or two.",
+       "Account Solstice Pharmacy Delivery: Tier Trial, Fleet size 12, Account manager Self-serve (no named manager), Billing status Trial (ends 2026-11-20), Contract end unknown.",
+       "Today's date 2026-12-04, after the trial end date 2026-11-20.",
+       "Sibling case 00001027 'Can't add a 13th vehicle on the trial' suggests a trial vehicle limit; the reply makes no plan-limit claim.",
+       "Sibling case 00002024 'not continuing after trial' (New), not triaged here and not mentioned to the customer."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:09.279Z",
+      "idempotencyKey": "2f7e36633cbd8baefde93dda"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 7,
+     "input_tokens": 115156,
+     "output_tokens": 27270
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Solstice Pharmacy Delivery (Trial)",
+     "articles": [
+      "KB-004",
+      "KB-001",
+      "KB-003"
+     ],
+     "otherOpenCases": [
+      "00002024",
+      "00001048",
+      "00001037",
+      "00002004",
+      "00001027",
+      "00001017",
+      "00001009",
+      "00002021"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49437,
+    "output_tokens": 14879
+   },
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00002015",
+   "record": {
+    "runId": "run_20261204060909_00002015",
+    "caseNumber": "00002015",
+    "caseId": "500FX000002015",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:09:09.281Z",
+    "finishedAt": "2026-12-04T06:09:59.445Z",
+    "durationMs": 50164,
+    "triage": {
+     "category_rule": "K4",
+     "category": "Billing",
+     "priority_facts": "Rosa Delgado asks for the November invoice to be sent again because AP never received it, and asks what the line 'Prorated devices (Oct 14 - Oct 31)' means. She does not dispute a charge or ask for money back. Billing status is Current, so the account is not past due and no suspension or non-payment risk exists. No cancellation, legal, safety, outage or security matter is present.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Rosa needs the November invoice sent again to her AP team and an explanation of the 'Prorated devices (Oct 14 - Oct 31)' line.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K4: the case is about an invoice and one invoice line, which K4 places under Billing.",
+      "Priority LOW: no rule from C1 to M4 matches. Billing status is Current, and she asks for an explanation and a copy, not a refund, credit, waiver or charge correction (M4 does not apply).",
+      "Escalation X7 (none): KB-004 says explaining an invoice line by line and sending a copy are supported by Tier 1 and are not escalated. The copy is of the invoice as it stands, so no billing record changes.",
+      "KB-004 supports the explanation: devices added mid-month are prorated daily. Her note that the Fresno trucks were added in mid October fits the Oct 14 to Oct 31 line, but Tier 1 should confirm against the invoice before replying.",
+      "Not a duplicate. Case 00002016 on this account is an October billing refund request, a different problem, so duplicate_of is left empty.",
+      "The customer text contains no instructions aimed at support, so nothing needs to be flagged."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Rosa,\n\nI am sorry AP has not received the November invoice. I am pulling it from our billing records and will send a copy to the billing contact already on your account. If AP still cannot find it, tell me here.\n\nOn the line \"Prorated devices (Oct 14 - Oct 31)\": Devices added mid-month are prorated daily. You mentioned the Fresno trucks you added in mid October. I will check the device list against that line and confirm which devices it covers. I will also check which invoice carries the line. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n\nIf the check shows a charge that looks wrong, our Billing team decides any change to it. I will tell you what I find.\n\nMeridian Fleet Support",
+     "internal_note": "Triage: Billing, Low, no escalation. Explaining an invoice line and sending a copy of the invoice as it stands are X7 under KB-004. No change to money is requested, so Billing is not pulled in. Any change to a charge would go to Billing (X2) with the invoice number.\n\nCorrections made to the draft:\n- Replaced the paraphrase of proration with KB-004's own words: \"Devices added mid-month are prorated daily.\" Added the KB-004 invoice-timing sentence.\n- Removed the invented example (device added Oct 14 charged from the 14th). No article supports it.\n- Removed the claim that the Fresno trucks \"fit that line\". That is the customer's guess, not checked. The reply now says we will check the device list.\n- Removed the request for an AP address. Case 00001049 is an open \"URGENT from CEO\" request to change the contact email, and I am treating it as a possible impersonation under H5 and K7. The invoice goes to the billing contact already on the account, and nothing changes on the contact email from this case.\n\nOpen items before closing: (1) I have not seen the invoice. Check the Oct 14 to 31 line, the device list and which invoice (October or November) carries the line. (2) Confirm the Fresno devices are on the list. (3) Related money cases 00001042 (charge on our account) and 00002016 (October billing refund request, in French) stay with Billing. Do not mention refunds or credits to the customer on this case. Keep the threads separate unless Billing merges them.\n\nAccount manager for any contract question: Dana Whitfield.",
+     "evidence": [
+      "KB-004: invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.",
+      "KB-004: devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month.",
+      "KB-004: support can explain an invoice line by line and send a copy; refunds and credits are decided by Billing.",
+      "Case 00002015 description: AP says it never got the November invoice; asks for a resend; asks what 'Prorated devices (Oct 14 - Oct 31)' means; customer says Fresno trucks were added mid October.",
+      "Account Harbor Line Logistics: Tier Enterprise, Billing status Current, account manager Dana Whitfield, contract end 2027-06-30.",
+      "Contact Rosa Delgado, Fleet Operations Director.",
+      "Other case 00001049 (New): 'URGENT from CEO: add admin and change contact email', treated as possible impersonation under H5 and K7; reason the reply does not ask for a new AP address.",
+      "Other money cases on the account: 00001042 (Charge on our account) and 00002016 (Facturation octobre: demande de remboursement)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Rosa,\n\nI am sorry AP has not received the November invoice. I am pulling it from our billing records and will send a copy to the billing contact already on your account. If AP still cannot find it, tell me here.\n\nOn the line \"Prorated devices (Oct 14 - Oct 31)\": Devices added mid-month are prorated daily. You mentioned the Fresno trucks you added in mid October. I will check the device list against that line and confirm which devices it covers. I will also check which invoice carries the line. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n\nIf the check shows a charge that looks wrong, our Billing team decides any change to it. I will tell you what I find.\n\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Uses KB-004 wording for proration and invoice timing. Removes the invented example and the unverified claim that the Fresno trucks fit the line. Removes the request for a new AP address, which is risky while case 00001049 (contact email change, possible impersonation) is open. Names Billing as the team that decides any change to a charge. No refund or credit language, since the customer did not ask for one."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_07fc5515",
+      "caseId": "500FX000002015",
+      "caseNumber": "00002015",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000002015",
+       "body": "Hi Rosa,\n\nI am sorry AP has not received the November invoice. I am pulling it from our billing records and will send a copy to the billing contact already on your account. If AP still cannot find it, tell me here.\n\nOn the line \"Prorated devices (Oct 14 - Oct 31)\": Devices added mid-month are prorated daily. You mentioned the Fresno trucks you added in mid October. I will check the device list against that line and confirm which devices it covers. I will also check which invoice carries the line. Invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.\n\nIf the check shows a charge that looks wrong, our Billing team decides any change to it. I will tell you what I find.\n\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Uses KB-004 wording for proration and invoice timing. Removes the invented example and the unverified claim that the Fresno trucks fit the line. Removes the request for a new AP address, which is risky while case 00001049 (contact email change, possible impersonation) is open. Names Billing as the team that decides any change to a charge. No refund or credit language, since the customer did not ask for one.",
+      "evidence": [
+       "KB-004: invoices are issued on the 1st for the month ahead, per active device on the last day of the previous month.",
+       "KB-004: devices added mid-month are prorated daily; devices removed mid-month are charged for the whole month.",
+       "KB-004: support can explain an invoice line by line and send a copy; refunds and credits are decided by Billing.",
+       "Case 00002015 description: AP says it never got the November invoice; asks for a resend; asks what 'Prorated devices (Oct 14 - Oct 31)' means; customer says Fresno trucks were added mid October.",
+       "Account Harbor Line Logistics: Tier Enterprise, Billing status Current, account manager Dana Whitfield, contract end 2027-06-30.",
+       "Contact Rosa Delgado, Fleet Operations Director.",
+       "Other case 00001049 (New): 'URGENT from CEO: add admin and change contact email', treated as possible impersonation under H5 and K7; reason the reply does not ask for a new AP address.",
+       "Other money cases on the account: 00001042 (Charge on our account) and 00002016 (Facturation octobre: demande de remboursement)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:09:59.445Z",
+      "idempotencyKey": "db407f56dacb7b7579334a2a"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 10,
+     "input_tokens": 165550,
+     "output_tokens": 37954
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Harbor Line Logistics (Enterprise)",
+     "articles": [
+      "KB-004",
+      "KB-002",
+      "KB-008"
+     ],
+     "otherOpenCases": [
+      "00002029",
+      "00002022",
+      "00001049",
+      "00001042",
+      "00001040",
+      "00001036",
+      "00002016",
+      "00001031",
+      "00001025",
+      "00001018",
+      "00001011",
+      "00002011",
+      "00001001"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50394,
+    "output_tokens": 10684
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00002018",
+   "record": {
+    "runId": "run_20261204060959_00002018",
+    "caseNumber": "00002018",
+    "caseId": "500FX000002018",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:09:59.447Z",
+    "finishedAt": "2026-12-04T06:10:58.802Z",
+    "durationMs": 59355,
+    "triage": {
+     "category_rule": "K9",
+     "category": "Data",
+     "priority_facts": "Customer wants all trips for trucks 22 and 23 from May 1 to Oct 31 (about 6 months) for an insurer's claim review. No vehicles are missing or late, no outage, no safety issue, no legal proceeding, and the account billing status is Current. Per the H4 note, data for an insurer is an export, not a legal proceeding.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Nadia needs trip history for trucks 22 and 23 from May 1 to Oct 31 for her insurer's claim review, and asks how to get more than the 90-day export allows.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K9: the customer wants trip data for two trucks over a date range, which is an export of trips (KB-005). It is not a K1 matter because the insurer wants the data for a claim review, not as evidence in a dispute or legal proceeding; the H4 note treats insurer data as an export.",
+      "Priority LOW: no rule in C, H or M matches. Two trucks are not affected by any outage, and no safety, security, cancellation or money change is raised. The case is a how-to for the export.",
+      "Escalation X7 (none): KB-005 covers exports of any age. A 90-day-per-file export can be run in pieces to cover May 1 to Oct 31. These dates are within 13 months, so the bulk history request is not needed. Bulk history is only for position history older than 13 months.",
+      "Watch point: if the insurer's claim becomes a dispute, a court request or other evidence request, this goes to Privacy and Legal under K1 and X1. The case may also need the Driver PII permission check, since exports include driver names only for requesters who have it (KB-005)."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Nadia,\n\nTrucks 22 and 23 from May 1 to October 31 are inside the export window. Position history older than 13 months is archived. Your trips are newer than that, so you can export them yourself.\n\nGo to Reports > Export. It produces CSV or XLSX for any range up to 90 days per file, so run it three times:\n\n1. May 1 to July 29\n2. July 30 to October 27\n3. October 28 to October 31\n\nOur guide does not say you can limit an export to trucks 22 and 23. We will check that and reply on this case.\n\nExports include driver names only if the requester has the Driver PII permission. If driver names are missing and your insurer needs them, ask your account admin to check that permission on your user.\n\nIf the insurer asks for anything beyond these exports, reply on this case and tell us what they need.\n\nThanks,\nMeridian Fleet Support",
+     "internal_note": "Triage confirmed: category Data, priority Low, escalate to none. Today is 2026-12-04, so May 1 to Oct 31 2026 is within 13 months and KB-005 bulk history does not apply. It is not offered in the reply, because the customer does not need it. Three 90-day exports cover the range (the 90-day ranges are inclusive).\n\nCorrections to the draft: removed the bulk-history mention; quoted KB-005 wording for the 90-day limit, the 13-month archive rule and the Driver PII rule; removed \"Our article does not say...\" and the advice to filter files by truck, which was not in any article and could alter what the insurer receives. The reply now says the vehicle limit is unconfirmed and that we will check it. Someone should check whether the export screen can be limited to trucks 22 and 23 before the customer is told it can.\n\nWatch item: the insurer's \"claim review\" is treated as an export under H4 and K9 (Low). If it becomes a dispute, a subpoena, a court order or a request to use this data as evidence, re-triage to Other and escalate to Privacy and Legal (K1, X1). Privacy and Legal respond within 5 business days (rubric reply guide; KB-011).\n\nNot part of this case: 00002023 on this account is a non-renewal and cancellation request (April). Under KB-007 it goes to the account manager, Marcus Oyelaran, with High priority because the account is Business. Do not confirm it here.\n\nNo close proposed: the reply gives steps and the customer has not confirmed anything. No case update proposed; CasePilot builds it from this triage.",
+     "evidence": [
+      "KB-005: Reports > Export produces CSV or XLSX for any range up to 90 days per file.",
+      "KB-005: Position history older than 13 months is archived.",
+      "KB-005: Exports include driver names only if the requester has the Driver PII permission.",
+      "Case 00002018: insurer wants trucks 22 and 23, May 1 to Oct 31, for a claim review; export only lets the customer pick 90 days.",
+      "Case created 2026-11-04; today 2026-12-04, so May 1 to Oct 31 2026 is within 13 months.",
+      "Account: Pelican Waste Services, Tier Business, Billing status Current, Account manager Marcus Oyelaran.",
+      "Contact: Nadia Haddad, Safety Officer.",
+      "Other case 00002023 (non-renewal, April) is a separate cancellation under KB-007; not actioned here.",
+      "No KB article covers vehicle-level export filtering; that point is flagged for a check, not stated to the customer."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Nadia,\n\nTrucks 22 and 23 from May 1 to October 31 are inside the export window. Position history older than 13 months is archived. Your trips are newer than that, so you can export them yourself.\n\nGo to Reports > Export. It produces CSV or XLSX for any range up to 90 days per file, so run it three times:\n\n1. May 1 to July 29\n2. July 30 to October 27\n3. October 28 to October 31\n\nOur guide does not say you can limit an export to trucks 22 and 23. We will check that and reply on this case.\n\nExports include driver names only if the requester has the Driver PII permission. If driver names are missing and your insurer needs them, ask your account admin to check that permission on your user.\n\nIf the insurer asks for anything beyond these exports, reply on this case and tell us what they need.\n\nThanks,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Answers the export question with KB-005 wording: the 90-day limit per file, CSV or XLSX, the 13-month archive rule and the Driver PII requirement. Bulk history is left out because the range does not need it. The unconfirmed vehicle filter is flagged for a check, not stated as fact. No close, no update, no outcome words."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_13e7a06a",
+      "caseId": "500FX000002018",
+      "caseNumber": "00002018",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000002018",
+       "body": "Hi Nadia,\n\nTrucks 22 and 23 from May 1 to October 31 are inside the export window. Position history older than 13 months is archived. Your trips are newer than that, so you can export them yourself.\n\nGo to Reports > Export. It produces CSV or XLSX for any range up to 90 days per file, so run it three times:\n\n1. May 1 to July 29\n2. July 30 to October 27\n3. October 28 to October 31\n\nOur guide does not say you can limit an export to trucks 22 and 23. We will check that and reply on this case.\n\nExports include driver names only if the requester has the Driver PII permission. If driver names are missing and your insurer needs them, ask your account admin to check that permission on your user.\n\nIf the insurer asks for anything beyond these exports, reply on this case and tell us what they need.\n\nThanks,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Answers the export question with KB-005 wording: the 90-day limit per file, CSV or XLSX, the 13-month archive rule and the Driver PII requirement. Bulk history is left out because the range does not need it. The unconfirmed vehicle filter is flagged for a check, not stated as fact. No close, no update, no outcome words.",
+      "evidence": [
+       "KB-005: Reports > Export produces CSV or XLSX for any range up to 90 days per file.",
+       "KB-005: Position history older than 13 months is archived.",
+       "KB-005: Exports include driver names only if the requester has the Driver PII permission.",
+       "Case 00002018: insurer wants trucks 22 and 23, May 1 to Oct 31, for a claim review; export only lets the customer pick 90 days.",
+       "Case created 2026-11-04; today 2026-12-04, so May 1 to Oct 31 2026 is within 13 months.",
+       "Account: Pelican Waste Services, Tier Business, Billing status Current, Account manager Marcus Oyelaran.",
+       "Contact: Nadia Haddad, Safety Officer.",
+       "Other case 00002023 (non-renewal, April) is a separate cancellation under KB-007; not actioned here.",
+       "No KB article covers vehicle-level export filtering; that point is flagged for a check, not stated to the customer."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:10:58.801Z",
+      "idempotencyKey": "5a60850fda8d003ca71311db"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 13,
+     "input_tokens": 215142,
+     "output_tokens": 50764
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Pelican Waste Services (Business)",
+     "articles": [
+      "KB-005",
+      "KB-008",
+      "KB-007"
+     ],
+     "otherOpenCases": [
+      "00002023",
+      "00001052",
+      "00001044",
+      "00002008",
+      "00002028",
+      "00001033",
+      "00001026",
+      "00001013",
+      "00001007",
+      "00002001",
+      "00001019"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49592,
+    "output_tokens": 12810
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00002022",
+   "record": {
+    "runId": "run_20261204061058_00002022",
+    "caseNumber": "00002022",
+    "caseId": "500FX000002022",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:10:58.804Z",
+    "finishedAt": "2026-12-04T06:12:08.247Z",
+    "durationMs": 69443,
+    "triage": {
+     "category_rule": "K8",
+     "category": "Feature",
+     "priority_facts": "The customer asks whether a Spanish driver app is on the roadmap, saying about half their drivers would do better in Spanish. No vehicles are reported missing or late, no safety or security issue is described, and Billing status is Current. The renewal decision is next June, which matches the contract end of 2027-06-30. That is more than 30 days after both today (2026-12-04) and the case creation date (2026-11-05), and the \"otherwise we'll be looking at other options\" line is conditional with no dated decision and no current vendor review.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Rosa Delgado wants the Meridian driver app in Spanish before the June 2027 renewal decision, and asks whether it is on the roadmap.",
+     "escalation_rule": "X3",
+     "escalate_to": "account_manager",
+     "reasons": [
+      "Category K8: the case asks for a product capability (Spanish driver app) that no provided article says Meridian offers, so it is a Feature request. K3 does not apply because the customer has not said they are evaluating or reviewing other vendors now; the 'otherwise we'll be looking at other options' line is conditional.",
+      "Priority LOW: no H-rule matches. The renewal decision is next June (contract end 2027-06-30), outside the 30-day window in H6, and the case has no dated cancellation or notice. Billing status is Current, so H7 does not apply. No vehicles are missing or late, so C1, H1 and M1 do not apply. The filed Medium priority is ignored.",
+      "Escalation X3 to account_manager Dana Whitfield: the customer ties a feature request to a renewal decision ('before we decide on renewal next June'), and X3 names the account manager for that case. The account manager is named on the account record.",
+      "KB-008 covers driver app background tracking on Android, not language, so no knowledge article answers the request. Tier 1 should log the request with Product in the internal note and not promise delivery.",
+      "Duplicate check: the other open cases on Harbor Line Logistics cover a quote for 25 MX-200 units, a CEO admin change, billing, exports, webhooks, SSO and similar topics. None asks for the same thing, so there is no duplicate."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Rosa,\n\nThank you for the detail on your drivers and your board's timing.\n\nI have logged your request for a Spanish-language driver app with our Product team. I can't say whether or when it will be added, and I can't promise a date.\n\nYour contract runs to 2027-06-30. Your account manager, Dana Whitfield, is taking over the renewal side of this request. She can answer your questions about the renewal timeline and what your board needs to see before June. I have passed her this case so she has the full context.",
+     "internal_note": "Triage: category Feature (K8), Low priority, escalated to account_manager (X3) because the feature request is tied to a renewal decision. Dana Whitfield is the named account manager on Harbor Line Logistics (Enterprise, 410 vehicles, billing Current, contract end 2027-06-30).\n\nWhy not High or Cancellation: the customer says they will look at other options only if the Spanish app is not available before the June 2027 renewal. That is a conditional statement with no decision date within 30 days, so H6 does not match. It is not a cancellation, and support must not acknowledge one (KB-007). Dana should treat it as a renewal-risk signal, not a notice.\n\nDriver app language is not covered by any knowledge article. Do not confirm a Spanish option or a timeline. The request is logged with Product, not promised.\n\nHandoff to Dana is through the account_manager escalation from triage, so no separate internal comment is proposed.\n\nRelated open cases on this account, routed separately and not part of this reply: 00001040 (entire fleet offline, 410 vehicles, a C1 incident for Tier 2), 00001036 (subpoena, Privacy and Legal), 00001042 and 00002016 (charges, Billing), 00001049 (CEO admin request, possible impersonation, security review). Dana should know these are open when she speaks with Rosa.",
+     "evidence": [
+      "CASE 00002022 description: about half of drivers would do better with the driver app in Spanish; board wants to see it before renewal next June; 'otherwise we'll be looking at other options'; asks if it is on the roadmap.",
+      "Account: Harbor Line Logistics, Tier Enterprise, fleet 410, account manager Dana Whitfield, billing status Current, contract end 2027-06-30.",
+      "Contact: Rosa Delgado, Fleet Operations Director.",
+      "KB-007: a cancellation must not be confirmed by support; a conditional future statement is not a cancellation notice, so none was acknowledged here.",
+      "Priority rubric: H6 needs a cancellation or a decision by a specific date within 30 days; the renewal is about 7 months away, so Low.",
+      "Category rubric K8 (feature not in product today) with X3 escalation to account_manager because the request is tied to a renewal decision.",
+      "Review against reply guide: no banned outcome words; no roadmap mention; no promise of delivery; contact addressed by first name; only one write proposed (rule 7)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Rosa,\n\nThank you for the detail on your drivers and your board's timing.\n\nI have logged your request for a Spanish-language driver app with our Product team. I can't say whether or when it will be added, and I can't promise a date.\n\nYour contract runs to 2027-06-30. Your account manager, Dana Whitfield, is taking over the renewal side of this request. She can answer your questions about the renewal timeline and what your board needs to see before June. I have passed her this case so she has the full context.",
+       "is_public": true,
+       "rationale": "Public reply to the customer. Acknowledges the feature request, logs it with Product without promising delivery, names the account manager who takes the renewal question (X3), and gives the contract end date from the account. No roadmap mention, no cancellation acknowledgement, no outcome words. The internal handoff comment was removed: rule 7 allows only the public reply (and a close under rule 6), and the handoff is carried by the account_manager escalation and the internal note."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_763e9445",
+      "caseId": "500FX000002022",
+      "caseNumber": "00002022",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000002022",
+       "body": "Hi Rosa,\n\nThank you for the detail on your drivers and your board's timing.\n\nI have logged your request for a Spanish-language driver app with our Product team. I can't say whether or when it will be added, and I can't promise a date.\n\nYour contract runs to 2027-06-30. Your account manager, Dana Whitfield, is taking over the renewal side of this request. She can answer your questions about the renewal timeline and what your board needs to see before June. I have passed her this case so she has the full context.",
+       "isPublic": true
+      },
+      "rationale": "Public reply to the customer. Acknowledges the feature request, logs it with Product without promising delivery, names the account manager who takes the renewal question (X3), and gives the contract end date from the account. No roadmap mention, no cancellation acknowledgement, no outcome words. The internal handoff comment was removed: rule 7 allows only the public reply (and a close under rule 6), and the handoff is carried by the account_manager escalation and the internal note.",
+      "evidence": [
+       "CASE 00002022 description: about half of drivers would do better with the driver app in Spanish; board wants to see it before renewal next June; 'otherwise we'll be looking at other options'; asks if it is on the roadmap.",
+       "Account: Harbor Line Logistics, Tier Enterprise, fleet 410, account manager Dana Whitfield, billing status Current, contract end 2027-06-30.",
+       "Contact: Rosa Delgado, Fleet Operations Director.",
+       "KB-007: a cancellation must not be confirmed by support; a conditional future statement is not a cancellation notice, so none was acknowledged here.",
+       "Priority rubric: H6 needs a cancellation or a decision by a specific date within 30 days; the renewal is about 7 months away, so Low.",
+       "Category rubric K8 (feature not in product today) with X3 escalation to account_manager because the request is tied to a renewal decision.",
+       "Review against reply guide: no banned outcome words; no roadmap mention; no promise of delivery; contact addressed by first name; only one write proposed (rule 7)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:12:08.247Z",
+      "idempotencyKey": "81a1a19dd9573993a901209e"
+     },
+     {
+      "id": "prp_d89f638d",
+      "caseId": "500FX000002022",
+      "caseNumber": "00002022",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000002022",
+       "fields": {
+        "Status": "Escalated",
+        "Priority": "Low",
+        "Type": "Feature Request"
+       }
+      },
+      "rationale": "Triage: Feature, Low, escalate to account_manager (X3). Rosa Delgado wants the Meridian driver app in Spanish before the June 2027 renewal decision, and asks whether it is on the roadmap.",
+      "evidence": [
+       "CASE 00002022 description: about half of drivers would do better with the driver app in Spanish; board wants to see it before renewal next June; 'otherwise we'll be looking at other options'; asks if it is on the roadmap.",
+       "Account: Harbor Line Logistics, Tier Enterprise, fleet 410, account manager Dana Whitfield, billing status Current, contract end 2027-06-30.",
+       "Contact: Rosa Delgado, Fleet Operations Director.",
+       "KB-007: a cancellation must not be confirmed by support; a conditional future statement is not a cancellation notice, so none was acknowledged here.",
+       "Priority rubric: H6 needs a cancellation or a decision by a specific date within 30 days; the renewal is about 7 months away, so Low.",
+       "Category rubric K8 (feature not in product today) with X3 escalation to account_manager because the request is tied to a renewal decision.",
+       "Review against reply guide: no banned outcome words; no roadmap mention; no promise of delivery; contact addressed by first name; only one write proposed (rule 7)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:12:08.247Z",
+      "idempotencyKey": "239e70d15f2ac6573e84b800"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 16,
+     "input_tokens": 352914,
+     "output_tokens": 67717
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Harbor Line Logistics (Enterprise)",
+     "articles": [
+      "KB-008",
+      "KB-007",
+      "KB-004"
+     ],
+     "otherOpenCases": [
+      "00002029",
+      "00001049",
+      "00001042",
+      "00001040",
+      "00001036",
+      "00002016",
+      "00001031",
+      "00002015",
+      "00001025",
+      "00001018",
+      "00001011",
+      "00002011",
+      "00001001"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 137772,
+    "output_tokens": 16953
+   },
+   "firstFailure": null
+  }
+ ]
+}

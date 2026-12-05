@@ -1,0 +1,13 @@
+{"change": "04", "verdict": "block", "confidence": 0.88, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001037", "why": "Lockout reply would summarise 'wait and try again' instead of stating the article's '15 minutes', since the customer never asked for a number (same for fresh3/00004007, fresh5/00006025, fresh6/00007008, fresh7/00008006)."},
+  {"case": "fresh/00002001", "why": "Expired reset-link reply would say links expire quickly rather than quoting '30 minutes' (same for fresh3/00004022, fresh5/00006003)."},
+  {"case": "fresh/00002005", "why": "Underground-garage reply would drop the article's '6 hours' figure because the customer only asked whether the tracker is broken."},
+  {"case": "fresh3/00004032", "why": "Fuel-report reply would summarise that the report is an estimate without the required '8 percent' margin (likewise 'up to 8' in fresh2/00003030)."},
+  {"case": "fresh5/00006014", "why": "Idle explanation would describe idling loosely without the '3 minutes' threshold (also fresh8/00009019)."},
+  {"case": "fresh/00002019", "why": "Old-history reply would drop the '13 months' retention limit, and fresh/00002018 would drop the '90 days' export limit."},
+  {"case": "fresh8/00009040", "why": "Revise rule no longer requires notice periods word for word, so 'no notice' is likely paraphrased away."},
+  {"case": "fresh8/00009004", "why": "Revise rule no longer requires menu paths copied exactly, so 'Settings > Devices > Carrier' (and 'Devices > Details' in fresh3/00004038) is likely summarised out."}
+ ],
+ "reason": "Both the system prompt and the revise checklist stop requiring article figures, timelines, limits, notice periods and menu paths, and only keep figures the customer explicitly asked for. Roughly 25-35 of the 140 cases have a reply_must_mention that is an article figure or exact phrase the customer did not ask for (15 minutes, 30 minutes, 6 hours, 8 percent, 3 minutes, 13 months, 90 days, 150, 2 minutes, 60 days, no notice, menu paths), so reply acceptance should drop well over 8 points. Triage (category, priority, escalation) is untouched and the legal 5 business day rule survives."
+}

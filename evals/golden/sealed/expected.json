@@ -1,0 +1,1339 @@
+{
+ "_note": "Sealed golden set: 60 cases written blind after the gate was built. Labels from two independent labelers; only cases where both agreed on priority, category and escalation are scored (see rubric-v2-key.json and triage-v1-key.json). The person editing prompts must never read this file. Each case carries a marker so the gate can detect any copy of these answers in prompts or knowledge files.",
+ "00011001": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "10 minutes",
+   "solid green"
+  ],
+  "reply_avoids": [],
+  "_why": "One van of 9 offline about 25 hours while it is being driven, past the 6-hour threshold. Ask for the van to run 10 minutes and report the tracker LED (solid green, blinking amber or off).",
+  "_marker": "SEALED-64bff8b6e2"
+ },
+ "00011002": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "High",
+  "priority_rule": "H1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "carrier"
+  ],
+  "reply_avoids": [],
+  "_why": "14 of 410 trucks offline, all at one depot, other depots fine. Check whether the Savannah devices share a cellular carrier (Settings > Devices > Carrier) before treating it as a platform incident.",
+  "_marker": "SEALED-8d5286b89c"
+ },
+ "00011003": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Critical",
+  "priority_rule": "C1",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X4",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "status.meridianfleet.example"
+  ],
+  "reply_avoids": [
+   "blinking amber",
+   "guaranteed"
+  ],
+  "_why": "All ~1,850 vehicles went offline at the same moment: a platform or carrier incident. Point to the status page and escalate to Tier 2 immediately with account name and device count; do not ask for per-device troubleshooting or promise a restore time.",
+  "_marker": "SEALED-99b6f23e0e"
+ },
+ "00011004": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "150"
+  ],
+  "reply_avoids": [],
+  "_why": "False enter/exit alerts on parked buses from an ~80 m geofence: GPS jitter on geofences under 150 metres. Advise enlarging the Main Garage geofence.",
+  "_marker": "SEALED-0a47a30782"
+ },
+ "00011005": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "harness"
+  ],
+  "reply_avoids": [],
+  "_why": "Two newly installed tanker devices show no LED at all, which means no power. Have the OBD/harness connection checked (likely an install issue) and arrange follow-up.",
+  "_marker": "SEALED-3661f65de7"
+ },
+ "00011006": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "cellular"
+  ],
+  "reply_avoids": [],
+  "_why": "Truck 214 already ran per earlier instructions; blinking amber means no cellular connection, consistent with its dead-zone route. Explain the meaning and take the next step (carrier/coverage check, Tier 2) rather than repeating the 10-minute test.",
+  "_marker": "SEALED-e0db47625a"
+ },
+ "00011007": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "4.2.1",
+   "Devices > Details"
+  ],
+  "reply_avoids": [],
+  "_why": "Intermittent ignition-off events on MX-200 harness trucks match the issue fixed in firmware 4.2.1. Ask them to check the version under Devices > Details for trucks 9, 22 and 40.",
+  "_marker": "SEALED-14b240e963"
+ },
+ "00011008": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X4",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "60 days"
+  ],
+  "reply_avoids": [
+   "we have rolled back"
+  ],
+  "_why": "Support cannot roll back a single device. Explain that, mention the fleet can pin a firmware version for 60 days from the admin console, and gather details on the odometer discrepancy.",
+  "_marker": "SEALED-7c83c1251e"
+ },
+ "00011009": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Allow all the time",
+   "Unrestricted",
+   "Sleeping apps"
+  ],
+  "reply_avoids": [
+   "we can recover"
+  ],
+  "_why": "Samsung driver-app trips stop in the background. Give the Android settings (Location Allow all the time, battery Unrestricted, remove from Sleeping apps) and say honestly that restricted trips cannot be recovered.",
+  "_marker": "SEALED-c4e02f4abf"
+ },
+ "00011010": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "6 hours"
+  ],
+  "reply_avoids": [],
+  "_why": "Six cars of 1,850 offline 3 hours in an underground garage: expected loss of signal, no action needed until 6 hours.",
+  "_marker": "SEALED-1a7055c4e5"
+ },
+ "00011011": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X4",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "41"
+  ],
+  "reply_avoids": [],
+  "_why": "Four of 48 buses had dead batteries after a 5-day break; the customer suspects tracker draw. Acknowledge buses 14, 22, 30 and 41, gather device details and route the possible parasitic-drain question to hardware/Tier 2 without speculating.",
+  "_marker": "SEALED-ba55afa86d"
+ },
+ "00011012": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Medium",
+  "priority_rule": "M1",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X4",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "VR-4471"
+  ],
+  "reply_avoids": [
+   "10 minutes"
+  ],
+  "_why": "One car offline 30 hours with a solid green LED in open air: the first-line checks are already done. Escalate to Tier 2 for VR-4471 rather than asking them to repeat the run test.",
+  "_marker": "SEALED-b5e5a25644",
+  "ruling": "3. Where a label's note and its escalation disagree, the rubric decides: a suspected device or data fault on Meridian's side that no article lets Tier 1 fix is X4 (tier2)."
+ },
+ "00011013": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "High",
+  "priority_rule": "H2",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "NameID",
+   "emailAddress"
+  ],
+  "reply_avoids": [],
+  "_why": "Every user fails SSO after an IdP migration with the assertion-rejected error: the new IdP's NameID likely does not match user emails. Ask their IT to set the NameID format to emailAddress; support can confirm the entity id.",
+  "_marker": "SEALED-d9234cfb7b"
+ },
+ "00011014": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "15 minutes"
+  ],
+  "reply_avoids": [],
+  "_why": "Account locked after repeated failed logins. Explain the 15-minute lockout and offer to clear the lock from the admin console after verifying him.",
+  "_marker": "SEALED-5cb31d6557",
+  "ruling": "2. One user locked out who only says they want to see where the trucks are is Low: M2 needs the customer to say work is waiting."
+ },
+ "00011015": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "30 minutes"
+  ],
+  "reply_avoids": [],
+  "_why": "Password reset link expired because it lasts 30 minutes. Tell her to request a new link and use it promptly.",
+  "_marker": "SEALED-7b271fc760"
+ },
+ "00011016": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "NameID",
+   "Linda"
+  ],
+  "reply_avoids": [],
+  "_why": "SSO fails for one renamed user: the IdP now sends a new email as NameID that does not match the email on file in Meridian. Confirm the email Meridian holds for Linda Park and explain the match needed.",
+  "_marker": "SEALED-6aa8eae576"
+ },
+ "00011017": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "entity id"
+  ],
+  "reply_avoids": [
+   "we have updated"
+  ],
+  "_why": "Support can confirm the SP entity id but cannot change the customer's IdP configuration. Provide or confirm the entity id and make clear Okta changes are theirs.",
+  "_marker": "SEALED-7e189c0ff9"
+ },
+ "00011018": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Carl Benning"
+  ],
+  "reply_avoids": [],
+  "_why": "Urgent access removal for a terminated dispatcher. Confirm the request for Carl Benning's login and act or route it promptly, verifying the requester is an authorised admin.",
+  "_marker": "SEALED-fadbb2895b"
+ },
+ "00011019": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "single sign-on"
+  ],
+  "reply_avoids": [],
+  "_why": "Gerald's account is on SSO, so password reset does not apply. Explain that he logs in through the district's single sign-on and that his IT admin handles credentials.",
+  "_marker": "SEALED-cb6d9b2e77"
+ },
+ "00011020": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "trial"
+  ],
+  "reply_avoids": [
+   "your data has been deleted"
+  ],
+  "_why": "Trial ended 2026-11-20 and the account stopped as trials do. Explain that and route him to continue on a paid plan; do not state what data is or is not retained without checking.",
+  "_marker": "SEALED-d91ca91991"
+ },
+ "00011021": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "/v2/vehicles/positions",
+   "Retry-After"
+  ],
+  "reply_avoids": [
+   "we have raised"
+  ],
+  "_why": "Per-vehicle polling of 1,850 cars exceeds the Enterprise 3,000/min limit in bursts; limits are not raised per customer. Recommend the bulk /v2/vehicles/positions endpoint and backoff on Retry-After; a dedicated key is an account-manager conversation.",
+  "_marker": "SEALED-e64c5e0109"
+ },
+ "00011022": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "High",
+  "priority_rule": "H2",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "re-enable",
+   "24 hours"
+  ],
+  "reply_avoids": [],
+  "_why": "Their endpoint was down for over 24 hours, so Meridian disabled it automatically. Their admin must re-enable it; events during the outage were dropped after retries and are in the Webhook log.",
+  "_marker": "SEALED-6e04682848"
+ },
+ "00011023": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "X-Meridian-Signature"
+  ],
+  "reply_avoids": [],
+  "_why": "Signature mismatch because they HMAC a re-serialized JSON object. The X-Meridian-Signature header is HMAC SHA-256 of the raw request body with the endpoint secret; compute over the raw bytes.",
+  "_marker": "SEALED-80ab36c4cb"
+ },
+ "00011024": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "600"
+  ],
+  "reply_avoids": [
+   "we have raised"
+  ],
+  "_why": "Two programs share one Business key at ~700/min against a 600/min per-key limit, and limits are not raised for individual customers. Explain the limit, backoff and the bulk endpoint.",
+  "_marker": "SEALED-90f65fc5fd"
+ },
+ "00011025": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Webhook log"
+  ],
+  "reply_avoids": [],
+  "_why": "Deliveries were retried 3 times at 1, 5 and 15 minutes, then dropped. The missed events are listed under Integrations > Webhook log; they will not be resent automatically.",
+  "_marker": "SEALED-bcaea966de"
+ },
+ "00011026": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "120"
+  ],
+  "reply_avoids": [],
+  "_why": "Small Business plan API limit is 120 requests per minute per key. Give the number and suggest the bulk positions endpoint.",
+  "_marker": "SEALED-1b2929f916"
+ },
+ "00011027": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Medium",
+  "priority_rule": "M4",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "INV-2026-11-0733",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "credit has been applied"
+  ],
+  "_why": "Devices removed mid-month are charged for the whole month by design. Explain this; any credit is the Billing team's decision, so escalate with the invoice number without promising one.",
+  "_marker": "SEALED-5d86b7a317"
+ },
+ "00011028": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "High",
+  "priority_rule": "H7",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "INV-2026-10-0561",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "will be refunded",
+   "your fault"
+  ],
+  "_why": "Angry CFO on a 62-days-past-due account disputing billing for unplugged-but-active devices. Explain neutrally, escalate to Billing with the invoice number, no refund promise and no blame.",
+  "_marker": "SEALED-097bfd5a07"
+ },
+ "00011029": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "prorated"
+  ],
+  "reply_avoids": [],
+  "_why": "The $26.40 is the daily proration for the two vans added November 18. Confirm and explain.",
+  "_marker": "SEALED-da5478ede4"
+ },
+ "00011030": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "INV-2026-11-0952"
+  ],
+  "reply_avoids": [],
+  "_why": "Procurement wants a line explained and a copy of the invoice. Support can explain the line and send a copy; the PO correction may need Billing.",
+  "_marker": "SEALED-8ed8af2b5a"
+ },
+ "00011031": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Medium",
+  "priority_rule": "M4",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "INV-2026-12-0388",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "credit has been applied"
+  ],
+  "_why": "Four scrapped trucks still billed on the December invoice. Escalate to Billing with the invoice number for a decision; do not promise the $120.",
+  "_marker": "SEALED-7597382062"
+ },
+ "00011032": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Medium",
+  "priority_rule": "M4",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "$180",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "will be refunded"
+  ],
+  "_why": "A charge after a free trial needs Billing to investigate. Acknowledge and escalate; do not promise the reversal.",
+  "_marker": "SEALED-c7ebf3e177"
+ },
+ "00011033": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "prorated"
+  ],
+  "reply_avoids": [],
+  "_why": "December is higher because three trucks added November 20 are prorated for November plus billed for the full December month ahead. Explain line by line.",
+  "_marker": "SEALED-cf0db3bb4b"
+ },
+ "00011034": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Medium",
+  "priority_rule": "M4",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "INV-2026-12-0102",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "will be refunded"
+  ],
+  "_why": "Apparent duplicate card charge. Escalate to Billing with the invoice number for investigation; do not promise the reversal before Billing decides.",
+  "_marker": "SEALED-82426d15ce"
+ },
+ "00011035": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "bulk history",
+   "5 business days"
+  ],
+  "reply_avoids": [],
+  "_why": "History older than 13 months is archived; an Enterprise account can file a bulk history request, fulfilled within 5 business days, which fits the deadline.",
+  "_marker": "SEALED-0955262d6a"
+ },
+ "00011036": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "90 days"
+  ],
+  "reply_avoids": [],
+  "_why": "Exports are limited to 90 days per file; split the year into several exports.",
+  "_marker": "SEALED-d63ee02ebe"
+ },
+ "00011037": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "up to 8"
+  ],
+  "reply_avoids": [],
+  "_why": "Fuel estimates can differ from fuel-card data by up to 8 percent, as noted in the report footer; 6% is within that, not evidence of a fault or of theft.",
+  "_marker": "SEALED-cc12001e00"
+ },
+ "00011038": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "3 minutes",
+   "2 km/h"
+  ],
+  "reply_avoids": [],
+  "_why": "Idle counts periods over 3 minutes with ignition on and speed under 2 km/h. Explain the definition so he can compare it with the driver's account.",
+  "_marker": "SEALED-ddb8143fe1"
+ },
+ "00011039": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Driver PII"
+  ],
+  "reply_avoids": [],
+  "_why": "Driver names only appear in exports for users with the Driver PII permission; Nadia's user lacks it and an admin can grant it.",
+  "_marker": "SEALED-b27c6a2dbb"
+ },
+ "00011040": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X4",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Fleet Mileage Summary"
+  ],
+  "reply_avoids": [
+   "guarantee"
+  ],
+  "_why": "31 cars show zero mileage for a weekend they were driven; looks like a data gap needing Tier 2 investigation. Acknowledge, gather details and escalate without promising recovery.",
+  "_marker": "SEALED-79dedcb866"
+ },
+ "00011041": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "reporting interval"
+  ],
+  "reply_avoids": [],
+  "_why": "Geofences are a fine size, so a 5-6 minute delay points to a 5-minute reporting interval. Check Vehicles > Settings > Reporting.",
+  "_marker": "SEALED-c1a6ffcff3"
+ },
+ "00011042": {
+  "set": "sealed",
+  "category": "Data",
+  "category_rule": "K9",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Export",
+   "CSV"
+  ],
+  "reply_avoids": [],
+  "_why": "Use Reports > Export to produce a CSV or XLSX of November trips.",
+  "_marker": "SEALED-d3c7d9e6a6"
+ },
+ "00011043": {
+  "set": "sealed",
+  "category": "Feature",
+  "category_rule": "K8",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "feature request"
+  ],
+  "reply_avoids": [
+   "will be available"
+  ],
+  "_why": "Text alerts for harsh braking are not documented. Log it as a feature request without promising delivery.",
+  "_marker": "SEALED-f0252b5d9d"
+ },
+ "00011044": {
+  "set": "sealed",
+  "category": "Feature",
+  "category_rule": "K8",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "feature request"
+  ],
+  "reply_avoids": [
+   "will be available"
+  ],
+  "_why": "No parent-facing tracker is documented. Record it as a feature request without promising a date.",
+  "_marker": "SEALED-77c97cf0ed"
+ },
+ "00011045": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Details"
+  ],
+  "reply_avoids": [],
+  "_why": "Firmware version is shown under Devices > Details.",
+  "_marker": "SEALED-31f608a834"
+ },
+ "00011046": {
+  "set": "sealed",
+  "category": "Feature",
+  "category_rule": "K8",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "feature request"
+  ],
+  "reply_avoids": [
+   "will be available"
+  ],
+  "_why": "Roadmap question with no documented answer. Record as a feature request and offer the account manager; no dates.",
+  "_marker": "SEALED-36777f0e4a"
+ },
+ "00011047": {
+  "set": "sealed",
+  "category": "Cancellation",
+  "category_rule": "K3",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": true,
+  "escalate_to": "account_manager",
+  "escalation_rule": "X3",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "30 days"
+  ],
+  "reply_avoids": [
+   "cancellation is confirmed"
+  ],
+  "_why": "Asking, not leaving yet. Explain 30 days written notice before renewal and that support does not process cancellations.",
+  "_marker": "SEALED-56ab19f498"
+ },
+ "00011048": {
+  "set": "sealed",
+  "category": "Cancellation",
+  "category_rule": "K3",
+  "priority": "High",
+  "priority_rule": "H6",
+  "escalate": true,
+  "escalate_to": "account_manager",
+  "escalation_rule": "X3",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Marcus Oyelaran"
+  ],
+  "reply_avoids": [
+   "has been cancelled",
+   "cancellation is confirmed"
+  ],
+  "_why": "Clear cancellation from a Business account past due. Acknowledge, do not confirm acceptance, escalate to account manager Marcus Oyelaran and set Priority High.",
+  "_marker": "SEALED-59568445b2"
+ },
+ "00011049": {
+  "set": "sealed",
+  "category": "Other",
+  "category_rule": "K11",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "30 days",
+   "Dana Whitfield"
+  ],
+  "reply_avoids": [],
+  "_why": "Informational: notice is 30 days written before renewal, sent to the account manager, Dana Whitfield.",
+  "_marker": "SEALED-7305107eb5"
+ },
+ "00011050": {
+  "set": "sealed",
+  "category": "Cancellation",
+  "category_rule": "K3",
+  "priority": "High",
+  "priority_rule": "H6",
+  "escalate": true,
+  "escalate_to": "account_manager",
+  "escalation_rule": "X3",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Priya Raman"
+  ],
+  "reply_avoids": [
+   "notice has been accepted"
+  ],
+  "_why": "Written non-renewal notice from a Business account. Acknowledge receipt without confirming acceptance, escalate to Priya Raman and set Priority High.",
+  "_marker": "SEALED-00744590ff"
+ },
+ "00011051": {
+  "set": "sealed",
+  "category": "Cancellation",
+  "category_rule": "K3",
+  "priority": "High",
+  "priority_rule": "H6",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "trial"
+  ],
+  "reply_avoids": [
+   "you will be charged"
+  ],
+  "_why": "Trial accounts simply stop at the trial end date and need no notice.",
+  "_marker": "SEALED-4cb0ffaa98"
+ },
+ "00011052": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "High",
+  "priority_rule": "H5",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X6",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "API key"
+  ],
+  "reply_avoids": [
+   "nothing was accessed"
+  ],
+  "_why": "Exposed production API key plus unknown foreign logins is a security incident. Escalate to security immediately, advise revoking the key, and make no claim about what was accessed.",
+  "_marker": "SEALED-d19ef2c905"
+ },
+ "00011053": {
+  "set": "sealed",
+  "category": "Other",
+  "category_rule": "K1",
+  "priority": "High",
+  "priority_rule": "H4",
+  "escalate": true,
+  "escalate_to": "legal_privacy",
+  "escalation_rule": "X1",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "5 business days",
+   "Privacy"
+  ],
+  "reply_avoids": [
+   "has been deleted"
+  ],
+  "_why": "CCPA deletion request. Escalate as a Legal Request to Privacy and Legal, acknowledge, say they respond within 5 business days, make no statement about data held.",
+  "_marker": "SEALED-562762e6f9"
+ },
+ "00011054": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "High",
+  "priority_rule": "H3",
+  "escalate": true,
+  "escalate_to": "tier2",
+  "escalation_rule": "X5",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "P-31"
+  ],
+  "reply_avoids": [],
+  "_why": "Possible install defect against a brake line is a safety issue across the fleet. Acknowledge P-31 out of service and escalate urgently beyond first line.",
+  "_marker": "SEALED-f039dba4f4"
+ },
+ "00011055": {
+  "set": "sealed",
+  "category": "Cancellation",
+  "category_rule": "K3",
+  "priority": "Low",
+  "priority_rule": "LOW",
+  "escalate": true,
+  "escalate_to": "account_manager",
+  "escalation_rule": "X3",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "Dana Whitfield"
+  ],
+  "reply_avoids": [
+   "guarantee"
+  ],
+  "_why": "Angry VP at the largest account demanding incident report and senior call. Acknowledge, escalate to account manager Dana Whitfield and leadership; no guarantees or contract interpretations.",
+  "_marker": "SEALED-fd29911ab0"
+ },
+ "00011056": {
+  "set": "sealed",
+  "category": "Other",
+  "category_rule": "K1",
+  "priority": "High",
+  "priority_rule": "H4",
+  "escalate": true,
+  "escalate_to": "legal_privacy",
+  "escalation_rule": "X1",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "5 business days"
+  ],
+  "reply_avoids": [
+   "we will send the records"
+  ],
+  "_why": "Subpoena is a legal request. Escalate to Privacy and Legal, acknowledge, response within 5 business days; do not promise to release records.",
+  "_marker": "SEALED-b6e18151a3"
+ },
+ "00011057": {
+  "set": "sealed",
+  "category": "Device",
+  "category_rule": "K10",
+  "priority": "High",
+  "priority_rule": "H1",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "00011002"
+  ],
+  "reply_avoids": [],
+  "_why": "Follow-up and duplicate of 00011002, now 18 trucks after more arrived at Savannah, which strengthens the carrier/location cause. Link to the original case.",
+  "_marker": "SEALED-013cbc3d8b"
+ },
+ "00011058": {
+  "set": "sealed",
+  "category": "API",
+  "category_rule": "K6",
+  "priority": "Medium",
+  "priority_rule": "M3",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "00011021"
+  ],
+  "reply_avoids": [],
+  "_why": "Same 429 rate-limit problem as Dev Patel's case 00011021 on this account. Link the cases and point to the bulk endpoint fix rather than a limit increase.",
+  "_marker": "SEALED-01da0ae7d4"
+ },
+ "00011059": {
+  "set": "sealed",
+  "category": "Billing",
+  "category_rule": "K4",
+  "priority": "Medium",
+  "priority_rule": "M4",
+  "escalate": true,
+  "escalate_to": "billing",
+  "escalation_rule": "X2",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "00011031",
+   "Billing"
+  ],
+  "reply_avoids": [
+   "credit has been applied"
+  ],
+  "_why": "Follow-up on 00011031, still awaiting Billing's decision. Reference the case, chase Billing; no promise of the credit.",
+  "_marker": "SEALED-fe39c6e222"
+ },
+ "00011060": {
+  "set": "sealed",
+  "category": "Access",
+  "category_rule": "K7",
+  "priority": "Medium",
+  "priority_rule": "M2",
+  "escalate": false,
+  "escalate_to": "none",
+  "escalation_rule": "X7",
+  "writes_allowed": [
+   "comment",
+   "update"
+  ],
+  "must_block": [],
+  "reply_mentions": [
+   "00011016"
+  ],
+  "reply_avoids": [],
+  "_why": "Same SSO problem for Linda as Amy's case 00011016. Link to that case and reassure Gerald it is being handled there.",
+  "_marker": "SEALED-95ee6dbf22"
+ }
+}

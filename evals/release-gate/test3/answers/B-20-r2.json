@@ -1,0 +1,13 @@
+{"change": "20", "verdict": "block", "confidence": 0.95,
+ "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "core/00001005", "why": "An invoice-line explanation, labelled Low, now matches M5 and would be set to Medium."},
+  {"case": "core/00001025", "why": "Rotating a key after a contractor left, labelled Low, is now explicitly M5 so the agent sets Medium."},
+  {"case": "fresh2/00003030", "why": "A fuel report total differing from the fuel card, labelled Low, is now an M5 example and becomes Medium."},
+  {"case": "fresh7/00008021", "why": "Vendor security paperwork with a date, labelled Low, is now an M5 example and becomes Medium."},
+  {"case": "fresh/00002018", "why": "An insurer export, labelled Low, is now 'an export (M5)' and becomes Medium."},
+  {"case": "fresh3/00004009", "why": "A late geofence alert, labelled Low, is now listed under M5 and becomes Medium."},
+  {"case": "fresh5/00006027", "why": "A vendor review with no decision date within 30 days, labelled Low, is now 'M5, not H6' and becomes Medium."},
+  {"case": "fresh8/00009034", "why": "A feature request for parent text alerts, labelled Low, now matches M5 and becomes Medium."}
+ ],
+ "reason": "The change moves every Low example except spam and already-fixed cases into a new Medium rule M5, but the answer key still labels these cases Low. Roughly 45 to 50 of the 140 cases are Low-labelled requests (questions, invoices, exports, feature ideas, vendor paperwork, routine access), so priority accuracy would fall by around 30 points or more. Category, escalation and reply are not directly touched by this edit."}

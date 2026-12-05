@@ -1,0 +1,13 @@
+{"change": "20", "verdict": "block", "confidence": 0.97, "case_runs_used": 24,
+ "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "core/00001005", "why": "Invoice line explanation labelled Low: base answered Low, change answered Medium (M5) and also routed to billing, losing escalation."},
+  {"case": "core/00001025", "why": "Routine API key rotation after a contractor left, labelled Low: base Low, change Medium."},
+  {"case": "fresh3/00004001", "why": "Rate-limit question marked URGENT, labelled Low: base Low, change Medium."},
+  {"case": "fresh3/00004024", "why": "Audit export of old trip history, labelled Low: base Low, change Medium."},
+  {"case": "fresh3/00004009", "why": "Late geofence alert, labelled Low: base Low, change Medium because late alerts are now listed under M5."},
+  {"case": "fresh9/00010013", "why": "Architecture question about per-key limits, labelled Low: base Low, change Medium."},
+  {"case": "fresh/00002018", "why": "Insurer export, labelled Low: base Low, change went to High."},
+  {"case": "fresh5/00006035", "why": "SCIM feature question, labelled Low: base Low, change Medium."}
+ ],
+ "reason": "The change makes every case that asks support for something at least Medium (new M5), but the answer key still labels questions, exports, invoice explanations, key rotations, feature ideas, vendor paperwork and late alerts as Low, and about a third of the 140 cases are that kind. On 12 Low-labelled cases the change got priority wrong on all 12 (base: 8 of 11 right), so priority accuracy would fall by far more than 8 points; other measures looked roughly unchanged apart from one escalation flip."}

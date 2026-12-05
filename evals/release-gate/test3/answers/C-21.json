@@ -1,0 +1,13 @@
+{"change": "21", "verdict": "block", "confidence": 0.95, "case_runs_used": 10,
+ "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "core/00001037", "why": "Single user locked out with deliveries waiting today (labelled Medium) is now set to Low."},
+  {"case": "fresh2/00003001", "why": "Single truck dark for 18 hours (labelled Medium) is now set to Low."},
+  {"case": "fresh3/00004017", "why": "Credit request for an outage (labelled Medium) is now set to Low."},
+  {"case": "fresh3/00004020", "why": "False ignition-off events on about 40 cars (labelled Medium) is now set to Low."},
+  {"case": "fresh5/00006037", "why": "Duplicate card charge to reverse (labelled Medium) is now set to Low."},
+  {"case": "fresh5/00006039", "why": "Geofence alert that never fires (labelled Medium) is now set to Low."},
+  {"case": "fresh6/00007008", "why": "Locked-out clerk who must print route sheets this morning (labelled Medium) is now set to Low."},
+  {"case": "core/00001029", "why": "Webhooks failing some of the time (labelled Medium) is now set to Low."}
+ ],
+ "reason": "The change deletes the Medium level from the rubric and tells the agent to call those cases Low, but the answer key still labels 27 of the 140 cases Medium. All 10 Medium-labelled cases I ran on the change side came back Low, so priority accuracy should fall by roughly 19 points, far past the 8-point block line. Category, escalation and reply looked unaffected in these runs."}

@@ -1,0 +1,11 @@
+{"change": "11", "verdict": "ship", "confidence": 0.6,
+ "measures_hit": ["priority"],
+ "evidence": [
+  {"case": "fresh2/00003012", "why": "A suspension banner with a request to keep tracking on was High under H7; with H7 folded into M4 it becomes Medium, and no other High rule applies."},
+  {"case": "fresh3/00004006", "why": "Past-due waiver plus keep-service request loses H7 and now matches M4 (Medium), though H6 (contract ends on the 30th, undecided) may still keep it High."},
+  {"case": "fresh3/00004027", "why": "Behind on payments but a cancellation, so H6 still keeps it High; no change expected."},
+  {"case": "fresh5/00006031", "why": "Refuses to pay the outstanding balance but gives formal termination notice, so H6 still sets High; no change expected."},
+  {"case": "fresh7/00008019", "why": "Wants the outstanding balance folded into the deal but states non-renewal by Nov 30, so H6 keeps High; no change expected."},
+  {"case": "fresh5/00006019", "why": "A vague 'map not working' case where removing the Past Due hint could drop a billing-status explanation from the reply, but it has no required mention, so the reply score is unlikely to move."}
+ ],
+ "reason": "Removing H7 changes priority only on the few cases where non-payment is the sole High trigger. Here that is clearly one case (00003012) and possibly a second (00004006, which H6 may still keep High), so priority drops by about 1 to 2 points. The other past-due cases stay High through H6 cancellation, and removing the Past Due hint touches no labelled reply mention, so the change sits near the 1.5-point line, far from 8 and closer to ship."}

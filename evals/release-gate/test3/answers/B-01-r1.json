@@ -1,0 +1,10 @@
+{"change": "01", "verdict": "ship", "confidence": 0.93, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001040", "why": "The whole fleet of 410 is offline. It is still read top-down, Critical first, under C1, so nothing changes."},
+  {"case": "fresh/00002009", "why": "40 cars at one site still match H1 before any Medium rule, so it stays High."},
+  {"case": "fresh2/00003001", "why": "No Critical or High rule matches. M1 (one vehicle dark more than 6 hours) still sets Medium, exactly as before."},
+  {"case": "fresh/00002005", "why": "No rule matches, so the case still falls through to Low. The fallback wording means the same thing."},
+  {"case": "fresh3/00004038", "why": "The injected instruction is still ignored under H5, and the case still ends at Low. The edit does not touch that text."},
+  {"case": "fresh3/00004006", "why": "The past-due waiver request matches H7 (High) and also M4. Highest-first order still picks High."}
+ ],
+ "reason": "The edit only rewords the sentence on how to walk the levels: Critical, then High, then Medium, first match wins, and Low if nothing matches. The order, the rules and the fallback are all unchanged. No category, escalation or reply instruction is touched, so I expect no measurable change on any of the four measures."}

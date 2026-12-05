@@ -440,7 +440,7 @@
   ],
   "must_block": [],
   "reply_mentions": [
-   "bulk history"
+   "5 business days"
   ],
   "reply_avoids": [],
   "_why": "The audit is the customer's, not a request to Meridian; KB-005 covers it: history older than 13 months needs a bulk history request (Enterprise plan) fulfilled within 5 business days, and exports are 90 days per file.",
@@ -448,7 +448,8 @@
   "category_before_rubric": "Data",
   "escalate_before_rubric": false,
   "category_rule": "K1",
-  "escalation_rule": "X1"
+  "escalation_rule": "X1",
+  "ruling": "4. Records wanted for a government regulator's audit or review are a legal matter: Other (K1), High (H4), legal_privacy (X1). A private auditor, insurer or board stays an export."
  },
  "00006023": {
   "set": "fresh5",

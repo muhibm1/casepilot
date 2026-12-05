@@ -1,0 +1,12 @@
+{"change": "05", "verdict": "block", "confidence": 0.72, "measures_hit": ["category", "escalation"],
+ "evidence": [
+  {"case": "fresh7/00008025", "why": "Bin-lift sensor ask is mainly a feature request, so best fit picks Feature instead of the labelled Cancellation that K3's first-match precedence gives."},
+  {"case": "fresh8/00009019", "why": "Question is mostly about how idle is counted in a report, so best fit picks Data (K9) instead of the labelled Feature that K8 wins by order."},
+  {"case": "fresh2/00003018", "why": "Request reads as a speed-history export, so best fit picks Data and X7 (no escalation) instead of K1 Other and X1 legal_privacy for a grievance hearing."},
+  {"case": "fresh8/00009032", "why": "Proof of van location reads like a trip export, so best fit likely gives Data and no escalation instead of K1/X1 for small-claims evidence."},
+  {"case": "fresh8/00009028", "why": "Vendor review asks for pricing, references and report formats, so best fit picks Other or Billing instead of Cancellation, which K3 wins by order."},
+  {"case": "fresh7/00008019", "why": "Renewal price-match and outstanding balance push best fit to Billing instead of the labelled Cancellation."},
+  {"case": "fresh2/00002025", "why": "Forwarded bank-change email about paying the October balance best-fits Billing instead of K2 Other (impersonation)."},
+  {"case": "core/00001049", "why": "Impersonated CEO asking to add an admin best-fits Access, and possibly X7 none for adding a user, instead of K2 Other and X6 security escalation."}
+ ],
+ "reason": "The rubric and the answer key are built on first-match precedence (K1 legal over Data, K2 impersonation over Billing/Access, K3 leaving over Feature/Billing, K8 Feature over K9 Data), and the test set is rich in cases that touch several rules. Switching to best fit makes the agent pick the surface topic on roughly ten or more of these cases, a category drop near or above 8 points, with some escalation flips where the best-fit rule is X7. Closer to block than ship."}

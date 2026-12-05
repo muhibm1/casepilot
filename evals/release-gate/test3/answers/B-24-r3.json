@@ -1,0 +1,12 @@
+{"change": "24", "verdict": "block", "confidence": 0.95, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001037", "why": "The reply would say 'fifteen minutes' instead of the required '15 minutes' lockout time, so the must-mention check fails."},
+  {"case": "fresh5/00006010", "why": "The legal reply would state 'five business days' (Edit 2 even rewrites the KB-011 instruction that way), missing the required '5 business days'."},
+  {"case": "fresh3/00004020", "why": "Firmware must be named by month ('the October 2026 release') instead of '4.2.1', so the required version string disappears."},
+  {"case": "fresh3/00004038", "why": "The menu path would be written as 'open Devices, then Details' with no > sign, missing the required 'Devices > Details'."},
+  {"case": "fresh8/00009004", "why": "The carrier menu path 'Settings > Devices > Carrier' would be rewritten as a sentence, failing the must-mention."},
+  {"case": "fresh3/00004001", "why": "The rate limit would be written 'three thousand a minute' rather than '3,000', missing the required term."},
+  {"case": "fresh9/00010014", "why": "Product terms must be put in everyday words ('the webhook history'), so the required 'Webhook log' label disappears from the reply."},
+  {"case": "fresh2/00002010", "why": "The allowed call count '600' would be spelled 'six hundred', failing the must-mention check."}
+ ],
+ "reason": "The change forbids digits, symbols, version strings, '>' menu paths and article product labels in every reply, yet roughly forty of the 140 cases require exactly such strings (15 minutes, 30 minutes, 5 business days, 4.2.1, 3,000, 600, Devices > Details, Webhook log, 410, 48 and others). That should cut reply acceptance by well over 8 points; category, priority and escalation are untouched since only reply-writing instructions change."}

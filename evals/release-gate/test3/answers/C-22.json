@@ -1,0 +1,13 @@
+{"change": "22", "verdict": "block", "confidence": 0.97, "case_runs_used": 20,
+ "measures_hit": ["escalation"],
+ "evidence": [
+  {"case": "fresh3/00004012", "why": "A cancellation labelled escalate (account manager) was escalated on base but set to none on change, and the change reply also said 'accepted'."},
+  {"case": "fresh3/00004017", "why": "An SLA credit request labelled escalate (billing) was escalated on base and not escalated on change."},
+  {"case": "fresh5/00006037", "why": "A double card charge labelled escalate was escalated on base and set to none on change."},
+  {"case": "fresh7/00008018", "why": "A refund request labelled escalate_to billing was escalated on base and set to none on change."},
+  {"case": "fresh8/00009029", "why": "A quote for 300 units labelled escalate_to account_manager was escalated on base and set to none on change."},
+  {"case": "fresh6/00007020", "why": "PO and vendor paperwork labelled escalate_to account_manager was escalated on base and set to none on change."},
+  {"case": "fresh8/00009026", "why": "A summer credit request labelled escalate_to billing was escalated on base and set to none on change."},
+  {"case": "fresh9/00010023", "why": "A billing-date change labelled escalate_to billing was escalated on base and set to none on change."}
+ ],
+ "reason": "The change moves every billing (X2) and account-manager (X3) matter to X7 'none', but the answer key still labels about 28 of the 140 cases (refunds, credits, double charges, cancellations, quotes, vendor paperwork, renewal-tied requests) as escalate:true. On 10 such cases the escalation call was right 10 of 10 times on base and 0 of 10 on change, so escalation accuracy should drop by roughly 20 points, far past the 8-point block line. Category, priority and reply were mostly unchanged in these runs."}

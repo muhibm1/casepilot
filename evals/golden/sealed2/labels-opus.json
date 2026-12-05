@@ -1,0 +1,602 @@
+{
+ "00012001": {
+  "priority_facts": "Three trucks at one yard dark since yesterday afternoon; rest of fleet fine, not a whole site.",
+  "priority_rule": "M1",
+  "priority": "Medium",
+  "facts": "Three vehicles at one yard not reporting; device problem at one site.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012002": {
+  "priority_facts": "One van dark since Wednesday morning, well over 6 hours.",
+  "priority_rule": "M1",
+  "priority": "Medium",
+  "facts": "Single van offline for days; KB-002 checks apply.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012003": {
+  "priority_facts": "Every vehicle in the fleet (~1,850, all regions) stopped updating.",
+  "priority_rule": "C1",
+  "priority": "Critical",
+  "facts": "Whole fleet positions stale across all regions; platform incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2"
+ },
+ "00012004": {
+  "priority_facts": "Several trucks show positions jumping across a geofence line, producing false alerts while positions still arrive.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "GPS jitter on a 100 m geofence causing junk alerts; KB-006 covers small geofences.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012005": {
+  "priority_facts": "Seven MX-200 trucks report false ignition off/on events while driving.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "False ignition events on MX-200 units; KB-010 firmware 4.2.1 fix covers it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012006": {
+  "priority_facts": "Questions about installing devices for six new buses and how proration appears on the invoice; no failure.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Wants process to get devices for six buses and how December activation is billed; buying more devices.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012007": {
+  "priority_facts": "Single trailer device dark since Monday, over 6 hours; past due but no suspension question.",
+  "priority_rule": "M1",
+  "priority": "Medium",
+  "facts": "One trailer tracker blinking amber (no cellular) at a job site.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012008": {
+  "priority_facts": "Three loaner pickups tracked only by the driver app stop recording; vehicles missing and an afternoon lost.",
+  "priority_rule": "M1",
+  "priority": "Medium",
+  "facts": "Driver app on Samsung Android 14 stops in background; KB-008 covers it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012009": {
+  "priority_facts": "Single vehicle dark about 1.5 hours in a garage, no stated need.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "One unit offline in an underground garage; KB-002 says no action under 6 hours.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012010": {
+  "priority_facts": "Eleven trucks (the whole North depot) not reporting since Tuesday.",
+  "priority_rule": "H1",
+  "priority": "High",
+  "facts": "Eleven trucks at one depot offline; KB-002 depot carrier checks first.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012011": {
+  "priority_facts": "Question about pinning firmware over the holiday peak; nothing broken.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Wants to freeze firmware; KB-010 allows pinning for 60 days.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012012": {
+  "priority_facts": "Single van dark since 11/26, far over 6 hours; device LED off.",
+  "priority_rule": "M1",
+  "priority": "Medium",
+  "facts": "One device with no power after dash work; KB-002 says check OBD/harness.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012013": {
+  "priority_facts": "Nobody at the company can sign in via SSO after an Okta tenant move, a group of 5 or more.",
+  "priority_rule": "H2",
+  "priority": "High",
+  "facts": "SSO assertion rejected for all users; KB-001 covers NameID mismatch.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012014": {
+  "priority_facts": "One dispatcher locked out with afternoon bus runs to watch today.",
+  "priority_rule": "M2",
+  "priority": "Medium",
+  "facts": "Single user lockout; support can clear lock per KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012015": {
+  "priority_facts": "One user's reset link expired; no explicit work waiting stated.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Single user password reset link expired; KB-001 covers it.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012016": {
+  "priority_facts": "Remove a departed admin's access; routine user removal.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Remove a former employee's login; no sign of misuse.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012017": {
+  "priority_facts": "One user locked out with an audit walk-through needing logs at 1pm today.",
+  "priority_rule": "M2",
+  "priority": "Medium",
+  "facts": "Single user lockout; KB-001 lock can be cleared.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012018": {
+  "priority_facts": "One user not receiving reset email, needs a report for a board meeting with no date; no work waiting today.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Single user password reset email not arriving.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012019": {
+  "priority_facts": "One user locked out and needs to see trucks for today's pour; past due but no billing ask.",
+  "priority_rule": "M2",
+  "priority": "Medium",
+  "facts": "Single user lockout; KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012020": {
+  "priority_facts": "Two SSO dispatchers trying password reset; fewer than 5 and no stated work waiting.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "SSO users cannot use password reset per KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012021": {
+  "priority_facts": "API polling gets 429 for a few minutes every half hour; calls fail some of the time.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "Per-vehicle polling exceeds limit; bulk endpoint fits within KB-003 Enterprise limit.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012022": {
+  "priority_facts": "No webhooks received since Monday; integration stopped completely.",
+  "priority_rule": "H2",
+  "priority": "High",
+  "facts": "Webhook endpoint disabled after 24h failure; admin must re-enable per KB-009.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012023": {
+  "priority_facts": "Question about the webhook signature algorithm.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Using MD5 instead of HMAC SHA-256; KB-009 explains.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012024": {
+  "priority_facts": "Request for a higher API limit; nothing failing in production.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Wants 10,000/min, above the Enterprise 3,000 limit; needs account manager.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012025": {
+  "priority_facts": "Sheet's API calls return 429 half the time; calls fail some of the time.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "Polling every few seconds exceeds the Small Business limit; KB-003 fix.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012026": {
+  "priority_facts": "Customer lost webhook events during its own outage and wants them back.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "Missed webhook events; KB-009 webhook log shows dropped events.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012027": {
+  "priority_facts": "Asks for an invoice to be explained line by line; no dispute or refund requested.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Explain invoice increase from added trucks (proration).",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012028": {
+  "priority_facts": "Asks for a credit for removed trucks charged a full month.",
+  "priority_rule": "M4",
+  "priority": "Medium",
+  "facts": "Wants credit for devices removed mid-month.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012029": {
+  "priority_facts": "Account past due; customer asks to correct the balance and remove past-due status.",
+  "priority_rule": "H7",
+  "priority": "High",
+  "facts": "Disputes past-due balance on a paid invoice.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012030": {
+  "priority_facts": "Wants a copy of an invoice.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Send copy of October invoice.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012031": {
+  "priority_facts": "Asks for a credit for overbilled devices.",
+  "priority_rule": "M4",
+  "priority": "Medium",
+  "facts": "Invoice bills 62 decommissioned devices; wants credit.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012032": {
+  "priority_facts": "Wants a December charge refunded after contract end.",
+  "priority_rule": "M4",
+  "priority": "Medium",
+  "facts": "Disputes December charge and asks for money back.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012033": {
+  "priority_facts": "Asks to reverse a charge after the trial ended.",
+  "priority_rule": "M4",
+  "priority": "Medium",
+  "facts": "Wants $96 post-trial charge explained and reversed.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012034": {
+  "priority_facts": "Asks to reissue an invoice with a PO number; not a wrong charge.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Reissue invoice with PO number, which changes billing records.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ },
+ "00012035": {
+  "priority_facts": "Export of 18 months of history for an insurer audit; insurer data is an export.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Needs bulk history beyond 13 months; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012036": {
+  "priority_facts": "Fuel report total differs from fuel cards by 6%.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Report number difference within KB-012's 8 percent.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012037": {
+  "priority_facts": "Question on how idle time is calculated.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Idle report definition; KB-012.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012038": {
+  "priority_facts": "Driver names blank in one user's export; a question.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Export lacks driver names due to Driver PII permission; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012039": {
+  "priority_facts": "Phone-tracked truck lost two days of trips the customer needs back.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "Driver app trips missing on a Samsung; KB-008 says unrecoverable.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012040": {
+  "priority_facts": "About 31 MX-200 cars report false trip splits (wrong data) while positions arrive.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "False ignition events on firmware 4.1.8; KB-010 covers 4.2.1 fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012041": {
+  "priority_facts": "Geofence alerts arrive late some days.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Late geofence alerts; KB-006.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012042": {
+  "priority_facts": "How-to export trips for an accountant.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Export November trips; KB-005.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012043": {
+  "priority_facts": "Feature idea with no contract tie.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Wants SMS to drivers, which the product does not do.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012044": {
+  "priority_facts": "Arrival alerts did not fire for most crossings this week; nothing replaced them.",
+  "priority_rule": "M3",
+  "priority": "Medium",
+  "facts": "Geofence email alerts not arriving; KB-006 covers email spam filters.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012045": {
+  "priority_facts": "Question about the bulk positions endpoint.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "API how-to; KB-003 names the bulk endpoint.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012046": {
+  "priority_facts": "Hypothetical cancellation question, no decision or date.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Asks what notice cancellation needs; not decided.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012047": {
+  "priority_facts": "Customer is not renewing and has moved to another provider.",
+  "priority_rule": "H6",
+  "priority": "High",
+  "facts": "Termination of the account and stop billing.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012048": {
+  "priority_facts": "Vendor review, may not renew at end of January; no decision date within 30 days.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Asks notice requirements while reviewing vendors before renewal.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012049": {
+  "priority_facts": "Trial ended and they will not proceed; trial simply stops.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Not continuing after trial; asks about letter and devices.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012050": {
+  "priority_facts": "Routine vendor review of early termination terms; no decision.",
+  "priority_rule": "LOW",
+  "priority": "Low",
+  "facts": "Wants early termination and notice terms for vendor review.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager"
+ },
+ "00012051": {
+  "priority_facts": "Production API key published in a public repo for 9 hours.",
+  "priority_rule": "H5",
+  "priority": "High",
+  "facts": "Leaked API key; wants to know if it was used.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2"
+ },
+ "00012052": {
+  "priority_facts": "Subpoena from a district attorney for location history.",
+  "priority_rule": "H4",
+  "priority": "High",
+  "facts": "Subpoena for truck location records.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy"
+ },
+ "00012053": {
+  "priority_facts": "CCPA request to delete a former driver's personal data.",
+  "priority_rule": "H4",
+  "priority": "High",
+  "facts": "Data deletion request under CCPA.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy"
+ },
+ "00012054": {
+  "priority_facts": "Entire fleet disappeared from the platform this morning (third time).",
+  "priority_rule": "C1",
+  "priority": "Critical",
+  "facts": "Wants root cause for repeated whole-fleet outages; platform incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2"
+ },
+ "00012055": {
+  "priority_facts": "Suspicious foreign sign-ins on a user's account; suspected takeover.",
+  "priority_rule": "H5",
+  "priority": "High",
+  "facts": "Suspected account takeover of a user login.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2"
+ },
+ "00012056": {
+  "priority_facts": "Device under the dash smoked and burned; physical hazard.",
+  "priority_rule": "H3",
+  "priority": "High",
+  "facts": "Tracker overheating and smoking; asks if others are safe.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2"
+ },
+ "00012057": {
+  "priority_facts": "Whole fleet stopped updating.",
+  "priority_rule": "C1",
+  "priority": "Critical",
+  "facts": "Status and ETA on whole-fleet outage.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2"
+ },
+ "00012058": {
+  "priority_facts": "Same 11 North depot trucks still not reporting, four days.",
+  "priority_rule": "H1",
+  "priority": "High",
+  "facts": "Follow-up on depot offline trucks; KB-002 depot checks.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012059": {
+  "priority_facts": "None of the dispatchers can sign in via SSO; team cannot work.",
+  "priority_rule": "H2",
+  "priority": "High",
+  "facts": "SSO identity provider rejection for all dispatchers; KB-001.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none"
+ },
+ "00012060": {
+  "priority_facts": "Account past due; customer follows up on correcting a paid invoice still shown as owed.",
+  "priority_rule": "H7",
+  "priority": "High",
+  "facts": "Follow-up on disputed past-due balance.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing"
+ }
+}

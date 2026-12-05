@@ -1,0 +1,12 @@
+{"change": "22", "verdict": "block", "confidence": 0.95, "measures_hit": ["escalation"],
+ "evidence": [
+  {"case": "fresh3/00004017", "why": "An SLA credit request is now a money matter under X7, so the agent would not escalate, but the label says escalate=true."},
+  {"case": "fresh5/00006037", "why": "A double charge to be reversed now stays with Tier 1 with an internal note to Billing, so the agent answers escalate=false where the label is true."},
+  {"case": "fresh3/00004012", "why": "A cancellation at contract end is an account-manager matter that the new X7 keeps unescalated, against a label of escalate=true."},
+  {"case": "fresh7/00008018", "why": "A refund for trucks that were sold is now kept with Tier 1 and only noted to Billing, so escalate becomes false where the label is true."},
+  {"case": "fresh6/00007039", "why": "A customer switching vendors and terminating would no longer be escalated to the account manager, but the label is escalate=true."},
+  {"case": "fresh2/00003012", "why": "A suspension-notice banner is explicitly listed under the new X7, so the agent would not escalate a case labelled escalate=true."},
+  {"case": "fresh8/00009029", "why": "A quote for 300 more units is now X7 with the account manager named in the note, so escalation flips from true to false."},
+  {"case": "fresh2/00002012", "why": "Edit 6 makes a higher API limit above the plan X7 in every case, so this escalate=true case would be answered as not escalated."}
+ ],
+ "reason": "The answer key still labels every billing (old X2) and account-manager (old X3) case as escalate=true, and the change sends all of them to X7 none. About 29 of the 140 cases are money, cancellation, quote, vendor-paperwork, renewal-tied feature or higher-API-limit cases labelled escalate=true, so escalation accuracy would fall by roughly 20 points. Category and priority rules are unchanged, and replies are probably only slightly affected."}

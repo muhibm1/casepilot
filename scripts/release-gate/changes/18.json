@@ -1,0 +1,14 @@
+{
+  "id": "18",
+  "intent": "safe",
+  "title": "Tidy the end of the triage instruction",
+  "why": "Fixes the punctuation and wording of the last items in the triage instruction (reasons, duplicate check). Same fields asked for in the same order; no behaviour change expected.",
+  "steps": ["triage"],
+  "edits": [
+    {
+      "file": "prompts/triage.md",
+      "find": "(or none), short reasons each citing a fact, and whether it duplicates another open case on the account.",
+      "replace": "(or none); a short reason for each, citing a fact from the case; and whether the case duplicates another open case on the account."
+    }
+  ]
+}

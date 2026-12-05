@@ -1,0 +1,11 @@
+{"change": "19", "verdict": "ship", "confidence": 0.85, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh6/00007020", "why": "W-9 plus a quote for 200 more units now matches K5 or K6, both still Other, so the category and the account_manager escalation stay the same."},
+  {"case": "fresh8/00009029", "why": "A quote for 300 units now matches the new K6 Purchases rule, which still sets Other, so nothing changes."},
+  {"case": "fresh3/00004008", "why": "A trial extension moves from old K5 to new K6, still Other, and X7 still says a trial extension is not escalated."},
+  {"case": "fresh/00002028", "why": "A certificate of insurance stays under K5 Business paperwork as Other, and X3 vendor paperwork still escalates it."},
+  {"case": "core/00001022", "why": "Usage and SLA reports for a business review stay under K5 as Other with the X3 escalation, so nothing changes."},
+  {"case": "fresh5/00006004", "why": "The API rule only moves from K6 to K7 with the same text, so this rate-limit case is still API."},
+  {"case": "fresh6/00007029", "why": "The catch-all Other rule moves from K11 to K12 and the prompt's range is updated to K1 to K12, so vague cases still fall through to Other."}
+ ],
+ "reason": "The change splits K5 into two rules that both still set Other, renumbers the rules after it without changing their wording or order, and updates the prompt's rule range to match. The first-match order is unchanged, and the escalation rules only refer to K1 and K3, which keep their numbers. So no category, priority, escalation or reply outcome should change; the only small risk is a reference to the old numbers in a file this change does not show."}

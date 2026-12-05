@@ -28,7 +28,9 @@ const HELP = `casepilot: a support-case agent for Salesforce that proposes, neve
   casepilot reject <proposalId>        reject one proposal
   casepilot audit <caseNumber>         the audit log for a case
   casepilot review [--port n]          the approval queue as a local web page (127.0.0.1, token in the link)
-  casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture, rest-mock, or rest-org: the real org, read only); --cases adds a separate case set scored against its own --expected file
+  casepilot eval [--backend b] [--cases f --expected f]   run the agent over the seeded cases and score it (fixture, rest-mock, or rest-org: the real org, read only); --cases adds a separate case set scored against its own --expected file; --release <name> runs a release from releases/ and records its fingerprint; --traces <dir> writes a step record per case
+  casepilot gate score|check|accept|waive|rescore --release <name> [--runs n] [--jobs n] [--traces dir] [--shelves golden_open,guard] [--by name] [--reason text]   the release gate: score runs the model on the gate's cases and writes a scorecard; check calls no model and says ship, block or run again; accept records the release later changes are compared with; waive signs a waiver for a blocked release; rescore scores stored answers again after labels are corrected, with no model calls
+  casepilot health --traces <dir> [--agentops <dir>] [--simulated] [--period day|hour|all] [--periods f] [--baseline id] [--current id] --out <file.html>   the agent health page: one HTML file with runs, failures, time, tokens, safety counts, alerts and a step view of any run; reads trace files only and calls no model
   casepilot eval-retrieval [--split dev|heldout] [--k 3] [--ranker keyword|bm25|vocab|bm25+vocab] [--out dir]   score knowledge retrieval against the gold set (held-out needs --frozen)
   casepilot seed [--force]             create the fixture accounts, contacts and cases in an org (run as an admin)
   casepilot seed --cases f             add a separate case set (e.g. a blind eval set) to an already seeded org, safe to re-run (run as an admin)
@@ -75,7 +77,7 @@ export async function main(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, votes: { type: "string" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" }, cases: { type: "string" }, expected: { type: "string" } },
+    options: { model: { type: "string" }, via: { type: "string" }, by: { type: "string" }, status: { type: "string" }, out: { type: "string" }, only: { type: "string" }, help: { type: "boolean", short: "h" }, reason: { type: "string" }, backend: { type: "string" }, port: { type: "string" }, force: { type: "boolean" }, split: { type: "string" }, k: { type: "string" }, frozen: { type: "boolean" }, votes: { type: "string" }, ranker: { type: "string" }, name: { type: "string" }, "exit-on-stdin-close": { type: "boolean" }, cases: { type: "string" }, expected: { type: "string" }, release: { type: "string" }, traces: { type: "string" }, runs: { type: "string" }, agentops: { type: "string" }, simulated: { type: "boolean" }, period: { type: "string" }, periods: { type: "string" }, baseline: { type: "string" }, current: { type: "string" }, jobs: { type: "string" }, shelves: { type: "string" } },
   });
   const [cmd, arg] = positionals;
   if (values.help || !cmd) {
@@ -120,14 +122,76 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   if (cmd === "eval") {
-    const model = pickModel(values.model, values.via, values.votes);
+    let model: CaseModel;
+    let release: { name: string; fingerprint: string; steps: { triage: string; draft: string } } | undefined;
+    if (values.release !== undefined) {
+      if (values.model !== undefined || values.via !== undefined || values.votes !== undefined) throw new Error("--release sets the model and votes; leave out --model, --via and --votes.");
+      const { loadReleaseConfig, fingerprint, modelFor } = await import("./release.js");
+      const cfg = loadReleaseConfig(values.release);
+      const fp = fingerprint(cfg, REPO_ROOT);
+      model = modelFor(cfg);
+      release = { name: cfg.name, fingerprint: fp.release, steps: fp.steps };
+    } else model = pickModel(values.model, values.via, values.votes);
     const backend = values.backend ?? "fixture";
     if (backend !== "fixture" && backend !== "rest-mock" && backend !== "rest-org") throw new Error(`Unknown backend "${backend}". Use fixture, rest-mock or rest-org.`);
-    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}) });
+    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}), ...(release ? { release } : {}), ...(values.traces ? { traceDir: values.traces } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);
     console.log(result.markdown);
     console.log(`\nWritten: ${paths.json}\n         ${paths.markdown}`);
+    return 0;
+  }
+
+  if (cmd === "gate") {
+    const { loadReleaseConfig, modelFor } = await import("./release.js");
+    const gate = await import("./gate/gate.js");
+    if (!values.release) throw new Error("gate needs --release <name>.");
+    const cfg = loadReleaseConfig(values.release);
+    if (arg === "score") {
+      const runs = Number(values.runs ?? "1");
+      if (!Number.isInteger(runs) || runs < 1 || runs > 5) throw new Error("--runs takes a whole number from 1 to 5.");
+      const { path, scorecard } = await gate.scoreRelease(cfg, () => modelFor(cfg), { runs, jobs: Number(values.jobs ?? "1"), ...(values.shelves ? { shelves: values.shelves.split(",") as Array<"guard" | "golden_open" | "golden_sealed" | "truth" | "pending_label"> } : {}), ...(values.only ? { only: values.only.split(",") } : {}), ...(values.traces ? { keepTraces: values.traces } : {}) });
+      console.log(`Scorecard for ${cfg.name} (${scorecard.fingerprint.slice(0, 12)}): ${scorecard.runs.length} case results. Written: ${path}`);
+      return 0;
+    }
+    if (arg === "check") {
+      const v = gate.checkRelease(cfg, cfg.name === "production" ? { floorPct: gate.PRODUCTION_FLOOR_PCT } : {});
+      console.log(JSON.stringify(v, null, 2));
+      console.log(`\n${v.decision.toUpperCase()}: ${v.reasons.join(" ")}`);
+      return v.decision === "ship" ? 0 : v.decision === "run_again" ? 3 : 1;
+    }
+    if (arg === "accept") {
+      gate.acceptRelease(cfg, by);
+      console.log(`Accepted ${cfg.name} as the release later changes are compared with.`);
+      return 0;
+    }
+    if (arg === "waive") {
+      gate.waiveRelease(cfg, by, values.reason ?? "");
+      console.log(`Waiver for ${cfg.name} signed by ${by} and recorded in the gate ledger.`);
+      return 0;
+    }
+    if (arg === "rescore") {
+      const r = gate.rescoreRelease(cfg, by, values.reason ?? "");
+      console.log(`Rescored the stored answers of ${cfg.name} against today's labels (no model calls): ${r.changed.length} case results changed, ${r.dropped} set aside. Recorded in the gate ledger. Written: ${r.path}`);
+      return 0;
+    }
+    throw new Error("gate takes score, check, accept, waive or rescore.");
+  }
+
+  if (cmd === "health") {
+    if (!values.out || (!values.traces && !values.agentops)) throw new Error("health needs --traces <dir> (or --agentops <dir>) and --out <file.html>.");
+    const health = await import("./health/command.js");
+    const { LEDGER_PATH } = await import("./gate/ledger.js");
+    const period = values.period ?? "day";
+    if (period !== "day" && period !== "hour" && period !== "all") throw new Error(`Unknown period "${period}". Use day, hour or all.`);
+    const { path, data } = await health.writeHealthPage({
+      out: values.out, ...(values.traces ? { traces: values.traces } : {}), ...(values.agentops ? { agentops: values.agentops } : {}),
+      simulated: values.simulated === true, periods: values.periods ? health.readPeriodsFile(values.periods) : period,
+      ...(values.baseline ? { baseline: values.baseline } : {}), ...(values.current ? { current: values.current } : {}),
+      ledgerPath: LEDGER_PATH, gateVerdict: (rel) => health.gateVerdictFor(REPO_ROOT, rel),
+    });
+    console.log(`Health page written: ${path}\n${data.runCounts.loaded} runs, ${data.periods.length} periods, ${data.alerts.length} alerts.`);
+    for (const a of data.alerts) console.log(`  ${a.kind} ${a.workflow}/${a.step}: ${a.message}`);
     return 0;
   }
 

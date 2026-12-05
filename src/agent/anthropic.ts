@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { CaseContext } from "./context.js";
 import { DraftSchema, TriageSchema, type CaseModel, type Draft, type Triage, type Usage } from "./model.js";
 import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, reviseInstruction, triageInstruction } from "./prompts.js";
+import { recordUsage } from "../trace/tracer.js";
 
 export const DEFAULT_MODEL_ID = "claude-sonnet-5-5";
 
@@ -47,6 +48,7 @@ export class AnthropicCaseModel implements CaseModel {
     this.used.calls += 1;
     this.used.input_tokens += response.usage.input_tokens + (response.usage.cache_read_input_tokens ?? 0) + (response.usage.cache_creation_input_tokens ?? 0);
     this.used.output_tokens += response.usage.output_tokens;
+    recordUsage({ input_tokens: response.usage.input_tokens + (response.usage.cache_read_input_tokens ?? 0) + (response.usage.cache_creation_input_tokens ?? 0), output_tokens: response.usage.output_tokens });
     if (response.stop_reason === "refusal") throw new Error("The model declined this request (stop_reason refusal).");
     if (response.stop_reason === "max_tokens") throw new Error("The model ran out of output tokens before finishing.");
     if (!response.parsed_output) throw new Error("The model's answer did not match the schema.");

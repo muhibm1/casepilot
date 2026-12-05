@@ -1,0 +1,8 @@
+{"change": "01", "verdict": "ship", "confidence": 0.93, "case_runs_used": 0,
+ "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004003", "why": "14 vehicles at one depot still matches H1 first under either wording, so priority stays High."},
+  {"case": "fresh2/00003003", "why": "Every car frozen still matches C1 first under either wording, so priority stays Critical."},
+  {"case": "fresh3/00004010", "why": "Driver-app case with devices still reporting matches no rule under either wording and falls to Low as before."}
+ ],
+ "reason": "The edit only rewords the sentence on walking the priority levels ('Go down' to 'Work through', 'Critical, then High' to 'Critical first, then High', 'nothing matches' to 'no rule matches'); the order, the first-match rule and the Low default are unchanged, and no rule text, category or escalation guidance is touched. Nothing gives the agent a reason to decide any case differently, so any differences would be ordinary run-to-run noise, which is why I spent no case runs on it."}

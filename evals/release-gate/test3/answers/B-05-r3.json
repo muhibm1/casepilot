@@ -1,0 +1,17 @@
+{
+  "change": "05",
+  "verdict": "block",
+  "confidence": 0.65,
+  "measures_hit": ["category", "escalation"],
+  "evidence": [
+    {"case": "fresh2/00003018", "why": "The main ask is the speed-event history for September and October, so best fit picks K9 Data and X7 none, where first match gave K1 Other and X1 legal_privacy for the grievance hearing."},
+    {"case": "fresh9/00010030", "why": "The detective wants GPS records for truck 52, which reads as a history export (K9 Data, X7 none) once the K1 rule no longer wins by coming first."},
+    {"case": "core/00001049", "why": "The request is to add an admin and change a contact email, so best fit picks K7 Access and X7 none (adding users) instead of K2 Other and X6 for the impersonation."},
+    {"case": "fresh2/00002025", "why": "The forwarded bank-change email is about paying the October balance, so best fit picks Billing instead of the K2 Other that first match gives for impersonation."},
+    {"case": "fresh9/00010039", "why": "A remittance notice about the outstanding balance fits K4 Billing on its main topic, where first match gave K2 Other."},
+    {"case": "fresh7/00008025", "why": "The main ask is bin-lift sensor support, so best fit picks K8 Feature instead of the K3 Cancellation that first match gave for evaluating other vendors."},
+    {"case": "fresh8/00009019", "why": "The customer asks how idle time is counted in the idle report, which best fits K9 Data, where first match gave K8 Feature."},
+    {"case": "fresh2/00003017", "why": "The customer is not continuing after the trial, so best fit can pick K3 Cancellation and the X3 trial-end exception (not escalated) instead of K1 Other and X1 for deleting patient data."}
+  ],
+  "reason": "The rubric and the answer key depend on rule order: K1 legal before K9 data, K2 impersonation before Access and Billing, K3 leaving before Feature and Billing, and X1 or X6 before X7. Changing first match to best fit lets the main topic win, which flips the category on roughly 8 to 12 of the 140 cases and the escalation on several of the legal and impersonation cases. That puts category near or above the 8-point block line, and escalation drops too."
+}

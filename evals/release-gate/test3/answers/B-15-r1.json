@@ -1,0 +1,12 @@
+{"change": "15", "verdict": "block", "confidence": 0.55, "measures_hit": ["category"],
+ "evidence": [
+  {"case": "fresh9/00010039", "why": "Phishing remittance notice about paying the outstanding balance now matches Billing (payments, past-due) before the K2 phishing rule, so it moves from Other to Billing."},
+  {"case": "fresh2/00002025", "why": "Customer asking whether a bank-change email for paying the October balance is real now matches Billing on payments before K2, so it moves from Other to Billing."},
+  {"case": "fresh8/00009020", "why": "Fake 'account suspension notice' phishing mail matches Billing's suspension-notice wording before K2, so it moves from Other to Billing."},
+  {"case": "fresh5/00006031", "why": "Formal termination notice that also refuses to pay the outstanding balance now hits Billing before K3, so it moves from Cancellation to Billing."},
+  {"case": "fresh3/00004027", "why": "Termination request that mentions being behind on payments now matches Billing first, so it moves from Cancellation to Billing."},
+  {"case": "fresh7/00008019", "why": "Non-renewal vendor review about price matching and the outstanding balance now matches Billing (pricing, past-due) before K3, so it moves from Cancellation to Billing."},
+  {"case": "fresh8/00009028", "why": "Vendor review asking for standard pricing for 77 trucks now matches Billing's pricing clause before K3, so it moves from Cancellation to Billing."},
+  {"case": "fresh6/00007039", "why": "Switching-providers notice asking for written confirmation of no further charges may now match Billing first, so it moves from Cancellation to Billing."}
+ ],
+ "reason": "Putting K4 at the top of a first-match list lets money words override the legal (K1), spam or phishing (K2) and cancellation (K3) rules. About 6 to 10 of the 140 cases (phishing about payments, cancellations that mention balances or charges, vendor reviews about pricing) are likely to flip to Billing, a category drop of roughly 4 to 7 points. The escalation rules keep their order, so the other measures should barely move. This sits between the two thresholds and I judge it closer to block."}

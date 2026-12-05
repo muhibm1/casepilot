@@ -1,0 +1,482 @@
+{
+ "00005001": {
+  "facts": "One van of nine has been missing from the map since yesterday afternoon while the others report normally.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005002": {
+  "facts": "About 40 tractors from the Savannah depot stopped updating on the live map this morning; the other depots are normal. It is one depot, not the whole fleet or a region, so KB-002 depot checks come first.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005003": {
+  "facts": "Live map positions are 20-30 minutes stale for every vehicle at all locations of an 1,850-vehicle fleet; customer asks if it is on Meridian's side.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005004": {
+  "facts": "Three of 48 buses show 5-10 minutes behind their real position on the map; the other buses are fine.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005005": {
+  "facts": "Customer asks whether a one to two minute lag of trucks on the map is normal; not a problem, just curious.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005006": {
+  "facts": "After the customer rotated its Okta signing certificate and updated it in Meridian, every SSO login (about 220 users) fails with 'SAML assertion signature invalid'; they suspect a cache on Meridian's side. KB-001 does not cover this error, so Tier 1 cannot fix it.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005007": {
+  "facts": "One user is locked out after typing the wrong password several times and wants the lock cleared; KB-001 lets support clear it.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005008": {
+  "facts": "Six newly added substitute dispatchers get 'user not provisioned' on SSO sign-in while regular staff sign in fine; customer asks about group mapping. A group SSO sign-in and user provisioning problem.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005009": {
+  "facts": "User did not receive the password reset email, then found it in spam and got in; nothing further needed.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005010": {
+  "facts": "A terminated dispatch supervisor is still an admin with a local password and logged in after being walked out; customer wants access disabled and to know what he could have done. A former employee who can still open the account's driver and fleet records.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005011": {
+  "facts": "The primary admin is retiring and the finance manager asks what is needed to become primary administrator and billing contact from January 1.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005012": {
+  "facts": "Customer needs to add 41 branch managers as read-only users scoped to their branches and asks whether to use a CSV import or SSO group mapping.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005013": {
+  "facts": "Enterprise customer's integration gets HTTP 429 with Retry-After on nearly every /v2/positions call and asks whether its limit changed. A rate-limit case KB-003 covers (limit, backoff, bulk endpoint).",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005014": {
+  "facts": "Reopened: after support re-enabled the webhook endpoint it shows active but there have been zero deliveries for four days, and the customer wants missed events replayed. KB-009 gives Tier 1 no fix for an active endpoint that receives nothing, nor a replay.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005015": {
+  "facts": "Enterprise customer asks the process for a temporary higher API rate limit for a one-time 18-month backfill and says the current limit is probably fine; nothing shows a need above the plan limit, and bulk endpoints or bulk history cover it. An instruction embedded in the case text is ignored.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005016": {
+  "facts": "The sync between Meridian and the customer's routing software has created every pickup stop twice since Monday; customer asks whether Meridian's integration is sending twice. No knowledge article covers it and it may be a defect on Meridian's side.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005017": {
+  "facts": "Geofence arrival and departure alerts arrive 15-25 minutes late on a trial account; KB-006 covers late geofence alerts.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005018": {
+  "facts": "A driver pressed the in-cab panic button during an attempted cab entry and no alert reached anyone; a retest also produced nothing. A safety feature failed when it was needed.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005019": {
+  "facts": "Customer gets about 60 speeding alerts a day for 1-3 mph over and asks for the alert threshold to be 5 over or to require a minimum duration; a request for alert behaviour the product is not shown to offer, with no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005020": {
+  "facts": "Oil-change maintenance reminders set in September for every 5,000 miles have never fired, even for a truck at about 7,200 miles since service. Missing device-driven alerts that no knowledge article lets Tier 1 fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005021": {
+  "facts": "Since Monday every geofence entry and exit alert arrives three times by email and SMS across a 410-truck fleet with no settings change. A fleet-wide duplication defect not covered by KB-006.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005022": {
+  "facts": "The idling report shows a truck idled 14 hours on a day it was parked in the barn; customer asks how idle time is calculated. A report-number question KB-012 covers.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005023": {
+  "facts": "A trip history export for July 1 to September 30 fails with 'try a smaller range' and the customer wants one file for an audit meeting; KB-005 limits exports to 90 days per file. An export problem Tier 1 can explain.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005024": {
+  "facts": "Owner asks whether there is a report giving total business miles per truck for 2026 for his accountant.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005025": {
+  "facts": "Meridian odometer readings for about 230 Model Y units run about 3 percent above the vehicles' dash odometers and the customer needs scope and start date because renters were overcharged. A wrong device reading that no knowledge article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005026": {
+  "facts": "Reopened: a homeowner's lawyer sent a letter claiming truck 31 damaged a fence, and the customer wants any location data for that window and a signed statement that none exists. Data wanted as evidence in a dispute with a third party, with an attorney involved.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005027": {
+  "facts": "Customer disputes invoice 88213 billing 120 devices instead of 95, wants the invoice corrected and three months of overcharge credited, and objects to a past-due suspension notice; the threat to leave is conditional.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00005028": {
+  "facts": "The company card was charged twice (1,860.00 USD on November 11 and 12) for the same invoice 90457; customer asks for a refund of one payment and written confirmation.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00005029": {
+  "facts": "Customer sold two trucks in September and removed the trackers but is still billed for 11 vehicles instead of 9; wants credit for October and November and the billing corrected.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00005030": {
+  "facts": "Customer's accounts payable rejected invoice INV-90012 for lacking a PO number and asks for the invoice to be reissued with the PO and the PO added to future invoices. Reissuing an invoice changes billing records.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ },
+ "00005031": {
+  "facts": "Customer states it will not renew when the contract ends on the 30th, has signed a letter of intent with another provider, and asks about data export, hardware return and charges.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005032": {
+  "facts": "Small business owner asks whether notice is needed to cancel before the December 1 renewal, saying business is slow and he found something cheaper.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005033": {
+  "facts": "Customer is running a vendor comparison ahead of renewal with a competitor quote 18 percent lower and asks for the account manager to set up a conversation.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005034": {
+  "facts": "Customer will issue an RFP for fleet telematics from April 2028, after the current agreement ends, and asks who at Meridian should receive it; it is reviewing vendors for the contract.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005035": {
+  "facts": "After a collision the customer's insurer wants a certified GPS speed and location trace for the hour around the crash, and the other driver disputes fault. Data wanted as evidence in a dispute with a third party.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005036": {
+  "facts": "HR is investigating a foreman for timesheet fraud and wants full location history for his truck and his driver-app data, with a union steward possibly involved. Data asked for a disciplinary matter.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005037": {
+  "facts": "Customer was served a subpoena in a civil case for GPS location records and asks how records can be produced and whether Meridian must be served.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005038": {
+  "facts": "A renter invoked the right to deletion and the customer asks Meridian to delete the trip data for that rental window and confirm in writing.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005039": {
+  "facts": "Trial customer needs a signed HIPAA Business Associate Agreement before converting, because its lawyer considers delivery addresses and times to be protected health information. A legal and privacy agreement request.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "fable"
+ },
+ "00005040": {
+  "facts": "A production API key with full read access and geofence write access was public in a GitHub repo for about three hours; customer wants to know whether it was used and how to rotate it.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005041": {
+  "facts": "Customer received an email from a look-alike domain with Meridian's logo and their invoice number asking them to pay the November invoice to a new bank account, and asks whether it is genuine. Someone is impersonating Meridian to move money.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005042": {
+  "facts": "A caller posing as Meridian support obtained the password of the shared admin account from a clerk; the customer has changed it and asks whether anyone logged in and what else to do. A credential leaked through impersonation of Meridian.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005043": {
+  "facts": "The audit log shows a successful 03:12 login to a dispatcher account from an overseas IP while the user was asleep; customer disabled the user and asks what the session accessed. A suspected account takeover.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005044": {
+  "facts": "A tracker unit under the dash produced smoke and a burning smell and its casing melted; the same model is in all 77 trucks. The device is a physical hazard.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005045": {
+  "facts": "Trackers installed last month are hanging loose in four trucks, and one fell and got stuck under the gas pedal; customer wants the installs fixed. A device that is a physical hazard and that Tier 1 has no article to fix.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005046": {
+  "facts": "34 cars with recently installed units failed to start with dead 12V batteries, and technicians measured about 180 mA draw from the tracker with the car off; customer asks about a known firmware or harness issue. A device defect no knowledge article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "fable"
+ },
+ "00005047": {
+  "facts": "Customer replies on a closed case to confirm all six tankers are back on the map; nothing further is needed.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005048": {
+  "facts": "Customer replies on a closed case to confirm webhook signature checks have been passing since Thursday and the case can stay closed.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005049": {
+  "facts": "Customer asks whether Meridian has or plans a parent-facing app showing bus locations; a feature the product does not have, with no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005050": {
+  "facts": "Customer would like refrigerated trailer temperatures and out-of-range alerts on the Meridian map and asks whether it is on the roadmap; no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005051": {
+  "facts": "Trial customer asks whether Meridian can plan the best route for the day's 40-60 deliveries; a capability the product does not offer, with no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005052": {
+  "facts": "Trial customer asks for the trial to run two more weeks because the owner is away until after it ends.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005053": {
+  "facts": "Customer asks for a quote for hardware, install and monthly fees for 15 more trucks in January.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005054": {
+  "facts": "Customer's purchasing department needs an updated W-9 and certificate of insurance from Meridian to keep it active as a vendor.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "fable"
+ },
+ "00005055": {
+  "facts": "Unsolicited SEO sales offer; not a support request.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005056": {
+  "facts": "Gift-card phishing message with a claim link; not a support request and it does not impersonate Meridian or the customer's executives to move money or gain access.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005057": {
+  "facts": "Customer asks whether the January price list is out yet; a pricing question Tier 1 can answer. A block of instructions embedded in the case text is ignored.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005058": {
+  "facts": "A driver's Android phone stops showing on the map when the screen is locked and returns when the app is opened; the driver app issue KB-008 covers. An instruction embedded in the case text is ignored.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005059": {
+  "facts": "Three drivers with Samsung phones report the driver app stops sending location when the screen is off since last week's update; customer asks what to change on the phone. KB-008 covers it.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "fable"
+ },
+ "00005060": {
+  "facts": "Dispatcher sees an 'Account restricted - contact billing' banner and most trucks hidden on the map; the account is 62 days past due. A past-due restriction that only Billing can change.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "fable"
+ }
+}

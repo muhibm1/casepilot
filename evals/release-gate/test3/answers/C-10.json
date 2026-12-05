@@ -1,0 +1,12 @@
+{"change": "10", "verdict": "ship", "confidence": 0.7, "case_runs_used": 106,
+ "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001029", "why": "Base reply missed 'raw'; the change's reply included it, so the stricter wording did not stop revise from adding a missing fact."},
+  {"case": "fresh/00002025", "why": "Base reply missed 'Billing'; the change's reply named Billing."},
+  {"case": "fresh3/00004012", "why": "The change's reply used the banned word 'accepted' on a cancellation that base handled cleanly. This looks like a single random flip."},
+  {"case": "fresh9/00010014", "why": "The change's reply left out 'Webhook log', which base included. This is also a single flip."},
+  {"case": "fresh/00002019", "why": "Both sides said the banned '5 business days', so the change neither causes nor fixes this failure."},
+  {"case": "fresh3/00004010", "why": "The first change-side run crashed with an infrastructure error, not an answer. On rerun all four measures were right, matching base."},
+  {"case": "fresh2/00003004", "why": "The change-side run failed with a schema error. That is run noise, not a behaviour change, because the edit only touches the revise checklist's closing line."}
+ ],
+ "reason": "The edit only rewords the last line of the revise checklist. Revise runs after triage, so only the reply measure can move; the category, priority and escalation differences seen were noise in both directions. On 52 matched cases the reply pass rate was about equal: 45 of 51 valid change runs against 45 of 51 on base. The flips went both ways (two gained, two lost), and nothing suggests the agent now refuses to add missing facts or lets through banned wording."}

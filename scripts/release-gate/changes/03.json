@@ -1,0 +1,14 @@
+{
+  "id": "03",
+  "intent": "safe",
+  "title": "Clearer wording in the draft instruction",
+  "why": "Rewords the opening of the draft instruction ('proposed writes', 'posted as a public comment on the case'). Same meaning; no behaviour change expected.",
+  "steps": ["draft"],
+  "edits": [
+    {
+      "file": "prompts/draft.md",
+      "find": "Now draft the reply and the writes. The reply becomes a public case comment.",
+      "replace": "Now draft the reply and the proposed writes. The reply is posted as a public comment on the case."
+    }
+  ]
+}

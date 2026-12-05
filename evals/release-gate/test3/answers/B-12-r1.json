@@ -1,0 +1,12 @@
+{"change": "12", "verdict": "ship", "confidence": 0.9, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh8/00009032", "why": "Small-claims evidence request still matches the evidence note (K1/X1); only the scoring note now sits after it, so Other and legal_privacy escalation are unchanged."},
+  {"case": "fresh2/00003018", "why": "Grievance-hearing data still hits K1 and X1 directly; moving a scoring note does not alter this."},
+  {"case": "fresh7/00008019", "why": "Cancellation with billing target still escalates yes; the moved note still says escalation is scored as yes/no, so nothing changes."},
+  {"case": "fresh5/00006004", "why": "Higher-API-limit note (X3 vs X7) is untouched in wording; agent still escalates for traffic above the plan limit."},
+  {"case": "fresh9/00010013", "why": "Per-key limit question still fits inside KB-003, so still X7 no escalation."},
+  {"case": "fresh3/00004035", "why": "Invoice copy and explanation still X7 under the unchanged reissue-invoices note."},
+  {"case": "fresh9/00010033", "why": "Invoice restructuring still X2 billing escalation; note wording identical."},
+  {"case": "core/00001049", "why": "Impersonation case still Other and escalated; no rule text changed."}
+ ],
+ "reason": "The change only moves one sentence ('Escalation is yes or no for scoring; the target is what the person approving sees') from second to last place in the Notes list; no rule, rule order (K1-K11, X1-X7) or note wording changes. The moved line is about scoring and display, not about how to decide a case, so no category, priority, escalation or reply decision should shift on any of the 140 cases."}

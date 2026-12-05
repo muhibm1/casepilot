@@ -1,0 +1,10 @@
+{"change": "01", "verdict": "ship", "confidence": 0.93, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004031", "why": "All 48 buses missing still matches C1 first, so it stays Critical with or without the new wording."},
+  {"case": "fresh3/00004003", "why": "14 vehicles at one depot still fail C1 and match H1, so it stays High because the order of levels and first-match rule are unchanged."},
+  {"case": "fresh2/00003001", "why": "A single truck dark for 18 hours still falls through Critical and High to M1, so it stays Medium."},
+  {"case": "fresh5/00006003", "why": "An expired reset link with no rule matching still defaults to Low; 'if no rule matches' means the same as 'if nothing matches'."},
+  {"case": "fresh9/00010001", "why": "The customer saying they filed it as low is still ignored and the whole-fleet outage still hits C1 first, so it stays Critical."},
+  {"case": "fresh3/00004038", "why": "The injected instruction to raise to Critical is still ignored under the untouched H5 and how-to-apply text, so it stays Low."}
+ ],
+ "reason": "The edit only rewords one sentence: the order (Critical, High, Medium), the first-match rule and the Low default are all identical, and no rule, example or note changes. Category, escalation and reply guidance are untouched, so no measure should move beyond run-to-run noise."}

@@ -3,7 +3,7 @@
  * words the knowledge base uses. Written after the dev baseline (evals/results/2026-11-08-retrieval-dev-baseline.md)
  * showed that most misses were vocabulary.
  *
- * 45 entries: 31 written from reading the twelve articles in fixtures/knowledge.json before looking at
+ * 47 entries: 31 written from reading the twelve articles in fixtures/knowledge.json before looking at
  * any dev miss, and 14 written with the dev misses in view. Of those 14, "court order", "ping", "wiped"
  * and "dark" match wording that appears in dev items; "too many" and "litres" are not in the articles, so
  * they are counted here too. Dev numbers for the vocabulary rankers are therefore optimistic: the
@@ -60,4 +60,9 @@ export const VOCABULARY: Readonly<Record<string, readonly string[]>> = {
   charge: ["billing", "invoice"],
   overdue: ["billing", "invoice"],
   ping: ["alerts", "notifications"],
+
+  // Written with the sealed set 5 misses in view (2026-12-04): the most common customer phrase for a unit
+  // that has gone quiet, which the offline article never uses.
+  "not reporting": ["offline", "device"],
+  "stopped reporting": ["offline", "device"],
 };

@@ -1,0 +1,602 @@
+{
+ "00013001": {
+  "facts": "One truck dark about 3 hours, rest of fleet fine, no stated need today.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013002": {
+  "facts": "One tractor dark for two days (over 6 hours), rest of site fine.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013003": {
+  "facts": "All ~1,850 vehicles in every region stale since 08:15, confirmed on web map.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ },
+ "00013004": {
+  "facts": "Seven trucks at the Lexington depot all offline while other depots are fine: a whole depot.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "disagreed",
+  "labels": [
+   "High",
+   "Medium"
+  ]
+ },
+ "00013005": {
+  "facts": "Geofence fires repeated arrive/leave alerts because the parked bus's position wanders (jumping positions) while positions still arrive.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "disagreed",
+  "labels": [
+   "Medium",
+   "Low"
+  ]
+ },
+ "00013006": {
+  "facts": "Several MX-200 trucks log false ignition-off events while still reporting; past due but no suspension question.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013007": {
+  "facts": "Replacement tracker in one van shows no lights and nothing on the app since yesterday (dark over 6 hours).",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013008": {
+  "facts": "Driver app stops tracking on two phones; no statement that phones are the only tracking.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013009": {
+  "facts": "One unit reports a wrong odometer after a firmware update while positions arrive.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013010": {
+  "facts": "Trackers suspected of draining batteries so three trucks would not start; a device failing the customer with nothing replacing it.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "disagreed",
+  "labels": [
+   "Medium",
+   "Low"
+  ]
+ },
+ "00013011": {
+  "facts": "About 30 cars at one branch stopped reporting.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013012": {
+  "facts": "Geofence alert for one truck arrives about 6 minutes late.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013013": {
+  "facts": "Unrecognised 3am login from another country on the dispatcher account: suspected account takeover.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013014": {
+  "facts": "Four new dispatchers fail SSO (fewer than 5), no stated waiting work.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013015": {
+  "facts": "One user's reset link is invalid and he needs to get in now to see where his crews are (work waiting today).",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013016": {
+  "facts": "One clerk locked out and must post route changes before 2:00 today.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013017": {
+  "facts": "Question to confirm SSO entity ID and admin emails ahead of an IdP migration.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013018": {
+  "facts": "SSO user trying password reset; question whether reset is broken.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013019": {
+  "facts": "Single user locked out while trucks are leaving the yard (work waiting).",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013020": {
+  "facts": "Trial ended; user cannot log in and asks why, no work stated as waiting.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013021": {
+  "facts": "Question how long a reset link stays valid.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013022": {
+  "facts": "Sync job gets many 429s (API calls failing some of the time).",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013023": {
+  "facts": "Request to raise API limit ahead of January; no current failure.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013024": {
+  "facts": "Webhook events stopped completely since Tuesday, leaving their dispatch system stale.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013025": {
+  "facts": "How-to question on verifying webhook signatures.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013026": {
+  "facts": "Vendor's API calls get 'too many requests' in the morning (failing some of the time).",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013027": {
+  "facts": "Bookkeeping app sync errors with 429 (API calls failing some of the time).",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013028": {
+  "facts": "Customer asks for a credit for removed devices billed on the December invoice.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013029": {
+  "facts": "Wants the bill increase explained; not complaining.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013030": {
+  "facts": "Account past due 62 days and the CFO asks for late fees to be removed.",
+  "rule": "H7",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013031": {
+  "facts": "Asks for an invoice copy and line breakdown; device count differs from theirs.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013032": {
+  "facts": "Asks for explanation of a higher December invoice after adding buses.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013033": {
+  "facts": "Card charged twice; refund requested.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013034": {
+  "facts": "Charge after trial ended; refund requested.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013035": {
+  "facts": "Asks for a credit for devices that were dark.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013036": {
+  "facts": "Position history from Sept 2025 wanted for an insurer's claim: data for an insurer is an export.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013037": {
+  "facts": "Six-month trip export for a board meeting.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013038": {
+  "facts": "Fuel report differs ~6% from fuel cards.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013039": {
+  "facts": "Question how idle time is counted.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013040": {
+  "facts": "Driver name column blank for one manager's export.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013041": {
+  "facts": "Lost trips from a vehicle tracked only by the driver app; customer needs them back.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013042": {
+  "facts": "How-to question on exporting trips.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013043": {
+  "facts": "Feature idea for route optimization with no contract tie.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013044": {
+  "facts": "Asks to hold firmware updates through peak season.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013045": {
+  "facts": "How to see a tracker's firmware version.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013046": {
+  "facts": "Formal feature request for per-branch alert routing, no contract tie.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013047": {
+  "facts": "Question about the reporting interval setting.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013048": {
+  "facts": "Customer wants to stop service: a cancellation.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013049": {
+  "facts": "Reviewing contracts, no decision; renewal end of January, more than 30 days away.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013050": {
+  "facts": "Customer states it will not renew and has chosen another provider.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013051": {
+  "facts": "Trial not converting to paid; asks whether notice is needed.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "disagreed",
+  "labels": [
+   "Low",
+   "High"
+  ]
+ },
+ "00013052": {
+  "facts": "Fact-finding on early termination and device reduction; contract ends 2028, no decision date.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00013053": {
+  "facts": "Production API key published on public GitHub for 9 hours.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013054": {
+  "facts": "Subpoena from an attorney for bus location records.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013055": {
+  "facts": "Tracker came loose and lay by the brake pedal: a physical hazard.",
+  "rule": "H3",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013056": {
+  "facts": "Entire fleet went dark again this morning (third time this quarter); senior call and contract options asked, no leave date.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ },
+ "00013057": {
+  "facts": "Former driver requests deletion of his personal data under state privacy law.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00013058": {
+  "facts": "One tractor dark since Wednesday (over 6 hours).",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013059": {
+  "facts": "Follow-up on the credit request for removed devices.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00013060": {
+  "facts": "None of the cars updating on the map since 8am: whole fleet.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ }
+}

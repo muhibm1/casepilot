@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { CaseContext } from "./context.js";
 import { DraftSchema, TriageSchema, type CaseModel, type Draft, type Triage, type Usage } from "./model.js";
 import { SYSTEM_PROMPT, draftInstruction, newMarker, renderContext, reviseInstruction, triageInstruction } from "./prompts.js";
+import { recordUsage } from "../trace/tracer.js";
 
 export const DEFAULT_CLI_MODEL = "sonnet";
 export const DEFAULT_CLI_TIMEOUT_MS = 180_000;
@@ -79,6 +80,7 @@ export class CommandLineModel implements CaseModel {
     if (u) {
       this.used.input_tokens += (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
       this.used.output_tokens += u.output_tokens ?? 0;
+      recordUsage({ input_tokens: (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), output_tokens: u.output_tokens ?? 0 });
     }
     if (env.is_error === true) throw new Error("The claude command reported an error.");
     let payload: unknown = env.structured_output;

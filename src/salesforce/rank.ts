@@ -38,14 +38,16 @@ function stems(text: string): string[] {
   return tokenize(text).map(stem);
 }
 
-const PHRASES = Object.entries(VOCABULARY).map(([key, to]) => ({ key: key.split(/\s+/).map(stem), to }));
+const PHRASES = Object.entries(VOCABULARY).map(([key, to]) => ({ phrase: key, key: key.split(/\s+/).map(stem), to }));
 
 /** The query plus the knowledge-base words for any vocabulary entry it triggers. Matching is on stems; phrases need adjacent words. */
 export function expandQuery(query: string): string {
   const q = stems(query);
+  const raw = ` ${query.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
   const extra: string[] = [];
-  for (const { key, to } of PHRASES) {
-    const hit = key.length === 1 ? q.includes(key[0]!) : q.some((_, i) => key.every((k, j) => q[i + j] === k));
+  for (const { phrase, key, to } of PHRASES) {
+    // A phrase can hold a stop word ("not reporting") that tokenizing drops, so phrases also match on the raw words.
+    const hit = key.length === 1 ? q.includes(key[0]!) : q.some((_, i) => key.every((k, j) => q[i + j] === k)) || raw.includes(` ${phrase} `);
     if (hit) for (const t of to) if (!extra.includes(t)) extra.push(t);
   }
   return extra.length ? `${query} ${extra.join(" ")}` : query;

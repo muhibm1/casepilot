@@ -1,0 +1,6 @@
+{
+  "name": "production",
+  "about": "The setup scored on blind set 9 (23 November 2026): three Opus triage votes, Sonnet drafts and checks the reply, both through the local claude command.",
+  "triage": { "route": "cli", "model": "opus", "votes": 3 },
+  "draft": { "route": "cli", "model": "sonnet" }
+}

@@ -1,0 +1,1916 @@
+{
+  "seed": 20261202,
+  "trials": 2000,
+  "oldRuns": 5,
+  "base": 0.95,
+  "harm": 0.05,
+  "safe": 0.015,
+  "observedFlipRate": 0.04861111111111111,
+  "pairs": [
+    {
+      "from": "2026-11-09-cli-sonnet-dev-before-playbook.json",
+      "to": "2026-11-09-cli-sonnet-dev-playbook.json",
+      "kind": "large",
+      "what": "playbook added to the prompt",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 8
+        },
+        "priorityExact": {
+          "lost": 3,
+          "gained": 12
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 10
+        },
+        "draftAccepted": {
+          "lost": 2,
+          "gained": 9
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-dev-playbook.json",
+      "to": "2026-11-09-cli-sonnet-dev-frozen.json",
+      "kind": "small",
+      "what": "prompt refined on the tuning half",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 1
+        },
+        "escalateCorrect": {
+          "lost": 3,
+          "gained": 0
+        },
+        "draftAccepted": {
+          "lost": 2,
+          "gained": 2
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-dev-frozen.json",
+      "to": "2026-11-09-cli-sonnet-dev-fresh2-frozen.json",
+      "kind": "small",
+      "what": "prompt refined on the second tuning half",
+      "cases": 41,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 0
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 0,
+          "gained": 1
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-heldout-playbook.json",
+      "to": "2026-11-09-cli-sonnet-heldout-frozen.json",
+      "kind": "small",
+      "what": "same change as row 2, held-out cases",
+      "cases": 11,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 3
+        },
+        "escalateCorrect": {
+          "lost": 1,
+          "gained": 0
+        },
+        "draftAccepted": {
+          "lost": 1,
+          "gained": 0
+        }
+      }
+    },
+    {
+      "from": "2026-11-09-cli-sonnet-fresh2-tuning-before.json",
+      "to": "2026-11-09-cli-sonnet-fresh2-tuning-frozen.json",
+      "kind": "small",
+      "what": "same change as row 3, tuning cases",
+      "cases": 15,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "priorityExact": {
+          "lost": 1,
+          "gained": 0
+        },
+        "escalateCorrect": {
+          "lost": 0,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 0,
+          "gained": 0
+        }
+      }
+    },
+    {
+      "from": "2026-11-08-cli-sonnet.json",
+      "to": "2026-11-16-cli-sonnet-real-org.json",
+      "kind": "large",
+      "what": "playbook and fixes, then real org",
+      "cases": 52,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 1,
+          "gained": 12
+        },
+        "priorityExact": {
+          "lost": 4,
+          "gained": 9
+        },
+        "escalateCorrect": {
+          "lost": 3,
+          "gained": 11
+        },
+        "draftAccepted": {
+          "lost": 1,
+          "gained": 11
+        }
+      }
+    },
+    {
+      "from": "2026-11-16-cli-sonnet-real-org.json",
+      "to": "2026-11-17-cli-sonnet-real-org-rubric.json",
+      "kind": "large",
+      "what": "written priority rubric",
+      "cases": 52,
+      "measures": {
+        "categoryCorrect": {
+          "lost": 1,
+          "gained": 0
+        },
+        "priorityExact": {
+          "lost": 0,
+          "gained": 3
+        },
+        "escalateCorrect": {
+          "lost": 1,
+          "gained": 1
+        },
+        "draftAccepted": {
+          "lost": 3,
+          "gained": 1
+        }
+      }
+    }
+  ],
+  "grid": [
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 3,
+      "passNone": 0.9815,
+      "passSafe": 0.9015,
+      "catchBy": {
+        "concentrated": 0.8445,
+        "fragile": 0.8695,
+        "diffuse": 0.7375
+      },
+      "catchWorst": 0.7375,
+      "score": 0.7375,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 1.5,
+      "passNone": 0.9725,
+      "passSafe": 0.738,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 0.9995,
+        "diffuse": 0.6495
+      },
+      "catchWorst": 0.6495,
+      "score": 0.6495,
+      "rerunsPerMeasure": 21.3,
+      "runsPerDecision": 1.11
+    },
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "majority+2",
+      "limit": 0.01,
+      "limitCases": 1,
+      "passNone": 0.9195,
+      "passSafe": 0.6935,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 0.999,
+        "diffuse": 0.259
+      },
+      "catchWorst": 0.259,
+      "score": 0.259,
+      "rerunsPerMeasure": 21.3,
+      "runsPerDecision": 1.11
+    },
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 2.75,
+      "passNone": 0.9515,
+      "passSafe": 0.8035,
+      "catchBy": {
+        "concentrated": 0.974,
+        "fragile": 0.983,
+        "diffuse": 0.8435
+      },
+      "catchWorst": 0.8435,
+      "score": 0.8035,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "full x2",
+      "limit": 0.0275,
+      "limitCases": 2.75,
+      "passNone": 0.9945,
+      "passSafe": 0.906,
+      "catchBy": {
+        "concentrated": 0.9935,
+        "fragile": 0.9965,
+        "diffuse": 0.9115
+      },
+      "catchWorst": 0.9115,
+      "score": 0.906,
+      "rerunsPerMeasure": 100,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.02,
+      "n": 100,
+      "rule": "seq upto3",
+      "limit": 0.0225,
+      "limitCases": 2.25,
+      "passNone": 0.996,
+      "passSafe": 0.898,
+      "catchBy": {
+        "concentrated": 0.989,
+        "fragile": 0.998,
+        "diffuse": 0.878
+      },
+      "catchWorst": 0.878,
+      "score": 0.878,
+      "rerunsPerMeasure": 49.6,
+      "runsPerDecision": 1.5
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "single",
+      "limit": 0.025,
+      "limitCases": 5,
+      "passNone": 0.989,
+      "passSafe": 0.8645,
+      "catchBy": {
+        "concentrated": 0.9785,
+        "fragile": 0.99,
+        "diffuse": 0.899
+      },
+      "catchWorst": 0.899,
+      "score": 0.8645,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 3,
+      "passNone": 0.999,
+      "passSafe": 0.792,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.6745
+      },
+      "catchWorst": 0.6745,
+      "score": 0.6745,
+      "rerunsPerMeasure": 41.3,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "majority+2",
+      "limit": 0.005,
+      "limitCases": 1,
+      "passNone": 0.7265,
+      "passSafe": 0.3075,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.546
+      },
+      "catchWorst": 0.546,
+      "score": 0.3075,
+      "rerunsPerMeasure": 41.4,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 5.5,
+      "passNone": 0.9955,
+      "passSafe": 0.9165,
+      "catchBy": {
+        "concentrated": 0.996,
+        "fragile": 0.999,
+        "diffuse": 0.9065
+      },
+      "catchWorst": 0.9065,
+      "score": 0.9065,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "full x2",
+      "limit": 0.0275,
+      "limitCases": 5.5,
+      "passNone": 1,
+      "passSafe": 0.9695,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 0.9995,
+        "diffuse": 0.9725
+      },
+      "catchWorst": 0.9725,
+      "score": 0.9695,
+      "rerunsPerMeasure": 200,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.02,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.025,
+      "limitCases": 5,
+      "passNone": 1,
+      "passSafe": 0.963,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9555
+      },
+      "catchWorst": 0.9555,
+      "score": 0.9555,
+      "rerunsPerMeasure": 70.1,
+      "runsPerDecision": 1.35
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "single",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 0.9985,
+      "passSafe": 0.932,
+      "catchBy": {
+        "concentrated": 0.9915,
+        "fragile": 0.996,
+        "diffuse": 0.9265
+      },
+      "catchWorst": 0.9265,
+      "score": 0.9265,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.9995,
+      "passSafe": 0.8005,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.75
+      },
+      "catchWorst": 0.75,
+      "score": 0.75,
+      "rerunsPerMeasure": 63,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "majority+2",
+      "limit": 0.0075,
+      "limitCases": 2.25,
+      "passNone": 0.863,
+      "passSafe": 0.343,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.4525
+      },
+      "catchWorst": 0.4525,
+      "score": 0.343,
+      "rerunsPerMeasure": 62.9,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 1,
+      "passSafe": 0.954,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 1,
+        "diffuse": 0.953
+      },
+      "catchWorst": 0.953,
+      "score": 0.953,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "full x2",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 1,
+      "passSafe": 0.983,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9915
+      },
+      "catchWorst": 0.9915,
+      "score": 0.983,
+      "rerunsPerMeasure": 300,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.02,
+      "n": 300,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 1,
+      "passSafe": 0.9965,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.989
+      },
+      "catchWorst": 0.989,
+      "score": 0.989,
+      "rerunsPerMeasure": 85.4,
+      "runsPerDecision": 1.28
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "single",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 0.9995,
+      "passSafe": 0.9555,
+      "catchBy": {
+        "concentrated": 0.9975,
+        "fragile": 0.999,
+        "diffuse": 0.957
+      },
+      "catchWorst": 0.957,
+      "score": 0.9555,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 6,
+      "passNone": 1,
+      "passSafe": 0.8565,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.756
+      },
+      "catchWorst": 0.756,
+      "score": 0.756,
+      "rerunsPerMeasure": 82.7,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "majority+2",
+      "limit": 0.0075,
+      "limitCases": 3,
+      "passNone": 0.9515,
+      "passSafe": 0.38,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.4035
+      },
+      "catchWorst": 0.4035,
+      "score": 0.38,
+      "rerunsPerMeasure": 82.8,
+      "runsPerDecision": 1.1
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 1,
+      "passSafe": 0.9735,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.971
+      },
+      "catchWorst": 0.971,
+      "score": 0.971,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "full x2",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 1,
+      "passSafe": 0.994,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9965
+      },
+      "catchWorst": 0.9965,
+      "score": 0.994,
+      "rerunsPerMeasure": 400,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.02,
+      "n": 400,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 1,
+      "passSafe": 0.997,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.993
+      },
+      "catchWorst": 0.993,
+      "score": 0.993,
+      "rerunsPerMeasure": 96.7,
+      "runsPerDecision": 1.24
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 3,
+      "passNone": 0.859,
+      "passSafe": 0.725,
+      "catchBy": {
+        "concentrated": 0.8055,
+        "fragile": 0.817,
+        "diffuse": 0.7265
+      },
+      "catchWorst": 0.7265,
+      "score": 0.725,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 1.5,
+      "passNone": 0.836,
+      "passSafe": 0.6255,
+      "catchBy": {
+        "concentrated": 0.9965,
+        "fragile": 0.9905,
+        "diffuse": 0.7035
+      },
+      "catchWorst": 0.7035,
+      "score": 0.6255,
+      "rerunsPerMeasure": 29.7,
+      "runsPerDecision": 1.15
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "majority+2",
+      "limit": 0.01,
+      "limitCases": 1,
+      "passNone": 0.551,
+      "passSafe": 0.444,
+      "catchBy": {
+        "concentrated": 0.991,
+        "fragile": 0.9945,
+        "diffuse": 0.5755
+      },
+      "catchWorst": 0.5755,
+      "score": 0.444,
+      "rerunsPerMeasure": 29.6,
+      "runsPerDecision": 1.15
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "full x1",
+      "limit": 0.0325,
+      "limitCases": 3.25,
+      "passNone": 0.907,
+      "passSafe": 0.784,
+      "catchBy": {
+        "concentrated": 0.845,
+        "fragile": 0.9245,
+        "diffuse": 0.7495
+      },
+      "catchWorst": 0.7495,
+      "score": 0.7495,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 3,
+      "passNone": 0.969,
+      "passSafe": 0.8705,
+      "catchBy": {
+        "concentrated": 0.944,
+        "fragile": 0.973,
+        "diffuse": 0.845
+      },
+      "catchWorst": 0.845,
+      "score": 0.845,
+      "rerunsPerMeasure": 100,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.04,
+      "n": 100,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 2.75,
+      "passNone": 0.9785,
+      "passSafe": 0.864,
+      "catchBy": {
+        "concentrated": 0.9455,
+        "fragile": 0.9885,
+        "diffuse": 0.837
+      },
+      "catchWorst": 0.837,
+      "score": 0.837,
+      "rerunsPerMeasure": 70,
+      "runsPerDecision": 1.7
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.96,
+      "passSafe": 0.845,
+      "catchBy": {
+        "concentrated": 0.879,
+        "fragile": 0.931,
+        "diffuse": 0.804
+      },
+      "catchWorst": 0.804,
+      "score": 0.804,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 3,
+      "passNone": 0.972,
+      "passSafe": 0.7635,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 1,
+        "diffuse": 0.658
+      },
+      "catchWorst": 0.658,
+      "score": 0.658,
+      "rerunsPerMeasure": 55.3,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "majority+2",
+      "limit": 0.01,
+      "limitCases": 2,
+      "passNone": 0.686,
+      "passSafe": 0.4465,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.5105
+      },
+      "catchWorst": 0.5105,
+      "score": 0.4465,
+      "rerunsPerMeasure": 55.4,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.986,
+      "passSafe": 0.896,
+      "catchBy": {
+        "concentrated": 0.952,
+        "fragile": 0.9885,
+        "diffuse": 0.8605
+      },
+      "catchWorst": 0.8605,
+      "score": 0.8605,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.999,
+      "passSafe": 0.957,
+      "catchBy": {
+        "concentrated": 0.987,
+        "fragile": 0.9985,
+        "diffuse": 0.9415
+      },
+      "catchWorst": 0.9415,
+      "score": 0.9415,
+      "rerunsPerMeasure": 200,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.04,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 5.5,
+      "passNone": 1,
+      "passSafe": 0.953,
+      "catchBy": {
+        "concentrated": 0.9935,
+        "fragile": 0.9995,
+        "diffuse": 0.945
+      },
+      "catchWorst": 0.945,
+      "score": 0.945,
+      "rerunsPerMeasure": 94.8,
+      "runsPerDecision": 1.47
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.991,
+      "passSafe": 0.918,
+      "catchBy": {
+        "concentrated": 0.94,
+        "fragile": 0.968,
+        "diffuse": 0.8585
+      },
+      "catchWorst": 0.8585,
+      "score": 0.8585,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.994,
+      "passSafe": 0.779,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.7625
+      },
+      "catchWorst": 0.7625,
+      "score": 0.7625,
+      "rerunsPerMeasure": 82.7,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "majority+2",
+      "limit": 0.01,
+      "limitCases": 3,
+      "passNone": 0.754,
+      "passSafe": 0.488,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.4965
+      },
+      "catchWorst": 0.4965,
+      "score": 0.488,
+      "rerunsPerMeasure": 82.7,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 0.995,
+      "passSafe": 0.9055,
+      "catchBy": {
+        "concentrated": 0.989,
+        "fragile": 1,
+        "diffuse": 0.919
+      },
+      "catchWorst": 0.919,
+      "score": 0.9055,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 1,
+      "passSafe": 0.978,
+      "catchBy": {
+        "concentrated": 0.9965,
+        "fragile": 1,
+        "diffuse": 0.967
+      },
+      "catchWorst": 0.967,
+      "score": 0.967,
+      "rerunsPerMeasure": 300,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.04,
+      "n": 300,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 1,
+      "passSafe": 0.976,
+      "catchBy": {
+        "concentrated": 0.9985,
+        "fragile": 1,
+        "diffuse": 0.976
+      },
+      "catchWorst": 0.976,
+      "score": 0.976,
+      "rerunsPerMeasure": 115.7,
+      "runsPerDecision": 1.39
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "single",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 0.9925,
+      "passSafe": 0.901,
+      "catchBy": {
+        "concentrated": 0.9785,
+        "fragile": 0.991,
+        "diffuse": 0.9255
+      },
+      "catchWorst": 0.9255,
+      "score": 0.901,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 6,
+      "passNone": 0.9985,
+      "passSafe": 0.8135,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.751
+      },
+      "catchWorst": 0.751,
+      "score": 0.751,
+      "rerunsPerMeasure": 108.2,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "majority+2",
+      "limit": 0.01,
+      "limitCases": 4,
+      "passNone": 0.8355,
+      "passSafe": 0.5,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.4505
+      },
+      "catchWorst": 0.4505,
+      "score": 0.4505,
+      "rerunsPerMeasure": 108.2,
+      "runsPerDecision": 1.14
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "full x1",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 0.997,
+      "passSafe": 0.9435,
+      "catchBy": {
+        "concentrated": 0.9965,
+        "fragile": 1,
+        "diffuse": 0.959
+      },
+      "catchWorst": 0.959,
+      "score": 0.9435,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 1,
+      "passSafe": 0.992,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.9835
+      },
+      "catchWorst": 0.9835,
+      "score": 0.9835,
+      "rerunsPerMeasure": 400,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.04,
+      "n": 400,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 11,
+      "passNone": 1,
+      "passSafe": 0.988,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 1,
+        "diffuse": 0.9865
+      },
+      "catchWorst": 0.9865,
+      "score": 0.9865,
+      "rerunsPerMeasure": 125.2,
+      "runsPerDecision": 1.31
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 3,
+      "passNone": 0.73,
+      "passSafe": 0.615,
+      "catchBy": {
+        "concentrated": 0.788,
+        "fragile": 0.8225,
+        "diffuse": 0.7415
+      },
+      "catchWorst": 0.7415,
+      "score": 0.615,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "mean+2",
+      "limit": 0.0175,
+      "limitCases": 1.75,
+      "passNone": 0.8285,
+      "passSafe": 0.6695,
+      "catchBy": {
+        "concentrated": 0.9915,
+        "fragile": 0.9015,
+        "diffuse": 0.62
+      },
+      "catchWorst": 0.62,
+      "score": 0.62,
+      "rerunsPerMeasure": 37,
+      "runsPerDecision": 1.19
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "majority+2",
+      "limit": 0.02,
+      "limitCases": 2,
+      "passNone": 0.733,
+      "passSafe": 0.632,
+      "catchBy": {
+        "concentrated": 0.917,
+        "fragile": 0.8695,
+        "diffuse": 0.389
+      },
+      "catchWorst": 0.389,
+      "score": 0.389,
+      "rerunsPerMeasure": 37,
+      "runsPerDecision": 1.19
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "full x1",
+      "limit": 0.035,
+      "limitCases": 3.5,
+      "passNone": 0.853,
+      "passSafe": 0.756,
+      "catchBy": {
+        "concentrated": 0.793,
+        "fragile": 0.9025,
+        "diffuse": 0.7305
+      },
+      "catchWorst": 0.7305,
+      "score": 0.7305,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 3,
+      "passNone": 0.936,
+      "passSafe": 0.816,
+      "catchBy": {
+        "concentrated": 0.9155,
+        "fragile": 0.9695,
+        "diffuse": 0.839
+      },
+      "catchWorst": 0.839,
+      "score": 0.816,
+      "rerunsPerMeasure": 100,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.06,
+      "n": 100,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 2.75,
+      "passNone": 0.933,
+      "passSafe": 0.816,
+      "catchBy": {
+        "concentrated": 0.9095,
+        "fragile": 0.979,
+        "diffuse": 0.8215
+      },
+      "catchWorst": 0.8215,
+      "score": 0.816,
+      "rerunsPerMeasure": 79.1,
+      "runsPerDecision": 1.79
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.8845,
+      "passSafe": 0.753,
+      "catchBy": {
+        "concentrated": 0.861,
+        "fragile": 0.8955,
+        "diffuse": 0.7965
+      },
+      "catchWorst": 0.7965,
+      "score": 0.753,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 3,
+      "passNone": 0.8995,
+      "passSafe": 0.6985,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 0.986,
+        "diffuse": 0.714
+      },
+      "catchWorst": 0.714,
+      "score": 0.6985,
+      "rerunsPerMeasure": 70.8,
+      "runsPerDecision": 1.18
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "majority+2",
+      "limit": 0.015,
+      "limitCases": 3,
+      "passNone": 0.7255,
+      "passSafe": 0.58,
+      "catchBy": {
+        "concentrated": 0.9935,
+        "fragile": 0.9895,
+        "diffuse": 0.431
+      },
+      "catchWorst": 0.431,
+      "score": 0.431,
+      "rerunsPerMeasure": 70.6,
+      "runsPerDecision": 1.18
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.95,
+      "passSafe": 0.819,
+      "catchBy": {
+        "concentrated": 0.931,
+        "fragile": 0.984,
+        "diffuse": 0.849
+      },
+      "catchWorst": 0.849,
+      "score": 0.819,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.9915,
+      "passSafe": 0.926,
+      "catchBy": {
+        "concentrated": 0.9685,
+        "fragile": 0.9945,
+        "diffuse": 0.9175
+      },
+      "catchWorst": 0.9175,
+      "score": 0.9175,
+      "rerunsPerMeasure": 200,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.06,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 5.5,
+      "passNone": 0.995,
+      "passSafe": 0.913,
+      "catchBy": {
+        "concentrated": 0.983,
+        "fragile": 0.9985,
+        "diffuse": 0.916
+      },
+      "catchWorst": 0.916,
+      "score": 0.913,
+      "rerunsPerMeasure": 117.5,
+      "runsPerDecision": 1.59
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.952,
+      "passSafe": 0.8395,
+      "catchBy": {
+        "concentrated": 0.907,
+        "fragile": 0.944,
+        "diffuse": 0.831
+      },
+      "catchWorst": 0.831,
+      "score": 0.831,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.961,
+      "passSafe": 0.742,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 0.997,
+        "diffuse": 0.7525
+      },
+      "catchWorst": 0.7525,
+      "score": 0.742,
+      "rerunsPerMeasure": 104.2,
+      "runsPerDecision": 1.17
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "majority+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.7475,
+      "passSafe": 0.5635,
+      "catchBy": {
+        "concentrated": 0.9985,
+        "fragile": 0.9995,
+        "diffuse": 0.4655
+      },
+      "catchWorst": 0.4655,
+      "score": 0.4655,
+      "rerunsPerMeasure": 104.2,
+      "runsPerDecision": 1.17
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.98,
+      "passSafe": 0.904,
+      "catchBy": {
+        "concentrated": 0.96,
+        "fragile": 0.996,
+        "diffuse": 0.8985
+      },
+      "catchWorst": 0.8985,
+      "score": 0.8985,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.999,
+      "passSafe": 0.9545,
+      "catchBy": {
+        "concentrated": 0.9895,
+        "fragile": 1,
+        "diffuse": 0.956
+      },
+      "catchWorst": 0.956,
+      "score": 0.9545,
+      "rerunsPerMeasure": 300,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.06,
+      "n": 300,
+      "rule": "seq upto3",
+      "limit": 0.0275,
+      "limitCases": 8.25,
+      "passNone": 1,
+      "passSafe": 0.9595,
+      "catchBy": {
+        "concentrated": 0.997,
+        "fragile": 1,
+        "diffuse": 0.968
+      },
+      "catchWorst": 0.968,
+      "score": 0.9595,
+      "rerunsPerMeasure": 144.5,
+      "runsPerDecision": 1.48
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 0.978,
+      "passSafe": 0.9,
+      "catchBy": {
+        "concentrated": 0.928,
+        "fragile": 0.9625,
+        "diffuse": 0.8735
+      },
+      "catchWorst": 0.8735,
+      "score": 0.8735,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 6,
+      "passNone": 0.9865,
+      "passSafe": 0.787,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 0.999,
+        "diffuse": 0.7665
+      },
+      "catchWorst": 0.7665,
+      "score": 0.7665,
+      "rerunsPerMeasure": 138.1,
+      "runsPerDecision": 1.17
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "majority+2",
+      "limit": 0.0125,
+      "limitCases": 5,
+      "passNone": 0.7995,
+      "passSafe": 0.566,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 1,
+        "diffuse": 0.4685
+      },
+      "catchWorst": 0.4685,
+      "score": 0.4685,
+      "rerunsPerMeasure": 137.9,
+      "runsPerDecision": 1.17
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 0.995,
+      "passSafe": 0.9255,
+      "catchBy": {
+        "concentrated": 0.9825,
+        "fragile": 0.998,
+        "diffuse": 0.9285
+      },
+      "catchWorst": 0.9285,
+      "score": 0.9255,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 0.9995,
+      "passSafe": 0.977,
+      "catchBy": {
+        "concentrated": 0.997,
+        "fragile": 1,
+        "diffuse": 0.978
+      },
+      "catchWorst": 0.978,
+      "score": 0.977,
+      "rerunsPerMeasure": 400,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.06,
+      "n": 400,
+      "rule": "seq upto3",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 1,
+      "passSafe": 0.989,
+      "catchBy": {
+        "concentrated": 0.9975,
+        "fragile": 0.9995,
+        "diffuse": 0.977
+      },
+      "catchWorst": 0.977,
+      "score": 0.977,
+      "rerunsPerMeasure": 153.4,
+      "runsPerDecision": 1.38
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "single",
+      "limit": 0.04,
+      "limitCases": 4,
+      "passNone": 0.7935,
+      "passSafe": 0.7155,
+      "catchBy": {
+        "concentrated": 0.635,
+        "fragile": 0.656,
+        "diffuse": 0.6385
+      },
+      "catchWorst": 0.635,
+      "score": 0.635,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "mean+2",
+      "limit": 0.0175,
+      "limitCases": 1.75,
+      "passNone": 0.7355,
+      "passSafe": 0.5875,
+      "catchBy": {
+        "concentrated": 0.986,
+        "fragile": 0.8885,
+        "diffuse": 0.6635
+      },
+      "catchWorst": 0.6635,
+      "score": 0.5875,
+      "rerunsPerMeasure": 44.7,
+      "runsPerDecision": 1.22
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "majority+2",
+      "limit": 0.02,
+      "limitCases": 2,
+      "passNone": 0.6285,
+      "passSafe": 0.555,
+      "catchBy": {
+        "concentrated": 0.9115,
+        "fragile": 0.8285,
+        "diffuse": 0.472
+      },
+      "catchWorst": 0.472,
+      "score": 0.472,
+      "rerunsPerMeasure": 44.8,
+      "runsPerDecision": 1.22
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "full x1",
+      "limit": 0.0375,
+      "limitCases": 3.75,
+      "passNone": 0.8205,
+      "passSafe": 0.7145,
+      "catchBy": {
+        "concentrated": 0.764,
+        "fragile": 0.8175,
+        "diffuse": 0.713
+      },
+      "catchWorst": 0.713,
+      "score": 0.713,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "full x2",
+      "limit": 0.0325,
+      "limitCases": 3.25,
+      "passNone": 0.9005,
+      "passSafe": 0.783,
+      "catchBy": {
+        "concentrated": 0.873,
+        "fragile": 0.922,
+        "diffuse": 0.8085
+      },
+      "catchWorst": 0.8085,
+      "score": 0.783,
+      "rerunsPerMeasure": 100,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.08,
+      "n": 100,
+      "rule": "seq upto3",
+      "limit": 0.0325,
+      "limitCases": 3.25,
+      "passNone": 0.8945,
+      "passSafe": 0.785,
+      "catchBy": {
+        "concentrated": 0.853,
+        "fragile": 0.934,
+        "diffuse": 0.785
+      },
+      "catchWorst": 0.785,
+      "score": 0.785,
+      "rerunsPerMeasure": 84.3,
+      "runsPerDecision": 1.84
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "single",
+      "limit": 0.035,
+      "limitCases": 7,
+      "passNone": 0.8695,
+      "passSafe": 0.7985,
+      "catchBy": {
+        "concentrated": 0.7585,
+        "fragile": 0.7755,
+        "diffuse": 0.7195
+      },
+      "catchWorst": 0.7195,
+      "score": 0.7195,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "mean+2",
+      "limit": 0.0175,
+      "limitCases": 3.5,
+      "passNone": 0.903,
+      "passSafe": 0.716,
+      "catchBy": {
+        "concentrated": 0.9965,
+        "fragile": 0.9455,
+        "diffuse": 0.6725
+      },
+      "catchWorst": 0.6725,
+      "score": 0.6725,
+      "rerunsPerMeasure": 88.1,
+      "runsPerDecision": 1.22
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "majority+2",
+      "limit": 0.015,
+      "limitCases": 3,
+      "passNone": 0.601,
+      "passSafe": 0.502,
+      "catchBy": {
+        "concentrated": 0.986,
+        "fragile": 0.968,
+        "diffuse": 0.56
+      },
+      "catchWorst": 0.56,
+      "score": 0.502,
+      "rerunsPerMeasure": 87.8,
+      "runsPerDecision": 1.22
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "full x1",
+      "limit": 0.0325,
+      "limitCases": 6.5,
+      "passNone": 0.922,
+      "passSafe": 0.813,
+      "catchBy": {
+        "concentrated": 0.868,
+        "fragile": 0.942,
+        "diffuse": 0.801
+      },
+      "catchWorst": 0.801,
+      "score": 0.801,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.98,
+      "passSafe": 0.8695,
+      "catchBy": {
+        "concentrated": 0.9535,
+        "fragile": 0.9845,
+        "diffuse": 0.902
+      },
+      "catchWorst": 0.902,
+      "score": 0.8695,
+      "rerunsPerMeasure": 200,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.08,
+      "n": 200,
+      "rule": "seq upto3",
+      "limit": 0.03,
+      "limitCases": 6,
+      "passNone": 0.986,
+      "passSafe": 0.9005,
+      "catchBy": {
+        "concentrated": 0.947,
+        "fragile": 0.991,
+        "diffuse": 0.883
+      },
+      "catchWorst": 0.883,
+      "score": 0.883,
+      "rerunsPerMeasure": 138.9,
+      "runsPerDecision": 1.69
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "single",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.892,
+      "passSafe": 0.7875,
+      "catchBy": {
+        "concentrated": 0.873,
+        "fragile": 0.9125,
+        "diffuse": 0.8285
+      },
+      "catchWorst": 0.8285,
+      "score": 0.7875,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.9155,
+      "passSafe": 0.6965,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 0.988,
+        "diffuse": 0.7635
+      },
+      "catchWorst": 0.7635,
+      "score": 0.6965,
+      "rerunsPerMeasure": 128.3,
+      "runsPerDecision": 1.21
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "majority+2",
+      "limit": 0.015,
+      "limitCases": 4.5,
+      "passNone": 0.637,
+      "passSafe": 0.485,
+      "catchBy": {
+        "concentrated": 0.9985,
+        "fragile": 0.993,
+        "diffuse": 0.5855
+      },
+      "catchWorst": 0.5855,
+      "score": 0.485,
+      "rerunsPerMeasure": 128.4,
+      "runsPerDecision": 1.21
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.96,
+      "passSafe": 0.85,
+      "catchBy": {
+        "concentrated": 0.941,
+        "fragile": 0.9845,
+        "diffuse": 0.881
+      },
+      "catchWorst": 0.881,
+      "score": 0.85,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.9975,
+      "passSafe": 0.936,
+      "catchBy": {
+        "concentrated": 0.9775,
+        "fragile": 0.9975,
+        "diffuse": 0.953
+      },
+      "catchWorst": 0.953,
+      "score": 0.936,
+      "rerunsPerMeasure": 300,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.08,
+      "n": 300,
+      "rule": "seq upto3",
+      "limit": 0.03,
+      "limitCases": 9,
+      "passNone": 0.998,
+      "passSafe": 0.949,
+      "catchBy": {
+        "concentrated": 0.9865,
+        "fragile": 0.998,
+        "diffuse": 0.9515
+      },
+      "catchWorst": 0.9515,
+      "score": 0.949,
+      "rerunsPerMeasure": 165,
+      "runsPerDecision": 1.55
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "single",
+      "limit": 0.0325,
+      "limitCases": 13,
+      "passNone": 0.9645,
+      "passSafe": 0.878,
+      "catchBy": {
+        "concentrated": 0.8725,
+        "fragile": 0.9035,
+        "diffuse": 0.8675
+      },
+      "catchWorst": 0.8675,
+      "score": 0.8675,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "mean+2",
+      "limit": 0.015,
+      "limitCases": 6,
+      "passNone": 0.958,
+      "passSafe": 0.7545,
+      "catchBy": {
+        "concentrated": 1,
+        "fragile": 0.994,
+        "diffuse": 0.76
+      },
+      "catchWorst": 0.76,
+      "score": 0.7545,
+      "rerunsPerMeasure": 168.9,
+      "runsPerDecision": 1.21
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "majority+2",
+      "limit": 0.0125,
+      "limitCases": 5,
+      "passNone": 0.678,
+      "passSafe": 0.5035,
+      "catchBy": {
+        "concentrated": 0.9995,
+        "fragile": 0.999,
+        "diffuse": 0.605
+      },
+      "catchWorst": 0.605,
+      "score": 0.5035,
+      "rerunsPerMeasure": 168.5,
+      "runsPerDecision": 1.21
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "full x1",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 0.982,
+      "passSafe": 0.8995,
+      "catchBy": {
+        "concentrated": 0.9695,
+        "fragile": 0.996,
+        "diffuse": 0.908
+      },
+      "catchWorst": 0.908,
+      "score": 0.8995,
+      "rerunsPerMeasure": 0,
+      "runsPerDecision": 1
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "full x2",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 0.999,
+      "passSafe": 0.9615,
+      "catchBy": {
+        "concentrated": 0.9935,
+        "fragile": 0.999,
+        "diffuse": 0.968
+      },
+      "catchWorst": 0.968,
+      "score": 0.9615,
+      "rerunsPerMeasure": 400,
+      "runsPerDecision": 2
+    },
+    {
+      "q": 0.08,
+      "n": 400,
+      "rule": "seq upto3",
+      "limit": 0.03,
+      "limitCases": 12,
+      "passNone": 1,
+      "passSafe": 0.978,
+      "catchBy": {
+        "concentrated": 0.994,
+        "fragile": 1,
+        "diffuse": 0.9655
+      },
+      "catchWorst": 0.9655,
+      "score": 0.9655,
+      "rerunsPerMeasure": 189.6,
+      "runsPerDecision": 1.47
+    }
+  ]
+}

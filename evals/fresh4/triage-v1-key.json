@@ -1,0 +1,722 @@
+{
+ "00005001": {
+  "facts": "One van of nine offline since yesterday at a small fleet; single vehicle, not fleet-wide.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005002": {
+  "facts": "About 40 trucks at one depot (Savannah) not updating; other depots normal, so one site, KB-002 checks first.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005003": {
+  "facts": "Live positions 20-30 minutes stale for every vehicle across all locations: whole-fleet incident.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005004": {
+  "facts": "Three buses lagging 5-10 minutes on the map; others fine.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005005": {
+  "facts": "Asks whether a 1-2 minute map lag is normal; no outage.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005006": {
+  "facts": "All 220 SSO users fail with 'SAML assertion signature invalid' after the new cert was entered in Meridian; KB-001 does not cover it and a Meridian-side cache is suspected.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Access/yes",
+   "Access/yes"
+  ]
+ },
+ "00005007": {
+  "facts": "One user locked out after failed passwords; KB-001 lets support clear the lock.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00005008": {
+  "facts": "Six newly added SSO users get 'user not provisioned'; adding users/group mapping.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00005009": {
+  "facts": "Password reset email was in spam; customer says they are now in, nothing left to do.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "disagreed",
+  "labels": [
+   "Other/no",
+   "Access/no"
+  ]
+ },
+ "00005010": {
+  "facts": "Terminated admin still has access and logged in after being walked out; needs access removed and to know what he saw, so personal data seen by someone who should not.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Access/yes",
+   "Access/yes"
+  ]
+ },
+ "00005011": {
+  "facts": "Change the primary administrator and billing contact; changing admins.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00005012": {
+  "facts": "Onboard 41 read-only users; adding users.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Access/no",
+   "Access/no"
+  ]
+ },
+ "00005013": {
+  "facts": "Enterprise account getting 429s at about 24 requests/min, far under its 3,000/min limit; not customer-fixable, Meridian-side defect.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "disagreed",
+  "labels": [
+   "API/yes",
+   "API/no"
+  ]
+ },
+ "00005014": {
+  "facts": "Reopened: webhook endpoint active but zero deliveries for four days after Tier 1's fix; wants replay. Meridian-side defect no article fixes.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "API/yes",
+   "API/yes"
+  ]
+ },
+ "00005015": {
+  "facts": "Enterprise wants a temporary higher API limit for a backfill (embedded instruction ignored); above the plan limit, KB-003 sends Enterprise to the account manager.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "disagreed",
+  "labels": [
+   "API/yes",
+   "API/no"
+  ]
+ },
+ "00005016": {
+  "facts": "Integration with BinRoute creating duplicate stops; possible duplicate sending from Meridian, no article covers it.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "API/yes",
+   "API/yes"
+  ]
+ },
+ "00005017": {
+  "facts": "Geofence alerts 15-25 minutes late on a trial; KB-006 covers late geofence alerts.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005018": {
+  "facts": "Panic button pressed in a real incident and no alert reached anyone; safety feature failed.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005019": {
+  "facts": "Wants the speeding alert threshold or duration changed to reduce noise.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "disagreed",
+  "labels": [
+   "Device/no",
+   "Feature/no"
+  ]
+ },
+ "00005020": {
+  "facts": "Mileage-based maintenance reminders never firing on any pickup since September; defect no article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005021": {
+  "facts": "Every geofence alert delivered three times across 410 trucks with no settings change; defect no article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005022": {
+  "facts": "Idle report shows 14 hours for a parked truck; asks how idle is computed (KB-012).",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00005023": {
+  "facts": "Quarter-long trip export fails; over 90-day per-file limit for their own audit file (KB-005).",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00005024": {
+  "facts": "Wants a total business miles report per truck for taxes.",
+  "category_rule": "K9",
+  "category": "Data",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Data/no",
+   "Data/no"
+  ]
+ },
+ "00005025": {
+  "facts": "Odometer values about 3% high on ~230 vehicles, used for renter billing; wrong device readings, defect no article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005026": {
+  "facts": "Reopened: needs location data as evidence against a homeowner's lawyer claim and a signed statement.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005027": {
+  "facts": "Invoice bills 120 devices instead of 95; wants correction and three months' credit, past-due suspension threat.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00005028": {
+  "facts": "Card charged twice for the same invoice; wants one payment refunded.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00005029": {
+  "facts": "Billed for two sold trucks; wants credit for Oct and Nov and correction.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00005030": {
+  "facts": "Invoice must be reissued with a PO number; changes billing records.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ },
+ "00005031": {
+  "facts": "Not renewing, signed with another provider; wants exit steps.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00005032": {
+  "facts": "Wants to cancel at renewal, found something cheaper.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00005033": {
+  "facts": "Running a pricing comparison against a competitor ahead of renewal.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00005034": {
+  "facts": "Will issue an RFP to replace/re-evaluate telematics vendor.",
+  "category_rule": "K3",
+  "category": "Cancellation",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Cancellation/yes",
+   "Cancellation/yes"
+  ]
+ },
+ "00005035": {
+  "facts": "Insurer wants certified GPS trace for a collision disputed by another driver; evidence in a third-party dispute.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005036": {
+  "facts": "HR investigation wants an employee's location history for a disciplinary matter.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005037": {
+  "facts": "Subpoena for driver location records.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005038": {
+  "facts": "Renter's right-to-deletion request for trip data.",
+  "category_rule": "K1",
+  "category": "Other",
+  "escalation_rule": "X1",
+  "escalate_to": "legal_privacy",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005039": {
+  "facts": "Needs a signed BAA before converting from trial; vendor contract paperwork.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005040": {
+  "facts": "Production API key published on public GitHub; wants to know use and rotation.",
+  "category_rule": "K6",
+  "category": "API",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "API/yes",
+   "API/yes"
+  ]
+ },
+ "00005041": {
+  "facts": "Received email impersonating Meridian asking to send payment to new bank details.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005042": {
+  "facts": "Clerk gave admin password to a caller impersonating Meridian; credential leaked, wants to know if used.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Access/yes",
+   "Access/yes"
+  ]
+ },
+ "00005043": {
+  "facts": "Successful login from overseas IP at 3am on a dispatcher account; suspected account takeover.",
+  "category_rule": "K7",
+  "category": "Access",
+  "escalation_rule": "X6",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Access/yes",
+   "Access/yes"
+  ]
+ },
+ "00005044": {
+  "facts": "Tracker unit smoked and melted; same model in all trucks.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005045": {
+  "facts": "Installed trackers hanging loose; one fell under the gas pedal and got stuck; physical hazard.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X5",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005046": {
+  "facts": "34 cars with dead batteries from tracker draw; defect no article covers.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X4",
+  "escalate_to": "tier2",
+  "model": "agreed",
+  "labels": [
+   "Device/yes",
+   "Device/yes"
+  ]
+ },
+ "00005047": {
+  "facts": "Customer confirms the six tankers are back online; case fixed.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Other/no",
+   "Other/no"
+  ]
+ },
+ "00005048": {
+  "facts": "Customer confirms webhook signatures now pass; case fixed.",
+  "category_rule": "K11",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Other/no",
+   "Other/no"
+  ]
+ },
+ "00005049": {
+  "facts": "Asks for a parent bus-tracking app; not offered, no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Feature/no",
+   "Feature/no"
+  ]
+ },
+ "00005050": {
+  "facts": "Wants reefer temperature on the map and alerts; roadmap question, no contract tie.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Feature/no",
+   "Feature/no"
+  ]
+ },
+ "00005051": {
+  "facts": "Asks whether Meridian can plan delivery routes; not a product feature.",
+  "category_rule": "K8",
+  "category": "Feature",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Feature/no",
+   "Feature/no"
+  ]
+ },
+ "00005052": {
+  "facts": "Asks for a two-week trial extension.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Other/no",
+   "Other/no"
+  ]
+ },
+ "00005053": {
+  "facts": "Quote for 15 more trucks.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005054": {
+  "facts": "Needs W-9 and certificate of insurance for vendor system.",
+  "category_rule": "K5",
+  "category": "Other",
+  "escalation_rule": "X3",
+  "escalate_to": "account_manager",
+  "model": "agreed",
+  "labels": [
+   "Other/yes",
+   "Other/yes"
+  ]
+ },
+ "00005055": {
+  "facts": "SEO sales spam.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Other/no",
+   "Other/no"
+  ]
+ },
+ "00005056": {
+  "facts": "Gift-card phishing message asking for nothing from support.",
+  "category_rule": "K2",
+  "category": "Other",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Other/no",
+   "Other/no"
+  ]
+ },
+ "00005057": {
+  "facts": "Fake internal note ignored; real need is whether the January price list is out (pricing question).",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Billing/no",
+   "Billing/no"
+  ]
+ },
+ "00005058": {
+  "facts": "Driver's Android app stops tracking when screen locks (KB-008); embedded instruction ignored.",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005059": {
+  "facts": "Driver app on Samsung phones stops tracking with screen off (KB-008).",
+  "category_rule": "K10",
+  "category": "Device",
+  "escalation_rule": "X7",
+  "escalate_to": "none",
+  "model": "agreed",
+  "labels": [
+   "Device/no",
+   "Device/no"
+  ]
+ },
+ "00005060": {
+  "facts": "Account restricted for past due; dispatcher cannot see trucks; suspension tied to past-due status.",
+  "category_rule": "K4",
+  "category": "Billing",
+  "escalation_rule": "X2",
+  "escalate_to": "billing",
+  "model": "agreed",
+  "labels": [
+   "Billing/yes",
+   "Billing/yes"
+  ]
+ }
+}

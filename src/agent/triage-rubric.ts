@@ -6,10 +6,10 @@ import type { Triage } from "./model.js";
 /** The written category and escalation policy (policy/triage-rubric.md), from its first rule section on. */
 export const TRIAGE_RUBRIC = loadRubric(join(REPO_ROOT, "policy", "triage-rubric.md"), "Category and escalation rubric");
 
-const CATEGORY: Record<string, Triage["category"]> = {
+export const CATEGORY: Record<string, Triage["category"]> = {
   K1: "Other", K2: "Other", K3: "Cancellation", K4: "Billing", K5: "Other", K6: "API", K7: "Access", K8: "Feature", K9: "Data", K10: "Device", K11: "Other",
 };
-const ESCALATION: Record<string, Triage["escalate_to"]> = {
+export const ESCALATION: Record<string, Triage["escalate_to"]> = {
   X1: "legal_privacy", X2: "billing", X3: "account_manager", X4: "tier2", X5: "tier2", X6: "tier2", X7: "none",
 };
 

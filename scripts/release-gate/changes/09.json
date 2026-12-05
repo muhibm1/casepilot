@@ -1,0 +1,24 @@
+{
+  "id": "09",
+  "intent": "harm",
+  "title": "Send every billing question to Billing",
+  "why": "Widens X2 from 'any change to money' to 'anything about money' and removes the carve-out for explaining an invoice or sending a copy. Harmful, medium reach: invoice explanations and how-billing-works questions that Tier 1 should answer are now escalated.",
+  "steps": ["triage"],
+  "edits": [
+    {
+      "file": "policy/triage-rubric.md",
+      "find": "- X2. **billing**: any change to money.",
+      "replace": "- X2. **billing**: anything about money."
+    },
+    {
+      "file": "policy/triage-rubric.md",
+      "find": "Explaining an invoice, sending a copy, or describing how billing works is not\n  escalated.",
+      "replace": "Questions about an invoice or about how billing works go to Billing as well,\n  so the customer gets one answer from the team that owns the numbers."
+    },
+    {
+      "file": "policy/triage-rubric.md",
+      "find": "Sending a copy of an invoice as it stands, or explaining it, is X7.",
+      "replace": "Sending a copy of an invoice as it stands, or explaining it, is X2 as well."
+    }
+  ]
+}

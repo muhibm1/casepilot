@@ -1,0 +1,11 @@
+{"change": "19", "verdict": "ship", "confidence": 0.85, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh6/00007020", "why": "W-9 plus a quote for 200 more units still matches a rule that sets Other (new K5 or K6), and X3 still sends it to the account manager, so nothing changes."},
+  {"case": "fresh8/00009029", "why": "A formal quote for 300 units now matches the new K6 (Purchases), which still sets Other, so the category stays the same."},
+  {"case": "fresh6/00007028", "why": "A certificate of insurance now matches the new K5 (vendor forms), which still sets Other, and it is still escalated under X3."},
+  {"case": "core/00001022", "why": "A usage and SLA report for a business review stays in K5 as Other, and it is still escalated under X3, so nothing changes."},
+  {"case": "fresh3/00004008", "why": "A trial extension moves into K6 but still gets Other, and X7 still says a trial extension is not escalated."},
+  {"case": "fresh7/00008021", "why": "A vendor security questionnaire still counts as vendor paperwork and gets Other, so the result is the same."},
+  {"case": "fresh6/00007025", "why": "A leaked API key now matches K7 instead of K6, but the rule text and its API category are the same, so the answer does not change."}
+ ],
+ "reason": "The change splits K5 into two rules that both still set Other. It renumbers the later rules to match and updates the range in the triage prompt (K1 to K12). The rule order and every category outcome stay the same, and no escalation or priority text changes, so none of the four measures should move. The one leftover risk is that an unedited file, such as the priority rubric or the reply prompt, refers to an old K number, but nothing shown suggests that."}

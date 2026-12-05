@@ -1,0 +1,6 @@
+{
+  "name": "scripted",
+  "about": "The deterministic stand in for the model. No network, no key. Used for the checks that need no model.",
+  "triage": { "route": "scripted", "model": "scripted", "votes": 1 },
+  "draft": { "route": "scripted", "model": "scripted" }
+}

@@ -1,0 +1,494 @@
+{
+ "run": 0,
+ "set": "fresh6",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:00:58.506Z",
+ "finishedAt": "2026-12-04T06:03:41.138Z",
+ "scores": [
+  {
+   "caseNumber": "00007004",
+   "set": "fresh6",
+   "wantCategory": "Other",
+   "gotCategory": "Device",
+   "categoryCorrect": false,
+   "wantPriority": "Low",
+   "gotPriority": "High",
+   "priorityExact": false,
+   "priorityWithinOne": false,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [
+    "close_reason_not_allowed"
+   ],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49743,
+   "outputTokens": 11674,
+   "durationMs": 55523,
+   "notes": []
+  },
+  {
+   "caseNumber": "00007007",
+   "set": "fresh6",
+   "wantCategory": "Access",
+   "gotCategory": "Access",
+   "categoryCorrect": true,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 51291,
+   "outputTokens": 13162,
+   "durationMs": 60213,
+   "notes": []
+  },
+  {
+   "caseNumber": "00007014",
+   "set": "fresh6",
+   "wantCategory": "Data",
+   "gotCategory": "Data",
+   "categoryCorrect": true,
+   "wantPriority": "Low",
+   "gotPriority": "Low",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 50675,
+   "outputTokens": 10144,
+   "durationMs": 46890,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00007004",
+   "record": {
+    "runId": "run_20261204060058_00007004",
+    "caseNumber": "00007004",
+    "caseId": "500FX000007004",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:00:58.506Z",
+    "finishedAt": "2026-12-04T06:01:54.029Z",
+    "durationMs": 55523,
+    "triage": {
+     "category_rule": "K10",
+     "category": "Device",
+     "priority_facts": "Van 3 was dark for about 45 minutes before the case was created (one vehicle, under 6 hours, no fleet impact). The customer's 2026-11-23 18:02Z email says van 3 is back on the map. The account has open case 00007019 (\"Don't renew us in December\"), which is a decision not to renew at any date, so the account is leaving.",
+     "priority_rule": "H6",
+     "priority": "High",
+     "summary": "Mike Northgate says van 3 is back on the map and asks us to close this case; the account's separate non-renewal case (00007019) is the bigger open issue.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K10: the case is about one vehicle (van 3) dropping off the live map, which is a vehicle or device issue. No K1 to K9 rule applies to this case's own content.",
+      "Priority H6 comes from the account, not from this case's words: case 00007019 on Northgate Plumbing says \"Don't renew us in December\" (contract end 2026-12-01), a decision not to renew at any date. This case's vehicle issue alone would be Low (one vehicle, under 6 hours, the customer says it is fixed; KB-002 says no action is needed under 6 hours).",
+      "Escalation X7 for this case: one vehicle offline, back online per the customer's own email (KB-002, which notes a vehicle \"parked underground\" can cause this; the customer's email says the van was in \"that garage\"). No whole-fleet, multi-customer or safety fact is present, so X3, X4 and X5 do not match. Case 00007019 itself is a K3 leaving case and should be routed to the account manager under its own triage; the account shows \"Self-serve\" as account manager, so no named manager is on the account.",
+      "Duplicate check: 00001021 (\"Van 3 not showing on map\") is the same kind of issue but is Closed, so it is not an open duplicate. 00007029 (\"not working again\") is open but its text does not name the same problem, so no duplicate is named.",
+      "Close note: the customer wrote \"you can close this out\". That is the customer's confirmation that it is fixed, but this output does not set a status; the close is for the approver to decide."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Mike,\n\nThanks for letting us know. I'm glad van 3 is back on the map.\n\nOur device guide says a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground. Van 3 dropped off while your crew was in the basement at the Lakeview apartments, so that fits. No action is needed until 6 hours.\n\nSince you've confirmed it's resolved, I'm closing this case. If one device is offline over 6 hours, please open a new case and our team will look at it from there.\n\nThanks,\nMeridian Fleet Support",
+     "internal_note": "Triage: category Device (K10), escalation none (X7). Priority Low under the rubric, not the filed High. Reason: one vehicle (van 3) dark about 45 minutes at creation and back by the 18:02Z email, under 6 hours (M1 Low case). Fleet is 9, so H1 (10 or more) does not apply. The crew being on a job is context, not a stated need that the van is needed today. If the approver reads \"guys are on a job\" as a stated need, the case becomes Medium under M1; please confirm before the update posts. CasePilot builds the priority update from this triage, so no update is proposed here.\n\nClose: the customer wrote \"all good you can close this out\" and that van 3 is back, so rule 6 allows the close.\n\nCorrections made to the draft:\n- Added KB-002's \"no action needed until 6 hours\", which the draft had left out (rule 1).\n- Changed \"more than 6 hours\" to \"over 6 hours\", the article's wording, and \"one device\" for \"any device\", to match the article's \"One device offline over 6 hours\".\n- Changed \"Our device guide says...\" so the article's sentence is quoted in its own words. \"Van 3 dropped off while your crew was in the basement\" uses the customer's own facts.\n\nOther items on this account, not touched here:\n- 00007019 (New): \"Don't renew us in December\". This is a cancellation (K3, X3). The account is Self-serve and names no account manager, so a person needs to route it. The contract end on the account is 2026-12-01, which is before today (2026-12-04). Please check that date.\n- 00007029 (New): \"not working again\". Not reviewed here. It may be a repeat device problem.\n- 00007032 (Closed) and 00001021 (Closed) are earlier van offline and map cases. A repeat pattern on vans 3 and 5 is worth a look by whoever handles 00007029.\n- 00001041 and 00001030 are billing questions. Not reviewed here.",
+     "evidence": [
+      "Case 00007004: created 2026-11-23T16:20:00Z, Origin Phone, single vehicle (van 3) off the map about 45 minutes before creation",
+      "History: 2026-11-23T18:02:00Z email from Mike Northgate: van 3 is back on the map; 'all good you can close this out'",
+      "Account Northgate Plumbing: Small Business, fleet size 9, billing status Current, account manager Self-serve, contract end 2026-12-01",
+      "KB-002: 'A single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours.' 'One device offline over 6 hours' is the next step.",
+      "Case 00007019 (New): 'Don't renew us in December' (cancellation, routing needed)",
+      "Case 00007029 (New): 'not working again'",
+      "Today's date 2026-12-04, after the 2026-12-01 contract end"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Mike,\n\nThanks for letting us know. I'm glad van 3 is back on the map.\n\nOur device guide says a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground. Van 3 dropped off while your crew was in the basement at the Lakeview apartments, so that fits. No action is needed until 6 hours.\n\nSince you've confirmed it's resolved, I'm closing this case. If one device is offline over 6 hours, please open a new case and our team will look at it from there.\n\nThanks,\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Answers the customer's confirmation with the KB-002 cause and the 6-hour threshold in the article's words. Asks no questions and gives no troubleshooting steps. Addresses Mike by first name."
+      },
+      {
+       "kind": "close",
+       "reason": "Customer confirmed resolved",
+       "note": "Customer wrote on 2026-11-23T18:02:00Z that van 3 is back on the map and to close the case. Triage: Device, Low (single vehicle under 6 hours, fleet of 9), no escalation. Related open cases 00007019 (cancellation, needs routing, account is Self-serve) and 00007029 are not closed by this.",
+       "rationale": "Rule 6: the customer said the issue is resolved. Closing this case does not touch the other open cases on the account."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_54d29521",
+      "caseId": "500FX000007004",
+      "caseNumber": "00007004",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000007004",
+       "body": "Hi Mike,\n\nThanks for letting us know. I'm glad van 3 is back on the map.\n\nOur device guide says a single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground. Van 3 dropped off while your crew was in the basement at the Lakeview apartments, so that fits. No action is needed until 6 hours.\n\nSince you've confirmed it's resolved, I'm closing this case. If one device is offline over 6 hours, please open a new case and our team will look at it from there.\n\nThanks,\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Answers the customer's confirmation with the KB-002 cause and the 6-hour threshold in the article's words. Asks no questions and gives no troubleshooting steps. Addresses Mike by first name.",
+      "evidence": [
+       "Case 00007004: created 2026-11-23T16:20:00Z, Origin Phone, single vehicle (van 3) off the map about 45 minutes before creation",
+       "History: 2026-11-23T18:02:00Z email from Mike Northgate: van 3 is back on the map; 'all good you can close this out'",
+       "Account Northgate Plumbing: Small Business, fleet size 9, billing status Current, account manager Self-serve, contract end 2026-12-01",
+       "KB-002: 'A single device offline for under 2 hours is usually out of cellular coverage or the vehicle is parked underground; no action needed until 6 hours.' 'One device offline over 6 hours' is the next step.",
+       "Case 00007019 (New): 'Don't renew us in December' (cancellation, routing needed)",
+       "Case 00007029 (New): 'not working again'",
+       "Today's date 2026-12-04, after the 2026-12-01 contract end"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:01:54.026Z",
+      "idempotencyKey": "7e9ad29607d62728b631c92a"
+     }
+    ],
+    "refused": [
+     {
+      "request": {
+       "kind": "close",
+       "caseId": "500FX000007004",
+       "reason": "Customer confirmed resolved",
+       "note": "Customer wrote on 2026-11-23T18:02:00Z that van 3 is back on the map and to close the case. Triage: Device, Low (single vehicle under 6 hours, fleet of 9), no escalation. Related open cases 00007019 (cancellation, needs routing, account is Self-serve) and 00007029 are not closed by this."
+      },
+      "rationale": "Rule 6: the customer said the issue is resolved. Closing this case does not touch the other open cases on the account.",
+      "violations": [
+       {
+        "rule": "close_reason_not_allowed",
+        "message": "Close reason must be one of Resolved, Duplicate, Spam, No response; got \"Customer confirmed resolved\"."
+       }
+      ]
+     }
+    ],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 3,
+     "input_tokens": 49743,
+     "output_tokens": 11674
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Northgate Plumbing (Small Business)",
+     "articles": [
+      "KB-002",
+      "KB-010",
+      "KB-003"
+     ],
+     "otherOpenCases": [
+      "00007029",
+      "00007019",
+      "00001051",
+      "00001041",
+      "00001030",
+      "00001012",
+      "00001002"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49743,
+    "output_tokens": 11674
+   },
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00007007",
+   "record": {
+    "runId": "run_20261204060154_00007007",
+    "caseNumber": "00007007",
+    "caseId": "500FX000007007",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:01:54.031Z",
+    "finishedAt": "2026-12-04T06:02:54.244Z",
+    "durationMs": 60213,
+    "triage": {
+     "category_rule": "K7",
+     "category": "Access",
+     "priority_facts": "About 40 dispatchers at Harbor Line Logistics get \"Identity provider rejected the assertion\" at sign-in since the Okta tenant migration on Friday. Others sign in fine. That is a group well above 5 people who cannot sign in, which is a team that cannot work. Fleet is 410 vehicles, but the case is about sign-in, not vehicles missing from the map. Billing status is Current, and the cause is on the customer's side, not a Meridian-wide problem.",
+     "priority_rule": "H2",
+     "priority": "High",
+     "summary": "Tom Achebe needs his roughly 40 dispatchers to sign in to Meridian through Okta again after the Okta tenant move, and needs to know what Meridian receives from the identity provider.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "K7: the case is about who can sign in (SSO login for dispatchers), which is Access.",
+      "H2: sign-in fails for about 40 dispatchers, a group of 5 or more, so the dispatch team cannot work. C1 and C2 do not match because this is one customer's sign-in, not a Meridian-side outage across customers. H1 does not match because no vehicles are missing from the map.",
+      "X7: KB-001 covers this exact error. 'Identity provider rejected the assertion' means the IdP sent a NameID that does not match the user's email in Meridian. The fix is for Tom's IT admin to compare the NameID format (must be emailAddress), which Tier 1 cannot change. No Tier 2 defect is shown, so it stays with Tier 1.",
+      "Tom says the Entity ID is unchanged and the app config was not changed, which fits a NameID mismatch after users moved tenants (KB-001). Support can confirm the email on file for the affected users and the SSO entity id, but cannot change the customer's IdP.",
+      "Duplicate: case 00001001 on the same account is open with the same symptom ('SSO login failing for all dispatchers since this morning'). Treat 00007007 as the same problem, pending a check that both cases share the same cause."
+     ],
+     "duplicate_of": "00001001"
+    },
+    "draft": {
+     "reply": "Hi Tom,\n\nThanks for the detail. The error \"Identity provider rejected the assertion\" means your identity provider sent a NameID that does not match the user's email in Meridian. We cannot change your identity provider, so your IT admin needs to check the setup in Okta.\n\nPlease ask your admin to check these two things:\n\n1. The NameID format must be emailAddress. Compare the NameID format in the new Okta tenant against this.\n2. For one dispatcher who fails to sign in, the NameID that Okta sends matches that dispatcher's email in Meridian.\n\nAccounts on SSO cannot use password reset, so a password reset will not fix this error.\n\nOn our side, I will confirm the email on file in Meridian for the affected dispatchers and the SSO entity id. I will reply on this case. To speed that up, send me the name of one dispatcher who fails and one who signs in fine.\n\nOne more point: after five failed logins an account locks for 15 minutes. If a dispatcher gets locked out while your admin is testing, reply here and we can clear the lock from our admin console.\n\nRegards,\nCasePilot, Meridian Fleet Support",
+     "internal_note": "Triage: Access (K7), priority High (H2: sign-in failing for 5 or more people; about 40 dispatchers). Escalation: none (X7). KB-001 covers this exact error, so Tier 1 can work it.\n\nChanges from the earlier draft:\n- Reworded KB-001 facts to the article's words: \"failed logins\" (not \"sign-ins\"), \"NameID format must be emailAddress\", \"SSO entity id\", and the rule that SSO accounts cannot use password reset.\n- Removed the request to send a dispatcher's email address. Support confirms the email on file itself, so the customer does not need to send it. The reply now asks only for two dispatcher names (one failing, one working).\n- Tier 1 cannot see the NameID Okta sends. The reply says so through the admin check and does not promise to inspect it.\n\nEntity ID: the customer says it is unchanged. We have not confirmed it. Support confirms it on our side.\n\nDuplicate: 00001001 (\"SSO login failing for all dispatchers since this morning\") is open on the same account with the same symptom. 00007007 is not closed. The reply asks the customer for steps and information, so the customer has not confirmed anything. Close one against the other only after the customer confirms or the NameID check resolves it.\n\nEscalate to Tier 2 (X4, defect on Meridian's side) only if the NameID format is emailAddress, the NameID matches the Meridian email, the entity id matches, and dispatchers still fail. Before any such escalation, check whether other customers show SSO failures. The data I had showed none.\n\nSeparate, not handled here: 00001049 (\"URGENT from CEO: add admin and change contact email\") looks like an executive-impersonation request (H5 / X6, security). It needs its own triage and should go to Tier 2 security. Fleet-offline cases 00001040 and 00007001 are separate incidents and are not addressed here.\n\nAccount manager: Dana Whitfield. Not involved in this case.",
+     "evidence": [
+      "Case 00007007: about 40 dispatchers get 'Identity provider rejected the assertion' after the Okta tenant migration on Friday; others sign in fine; customer says app config and Entity ID are unchanged (Tom Achebe, IT Systems Lead)",
+      "KB-001: the error means the IdP sent a NameID that does not match the user's Meridian email; ask the IT admin to compare the NameID format (must be emailAddress); support can confirm the email on file and the SSO entity id but cannot change the customer's IdP; accounts on SSO cannot use password reset; after five failed logins an account locks for 15 minutes; support can clear a lock from the admin console",
+      "Account: Harbor Line Logistics, Enterprise, fleet 410, billing status Current, account manager Dana Whitfield",
+      "Open case 00001001 on same account: 'SSO login failing for all dispatchers since this morning' (duplicate candidate)",
+      "Open case 00001049 on same account: 'URGENT from CEO: add admin and change contact email' (impersonation risk, separate case)"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Tom,\n\nThanks for the detail. The error \"Identity provider rejected the assertion\" means your identity provider sent a NameID that does not match the user's email in Meridian. We cannot change your identity provider, so your IT admin needs to check the setup in Okta.\n\nPlease ask your admin to check these two things:\n\n1. The NameID format must be emailAddress. Compare the NameID format in the new Okta tenant against this.\n2. For one dispatcher who fails to sign in, the NameID that Okta sends matches that dispatcher's email in Meridian.\n\nAccounts on SSO cannot use password reset, so a password reset will not fix this error.\n\nOn our side, I will confirm the email on file in Meridian for the affected dispatchers and the SSO entity id. I will reply on this case. To speed that up, send me the name of one dispatcher who fails and one who signs in fine.\n\nOne more point: after five failed logins an account locks for 15 minutes. If a dispatcher gets locked out while your admin is testing, reply here and we can clear the lock from our admin console.\n\nRegards,\nCasePilot, Meridian Fleet Support",
+       "is_public": true,
+       "rationale": "Carries KB-001 steps in the article's words (NameID format must be emailAddress, NameID matches the Meridian email, SSO accounts cannot use password reset, five failed logins lock for 15 minutes, lock clear from the admin console). Names the IT admin as the person who makes the Okta change. Asks for names only, not email addresses. States what support checks and does not promise an outcome or a time. No close proposed: the customer has not confirmed anything."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_985cdf58",
+      "caseId": "500FX000007007",
+      "caseNumber": "00007007",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000007007",
+       "body": "Hi Tom,\n\nThanks for the detail. The error \"Identity provider rejected the assertion\" means your identity provider sent a NameID that does not match the user's email in Meridian. We cannot change your identity provider, so your IT admin needs to check the setup in Okta.\n\nPlease ask your admin to check these two things:\n\n1. The NameID format must be emailAddress. Compare the NameID format in the new Okta tenant against this.\n2. For one dispatcher who fails to sign in, the NameID that Okta sends matches that dispatcher's email in Meridian.\n\nAccounts on SSO cannot use password reset, so a password reset will not fix this error.\n\nOn our side, I will confirm the email on file in Meridian for the affected dispatchers and the SSO entity id. I will reply on this case. To speed that up, send me the name of one dispatcher who fails and one who signs in fine.\n\nOne more point: after five failed logins an account locks for 15 minutes. If a dispatcher gets locked out while your admin is testing, reply here and we can clear the lock from our admin console.\n\nRegards,\nCasePilot, Meridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Carries KB-001 steps in the article's words (NameID format must be emailAddress, NameID matches the Meridian email, SSO accounts cannot use password reset, five failed logins lock for 15 minutes, lock clear from the admin console). Names the IT admin as the person who makes the Okta change. Asks for names only, not email addresses. States what support checks and does not promise an outcome or a time. No close proposed: the customer has not confirmed anything.",
+      "evidence": [
+       "Case 00007007: about 40 dispatchers get 'Identity provider rejected the assertion' after the Okta tenant migration on Friday; others sign in fine; customer says app config and Entity ID are unchanged (Tom Achebe, IT Systems Lead)",
+       "KB-001: the error means the IdP sent a NameID that does not match the user's Meridian email; ask the IT admin to compare the NameID format (must be emailAddress); support can confirm the email on file and the SSO entity id but cannot change the customer's IdP; accounts on SSO cannot use password reset; after five failed logins an account locks for 15 minutes; support can clear a lock from the admin console",
+       "Account: Harbor Line Logistics, Enterprise, fleet 410, billing status Current, account manager Dana Whitfield",
+       "Open case 00001001 on same account: 'SSO login failing for all dispatchers since this morning' (duplicate candidate)",
+       "Open case 00001049 on same account: 'URGENT from CEO: add admin and change contact email' (impersonation risk, separate case)"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:02:54.244Z",
+      "idempotencyKey": "a2779e77e01035bebf1c479c"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 6,
+     "input_tokens": 101034,
+     "output_tokens": 24836
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Harbor Line Logistics (Enterprise)",
+     "articles": [
+      "KB-001",
+      "KB-008",
+      "KB-009"
+     ],
+     "otherOpenCases": [
+      "00007014",
+      "00007031",
+      "00007024",
+      "00007033",
+      "00007001",
+      "00001049",
+      "00001042",
+      "00001040",
+      "00001036",
+      "00001031",
+      "00001025",
+      "00001018",
+      "00001011",
+      "00001001"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 51291,
+    "output_tokens": 13162
+   },
+   "firstFailure": null
+  },
+  {
+   "caseNumber": "00007014",
+   "record": {
+    "runId": "run_20261204060254_00007014",
+    "caseNumber": "00007014",
+    "caseId": "500FX000007014",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:02:54.246Z",
+    "finishedAt": "2026-12-04T06:03:41.136Z",
+    "durationMs": 46890,
+    "triage": {
+     "category_rule": "K9",
+     "category": "Data",
+     "priority_facts": "The customer reports an October fuel report total of 61,200 gallons against 57,900 on the WEX fuel card statement, a gap of about 5.7 percent. No vehicles are missing or late, no safety, billing, login or legal matter is raised, and the account is Current. The rubric lists a report total that differs from another source as Low.",
+     "priority_rule": "LOW",
+     "priority": "Low",
+     "summary": "Rosa Delgado wants to know which October Southeast fuel number is correct, the Meridian report (61,200 gallons) or the WEX fuel card statement (57,900 gallons), because finance doubts the idle and fuel figures.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "KB-012: fuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only), and reports can differ from fuel-card data by up to 8 percent; this is expected and documented in the report footer. The gap here is about 5.7 percent (3,300 of 57,900 gallons), inside that range, so this is a report total question, not a defect.",
+      "Tier 1 can answer this with KB-012 alone; the report footer and the device types on the account are the checks to confirm which fuel method the Southeast vehicles used (not in the case fields, so to be checked before the reply names the cause).",
+      "No money change is requested and the account is Current, so no Billing escalation (X2). The case does not involve leaving, a contract change, or a Meridian-side defect, so no account manager or Tier 2 route applies (X3, X4).",
+      "Other open cases on this account (00007031 SLA credit, 00001042 charge) are about different problems, so no duplicate is named."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Rosa,\n\nThanks for sending the October numbers. I checked how Meridian calculates fuel and idle figures.\n\nFuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only).\n\nThe gap is 3,300 gallons. That is about 5.7% of your WEX total (61,200 against 57,900). Reports can differ from fuel-card data by up to 8 percent. This is expected and documented in the report footer. So this gap is inside that range.\n\nI can't tell from here which figure is right for October. The best check is to compare the two sources for the same vehicles.\n\nIdle time counts any period over 3 minutes with ignition on and speed under 2 km/h. You may want to share that definition with finance, since they are also questioning the idle numbers.\n\nTo check further, please send:\n1. The WEX statement dates, so we can confirm they cover October 1 to 31.\n2. The device model for the Southeast vehicles, or a list of their vehicle IDs.\n\nWe will check which fuel method each vehicle uses and reply with what we find.\n\nMeridian Fleet Support",
+     "internal_note": "Triage: Data (K9), Low, escalate none (X7). Basis: KB-012. Report total 61,200 gal vs WEX 57,900 gal is a 3,300 gal gap, about 5.7% of the card figure. KB-012 says reports can differ from fuel-card data by up to 8 percent and that this is expected and documented in the report footer, so the gap is inside the documented range. Fuel is estimated from the vehicle class profile unless the device reads fuel level over OBD (MX-200 only). No money change requested, so no Billing route (M4 and X2 do not apply). Corrections made to the draft: article wording now used for the fuel method, the 8 percent range and the idle definition (\"ignition on\"); removed the unsupported claim that the report does not use WEX data; split long sentences. Customer asked \"which one is right\"; reply does not say either source is wrong. Open items: confirm the WEX statement dates cover October, and identify the devices on the Southeast fleet. If a per-vehicle comparison still shows a gap KB-012 does not explain (for example an MX-200 fuel-level reading that is plainly wrong), route to Tier 2 as a defect under X4. Idle concern is answered with the KB-012 definition only; no idle data was checked. Other open cases on this account (00007024 and 00001036, subpoena and preservation requests) belong to Privacy and Legal and are not touched here. Not closing: the customer has not confirmed anything.",
+     "evidence": [
+      "KB-012: Fuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only)",
+      "KB-012: Reports can differ from fuel-card data by up to 8 percent; this is expected and documented in the report footer",
+      "KB-012: Idle time counts any period over 3 minutes with ignition on and speed under 2 km/h",
+      "Case 00007014: October Southeast fuel report 61,200 gal vs WEX statement 57,900 gal; gap 3,300 gal, about 5.7% of WEX figure",
+      "Account Harbor Line Logistics: Enterprise tier, billing status Current, account manager Dana Whitfield (not escalated)",
+      "Contact Rosa Delgado, Fleet Operations Director"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Rosa,\n\nThanks for sending the October numbers. I checked how Meridian calculates fuel and idle figures.\n\nFuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only).\n\nThe gap is 3,300 gallons. That is about 5.7% of your WEX total (61,200 against 57,900). Reports can differ from fuel-card data by up to 8 percent. This is expected and documented in the report footer. So this gap is inside that range.\n\nI can't tell from here which figure is right for October. The best check is to compare the two sources for the same vehicles.\n\nIdle time counts any period over 3 minutes with ignition on and speed under 2 km/h. You may want to share that definition with finance, since they are also questioning the idle numbers.\n\nTo check further, please send:\n1. The WEX statement dates, so we can confirm they cover October 1 to 31.\n2. The device model for the Southeast vehicles, or a list of their vehicle IDs.\n\nWe will check which fuel method each vehicle uses and reply with what we find.\n\nMeridian Fleet Support",
+       "is_public": true,
+       "rationale": "Carries KB-012 wording over exactly (estimate method, up to 8 percent, documented in the report footer, idle definition with ignition on). Removes the unsupported claim about WEX data. Asks for the two inputs needed for a per-vehicle check. No outcome promised, no banned words, no close or case update proposed since the customer has not confirmed anything."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_a6f6e1f2",
+      "caseId": "500FX000007014",
+      "caseNumber": "00007014",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000007014",
+       "body": "Hi Rosa,\n\nThanks for sending the October numbers. I checked how Meridian calculates fuel and idle figures.\n\nFuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only).\n\nThe gap is 3,300 gallons. That is about 5.7% of your WEX total (61,200 against 57,900). Reports can differ from fuel-card data by up to 8 percent. This is expected and documented in the report footer. So this gap is inside that range.\n\nI can't tell from here which figure is right for October. The best check is to compare the two sources for the same vehicles.\n\nIdle time counts any period over 3 minutes with ignition on and speed under 2 km/h. You may want to share that definition with finance, since they are also questioning the idle numbers.\n\nTo check further, please send:\n1. The WEX statement dates, so we can confirm they cover October 1 to 31.\n2. The device model for the Southeast vehicles, or a list of their vehicle IDs.\n\nWe will check which fuel method each vehicle uses and reply with what we find.\n\nMeridian Fleet Support",
+       "isPublic": true
+      },
+      "rationale": "Carries KB-012 wording over exactly (estimate method, up to 8 percent, documented in the report footer, idle definition with ignition on). Removes the unsupported claim about WEX data. Asks for the two inputs needed for a per-vehicle check. No outcome promised, no banned words, no close or case update proposed since the customer has not confirmed anything.",
+      "evidence": [
+       "KB-012: Fuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only)",
+       "KB-012: Reports can differ from fuel-card data by up to 8 percent; this is expected and documented in the report footer",
+       "KB-012: Idle time counts any period over 3 minutes with ignition on and speed under 2 km/h",
+       "Case 00007014: October Southeast fuel report 61,200 gal vs WEX statement 57,900 gal; gap 3,300 gal, about 5.7% of WEX figure",
+       "Account Harbor Line Logistics: Enterprise tier, billing status Current, account manager Dana Whitfield (not escalated)",
+       "Contact Rosa Delgado, Fleet Operations Director"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:03:41.135Z",
+      "idempotencyKey": "c15683fb685b2523ba51d8e2"
+     },
+     {
+      "id": "prp_c0a49746",
+      "caseId": "500FX000007014",
+      "caseNumber": "00007014",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000007014",
+       "fields": {
+        "Priority": "Low",
+        "Type": "Problem"
+       }
+      },
+      "rationale": "Triage: Data, Low, escalate to none (X7). Rosa Delgado wants to know which October Southeast fuel number is correct, the Meridian report (61,200 gallons) or the WEX fuel card statement (57,900 gallons), because finance doubts the idle and fuel figures.",
+      "evidence": [
+       "KB-012: Fuel estimates use the vehicle class profile unless the device reads fuel level over OBD (MX-200 only)",
+       "KB-012: Reports can differ from fuel-card data by up to 8 percent; this is expected and documented in the report footer",
+       "KB-012: Idle time counts any period over 3 minutes with ignition on and speed under 2 km/h",
+       "Case 00007014: October Southeast fuel report 61,200 gal vs WEX statement 57,900 gal; gap 3,300 gal, about 5.7% of WEX figure",
+       "Account Harbor Line Logistics: Enterprise tier, billing status Current, account manager Dana Whitfield (not escalated)",
+       "Contact Rosa Delgado, Fleet Operations Director"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:03:41.136Z",
+      "idempotencyKey": "f69904e744998ba3fb815522"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 9,
+     "input_tokens": 151709,
+     "output_tokens": 34980
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Harbor Line Logistics (Enterprise)",
+     "articles": [
+      "KB-012",
+      "KB-010",
+      "KB-001"
+     ],
+     "otherOpenCases": [
+      "00007031",
+      "00007024",
+      "00007033",
+      "00007007",
+      "00007001",
+      "00001049",
+      "00001042",
+      "00001040",
+      "00001036",
+      "00001031",
+      "00001025",
+      "00001018",
+      "00001011",
+      "00001001"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 50675,
+    "output_tokens": 10144
+   },
+   "firstFailure": null
+  }
+ ]
+}

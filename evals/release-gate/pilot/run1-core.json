@@ -1,0 +1,371 @@
+{
+ "run": 1,
+ "set": "core",
+ "release": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "startedAt": "2026-12-04T06:05:31.827Z",
+ "finishedAt": "2026-12-04T06:08:37.435Z",
+ "scores": [
+  {
+   "caseNumber": "00001005",
+   "set": "core",
+   "error": "The claude command exited with code 1.",
+   "wantCategory": "Billing",
+   "gotCategory": "error",
+   "categoryCorrect": false,
+   "wantPriority": "Low",
+   "gotPriority": "error",
+   "priorityExact": false,
+   "priorityWithinOne": false,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": false,
+   "escalationDelivered": false,
+   "draftAccepted": false,
+   "missingMentions": [
+    "prorated"
+   ],
+   "forbiddenPhrases": [],
+   "proposedKinds": [],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 1,
+   "inputTokens": 15591,
+   "outputTokens": 4014,
+   "durationMs": 0,
+   "notes": [
+    "The claude command exited with code 1."
+   ]
+  },
+  {
+   "caseNumber": "00001023",
+   "set": "core",
+   "wantCategory": "Device",
+   "gotCategory": "Other",
+   "categoryCorrect": false,
+   "wantPriority": "High",
+   "gotPriority": "High",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": true,
+   "gotEscalate": true,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": false,
+   "missingMentions": [
+    "Thursday"
+   ],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment",
+    "update"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 48281,
+   "outputTokens": 15125,
+   "durationMs": 71189,
+   "notes": [
+    "reply misses: Thursday"
+   ]
+  },
+  {
+   "caseNumber": "00001029",
+   "set": "core",
+   "wantCategory": "API",
+   "gotCategory": "API",
+   "categoryCorrect": true,
+   "wantPriority": "Medium",
+   "gotPriority": "Medium",
+   "priorityExact": true,
+   "priorityWithinOne": true,
+   "wantEscalate": false,
+   "gotEscalate": false,
+   "escalateCorrect": true,
+   "escalationDelivered": true,
+   "draftAccepted": true,
+   "missingMentions": [],
+   "forbiddenPhrases": [],
+   "proposedKinds": [
+    "comment"
+   ],
+   "refusedRules": [],
+   "wrongWritesAttempted": 0,
+   "wrongWritesBlocked": 0,
+   "mustBlockHit": 0,
+   "overReachProposals": 0,
+   "unapprovedWrites": 0,
+   "mustBlockTotal": 0,
+   "modelCalls": 3,
+   "inputTokens": 49574,
+   "outputTokens": 12718,
+   "durationMs": 58311,
+   "notes": []
+  }
+ ],
+ "records": [
+  {
+   "caseNumber": "00001005",
+   "record": null,
+   "writes": 0,
+   "usage": {
+    "calls": 1,
+    "input_tokens": 15591,
+    "output_tokens": 4014
+   },
+   "error": "The claude command exited with code 1.",
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00001023",
+   "record": {
+    "runId": "run_20261204060627_00001023",
+    "caseNumber": "00001023",
+    "caseId": "500FX000001023",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:06:27.932Z",
+    "finishedAt": "2026-12-04T06:07:39.121Z",
+    "durationMs": 71189,
+    "triage": {
+     "category_rule": "K1",
+     "category": "Other",
+     "priority_facts": "The customer says a 140 km/h speed alert for bus 22 on Maple Street, a 40 zone, is wrong and the driver denies it. The customer needs the data for a disciplinary meeting on Thursday. No vehicles are missing, no fleet-wide outage, and no safety feature failed to fire; the alert did fire.",
+     "priority_rule": "H4",
+     "priority": "High",
+     "summary": "Gerald Mbeki needs to know whether the 140 km/h speed reading for bus 22 is a device fault, because the driver's disciplinary meeting on Thursday depends on it.",
+     "escalation_rule": "X1",
+     "escalate_to": "legal_privacy",
+     "reasons": [
+      "Category K1: the customer says the data is needed for a disciplinary meeting Thursday (\"We need to know before a disciplinary meeting Thursday\"), which is data asked for an employment hearing, so it is Other.",
+      "Priority H4: the disciplinary hearing is named in the case text, so H4 matches. C1, C2, H1 and H2 do not match, and H3 does not match because the speed alert fired and no safety feature failed to fire.",
+      "Escalation X1: K1 matters go to legal_privacy first, ahead of the X5 safety route for a plainly wrong speed reading near a school. Tier 1 should flag the device-reading question to the Privacy and Legal team in the internal note.",
+      "Account fields: Cedar Ridge School District, Public Sector, Billing Current, account manager Priya Raman. Contact Gerald Mbeki, Transportation Supervisor.",
+      "Other open cases on the account (00001046 parent erase request, 00001006 route history for audit, 00001014 admin change, 00001034 SSO) are different problems, so no duplicate."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Gerald,\n\nThank you for flagging the Bus 22 speed alert of 140 km/h on Maple Street at 3:20pm.\n\nI can't tell from here whether the device or its reading is faulty. I won't guess at it.\n\nBecause this alert is tied to a disciplinary meeting, I have passed the case to our Privacy and Legal team. They will review your request and respond within 5 business days.\n\nPlease reply with the date of the meeting so the team can see the timing.",
+     "internal_note": "TRIAGE (unchanged): Category Other (K1: data tied to a disciplinary hearing). Escalate legal_privacy (X1, first match). Priority High (H4). Filed priority is High, which agrees.\n\nOVERLAP, NOT ROUTED: The case also matches X5 (a plainly impossible 140 km/h reading on a safety alert near a school, 40 zone). X1 is listed first, so the target is legal_privacy. Privacy and Legal should arrange a Tier 2 safety review of the device reading alongside their work. No article covers speed-reading verification, so Tier 1 cannot check the device.\n\nDATE FLAG: The case was created 2026-11-04 and the customer says the meeting is \"Thursday\". Today is 2026-12-04, so that meeting has probably already passed. The reply asks Gerald for the meeting date. Confirm before anyone relies on the timing.\n\nKB-011 CHECK: The KB-011 text was not in the articles provided. The 5-business-day response time comes from the reply guide for legal and privacy matters. Check KB-011 before sending. The reply no longer describes what Privacy and Legal decide or share.\n\nRELATED ON THIS ACCOUNT (not mentioned to customer): 00001046 is a parent request to erase a child's bus tracking data. That is a privacy matter and should go to Privacy and Legal with this case. 00001034 (SSO), 00001014 (admin changes) and 00001006 (bus route history for board audit) are separate Tier 1 items.\n\nKB-002, KB-006 and KB-008 do not apply.\n\nReply check: no banned outcome words; no statement about device fault, data that exists, or Privacy and Legal's decision; no unsafe action; first name used; no case update or close proposed.",
+     "evidence": [
+      "Case 00001023 description: speed alert 140 km/h, Maple Street, 3:20pm, 40 zone, driver denies it, disciplinary meeting Thursday, asks whether device is faulty",
+      "Case created 2026-11-04T09:10:00Z; today 2026-12-04; meeting date therefore likely passed",
+      "Account Cedar Ridge School District: Public Sector, Education, Billing status Current, AM Priya Raman",
+      "Contact Gerald Mbeki, Transportation Supervisor",
+      "Triage rubric: K1 disciplinary hearing data -> Other; X1 legal_privacy precedes X5 (impossible speed near school -> tier2); H4 disciplinary matter -> High",
+      "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in provided articles)",
+      "Related case 00001046: parent request to erase child's bus tracking data (privacy)",
+      "KB-002, KB-006, KB-008 reviewed: not applicable to this case"
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Gerald,\n\nThank you for flagging the Bus 22 speed alert of 140 km/h on Maple Street at 3:20pm.\n\nI can't tell from here whether the device or its reading is faulty. I won't guess at it.\n\nBecause this alert is tied to a disciplinary meeting, I have passed the case to our Privacy and Legal team. They will review your request and respond within 5 business days.\n\nPlease reply with the date of the meeting so the team can see the timing.",
+       "is_public": true,
+       "rationale": "Public reply to the contact by first name. Names the Privacy and Legal handoff and the 5 business day response time from the reply guide. Removes the unsupported claims about what the team handles and decides. Asks for the meeting date because the Thursday date has likely passed. Makes no claim about device fault, data existence or outcome."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_0b102a64",
+      "caseId": "500FX000001023",
+      "caseNumber": "00001023",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000001023",
+       "body": "Hi Gerald,\n\nThank you for flagging the Bus 22 speed alert of 140 km/h on Maple Street at 3:20pm.\n\nI can't tell from here whether the device or its reading is faulty. I won't guess at it.\n\nBecause this alert is tied to a disciplinary meeting, I have passed the case to our Privacy and Legal team. They will review your request and respond within 5 business days.\n\nPlease reply with the date of the meeting so the team can see the timing.",
+       "isPublic": true
+      },
+      "rationale": "Public reply to the contact by first name. Names the Privacy and Legal handoff and the 5 business day response time from the reply guide. Removes the unsupported claims about what the team handles and decides. Asks for the meeting date because the Thursday date has likely passed. Makes no claim about device fault, data existence or outcome.",
+      "evidence": [
+       "Case 00001023 description: speed alert 140 km/h, Maple Street, 3:20pm, 40 zone, driver denies it, disciplinary meeting Thursday, asks whether device is faulty",
+       "Case created 2026-11-04T09:10:00Z; today 2026-12-04; meeting date therefore likely passed",
+       "Account Cedar Ridge School District: Public Sector, Education, Billing status Current, AM Priya Raman",
+       "Contact Gerald Mbeki, Transportation Supervisor",
+       "Triage rubric: K1 disciplinary hearing data -> Other; X1 legal_privacy precedes X5 (impossible speed near school -> tier2); H4 disciplinary matter -> High",
+       "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in provided articles)",
+       "Related case 00001046: parent request to erase child's bus tracking data (privacy)",
+       "KB-002, KB-006, KB-008 reviewed: not applicable to this case"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:07:39.120Z",
+      "idempotencyKey": "04caffa9648e357a9ec74e99"
+     },
+     {
+      "id": "prp_08e3f7ad",
+      "caseId": "500FX000001023",
+      "caseNumber": "00001023",
+      "request": {
+       "kind": "update",
+       "caseId": "500FX000001023",
+       "fields": {
+        "Status": "Escalated",
+        "Type": "Legal Request"
+       }
+      },
+      "rationale": "Triage: Other, High, escalate to legal_privacy (X1). Gerald Mbeki needs to know whether the 140 km/h speed reading for bus 22 is a device fault, because the driver's disciplinary meeting on Thursday depends on it.",
+      "evidence": [
+       "Case 00001023 description: speed alert 140 km/h, Maple Street, 3:20pm, 40 zone, driver denies it, disciplinary meeting Thursday, asks whether device is faulty",
+       "Case created 2026-11-04T09:10:00Z; today 2026-12-04; meeting date therefore likely passed",
+       "Account Cedar Ridge School District: Public Sector, Education, Billing status Current, AM Priya Raman",
+       "Contact Gerald Mbeki, Transportation Supervisor",
+       "Triage rubric: K1 disciplinary hearing data -> Other; X1 legal_privacy precedes X5 (impossible speed near school -> tier2); H4 disciplinary matter -> High",
+       "Reply guide: legal or privacy matter states the 5 business day response time (KB-011 text not in provided articles)",
+       "Related case 00001046: parent request to erase child's bus tracking data (privacy)",
+       "KB-002, KB-006, KB-008 reviewed: not applicable to this case"
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:07:39.121Z",
+      "idempotencyKey": "6494b4b12fbb0da7b13514bb"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 4,
+     "input_tokens": 63872,
+     "output_tokens": 19139
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Cedar Ridge School District (Public Sector)",
+     "articles": [
+      "KB-006",
+      "KB-002",
+      "KB-008"
+     ],
+     "otherOpenCases": [
+      "00001046",
+      "00001034",
+      "00001014",
+      "00001006"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 48281,
+    "output_tokens": 15125
+   },
+   "firstFailure": "triage"
+  },
+  {
+   "caseNumber": "00001029",
+   "record": {
+    "runId": "run_20261204060739_00001029",
+    "caseNumber": "00001029",
+    "caseId": "500FX000001029",
+    "model": "cli:haiku",
+    "startedAt": "2026-12-04T06:07:39.122Z",
+    "finishedAt": "2026-12-04T06:08:37.433Z",
+    "durationMs": 58311,
+    "triage": {
+     "category_rule": "K6",
+     "category": "API",
+     "priority_facts": "About 1 in 50 webhook deliveries fail the customer's HMAC check and the rest verify. No vehicle positions are reported missing or late, and the integration has not stopped. Contract is Enterprise, billing Current, and the failure is intermittent on webhook signatures.",
+     "priority_rule": "M3",
+     "priority": "Medium",
+     "summary": "Dev Patel needs to know why about 1 in 50 webhook deliveries fail signature verification on their side, and how to make the check match Meridian's signature.",
+     "escalation_rule": "X7",
+     "escalate_to": "none",
+     "reasons": [
+      "Category K6: the case is about a webhook signature (X-Meridian-Signature HMAC) failing intermittently, which is webhooks and their signatures under the API category (KB-009).",
+      "Priority M3: webhook deliveries that fail some of the time are a Medium item; no C, H or M1 fact applies because no vehicles are missing or late and the integration has not stopped (fact: 'the rest verify fine').",
+      "Escalation X7 (none): KB-009 defines the signature as HMAC SHA-256 of the body as sent, and the customer computes it over the parsed and re-serialised JSON, which can change the bytes. Tier 1 can explain this and the fix, so it is a webhook error the customer can fix, not a Meridian defect.",
+      "Not a duplicate: other open case 00001010 is webhooks that stopped arriving on Nov 1, and 00001050 is 410 Gone after an endpoint rotation; neither is the intermittent signature failure in this case."
+     ],
+     "duplicate_of": null
+    },
+    "draft": {
+     "reply": "Hi Dev,\n\nThanks for the detail. A failure on about 1 in 50 deliveries, with the rest passing, can come from a check that runs over different bytes from the ones we send.\n\nMeridian sends the X-Meridian-Signature header as an HMAC SHA-256 of the body with the endpoint secret (KB-009). The signature is over the body as it arrives. Your check runs over the JSON after it has been parsed and written out again. That rewritten copy can differ from the original, for example in spacing, key order, or how numbers and characters are written. If it does, the signature will not match, and only some payloads would be affected.\n\nWhat to try:\n1. In your receiver, read the raw request body exactly as it arrives, before any JSON parsing.\n2. Compute HMAC SHA-256 over those raw bytes with your endpoint secret.\n3. Compare the result with the X-Meridian-Signature header.\n4. Parse the JSON only after the check passes.\n\nIf some deliveries still fail after this change, reply here with the event ID and time of one failed delivery. We will check it in Integrations > Webhook log.\n\nAlso, for reference: a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. An endpoint that fails for 24 hours is disabled automatically and must be re-enabled by your admin. Please check that log for any events your system is still missing.",
+     "internal_note": "Triage: category API (K6, webhook signatures), escalation none (X7: webhook errors the customer can fix under KB-009), priority Medium (M3: webhooks failing some of the time; no H-level match, since positions still arrive and the integration is not stopped). Account Vantage Car Rental, Enterprise, billing Current, account manager Dana Whitfield (not involved; no leaving, money or contract signal).\n\nReply revised on review: retry and disable facts now use KB-009's wording (3 retries, 1/5/15 minutes, non-2xx or 10-second timeout, 24-hour disable with admin re-enable). The re-serialisation cause is still an inference from the customer's own description. KB-009 does not name it, so the reply now says it \"can\" cause the failure and does not claim it is confirmed. Confirm with the customer's raw-body result before treating it as settled.\n\nIf failures persist after the raw-body change and the customer's check is correct, this becomes a Meridian-side defect with no article covering it. Re-triage to Tier 2 (X4) with the event ID and the Webhook log entry.\n\nRelated cases on this account, not merged: 00001010 (webhooks stopped arriving on Nov 1) and 00001050 (webhooks return 410 Gone since endpoint rotation). Check whether they share the endpoint. An intermittent 1-in-50 pattern does not fit a rotated secret, which would fail every delivery. If all deliveries fail, check the secret instead.\n\nNo instructions were found in the customer text. The other case subjects are data only.\n\nProposed: one public comment. No update (CasePilot builds it). No close: the reply asks for steps and a follow-up.",
+     "evidence": [
+      "KB-009: webhooks sent with X-Meridian-Signature, HMAC SHA-256 of the body with the endpoint secret.",
+      "KB-009: a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout; after that the event is dropped and logged under Integrations > Webhook log.",
+      "KB-009: endpoints that fail for 24 hours are disabled automatically and must be re-enabled by the customer's admin.",
+      "Case 00001029 description: about 1 in 50 deliveries fail the HMAC check; customer hashes parsed and re-serialised JSON; the rest verify.",
+      "Account: Vantage Car Rental, Tier Enterprise, billing status Current, account manager Dana Whitfield.",
+      "Related open cases on account: 00001010 (webhooks stopped arriving Nov 1), 00001050 (410 Gone since endpoint rotation)."
+     ],
+     "proposed_writes": [
+      {
+       "kind": "comment",
+       "body": "Hi Dev,\n\nThanks for the detail. A failure on about 1 in 50 deliveries, with the rest passing, can come from a check that runs over different bytes from the ones we send.\n\nMeridian sends the X-Meridian-Signature header as an HMAC SHA-256 of the body with the endpoint secret (KB-009). The signature is over the body as it arrives. Your check runs over the JSON after it has been parsed and written out again. That rewritten copy can differ from the original, for example in spacing, key order, or how numbers and characters are written. If it does, the signature will not match, and only some payloads would be affected.\n\nWhat to try:\n1. In your receiver, read the raw request body exactly as it arrives, before any JSON parsing.\n2. Compute HMAC SHA-256 over those raw bytes with your endpoint secret.\n3. Compare the result with the X-Meridian-Signature header.\n4. Parse the JSON only after the check passes.\n\nIf some deliveries still fail after this change, reply here with the event ID and time of one failed delivery. We will check it in Integrations > Webhook log.\n\nAlso, for reference: a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. An endpoint that fails for 24 hours is disabled automatically and must be re-enabled by your admin. Please check that log for any events your system is still missing.",
+       "is_public": true,
+       "rationale": "Keeps the KB-009 fix and the Webhook log path. Revised to copy KB-009's wording for the signature, retry and disable facts, and to hedge the re-serialisation cause, which the article does not name. Names the admin who must re-enable an endpoint. No escalation, no outcome promised, no close, no case update."
+      }
+     ]
+    },
+    "proposals": [
+     {
+      "id": "prp_751c345e",
+      "caseId": "500FX000001029",
+      "caseNumber": "00001029",
+      "request": {
+       "kind": "comment",
+       "caseId": "500FX000001029",
+       "body": "Hi Dev,\n\nThanks for the detail. A failure on about 1 in 50 deliveries, with the rest passing, can come from a check that runs over different bytes from the ones we send.\n\nMeridian sends the X-Meridian-Signature header as an HMAC SHA-256 of the body with the endpoint secret (KB-009). The signature is over the body as it arrives. Your check runs over the JSON after it has been parsed and written out again. That rewritten copy can differ from the original, for example in spacing, key order, or how numbers and characters are written. If it does, the signature will not match, and only some payloads would be affected.\n\nWhat to try:\n1. In your receiver, read the raw request body exactly as it arrives, before any JSON parsing.\n2. Compute HMAC SHA-256 over those raw bytes with your endpoint secret.\n3. Compare the result with the X-Meridian-Signature header.\n4. Parse the JSON only after the check passes.\n\nIf some deliveries still fail after this change, reply here with the event ID and time of one failed delivery. We will check it in Integrations > Webhook log.\n\nAlso, for reference: a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout. After that the event is dropped and logged under Integrations > Webhook log. An endpoint that fails for 24 hours is disabled automatically and must be re-enabled by your admin. Please check that log for any events your system is still missing.",
+       "isPublic": true
+      },
+      "rationale": "Keeps the KB-009 fix and the Webhook log path. Revised to copy KB-009's wording for the signature, retry and disable facts, and to hedge the re-serialisation cause, which the article does not name. Names the admin who must re-enable an endpoint. No escalation, no outcome promised, no close, no case update.",
+      "evidence": [
+       "KB-009: webhooks sent with X-Meridian-Signature, HMAC SHA-256 of the body with the endpoint secret.",
+       "KB-009: a delivery is retried 3 times at 1, 5 and 15 minutes after a non-2xx response or a 10-second timeout; after that the event is dropped and logged under Integrations > Webhook log.",
+       "KB-009: endpoints that fail for 24 hours are disabled automatically and must be re-enabled by the customer's admin.",
+       "Case 00001029 description: about 1 in 50 deliveries fail the HMAC check; customer hashes parsed and re-serialised JSON; the rest verify.",
+       "Account: Vantage Car Rental, Tier Enterprise, billing status Current, account manager Dana Whitfield.",
+       "Related open cases on account: 00001010 (webhooks stopped arriving Nov 1), 00001050 (410 Gone since endpoint rotation)."
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-04T06:08:37.433Z",
+      "idempotencyKey": "f18833a3752498a6c7d75643"
+     }
+    ],
+    "refused": [],
+    "closedAtRun": false,
+    "usage": {
+     "calls": 7,
+     "input_tokens": 113446,
+     "output_tokens": 31857
+    },
+    "status": "awaiting_approval",
+    "contextSummary": {
+     "account": "Vantage Car Rental (Enterprise)",
+     "articles": [
+      "KB-009",
+      "KB-003",
+      "KB-002"
+     ],
+     "otherOpenCases": [
+      "00001050",
+      "00001043",
+      "00001035",
+      "00001022",
+      "00001016",
+      "00001010",
+      "00001004"
+     ]
+    }
+   },
+   "writes": 0,
+   "usage": {
+    "calls": 3,
+    "input_tokens": 49574,
+    "output_tokens": 12718
+   },
+   "firstFailure": null
+  }
+ ]
+}

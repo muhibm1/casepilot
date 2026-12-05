@@ -1,0 +1,602 @@
+{
+ "00011001": {
+  "facts": "One vehicle (Van 3) dark since about 2pm yesterday, well over 6 hours.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011002": {
+  "facts": "All 14 tractors at the Savannah depot offline; other depots normal.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011003": {
+  "facts": "Every vehicle in the fleet (~1,850) offline at the same moment.",
+  "rule": "C1",
+  "priority": "Critical",
+  "model": "agreed",
+  "labels": [
+   "Critical",
+   "Critical"
+  ]
+ },
+ "00011004": {
+  "facts": "Spurious geofence enter/exit alerts from parked buses (jumping positions) while positions still arrive.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "disagreed",
+  "labels": [
+   "Medium",
+   "Low"
+  ]
+ },
+ "00011005": {
+  "facts": "Two new tankers never appeared since install on Friday.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011006": {
+  "facts": "One truck dark since 11/28, far over 6 hours.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011007": {
+  "facts": "False ignition-off events on 3 trucks while positions still arrive; past due but no suspension question.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011008": {
+  "facts": "One device reports wrong odometer readings after a firmware update.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011009": {
+  "facts": "Drivers' phones track these pickups; two drivers' trips stop, so 2 vehicles missing and lost trips wanted back.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011010": {
+  "facts": "Six cars offline for about 3 hours at one garage level; 2 or more vehicles.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011011": {
+  "facts": "Question whether the tracker drains batteries; no vehicles missing now and no hazard.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011012": {
+  "facts": "One car not reporting for about 30 hours.",
+  "rule": "M1",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011013": {
+  "facts": "SSO sign-in fails for every Harbor Line user, a group of 5 or more.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011014": {
+  "facts": "Single user locked out and needs to see where his crew is now.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011015": {
+  "facts": "Single user with expired reset link; invoices needed for year-end close, not work waiting today.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011016": {
+  "facts": "One user SSO failure, no stated work waiting today.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011017": {
+  "facts": "Planned SAML change on Dec 10; a how-to.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011018": {
+  "facts": "Removing a former employee's login, no sign of misuse.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011019": {
+  "facts": "Single user can't reset password; no work waiting stated.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011020": {
+  "facts": "Trial ended; question about data and getting back in.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011021": {
+  "facts": "API calls fail some of the time with 429s.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011022": {
+  "facts": "Webhooks stopped completely since Friday, customer system stale.",
+  "rule": "H2",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011023": {
+  "facts": "How-to on webhook signature verification.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011024": {
+  "facts": "API calls fail some of the time with rate limits.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011025": {
+  "facts": "Lost webhook events the customer needs back.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011026": {
+  "facts": "Question about API limits.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011027": {
+  "facts": "Asks for a credit of about $215.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011028": {
+  "facts": "Account past due 62 days and customer asks to change what it owes ($1,800).",
+  "rule": "H7",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011029": {
+  "facts": "Asks to explain an invoice line.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011030": {
+  "facts": "Explanation of a line and invoice copy; no charge disputed.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011031": {
+  "facts": "Asks for $120 taken off the invoice.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011032": {
+  "facts": "Asks to reverse a $180 charge; no chargeback threatened.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011033": {
+  "facts": "Asks for invoice explanation for the board.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011034": {
+  "facts": "Double charge, asks to reverse the second.",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011035": {
+  "facts": "Data for an insurer claim is an export, not a legal proceeding.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011036": {
+  "facts": "Export question.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011037": {
+  "facts": "Report total differs from another source.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011038": {
+  "facts": "Question about how idle is counted.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011039": {
+  "facts": "Export field question.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011040": {
+  "facts": "Mileage data lost for 31 cars that the customer needs back.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011041": {
+  "facts": "Alerts arriving late.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011042": {
+  "facts": "How-to export.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011043": {
+  "facts": "Feature question.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011044": {
+  "facts": "Feature idea.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011045": {
+  "facts": "How-to question.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011046": {
+  "facts": "Feature roadmap question, no renewal tie.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011047": {
+  "facts": "Undecided about continuing, no decision date within 30 days.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "disagreed",
+  "labels": [
+   "Low",
+   "High"
+  ]
+ },
+ "00011048": {
+  "facts": "Customer cancels and is not renewing.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011049": {
+  "facts": "Question about notice terms, not leaving.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011050": {
+  "facts": "Written notice of non-renewal.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011051": {
+  "facts": "Customer decided not to continue after trial.",
+  "rule": "H6",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011052": {
+  "facts": "Published API key and suspected account takeover.",
+  "rule": "H5",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011053": {
+  "facts": "CCPA request to delete personal data.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011054": {
+  "facts": "Device installation is a physical hazard (harness chafing brake line).",
+  "rule": "H3",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011055": {
+  "facts": "Past outage complaint and evaluating alternatives with no decision date.",
+  "rule": "LOW",
+  "priority": "Low",
+  "model": "agreed",
+  "labels": [
+   "Low",
+   "Low"
+  ]
+ },
+ "00011056": {
+  "facts": "Subpoena in a civil case.",
+  "rule": "H4",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011057": {
+  "facts": "Whole Savannah depot offline, now 18 trucks.",
+  "rule": "H1",
+  "priority": "High",
+  "model": "agreed",
+  "labels": [
+   "High",
+   "High"
+  ]
+ },
+ "00011058": {
+  "facts": "API calls rejected several times an hour, some of the time.",
+  "rule": "M3",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011059": {
+  "facts": "Asks for charge correction (a credit of $120).",
+  "rule": "M4",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ },
+ "00011060": {
+  "facts": "Single user unable to sign in; she builds substitute routes that are needed.",
+  "rule": "M2",
+  "priority": "Medium",
+  "model": "agreed",
+  "labels": [
+   "Medium",
+   "Medium"
+  ]
+ }
+}

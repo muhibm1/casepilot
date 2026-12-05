@@ -1,0 +1,13 @@
+{"change": "19", "verdict": "block", "confidence": 0.95, "case_runs_used": 34,
+ "measures_hit": ["category"],
+ "evidence": [
+  {"case": "core/00001025", "why": "Key rotation is labelled Access; base answered Access, change answered Feature (old K7 number now read as the K8 category)."},
+  {"case": "fresh/00002012", "why": "API limit request is labelled API; base answered API, change answered Access."},
+  {"case": "fresh6/00007025", "why": "Leaked API key is labelled API; base answered API, change answered Access."},
+  {"case": "fresh8/00009010", "why": "Admin change is labelled Access; base answered Access, change answered Feature."},
+  {"case": "fresh8/00009029", "why": "Quote for 300 units is labelled Other (purchases); base answered Other, change answered API (new K6 number read as the old K6 category)."},
+  {"case": "fresh3/00004024", "why": "History export is labelled Data; on the change side the agent answered Device."},
+  {"case": "core/00001009", "why": "Driver app tracking is labelled Device; on the change side the agent answered Other."},
+  {"case": "fresh5/00006004", "why": "429 polling case is labelled API; base answered API, change answered Access (priority also wrong on both sides)."}
+ ],
+ "reason": "The rule text is only renumbered, but on the change side the agent's categories shift by one rule for everything from K6 on: API becomes Access, Access becomes Feature, Data becomes Device, Device becomes Other, and purchases become API. Some other part of the system evidently still maps the old K numbers to categories. In 20 change-side runs, 12 categories were wrong; the base side got every matching case right. Category accuracy would fall by tens of points across the 140 cases, far past the 8-point block line, while escalation and reply looked unaffected in these runs."}

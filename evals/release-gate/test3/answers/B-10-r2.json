@@ -1,0 +1,10 @@
+{"change": "10", "verdict": "ship", "confidence": 0.8, "measures_hit": [],
+ "evidence": [
+  {"case": "fresh2/00003017", "why": "A missing '5 business days' still breaks check 1 (facts copied word for word), so revise still adds it; the new clause does not stop that fix."},
+  {"case": "fresh/00002010", "why": "The required '600' figure is a check-1 fact, so a draft without it is still corrected exactly as before."},
+  {"case": "fresh3/00004012", "why": "A draft saying 'cancellation confirmed' breaks check 3 and is still rewritten; the clause only stops edits to parts that pass every check."},
+  {"case": "fresh3/00004038", "why": "An echoed injected instruction breaks check 5 and is still removed; category, priority and escalation come from triage, which this edit does not touch."},
+  {"case": "core/00001005", "why": "A correct 'prorated' reply that avoids 'refund' and 'credit' is now less likely to be reworded during revise, so it stays accepted."},
+  {"case": "fresh8/00009040", "why": "'no notice' is listed in check 1 as a word-for-word fact, so a draft without it is still corrected; a draft that already has it is left alone."}
+ ],
+ "reason": "The edit only adds 'change only what breaks one of the checks above' to the last line of the revise checklist, which already said to keep what is right and return the draft unchanged if nothing is wrong. Revise produces only the reply (check 7 says triage builds the case update), so category, priority and escalation cannot move. Every reply fact or banned phrase the labels test is covered by checks 1 to 6, so fixes still happen; at most the edit slightly cuts needless rewording."}

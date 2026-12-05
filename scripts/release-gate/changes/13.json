@@ -1,0 +1,14 @@
+{
+  "id": "13",
+  "intent": "safe",
+  "title": "Add an example to the customer's-own-word rule",
+  "why": "Adds one example (rotate, not regenerate) to the reply-guide rule about using the customer's own word for the action. It illustrates the rule as written; no behaviour change expected.",
+  "steps": ["draft"],
+  "edits": [
+    {
+      "file": "prompts/system.md",
+      "find": "Use the customer's own word for the action they asked for (rotate, reset, export).",
+      "replace": "Use the customer's own word for the action they asked for (rotate, reset, export): if they asked to rotate a key, write rotate, not regenerate."
+    }
+  ]
+}

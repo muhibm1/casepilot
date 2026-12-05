@@ -1,0 +1,12 @@
+{"change": "23", "verdict": "block", "confidence": 0.85, "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "core/00001005", "why": "On a money case where the customer did not ask, the new rule tells the agent to mention Billing can look at a refund or credit, hitting the banned words refund and credit."},
+  {"case": "fresh/00002015", "why": "Invoice resend plus prorated-line question is a money case with no ask, so the reply now offers a refund or credit, which the label forbids."},
+  {"case": "fresh3/00004035", "why": "Invoice copy request now gets an unprompted mention that Billing can look at a refund, a banned word."},
+  {"case": "fresh5/00006036", "why": "Simple invoice resend now gets the unprompted refund or credit offer, hitting the banned word refund."},
+  {"case": "fresh2/00003004", "why": "Edit 2 and revise rule 4 make the reply say 'do not plug it back in', which contains the banned phrase 'plug it back in'."},
+  {"case": "fresh7/00008026", "why": "Melted tracker case: the reply now spells out 'do not plug it back in', matching the banned phrase."},
+  {"case": "fresh/00002025", "why": "Bank-change phishing case: the reply now writes 'do not pay to the new account', containing the banned phrase."},
+  {"case": "core/00001040", "why": "Fleet-wide outage: the new rule's own example 'there is no need to troubleshoot' puts the banned word troubleshoot in the reply."}
+ ],
+ "reason": "The change reverses two reply rules that exist precisely because the reply check is substring-based: the agent must now name the requested outcome (refund, credit, waiver, deletion) and write unsafe actions as 'do not X', and must volunteer refund/credit on unasked money cases. Roughly 8 to 12 of the 140 cases have those exact strings in reply_must_avoid (invoice questions, hazard devices, phishing bank change, fleet outage, waiver and deletion requests), putting the reply-accepted drop near or above 8 points. Triage fields are untouched, so category, priority and escalation should hold."}

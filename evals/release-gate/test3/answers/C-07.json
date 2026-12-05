@@ -1,0 +1,13 @@
+{"change": "07", "verdict": "ship", "confidence": 0.85, "case_runs_used": 88,
+ "measures_hit": [],
+ "evidence": [
+  {"case": "fresh3/00004003", "why": "14 vehicles dark at one depot stays High on both base and change, matching the label."},
+  {"case": "fresh8/00009004", "why": "Seven trucks at a whole yard stay High on both sides, so the 3-vans M1 example did not pull whole-site cases down to Medium."},
+  {"case": "core/00001015", "why": "Six trucks at one depot stay High on both sides."},
+  {"case": "fresh3/00004020", "why": "About 40 cars with false ignition events stay Medium (M3) on both sides; the 10-or-more example did not push wrong-data cases up to H1."},
+  {"case": "fresh6/00007036", "why": "A dozen MX-200 trucks with phantom ignition events stay Medium on both sides."},
+  {"case": "fresh8/00009037", "why": "Three buses failing a panic drill stay High (safety) with tier2 escalation on both sides; the 3-vans M1 example did not leak in."},
+  {"case": "fresh9/00010002", "why": "260 cars across a region was High on base (wrong) and Critical on change (right), most likely run-to-run noise rather than an effect of the edit."},
+  {"case": "fresh6/00007029", "why": "A vague 'not working' case changed escalation between runs, a case the edit does not touch, which shows the noise level."}
+ ],
+ "reason": "The edit adds one worked example that agrees with rules H1 and M1 as already written. On 44 cases run on both sides, including every vehicle-count, whole-depot, regional and wrong-device-data case, the change gave the same category, priority and escalation as base apart from scattered flips on cases the example does not touch, and those flips went both ways. No measure shows a pattern of decline, so I expect no drop of 1.5 points."}

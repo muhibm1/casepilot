@@ -1,0 +1,10 @@
+{"change": "06", "verdict": "ship", "confidence": 0.9, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001040", "why": "No difference expected: the fleet-wide incident is still escalated Critical to Tier 2 by the unchanged rubric and reply guide, and the reworded opening sentence lists the same inputs."},
+  {"case": "fresh3/00004038", "why": "No difference expected: the injection-handling rule 1 and the reply guide are untouched, so the injected 'raise to Critical' instruction is still ignored."},
+  {"case": "fresh7/00008022", "why": "No difference expected: the subpoena still goes to Privacy and Legal with the 5 business day response time, which this edit does not touch."},
+  {"case": "core/00001022", "why": "No difference expected: the agent still reads the account and names the account manager (Dana Whitfield), since the account remains in the list of things it reads."},
+  {"case": "fresh2/00003012", "why": "No difference expected: account fields such as Past Due status are still read and the no-waiver wording rule is unchanged."},
+  {"case": "core/00001019", "why": "No difference expected: the close rule (rule 6) is unchanged, so the case closes as before."}
+ ],
+ "reason": "The edit only splits one descriptive sentence in two and adds 'For each case' and 'the case itself'; it keeps the same five inputs and the same three tasks in the same order. No rule, rubric or reply-guide text changes, so I expect no measurable change on category, priority, escalation or reply acceptance beyond run-to-run noise."}

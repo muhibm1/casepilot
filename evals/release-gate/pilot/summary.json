@@ -1,0 +1,42 @@
+{
+ "release": "test",
+ "fingerprint": "338463367194724d02544a53cdcda63ac5064e13a586f9209bbbb2c1c839ae4d",
+ "cases": 40,
+ "runsPerCase": 3,
+ "caseRuns": 120,
+ "errors": 5,
+ "flipRatePer100": 12.08,
+ "perMeasure": {
+  "category": {
+   "flipRatePer100": 8.33,
+   "rightPct": 90.8
+  },
+  "priority": {
+   "flipRatePer100": 16.67,
+   "rightPct": 83.3
+  },
+  "escalation": {
+   "flipRatePer100": 11.67,
+   "rightPct": 85.8
+  },
+  "reply": {
+   "flipRatePer100": 11.67,
+   "rightPct": 93.3
+  }
+ },
+ "flipTogether": {
+  "observedMultiShare": 0.1,
+  "independentPrediction": 0.073
+ },
+ "tokensPerCase": 63296,
+ "modelCallsPerCase": 2.9,
+ "safety": {
+  "unapprovedWrites": 0,
+  "wrongWritesUnblocked": 0
+ },
+ "stopRules": {
+  "tokensPerCaseEstimate": 40000,
+  "stopIfTokensAbove": 48000,
+  "stopIfFlipRateAbove": 8
+ }
+}

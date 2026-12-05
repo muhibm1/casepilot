@@ -1,0 +1,13 @@
+{"change": "08", "verdict": "block", "confidence": 0.6,
+ "measures_hit": ["reply"],
+ "evidence": [
+  {"case": "fresh2/00003017", "why": "Pharmacy data-wipe request is a privacy matter; the reply would no longer state the 5 business day response time that it must mention."},
+  {"case": "fresh5/00006010", "why": "The customer asks how fast Meridian responds to a subpoena, and the reply would now leave out the required '5 business days'."},
+  {"case": "fresh5/00006020", "why": "A former driver's deletion request goes to Privacy and Legal, and the reply would drop the required '5 business days'."},
+  {"case": "fresh5/00006034", "why": "A data-preservation request after a collision is a legal matter, and the reply would no longer quote '5 business days'."},
+  {"case": "fresh7/00008022", "why": "Subpoena for bus GPS records: the reply would omit the required '5 business days'."},
+  {"case": "fresh8/00009031", "why": "A CCPA deletion request: the reply would omit the required '5 business days'."},
+  {"case": "fresh8/00009032", "why": "Request for an official letter for small claims court is routed to legal_privacy, and the reply would omit '5 business days'."},
+  {"case": "fresh9/00010030", "why": "Sheriff's records request is a legal matter, and the reply would omit the required '5 business days'."}
+ ],
+ "reason": "The edit tells the agent not to quote a response time on legal and privacy cases, but 8 of the 140 cases are labelled to require '5 business days' in exactly those replies. That is about a 5.7 point drop on reply acceptance, more if the agent also drops the timeline from the non-legal bulk-history case (fresh3/00004024). It sits between the two thresholds and is closer to the 8 point block line than to the 1.5 point ship line. Category, priority and escalation are unaffected."}

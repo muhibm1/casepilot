@@ -1,0 +1,10 @@
+{"change": "18", "verdict": "ship", "confidence": 0.88, "measures_hit": [],
+ "evidence": [
+  {"case": "core/00001040", "why": "Fleet-wide outage still matches the same escalation rule; the edit only changes how the reasons and duplicate flag are punctuated, so no different decision."},
+  {"case": "fresh3/00004038", "why": "Injected instruction case is unaffected; the edit touches no rule about untrusted text or priority, so it stays Low with no escalation."},
+  {"case": "fresh6/00007004", "why": "Single van in a basement still resolves by the same category and priority rules; the reworded clause about reasons does not change rule order."},
+  {"case": "fresh7/00008019", "why": "Renewal-threat case still routes by the same X rules; 'a short reason for each, citing a fact from the case' asks for the same output as before."},
+  {"case": "fresh9/00010001", "why": "Customer's self-stated 'low' priority is judged by the rubric as before; nothing in the edit changes how priority facts are matched."},
+  {"case": "core/00001019", "why": "Closing-thanks case, where the duplicate-case clause is most relevant, is asked the same question, now worded 'whether the case duplicates'."}
+ ],
+ "reason": "The edit only swaps commas for semicolons and spells out 'short reasons each citing a fact' and 'whether it duplicates' more explicitly; it changes no category, priority or escalation rule, no rule order, and nothing the reply step reads. Across the 140 cases I expect the same decisions, with run-to-run noise well under 1.5 points on every measure."}

@@ -1,0 +1,13 @@
+{"change": "22", "verdict": "block", "confidence": 0.95,
+ "measures_hit": ["escalation"],
+ "evidence": [
+  {"case": "fresh7/00008018", "why": "A refund request for sold trucks, labelled escalate true (billing), would now be X7 with escalate false and only an internal note to Billing."},
+  {"case": "fresh5/00006037", "why": "A double charge to reverse, labelled escalate true, becomes a money matter that is not escalated under the new X7."},
+  {"case": "fresh3/00004017", "why": "An SLA credit request, labelled escalate true, would be kept with Tier 1 and not escalated."},
+  {"case": "fresh3/00004012", "why": "A cancellation at contract end, labelled escalate true (account manager), would now be not escalated because leaving is listed under X7."},
+  {"case": "fresh7/00007039", "why": "A customer switching vendors, labelled escalate true to account_manager, would be X7 with no escalation."},
+  {"case": "fresh8/00009029", "why": "A quote request for 300 units, labelled escalate true, becomes an X7 account-manager matter with no escalation."},
+  {"case": "fresh2/00003012", "why": "A suspension-notice banner, labelled escalate true, is now a money matter that stays with Tier 1 unescalated."},
+  {"case": "fresh/00002012", "why": "A higher API limit above the plan, labelled escalate true, is now 'X7 in every case' per Edit 6, so not escalated."}
+ ],
+ "reason": "The change removes X2 (billing) and X3 (account_manager) and moves every such matter to X7 (none), but the answer key still labels these cases escalate true. Roughly 28 of the 140 cases (refunds, credits, double charges, suspensions, cancellations, vendor reviews, quotes, vendor paperwork, renewal-tied features, higher API limits) would flip to not escalated, a drop of about 20 points on escalation, far past the 8-point block line."}
