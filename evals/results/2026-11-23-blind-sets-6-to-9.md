@@ -49,4 +49,3 @@ Result files: `evals/results/fresh6/`, `fresh7/`, `fresh8/`, `fresh9/`.
   lead would only close it). The gate keeps them pending; a person rejects them.
 - Development data (all earlier sets, 272 cases, last full pass with the final triage model):
   category 98.5%, priority 97.4%, escalation 96.0%, replies 95.6%.
-- Every model call ran on the Claude subscription through the `claude` command line. API spend: $0.

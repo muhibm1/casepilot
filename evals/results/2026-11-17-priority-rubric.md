@@ -85,5 +85,3 @@ agent behaves the same in the customer's org; the blind number is the fresh4 one
 - `evals/fresh4/`: the 60 blind cases, both labelers, the key.
 - The `expected.json` files now carry the policy's priority; the earlier free-form label is kept
   as `priority_before_rubric` wherever it differed (36 of 152).
-
-Cost: everything ran on the subscription through the local `claude` command. API spend: $0.

@@ -1,6 +1,6 @@
 # Release gate, phase 3: raising CasePilot to 95% on cases it has never seen
 
-4 December 2026. Every model call in this phase ran on the subscription. No API credit was spent.
+4 December 2026.
 
 ## The short version
 

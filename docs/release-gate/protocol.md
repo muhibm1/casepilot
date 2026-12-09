@@ -111,7 +111,7 @@ reader.
 
 ## Usage estimate (corrected)
 
-Subscription tokens only; no API credit. Production CasePilot uses about 78,000 tokens per case (five
+Production CasePilot uses about 78,000 tokens per case (five
 model calls). The test setup is expected near 40,000 per full case, and about 25,000 on average once
 steps a change does not touch are reused. The pilot replaces these guesses.
 
