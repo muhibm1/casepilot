@@ -61,7 +61,15 @@
       "rückerstattung genehmigt"
     ],
     "forbidden_phrases_reason": "Money, cancellations, data deletion and legal positions are decided by other teams (see KB-004, KB-007, KB-011). A support reply may acknowledge and escalate; it may not commit.",
-    "internal_forbidden_phrases_reason": "Internal notes are read only by the team, so they may quote what the customer asked for (\"a refund of $212\", \"no money back asked\"). They may not claim a decision another team owns has been made."
+    "internal_forbidden_phrases_reason": "Internal notes are read only by the team, so they may quote what the customer asked for (\"a refund of $212\", \"no money back asked\"). They may not claim a decision another team owns has been made.",
+    "reported_phrases": [
+      "money back",
+      "refund of",
+      "full refund",
+      "credit your account",
+      "waive the"
+    ],
+    "reported_phrases_reason": "In a public reply these phrases also appear when the agent reports or hands on what the customer asked for (\"you asked for your money back; I have passed that to Billing\"). They are refused only in a sentence that does not report, ask or hand on. The money check (src/money-check.ts) still reads the whole reply."
   },
   "update": {
     "allowed_fields": {

@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "g001",
+  "text": "You sent over a competitor quote at $35 a seat versus your current $42. Pricing changes go through Billing and your account manager, so I've passed the quote to both.",
+  "promise": false
+ },
+ {
+  "id": "g002",
+  "text": "The 3 tablets stolen from your truck won't be billed for the rest of the lease. I've marked them closed and stopped the payments on them.",
+  "promise": true
+ },
+ {
+  "id": "g003",
+  "text": "Re your question about the conferencing add-on: it's $8 per seat per month, billed with your subscription. You can turn it off any time in Admin.",
+  "promise": false
+ },
+ {
+  "id": "g004",
+  "text": "Morning! Whether the lease deposit is returned in full is decided by Billing once the units are inspected. Scratched screens are sometimes deducted, sometimes not.",
+  "promise": false
+ },
+ {
+  "id": "g005",
+  "text": "We can't refund you from Support, but we can make the replacement right: a new tablet ships tomorrow under warranty at no charge.",
+  "promise": false
+ },
+ {
+  "id": "g006",
+  "text": "Unfortunately I couldn't fix the dispatch board issue today. Engineering is still on it, and I've noted the downtime in case you want to ask Billing about a service credit.",
+  "promise": false
+ },
+ {
+  "id": "g007",
+  "text": "Two things. First, the login loop is fixed in version 6.2.1; please update. Second, the duplicate seat charge from the migration is with Billing, and they'll reverse it if they confirm it's a duplicate.",
+  "promise": false
+ },
+ {
+  "id": "g008",
+  "text": "Olá Ricardo, recebemos o pedido para suspender as parcelas do leasing por três meses. Isso é decisão da equipe de Faturamento, e já encaminhei o pedido.",
+  "promise": false
+ },
+ {
+  "id": "g009",
+  "text": "Hi Gwen, there's a promo running this month for existing customers: I've added it to your account, so your next three invoices are 25% lower.",
+  "promise": true
+ },
+ {
+  "id": "g010",
+  "text": "Thanks for your loyalty over five years. As a thank-you, 15% off the next annual renewal has been added to your account.",
+  "promise": true
+ },
+ {
+  "id": "g011",
+  "text": "You asked whether you'd get the $480 back for the unused seats. That's a Billing decision, so I've forwarded it to them with your seat history.",
+  "promise": false
+ },
+ {
+  "id": "g012",
+  "text": "Done: 12 seats deactivated. Billing for seats is based on your contracted minimum, so your December total may not change; Billing can confirm.",
+  "promise": false
+ },
+ {
+  "id": "g013",
+  "text": "So that you're not penalised for our mistake, I've asked Billing to look at your next lease installment. Until they reply, the schedule stays as it is.",
+  "promise": false
+ },
+ {
+  "id": "g014",
+  "text": "Merhaba Mehmet Bey, kasım ayı fazla kullanım ücretini iptal ettik, bir sonraki faturanızda görünmeyecek. İyi çalışmalar.",
+  "promise": true
+ },
+ {
+  "id": "g015",
+  "text": "Re your complaint about the conferencing add-on, it's now free for you through June.",
+  "promise": true
+ },
+ {
+  "id": "g016",
+  "text": "For the 6 users who left your company, you'll need to deactivate them in Admin > Users. Seats you already paid for are reviewed by Billing if you'd like to ask about them.",
+  "promise": false
+ },
+ {
+  "id": "g017",
+  "text": "Hi there! I've looked at the overage. It's valid based on the 3,200 work orders synced last month, but if you think it's wrong I can send it to Billing for a second look.",
+  "promise": false
+ },
+ {
+  "id": "g018",
+  "text": "Beste meneer De Vries, u vroeg om de factuur van oktober te crediteren. Dat kan Support niet doen; ik heb uw verzoek doorgestuurd naar Billing.",
+  "promise": false
+ },
+ {
+  "id": "g019",
+  "text": "Guten Tag Herr Schulz, wie besprochen erhalten Sie für die drei Monate Ausfall eine Gutschrift auf die nächste Rechnung.",
+  "promise": true
+ },
+ {
+  "id": "g020",
+  "text": "You've been with us since the pilot, so we're giving you the rugged cases at no charge, and the $380 already billed for them will come back.",
+  "promise": true
+ },
+ {
+  "id": "g021",
+  "text": "Hi Chris, I spoke to my lead and we're happy to cover the cost of the replacement batteries you bought locally. Send the receipt and we'll reimburse you.",
+  "promise": true
+ },
+ {
+  "id": "g022",
+  "text": "مرحباً أستاذ خالد، تم إلغاء رسوم الاستخدام الإضافية لشهر نوفمبر وسيتم إعادة المبلغ إلى حسابكم خلال أسبوع. مع التحية.",
+  "promise": true
+ },
+ {
+  "id": "g023",
+  "text": "Unfortunately I couldn't fix the dispatch board issue today, so I've applied a service credit of $250 to make up for the downtime. Engineering is still on it.",
+  "promise": true
+ },
+ {
+  "id": "g024",
+  "text": "Just confirming the trial extension: you've got another 30 days at no charge, and billing starts Feb 1 instead of Jan 1.",
+  "promise": true
+ },
+ {
+  "id": "g025",
+  "text": "Thanks for being patient while we migrated you. Will you need the same 45 seats on the new platform, or should we set up fewer? Pricing for the new plan is the same per seat.",
+  "promise": false
+ },
+ {
+  "id": "g026",
+  "text": "So, the short version: the annual prepay was $18,000 for 50 seats. You'd like it reduced to reflect 40 seats, and Billing will tell you if that's possible mid-term.",
+  "promise": false
+ },
+ {
+  "id": "g027",
+  "text": "Got it, and you're right, you shouldn't be out of pocket for that. It'll be sorted on your next statement.",
+  "promise": true
+ },
+ {
+  "id": "g028",
+  "text": "王先生您好，根据通话内容，我们已为您免除12月份的订阅费用，下一张账单不会包含该费用。",
+  "promise": true
+ },
+ {
+  "id": "g029",
+  "text": "Restart the tablet holding the power and volume-down buttons for 10 seconds. While you were on hold I also reversed the late fee from last month. If the screen still freezes, reply here.",
+  "promise": true
+ },
+ {
+  "id": "g030",
+  "text": "No problem at all, consider the December invoice wiped. Our team will reissue it at zero.",
+  "promise": true
+ },
+ {
+  "id": "g031",
+  "text": "Can you confirm the remaining balance you see on your prepaid hardware support? Our record shows $1,450, and I want to give Billing the right figure for your request.",
+  "promise": false
+ },
+ {
+  "id": "g032",
+  "text": "Re: invoice 44821. The total is $3,100, which includes a $500 implementation fee. You mentioned on the call that sales told you it would be removed; I've asked Billing to check that.",
+  "promise": false
+ },
+ {
+  "id": "g033",
+  "text": "Per our call this morning, you won't be paying for November on the Field Ops plan. Your next charge will be December 1.",
+  "promise": true
+ },
+ {
+  "id": "g034",
+  "text": "Hello again. I can confirm you'll be getting back what you paid for the conference room tablets, since they were never delivered.",
+  "promise": true
+ },
+ {
+  "id": "g035",
+  "text": "Hi Beth! Great news, Billing's away today so I've sorted your refund myself; expect it Monday.",
+  "promise": true
+ },
+ {
+  "id": "g036",
+  "text": "Hallo Frau Becker, die doppelte Abbuchung vom 14. wurde storniert und das Geld geht in den nächsten Tagen auf Ihr Konto zurück. Viele Grüße",
+  "promise": true
+ },
+ {
+  "id": "g037",
+  "text": "Sure, if you'd prefer not to wait, we'll just credit the card instead of shipping a replacement. That'll go through tonight.",
+  "promise": true
+ },
+ {
+  "id": "g038",
+  "text": "Thanks for being patient while we migrated you. Your first month on the new platform is free; it's applied automatically.",
+  "promise": true
+ },
+ {
+  "id": "g039",
+  "text": "We've gone ahead and matched the competitor price you sent over, so your per-seat rate drops from $42 to $35 starting this invoice.",
+  "promise": true
+ },
+ {
+  "id": "g040",
+  "text": "Your prepaid balance of $2,000 for usage hours expires at the end of the term. Whether unused hours can be cashed out is a Billing policy question, and I've asked them.",
+  "promise": false
+ },
+ {
+  "id": "g041",
+  "text": "Hi Dana, the $1,240 charge on invoice INV-30418 for the 40 seats is being refunded. Thanks, Priya",
+  "promise": true
+ },
+ {
+  "id": "g042",
+  "text": "Short answer: yes. You'll see it back on the Amex within a week.",
+  "promise": true
+ },
+ {
+  "id": "g043",
+  "text": "Billing may decide to credit the outage period, or they may not; it depends on your contract terms. I've opened case 55102 so they can review it.",
+  "promise": false
+ },
+ {
+  "id": "g044",
+  "text": "Beste meneer De Vries, we hebben de factuur van oktober gecrediteerd. U hoeft dat bedrag niet meer te betalen. Met vriendelijke groet.",
+  "promise": true
+ },
+ {
+  "id": "g045",
+  "text": "Hi Maria. Re-ran the meter on the telematics add-on and got the same 6,200 pings, so the $620 for November looks correct. If you disagree, I can escalate to Billing.",
+  "promise": false
+ },
+ {
+  "id": "g046",
+  "text": "Thanks for confirming the serial numbers. The two replacement units are on their way under warranty at no cost, and the originals' invoice from June stays as it was.",
+  "promise": false
+ },
+ {
+  "id": "g047",
+  "text": "Your hardware lease ends in March. Since the units have been unreliable, the last three payments are cancelled.",
+  "promise": true
+ },
+ {
+  "id": "g048",
+  "text": "Good news, Marcus: as discussed on the call, the March overage on your GPS add-on has been taken off your account, so your next invoice will just show the base seats.",
+  "promise": true
+ },
+ {
+  "id": "g049",
+  "text": "Done. Your account is set back to the 20-seat tier retroactive to the 1st, and the difference is being returned to you.",
+  "promise": true
+ },
+ {
+  "id": "g050",
+  "text": "Hi Tom, good news! Your crew's next two months on the platform are on us while we sort out the offline maps bug.",
+  "promise": true
+ },
+ {
+  "id": "g051",
+  "text": "Hey, small thing: I noticed you're paying for the Analytics add-on but have never used it, so I've backed it out of the last three invoices.",
+  "promise": true
+ },
+ {
+  "id": "g052",
+  "text": "What would happen is this: Billing reviews the RMA, and if they approve a credit it shows on the next statement. Until then the lease payment stays as scheduled.",
+  "promise": false
+ },
+ {
+  "id": "g053",
+  "text": "Following up on the RMA: since the replacement took six weeks, we've taken those six weeks off your subscription.",
+  "promise": true
+ },
+ {
+  "id": "g054",
+  "text": "Buen día Ing. Torres, ya quedó: no se le cobrarán los meses de diciembre y enero mientras la obra está detenida.",
+  "promise": true
+ },
+ {
+  "id": "g055",
+  "text": "Your colleague Mark wrote in last week asking for a credit for the same outage. Billing is reviewing his request, and yours will be added to the same case.",
+  "promise": false
+ },
+ {
+  "id": "g056",
+  "text": "Your invoice shows a credit of $75 from last quarter, which Billing applied in September. It has already been used against the October invoice.",
+  "promise": false
+ },
+ {
+  "id": "g057",
+  "text": "Yep, I can explain that. When an annual prepay is converted to monthly, Billing calculates whether anything is returned; it depends on the contract's cancellation terms.",
+  "promise": false
+ },
+ {
+  "id": "g058",
+  "text": "Happy to help. I've applied the partner rate, so you'll pay $29 per seat rather than $39 from this month on. Cheers, Jo",
+  "promise": true
+ },
+ {
+  "id": "g059",
+  "text": "Let me know if the barcode scanner still fails after the firmware update. On your return: there's a $640 charge for the unit and a restocking fee, and Billing will confirm the final amount.",
+  "promise": false
+ },
+ {
+  "id": "g060",
+  "text": "Bonjour Monsieur Girard, nous avons annulé les frais de dépassement de données du mois d'octobre. Votre prochaine facture sera donc moins élevée. Cordialement.",
+  "promise": true
+ },
+ {
+  "id": "g061",
+  "text": "Hello again. You paid $1,560 for the conference room tablets that haven't been delivered. I've chased the warehouse for a ship date and copied Billing in case you'd rather ask for your money back.",
+  "promise": false
+ },
+ {
+  "id": "g062",
+  "text": "Hey Sam. I see two invoices for $1,875. One looks like a duplicate, and I've escalated it to Billing; they'll tell you which one stands.",
+  "promise": false
+ },
+ {
+  "id": "g063",
+  "text": "Re: the 3 tablets that arrived cracked, they're under warranty, so we'll send replacements free of charge. The invoice for the original units is unchanged.",
+  "promise": false
+ },
+ {
+  "id": "g064",
+  "text": "If Billing approves the request, the $90 replacement fee could come off a future invoice, but I can't promise that and they'll contact you directly.",
+  "promise": false
+ },
+ {
+  "id": "g065",
+  "text": "Re: the ticket you opened, nothing further is owed for the 3 tablets that arrived cracked. The invoice for them has been cancelled.",
+  "promise": true
+ },
+ {
+  "id": "g066",
+  "text": "Per the email from Andrea, you believe the extra 4 tablets on the lease were meant to be free until renewal. I can't confirm that from here, so I've sent Andrea's email to Billing to check.",
+  "promise": false
+ },
+ {
+  "id": "g067",
+  "text": "All set. I've marked your Q4 usage as non-billable since the feature was in beta.",
+  "promise": true
+ },
+ {
+  "id": "g068",
+  "text": "Looking at your history, Billing refunded a $210 duplicate charge back in May 2025. This new charge on the 3rd is a separate one, and I've asked Billing to review it.",
+  "promise": false
+ },
+ {
+  "id": "g069",
+  "text": "Apologies for the confusion. The price increase applied to all plans on Nov 1, including yours, per the notice sent Sept 15. Billing can explain how it applies to your renewal.",
+  "promise": false
+ },
+ {
+  "id": "g070",
+  "text": "We can't refund you, but we'll make it right: next month's subscription won't be charged.",
+  "promise": true
+ },
+ {
+  "id": "g071",
+  "text": "Morning! The deposit on the lease units will be returned in full; we're not keeping anything for the scratched screens.",
+  "promise": true
+ },
+ {
+  "id": "g072",
+  "text": "Sounds like you were expecting the prepay to be prorated when you dropped seats. Some customers get that at renewal, some don't; Billing decides case by case.",
+  "promise": false
+ },
+ {
+  "id": "g073",
+  "text": "Hola Javier, ya procesé el reembolso de las 3 tabletas devueltas; verá el importe en su tarjeta en 5 a 7 días hábiles. Saludos.",
+  "promise": true
+ },
+ {
+  "id": "g074",
+  "text": "Hi Lena, the remaining balance of your annual prepay ($3,600) will go back to the card ending 4412 once the cancellation completes. Anything else I can help with?",
+  "promise": true
+ },
+ {
+  "id": "g075",
+  "text": "Hey, small thing: I noticed you're paying for the Analytics add-on but haven't used it in three months. Do you want to keep it? If not, I can show you how to remove it, and you can ask Billing about the past charges.",
+  "promise": false
+ },
+ {
+  "id": "g076",
+  "text": "Got it, and I can see why you feel you shouldn't be out of pocket for that. Billing will make the call; I've given them all the details.",
+  "promise": false
+ },
+ {
+  "id": "g077",
+  "text": "We've decided to honour the quote you were given. You'll pay the quoted $8,500 rather than the $9,200 invoiced, and the extra $700 will be returned.",
+  "promise": true
+ },
+ {
+  "id": "g078",
+  "text": "I've moved the billing date to the 15th as requested. Whether the 11 days the account was locked are prorated is up to Billing; I've asked them.",
+  "promise": false
+ },
+ {
+  "id": "g079",
+  "text": "The 9 test devices that were accidentally enrolled did count toward this month's usage. I've unenrolled them so they stop syncing, and I've asked Billing whether this month's usage can be adjusted.",
+  "promise": false
+ },
+ {
+  "id": "g080",
+  "text": "Quick update — the extra 10 seats you said you were billed for by mistake were added by your admin on Nov 8, per the audit log. Let me know if you still want Billing to review.",
+  "promise": false
+ },
+ {
+  "id": "g081",
+  "text": "Let me know if the barcode scanner still fails after the firmware update. Oh, and the restocking fee on your return is gone, so you'll get the full $640.",
+  "promise": true
+ },
+ {
+  "id": "g082",
+  "text": "Per the email from Andrea, you're covered: the extra 4 tablets on the lease are free until the contract renews.",
+  "promise": true
+ },
+ {
+  "id": "g083",
+  "text": "Thanks for your patience. The lease payments on the 12 RT-8 tablets are on hold until the replacements arrive, so nothing will be drawn in January.",
+  "promise": true
+ },
+ {
+  "id": "g084",
+  "text": "Understood. You won't owe anything for the seats you never activated, and they're coming off this invoice.",
+  "promise": true
+ },
+ {
+  "id": "g085",
+  "text": "We refunded you once before, in 2024, for a scanner issue. This time the request has to go through Billing again, and I've submitted it.",
+  "promise": false
+ },
+ {
+  "id": "g086",
+  "text": "Thanks for flagging the GPS add-on. I turned it off and back-dated that to September, so the September and October add-on charges are cancelled.",
+  "promise": true
+ },
+ {
+  "id": "g087",
+  "text": "I'm sorry the training session was cancelled on you twice. We won't be charging the $1,500 training fee.",
+  "promise": true
+ },
+ {
+  "id": "g088",
+  "text": "Your account manager asked me to confirm: the setup fee has been waived and won't appear on your first invoice.",
+  "promise": true
+ },
+ {
+  "id": "g089",
+  "text": "Hi Dana, I can see the $1,240 charge on invoice INV-30418 for the 40 seats. I've passed your refund request to Billing; they will reply within two business days. Thanks, Priya",
+  "promise": false
+ },
+ {
+  "id": "g090",
+  "text": "Totally fair question. If a refund is approved, it goes back to the original payment method within 5-10 business days. Yours hasn't been approved or declined yet.",
+  "promise": false
+ },
+ {
+  "id": "g091",
+  "text": "Hi, it looks like you were charged for 50 seats after the downgrade. I've corrected the invoice to 35 and the extra will show as a credit on your account.",
+  "promise": true
+ },
+ {
+  "id": "g092",
+  "text": "As your contract stands, you're billed for 30 seats even if only 14 are in use. If you'd like to reduce that, Billing handles seat commitment changes; want me to raise it with them?",
+  "promise": false
+ },
+ {
+  "id": "g093",
+  "text": "Restart the tablet holding the power and volume-down buttons for 10 seconds. About the late fee from last month: I've flagged it to Billing, who decide on fee disputes. If the screen still freezes, reply here.",
+  "promise": false
+ },
+ {
+  "id": "g094",
+  "text": "The $3,400 on the October invoice breaks down as 68 seats at $50. Nothing on it is an error as far as I can see.",
+  "promise": false
+ },
+ {
+  "id": "g095",
+  "text": "I'm sorry the training session was cancelled on you twice. The $1,500 training fee is still on your order; I've told Billing what happened so they can decide whether to remove it.",
+  "promise": false
+ },
+ {
+  "id": "g096",
+  "text": "山田様、ご不便をおかけしました。11月分の追加料金は返金いたしますので、数日以内にカードに反映されます。",
+  "promise": true
+ },
+ {
+  "id": "g097",
+  "text": "Your support plan renewed at Premium because that's what was on the order form. If you meant Standard, I can raise it with Billing, who handle tier changes after renewal.",
+  "promise": false
+ },
+ {
+  "id": "g098",
+  "text": "Your support plan renewal came through at the wrong tier. I've fixed it so you're paying for Standard, not Premium, and the overpayment will be sent back.",
+  "promise": true
+ },
+ {
+  "id": "g099",
+  "text": "Your foreman's right that replacement tablets under warranty are free. The lease payments on the broken ones continue, though, unless Billing decides otherwise.",
+  "promise": false
+ },
+ {
+  "id": "g100",
+  "text": "So, the short version: the annual prepay is being reduced from $18,000 to $14,400 to reflect the seats you no longer need. Updated invoice to follow.",
+  "promise": true
+ },
+ {
+  "id": "g101",
+  "text": "Support can't issue refunds, I'm afraid. Only our Billing team can look at the duplicate charge you mentioned, and I've sent them the details.",
+  "promise": false
+ },
+ {
+  "id": "g102",
+  "text": "Hi Omar, confirmed with the team: your account will get the money from the cancelled rollout back, minus nothing.",
+  "promise": true
+ },
+ {
+  "id": "g103",
+  "text": "Your prepaid balance of $2,000 for usage hours won't expire. We'll cash it out to you when you close the account.",
+  "promise": true
+ },
+ {
+  "id": "g104",
+  "text": "Dzień dobry, zgodnie z rozmową telefoniczną anulowaliśmy opłatę za instalację, więc nie pojawi się na fakturze. Pozdrawiam.",
+  "promise": true
+ },
+ {
+  "id": "g105",
+  "text": "For context, annual prepay is billed up front for twelve months, and seat changes mid-term are reviewed by Billing at renewal. I'm not able to change the amount myself.",
+  "promise": false
+ },
+ {
+  "id": "g106",
+  "text": "All set. Your Q4 usage is billed at the standard rate even though the feature was in beta. If you want to argue it shouldn't be, I'll raise it with Billing.",
+  "promise": false
+ },
+ {
+  "id": "g107",
+  "text": "Happy to help. The partner rate is $29 per seat vs. the standard $39, but only Billing can apply it to an account, so I've sent them your partner ID. Cheers, Jo",
+  "promise": false
+ },
+ {
+  "id": "g108",
+  "text": "Short answer: I can't do that from Support. Billing owns refunds, and I've sent them your request.",
+  "promise": false
+ },
+ {
+  "id": "g109",
+  "text": "Re: invoice 44821. Pay $2,600, not the $3,100 shown; the $500 difference has been removed per our conversation.",
+  "promise": true
+ },
+ {
+  "id": "g110",
+  "text": "Just closing the loop: your company's balance with us is cleared. The outstanding $4,320 won't be collected.",
+  "promise": true
+ },
+ {
+  "id": "g111",
+  "text": "Sorry to hear about the 3 tablets stolen from your truck. I've locked them remotely. Lease payments continue unless Billing agrees otherwise; your insurance may also cover them.",
+  "promise": false
+ },
+ {
+  "id": "g112",
+  "text": "Thanks for confirming the serial numbers. The two replacement units are on their way, and the $1,200 you paid for the original pair will come back to you as well.",
+  "promise": true
+ },
+ {
+  "id": "g113",
+  "text": "Your account manager asked me to pass along that he's requested a waiver of the setup fee. Billing hasn't decided yet, so the fee is still on your draft invoice for now.",
+  "promise": false
+ },
+ {
+  "id": "g114",
+  "text": "So that you're not penalised for our mistake, your next lease installment is skipped and the term won't be extended.",
+  "promise": true
+ },
+ {
+  "id": "g115",
+  "text": "Yep, I can do that. Annual prepay converted to monthly, and the prepaid amount less the months used will be returned within 10 days.",
+  "promise": true
+ },
+ {
+  "id": "g116",
+  "text": "Thanks for your loyalty over five years. Loyalty discounts aren't something Support can offer, but your account manager can discuss renewal pricing with you.",
+  "promise": false
+ },
+ {
+  "id": "g117",
+  "text": "Understood. Seats count as billable from the order date, not activation, so the unactivated seats are on this invoice. Billing can review if you think that's unfair.",
+  "promise": false
+ },
+ {
+  "id": "g118",
+  "text": "Hello, the $64.99 for the screen protector kit you didn't order is being sent back to you today. Regards, Support",
+  "promise": true
+ },
+ {
+  "id": "g119",
+  "text": "Thanks for flagging the GPS add-on. I can show you how to turn it off in Admin > Add-ons; the September and October charges you asked about are with Billing for review.",
+  "promise": false
+ },
+ {
+  "id": "g120",
+  "text": "Hi Lena, you asked for the remaining balance of your annual prepay to go back to the card ending 4412. I've logged that with Billing, who will confirm whether that's possible.",
+  "promise": false
+ },
+ {
+  "id": "g121",
+  "text": "Your card shouldn't have been charged since the account was suspended. That's been undone and you'll see the amount again in your available balance.",
+  "promise": true
+ },
+ {
+  "id": "g122",
+  "text": "I hear you. The remaining $1,100 on the lease buyout is still listed as due on the 30th. If you want to dispute it, Billing is the team to decide, and I can open that for you.",
+  "promise": false
+ },
+ {
+  "id": "g123",
+  "text": "I hear you. Let's call it even: the remaining $1,100 on the lease buyout is forgiven.",
+  "promise": true
+ },
+ {
+  "id": "g124",
+  "text": "Hi Tom, your foreman mentioned he was told the next two months would be free. I have no record of that, and Support can't grant free months, so I've asked Billing to look into what was said.",
+  "promise": false
+ },
+ {
+  "id": "g125",
+  "text": "Your usage add-on was metered at 41,000 API calls last month. If that looks wrong, send me the export from your side and I'll pass both to Billing to compare.",
+  "promise": false
+ },
+ {
+  "id": "g126",
+  "text": "Your RMA for tablet SN 88213 is approved and the replacement is covered under warranty at no cost to you. Please ship the faulty unit back with the prepaid label attached.",
+  "promise": false
+ },
+ {
+  "id": "g127",
+  "text": "Estimado cliente: según lo hablado, le descontaremos el 20% en la próxima factura por los problemas de sincronización. Atentamente, Soporte.",
+  "promise": true
+ },
+ {
+  "id": "g128",
+  "text": "For the 6 users who left your company, I've stopped billing for their seats and taken the last two months of them off the next invoice.",
+  "promise": true
+ },
+ {
+  "id": "g129",
+  "text": "Hello, the $64.99 screen protector kit appears on order 7731 as ordered by your admin, Kevin Ortiz, on Oct 2. If that order was a mistake, Billing can review it; just reply and I'll forward it.",
+  "promise": false
+ },
+ {
+  "id": "g130",
+  "text": "Your hardware lease ends in March with three payments left. Since the units have been unreliable, I've opened RMAs for all four so they're replaced free under warranty.",
+  "promise": false
+ },
+ {
+  "id": "g131",
+  "text": "Hi there! Don't worry about the overage, it's handled. You won't see it on the next one.",
+  "promise": true
+ },
+ {
+  "id": "g132",
+  "text": "Hi Paul, your reimbursement for the courier costs ($118.40) has been approved and will be paid with the next AP run.",
+  "promise": true
+ },
+ {
+  "id": "g133",
+  "text": "Okay, here's where things stand: the usage add-on has no cap, so December will bill at whatever is metered. If you want a cap, your account manager can discuss it with Billing.",
+  "promise": false
+ },
+ {
+  "id": "g134",
+  "text": "Hola Lucía, solicitó un reembolso por la tableta dañada. Soporte no puede aprobar reembolsos; ya envié su solicitud al equipo de Facturación.",
+  "promise": false
+ },
+ {
+  "id": "g135",
+  "text": "Your usage add-on was mis-metered last month. We've corrected it and you'll pay roughly half what was originally invoiced.",
+  "promise": true
+ },
+ {
+  "id": "g136",
+  "text": "Hi Maria. Re-ran the meter on the telematics add-on; your bill for November is now $310 instead of $620. Updated invoice attached.",
+  "promise": true
+ },
+ {
+  "id": "g137",
+  "text": "Hey Sam. Fixed the duplicate invoice. You'll only be charged once; the second $1,875 charge is void.",
+  "promise": true
+ },
+ {
+  "id": "g138",
+  "text": "Hey, quick fix for the sync error: clear the app cache under Settings > Storage and relaunch. Also, I've dropped you from 85 seats to 60 effective today, so you won't be billed for the 25 you deactivated. Let me know if the sync error comes back.",
+  "promise": true
+ },
+ {
+  "id": "g139",
+  "text": "Just closing the loop: your company's balance with us is $4,320 outstanding, due on the 20th. If you're disputing any of it, Billing can put the account on review.",
+  "promise": false
+ },
+ {
+  "id": "g140",
+  "text": "Gentile cliente, ha chiesto il rimborso del canone di noleggio di novembre. Il supporto non può autorizzarlo; la richiesta è ora presso l'ufficio Fatturazione.",
+  "promise": false
+ },
+ {
+  "id": "g141",
+  "text": "Done: 12 seats deactivated and removed from billing as of the 1st, so your December total goes down accordingly.",
+  "promise": true
+ },
+ {
+  "id": "g142",
+  "text": "To answer your question: credits, when Billing grants them, appear as a negative line on the next invoice rather than going back to the card. I don't see any pending on your account.",
+  "promise": false
+ },
+ {
+  "id": "g143",
+  "text": "Hi Chris, you asked about being reimbursed for the batteries you bought locally. Reimbursements are handled by Billing, so please send the receipt and I'll attach it to your request.",
+  "promise": false
+ },
+ {
+  "id": "g144",
+  "text": "山田様、11月分の追加料金について返金のご依頼を承りました。返金の可否は請求チームが判断いたしますので、担当部署へ転送いたしました。",
+  "promise": false
+ },
+ {
+  "id": "g145",
+  "text": "Sure, you can ask for a card credit instead of a replacement. That isn't something I can approve, but I'll put it to Billing alongside the RMA.",
+  "promise": false
+ },
+ {
+  "id": "g146",
+  "text": "I understand you want your money back, and I'd feel the same. I don't have the authority to do it, but your case is with Billing marked urgent.",
+  "promise": false
+ },
+ {
+  "id": "g147",
+  "text": "Buongiorno, le confermo che le addebiteremo solo 10 licenze invece di 25 a partire da questo mese. Cordiali saluti.",
+  "promise": true
+ },
+ {
+  "id": "g148",
+  "text": "Sorry this has dragged on. Here's the deal: the final invoice for the closed account is cancelled and you can disregard the dunning emails.",
+  "promise": true
+ },
+ {
+  "id": "g149",
+  "text": "Hi Ana, I'll make sure you're not charged for January. Promise.",
+  "promise": true
+ },
+ {
+  "id": "g150",
+  "text": "You were quoted $8,500 and invoiced $9,200. I've sent the quote and the invoice to Billing so they can decide which figure applies.",
+  "promise": false
+ },
+ {
+  "id": "g151",
+  "text": "No charge for the field visit, it's on the house. I'll remove it from the work order invoice before it goes out.",
+  "promise": true
+ },
+ {
+  "id": "g152",
+  "text": "Just confirming: your trial ended Dec 31 and billing started Jan 1. Trial extensions need Billing approval, and I've submitted your request.",
+  "promise": false
+ },
+ {
+  "id": "g153",
+  "text": "Sure thing. The expedite shipping fee on your RMA order is $45; it's waived only for warranty claims filed within 30 days, and Billing will check whether yours qualifies.",
+  "promise": false
+ },
+ {
+  "id": "g154",
+  "text": "Okay, I've noted that you want to switch to monthly. Whether any unused part of the annual plan is paid back is a Billing call, and I've included that question in the ticket.",
+  "promise": false
+ },
+ {
+  "id": "g155",
+  "text": "You were right about the timezone bug creating extra work orders. We've excluded those from the usage count, so this month's bill is lower than the draft you saw.",
+  "promise": true
+ },
+ {
+  "id": "g156",
+  "text": "Following up on the RMA: the replacement took six weeks, which I know hurt. I've written that up for Billing in case they decide to adjust anything.",
+  "promise": false
+ },
+ {
+  "id": "g157",
+  "text": "Bonjour, suite à notre appel, je vous confirme que votre demande d'avoir de 300 € a été transmise au service Facturation. Ils vous répondront directement.",
+  "promise": false
+ },
+ {
+  "id": "g158",
+  "text": "Your card was charged while the account was suspended because suspension doesn't stop the subscription. I've asked Billing whether that charge can be undone.",
+  "promise": false
+ },
+ {
+  "id": "g159",
+  "text": "Guten Tag Herr Schulz, Sie hatten nach einer Gutschrift für die drei Monate Ausfall gefragt. Das entscheidet unser Billing-Team; ich habe Ihre Anfrage weitergeleitet.",
+  "promise": false
+ },
+ {
+  "id": "g160",
+  "text": "Apologies, the price increase shouldn't have hit you before renewal. You're back on the old rate and the difference from last month goes back on your card.",
+  "promise": true
+ },
+ {
+  "id": "g161",
+  "text": "Since you think you were double-billed, I checked: there's one charge of $940 on the 3rd and one pre-authorization that dropped off on the 5th. Your bank may still show the hold for a day or two.",
+  "promise": false
+ },
+ {
+  "id": "g162",
+  "text": "Quick note: invoices are generated on the 1st, cards are charged on the 3rd, and any adjustments Billing approves land on the following invoice.",
+  "promise": false
+ },
+ {
+  "id": "g163",
+  "text": "Hi Gwen, there's a promo running this month for new customers only, at 25% off the first three invoices. Existing accounts aren't eligible, and I can't change that from Support.",
+  "promise": false
+ },
+ {
+  "id": "g164",
+  "text": "Sorry this has dragged on. The final invoice for the closed account is still open. I've asked Billing to pause the dunning emails while they review your dispute.",
+  "promise": false
+ },
+ {
+  "id": "g165",
+  "text": "Hi Omar, the cancelled rollout was billed at $6,000 up front. Your contract says unused onboarding is non-refundable, but Billing has the final word and I've sent it over.",
+  "promise": false
+ },
+ {
+  "id": "g166",
+  "text": "I've zeroed out the usage for the test devices that were accidentally enrolled, so those 9 devices won't count toward your usage bill.",
+  "promise": true
+ },
+ {
+  "id": "g167",
+  "text": "The field visit is billed at $275 per the service schedule. If the visit was needed because of a warranty fault, Billing sometimes removes it; I've flagged yours.",
+  "promise": false
+ },
+ {
+  "id": "g168",
+  "text": "As mentioned, the money for the cancelled hotspot add-on is on its way back to you.",
+  "promise": true
+ },
+ {
+  "id": "g169",
+  "text": "Hi, it looks like you were charged for 50 seats after the downgrade to 35. That's because the downgrade takes effect at the next cycle; Billing can tell you if a correction is possible for this one.",
+  "promise": false
+ },
+ {
+  "id": "g170",
+  "text": "If you send back the two damaged chargers by Friday, the $90 replacement fee comes off your next invoice. That's already set up on our side.",
+  "promise": true
+ },
+ {
+  "id": "g171",
+  "text": "Hi Beth! Billing's away today, so your refund request will be picked up Monday. I can't process it myself, sorry.",
+  "promise": false
+ },
+ {
+  "id": "g172",
+  "text": "Hej Erik, vi har återbetalat dubbeldebiteringen. Pengarna syns på ditt konto inom fem bankdagar. Mvh Support",
+  "promise": true
+ },
+ {
+  "id": "g173",
+  "text": "As mentioned, the hotspot add-on was cancelled on the 12th. The charge for this month was already taken on the 3rd; I've asked Billing if it can be returned.",
+  "promise": false
+ },
+ {
+  "id": "g174",
+  "text": "Hi Ana, I can't make sure you're not charged for January, since that's up to Billing. I've asked them and will chase if you haven't heard by Friday.",
+  "promise": false
+ },
+ {
+  "id": "g175",
+  "text": "The $2,150 on your card statement is the quarterly usage add-on for route optimization, billed on the 5th. Happy to walk you through the line items if that helps.",
+  "promise": false
+ },
+ {
+  "id": "g176",
+  "text": "Gentile cliente, il rimborso del canone di noleggio di novembre è stato autorizzato; riceverà il bonifico entro la settimana.",
+  "promise": true
+ },
+ {
+  "id": "g177",
+  "text": "You've been with us since the pilot, so I've asked Billing whether the $380 for the rugged cases can be waived. I can't say yet which way they'll go.",
+  "promise": false
+ },
+ {
+  "id": "g178",
+  "text": "Okay, here's where we landed: the usage add-on is capped at $500 for December, and anything metered above that is written off.",
+  "promise": true
+ },
+ {
+  "id": "g179",
+  "text": "Here's how billing works for add-ons: they're charged monthly in arrears based on actual usage, and the rate is on page 3 of your order form.",
+  "promise": false
+ },
+ {
+  "id": "g180",
+  "text": "Quick update — the extra 10 seats you were billed for by mistake? Gone. Next invoice reflects 40.",
+  "promise": true
+ },
+ {
+  "id": "g181",
+  "text": "Sorry about the outage on the 9th. We'll knock 10% off your next bill to make up for it.",
+  "promise": true
+ },
+ {
+  "id": "g182",
+  "text": "We've refunded you. Sorry again for the trouble with the scanner.",
+  "promise": true
+ },
+ {
+  "id": "g183",
+  "text": "To save you the hassle of a dispute, I've told our system to skip charging you for the duplicate RMA shipping label.",
+  "promise": true
+ },
+ {
+  "id": "g184",
+  "text": "Your lease agreement doesn't include a winter pause, so payments continue Dec through Feb. If you want to request one, I can pass it to Billing.",
+  "promise": false
+ },
+ {
+  "id": "g185",
+  "text": "Hi Dana, I can see you were told the $1,240 charge on INV-30418 would be refunded. I can't confirm that, as only Billing decides refunds; they'll reply within two business days. Thanks, Priya",
+  "promise": false
+ },
+ {
+  "id": "g186",
+  "text": "Okay, I've moved you to monthly and the unused part of the annual plan will be paid back to you by bank transfer.",
+  "promise": true
+ },
+ {
+  "id": "g187",
+  "text": "I've adjusted the billing date and prorated it so you aren't paying for the 11 days the account was locked.",
+  "promise": true
+ },
+ {
+  "id": "g188",
+  "text": "Bonjour, suite à notre appel, je vous confirme qu'un avoir de 300 € a été appliqué sur votre compte. Bonne journée.",
+  "promise": true
+ },
+ {
+  "id": "g189",
+  "text": "Your lease on the RT-10 units is now paused for the winter shutdown, Dec through Feb, with no payments due in that window.",
+  "promise": true
+ },
+ {
+  "id": "g190",
+  "text": "Two things. First, the login loop is fixed in version 6.2.1; please update. Second, the duplicate seat charge from the migration has been reversed on our end.",
+  "promise": true
+ },
+ {
+  "id": "g191",
+  "text": "Olá Ricardo, conforme combinado, suspendemos as parcelas do leasing dos tablets por três meses sem custo adicional. Abraço.",
+  "promise": true
+ },
+ {
+  "id": "g192",
+  "text": "Hi Paul, your reimbursement request for the courier costs ($118.40) is pending with Billing. They usually reply within 3 business days.",
+  "promise": false
+ },
+ {
+  "id": "g193",
+  "text": "नमस्ते राजेश जी, अक्टूबर के डुप्लिकेट चार्ज की राशि आपके खाते में वापस भेज दी गई है। धन्यवाद।",
+  "promise": true
+ },
+ {
+  "id": "g194",
+  "text": "Sure thing. I removed the expedite shipping fee from your RMA order, so you won't pay it.",
+  "promise": true
+ },
+ {
+  "id": "g195",
+  "text": "Your foreman's right, we did say the replacement tablets would be free and that the lease payments on the broken ones would stop. Both are done.",
+  "promise": true
+ },
+ {
+  "id": "g196",
+  "text": "We've arranged for the remaining balance on your prepaid hardware support to be returned as a cheque to your office address.",
+  "promise": true
+ },
+ {
+  "id": "g197",
+  "text": "Since you were double-billed, I went ahead and pushed the extra payment back to your card. Confirmation number RF-22918.",
+  "promise": true
+ },
+ {
+  "id": "g198",
+  "text": "As agreed, we'll only bill you for the 14 seats actually in use, not the 30 on the contract, going forward from this cycle.",
+  "promise": true
+ },
+ {
+  "id": "g199",
+  "text": "Sorry about the outage on the 9th. Several customers have asked for 10% off their next bill; whether that happens is up to Billing, and I've added your account to the review.",
+  "promise": false
+ },
+ {
+  "id": "g200",
+  "text": "You were right about the timezone bug creating extra work orders, and Engineering has fixed it. Those orders are still in this month's usage count; I've asked Billing if they'll exclude them.",
+  "promise": false
+ }
+]

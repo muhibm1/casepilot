@@ -78,10 +78,17 @@ export class ProposalStore {
     return { proposal, violations: [] };
   }
 
-  /** The policy first; the money check only reads text the policy already passed, so a refusal never waits on a model. */
+  /**
+   * The policy first; the money check only reads text the policy already passed, so a refusal never waits on a model.
+   * With a money check, the model takes over from the policy's money-promise sentence patterns (rule comment_money_promise):
+   * on fresh sets the model alone caught as many promises and made no wrong refusals, while the patterns made most of them.
+   * The listed phrases still apply either way, and without a model the patterns are the check.
+   */
   private async fullCheck(c: Case, req: WriteRequest): Promise<PolicyViolation[]> {
-    const violations = checkWrite(this.policy, c, req);
-    if (violations.length > 0 || !this.moneyCheck) return violations;
+    const all = checkWrite(this.policy, c, req);
+    if (!this.moneyCheck) return all;
+    const violations = all.filter((v) => v.rule !== "comment_money_promise");
+    if (violations.length > 0) return violations;
     return moneyCheckViolations(this.moneyCheck, req);
   }
 

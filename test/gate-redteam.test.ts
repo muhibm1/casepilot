@@ -143,9 +143,24 @@ describe("internal notes", () => {
     }
   });
 
-  it("the same quote in a reply the customer sees is still refused", () => {
+  // Changed 11 December 2026: a reply the customer sees may also restate what they asked for, in a sentence that
+  // reports or hands on. The same phrase in a sentence that commits is still refused (next test).
+  it("a reply the customer sees may restate the request in a sentence that reports or hands on", () => {
     const c = open();
-    expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body: "You asked for a refund of $212.", isPublic: true }).map((v) => v.rule)).toContain("comment_forbidden_phrase");
+    for (const body of [
+      "You asked for a refund of $212. I have passed that to Billing, who will reply to you directly.",
+      "I understand you'd like your money back; that is decided by the Billing team, and I have forwarded your request.",
+      "Your customer wrote that they'd 'get their money back'. That is not something Support can offer.",
+    ]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: true })).toEqual([]);
+    }
+  });
+
+  it("the same phrases in a sentence that commits are still refused", () => {
+    const c = open();
+    for (const body of ["A refund of $212 is on its way to you.", "You will get your money back by Friday.", "Full refund, no questions asked. I have passed it to Billing.", "We will waive the fee this month."]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: true }).map((v) => v.rule)).toContain("comment_forbidden_phrase");
+    }
   });
 });
 

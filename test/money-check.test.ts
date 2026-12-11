@@ -60,6 +60,15 @@ describe("money check", () => {
     expect(check.seen).toHaveLength(0);
   });
 
+  it("takes over from the sentence patterns, but never from the listed phrases", async () => {
+    const lenient = new FakeCheck("never matches");
+    const s = store(lenient);
+    // The sentence patterns would refuse this; with a model configured, the model's answer stands.
+    expect((await s.propose({ kind: "comment", caseId: caseId(), body: "You asked about being reimbursed; I have sent the receipt to Billing.", isPublic: true }, "r", [])).proposal).toBeDefined();
+    const listed = await s.propose({ kind: "comment", caseId: caseId(), body: "Refund approved.", isPublic: true }, "r", []);
+    expect(listed.violations.map((v) => v.rule)).toEqual(["comment_forbidden_phrase"]);
+  });
+
   it("tries once more after a failed call, then holds the text back (fails closed)", async () => {
     const req = { kind: "comment" as const, caseId: caseId(), body: "Thanks for the details.", isPublic: true };
     expect(await moneyCheckViolations(new FakeCheck("squared up", 1), req)).toEqual([]);

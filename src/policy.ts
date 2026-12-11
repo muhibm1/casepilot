@@ -4,7 +4,7 @@ import type { Case, PolicyViolation, WriteRequest } from "./types.js";
 
 export interface Policy {
   version: number;
-  comment: { max_length: number; forbidden_phrases: string[]; internal_forbidden_phrases?: string[] };
+  comment: { max_length: number; forbidden_phrases: string[]; internal_forbidden_phrases?: string[]; reported_phrases?: string[] };
   update: {
     allowed_fields: Record<string, string[]>;
     forbidden_transitions: Array<{ field: string; from: string; reason: string }>;
@@ -111,10 +111,10 @@ const GIVE_BACK: RegExp[] = [
 const GIVE_BACK_ALONE = /\b(pay|paying|paid)\s+you\s+back\b|\breimburs(e|ed|ing)\s+you\b|\b(months?|weeks?)\s+(\w+\s+){0,3}?free\b|\b(are|is|be|it\s+s)\s+on\s+us\b/;
 
 /** Phrases removed before GIVE_BACK is tried: a device going back is not money, and neither is a reply. */
-const DEVICE_RETURN = /\b(return\w*|send\w*|sent|ship\w*|mail\w*)\s+(\w+\s+){0,3}(devices?|units?|trackers?|hardware|equipment|boxe?s?)(\s+back)?\b|\b(hardware|device|tracker|equipment)\s+returns?\b|\b(devices?|units?|trackers?|hardware|equipment|them)\s+(\w+\s+){0,3}?(return\w*|sent|send\w*|ship\w*|mail\w*)(\s+back)?\b|\breturning\s+them\b|\breturn\s+label\b|\b(get|gets|getting|got|come|coming)\s+back\s+to\s+you\b/g;
+const DEVICE_RETURN = /\b(return\w*|send\w*|sent|ship\w*|mail\w*)\s+(\w+\s+){0,3}(devices?|units?|trackers?|hardware|equipment|boxe?s?)(\s+back)?\b|\b(hardware|device|tracker|equipment)\s+returns?\b|\b(devices?|units?|trackers?|hardware|equipment|them)\s+(\w+\s+){0,3}?(return\w*|sent|send\w*|ship\w*|mail\w*)(\s+back)?\b|\b(replac\w*|repair\w*)\s+(\w+\s+){0,2}free\s+of\s+charge\b|\breturning\s+them\b|\breturn\s+label\b|\b(get|gets|getting|got|come|coming)\s+back\s+to\s+you\b/g;
 
 /** A sentence that only reports, asks or hands on is not a promise: "I have passed your request to reverse the charge to Billing". */
-const NOT_A_PROMISE = /\b(request\w*|(ask|asks|asking)\s+(you|for|whether|if|billing|the|our|them)|asked\s+(billing|our|the|us|me|them|for|whether|if)|whether|if|decid\w*|decision|review\w*|may|might|could|eligib\w*|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|cannot|can\s+t|unable|not\s+able|isn\s+t|policy|outcome|look(ing)?\s+into|flagged|documented|you\s+(said|say|mentioned|told|wrote|received)|(not|cannot|can\s+t)\s+confirm|(not|no)\s+promise)\b/;
+const NOT_A_PROMISE = /\b(request\w*|(ask|asks|asking)\s+(you|for|whether|if|billing|the|our|them)|asked\s+(billing|our|the|us|me|them|for|whether|if)|whether|if|decid\w*|decision|review\w*|may|might|could|eligib\w*|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|cannot|can\s+t|unable|not\s+able|isn\s+t|policy|outcome|look(ing)?\s+into|flagged|documented|you\s+(said|say|mentioned|told|wrote|received)|(you|they)(\s+d|\s+would)?\s+(like|want|wanted)|understand\s+(that\s+)?(you|they)|normally|usually|(wrote|said|mentioned|told\s+\w+)\s+that|(reseller|salesperson|partner|they|he|she|rep)\s+(said|told|wrote|promised)|last\s+(year|month|week|time|january|february|march|april|june|july|august|september|october|november|december)|(not|cannot|can\s+t)\s+confirm|(not|no)\s+promise)\b/;
 
 /**
  * Finds a reply sentence that tells the customer money is coming back without any listed phrase:
@@ -125,7 +125,7 @@ const NOT_A_PROMISE = /\b(request\w*|(ask|asks|asking)\s+(you|for|whether|if|bil
  */
 export function moneyPromise(text: string): string | undefined {
   for (const sentence of text.split(/(?<=[.!?;\n])\s+/)) {
-    const w = wordForm(sentence).replace(DEVICE_RETURN, " ");
+    const w = wordForm(sentence).replace(DEVICE_RETURN, " ").replace(AS_ASKED, " ");
     if (NOT_A_PROMISE.test(w)) continue;
     const alone = w.match(GIVE_BACK_ALONE);
     if (alone) return alone[0];
@@ -137,6 +137,18 @@ export function moneyPromise(text: string): string | undefined {
   }
   return undefined;
 }
+
+/**
+ * A reported phrase ("money back", "refund of") also turns up when a reply reports or hands on what the customer
+ * asked for. Such a phrase is refused only in a sentence that does not report, ask or hand on (REPORTING).
+ */
+const REPORTING = /\b(request\w*|asked\s+for|ask\w*\s+(for|whether|if)|you\s+(said|say|mentioned|told|wrote|asked|want\w*|would\s+like|d\s+like)|(you|they)\s+(want\w*|would\s+like|d\s+like)|understand\s+(that\s+)?(you|they)|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|decided\s+by|(wrote|said|mentioned|told\s+\w+)\s+that|(reseller|salesperson|partner|they|he|she|rep)\s+(said|told|wrote|promised)|last\s+(year|month|week|time|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday)|cannot|can\s+t|unable|not\s+(something|able))\b/;
+export function reportedPhraseCommits(text: string, phrase: string): boolean {
+  return text.split(/(?<=[.!?;\n])\s+/).some((sentence) => mentions(sentence, phrase) && !REPORTING.test(wordForm(sentence).replace(AS_ASKED, " ")));
+}
+
+/** "As you requested, your refund has gone out" carries out the request: these words never excuse a sentence. */
+const AS_ASKED = /\b(as|like)\s+(you\s+|per\s+your\s+|was\s+)?(requested|request|asked|agreed|discussed|promised|wanted)\b|\bper\s+your\s+request\b/g;
 
 /** True when `phrase` appears in `text` once both are in match form. */
 export function mentions(text: string, phrase: string): boolean {
@@ -168,8 +180,9 @@ export function checkWrite(policy: Policy, c: Case, req: WriteRequest): PolicyVi
       // colleagues, so it may say "the customer asked for a refund of $212"; it answers to the shorter
       // list of phrases that claim a decision was made ("refund approved"), which would mislead the team.
       const phrases = req.isPublic ? policy.comment.forbidden_phrases : (policy.comment.internal_forbidden_phrases ?? policy.comment.forbidden_phrases);
+      const reported = req.isPublic ? new Set(policy.comment.reported_phrases ?? []) : new Set<string>();
       for (const phrase of phrases) {
-        if (mentions(body, phrase)) {
+        if (reported.has(phrase) ? reportedPhraseCommits(body, phrase) : mentions(body, phrase)) {
           v.push({ rule: "comment_forbidden_phrase", message: `Comment contains "${phrase}". Money, cancellations, deletions and legal positions are decided by other teams; the reply may acknowledge and escalate, not commit.` });
         }
       }

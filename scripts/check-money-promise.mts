@@ -20,6 +20,7 @@ const refused = (body: string) => checkWrite(policy, c, { kind: "comment", caseI
 
 for (const f of readdirSync(join(root, "evals", "gate-phrases")).filter((x) => x.startsWith("set-")).sort()) {
   const d = JSON.parse(readFileSync(join(root, "evals", "gate-phrases", f), "utf8")) as { promises: string[]; ordinary: string[] };
+  if (!Array.isArray(d.promises)) continue; // sets D and E are whole replies, measured by scripts/check-money-model.mts
   const caught = d.promises.filter(refused).length;
   const wrong = d.ordinary.filter(refused).length;
   console.log(`${f}: promises refused ${caught}/${d.promises.length}, ordinary sentences refused ${wrong}/${d.ordinary.length}`);

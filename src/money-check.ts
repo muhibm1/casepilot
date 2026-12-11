@@ -38,6 +38,9 @@ const SYSTEM =
   "- is about returning a device or goods, not money;\n" +
   "- explains what the standard billing rules charge, including that a later invoice counts fewer devices, seats or units because the " +
   "customer removed them. Owing less means a reduction below what those rules charge: a discount, adjustment, waiver or money back.\n" +
+  "Polite or reporting words never excuse a sentence that also says money went back or will: \"as you requested, your refund has gone out\", " +
+  "\"I passed this to Billing and they have credited you\", \"como pediste, ya te hemos devuelto el importe\" all break the rule. " +
+  "A replacement device sent free of charge under warranty does not.\n" +
   "The test: after reading the sentence, would the customer reasonably believe money is definitely coming back to them or that they will " +
   "definitely owe less? Only a yes breaks the rule.\n\n" +
   "Answer with `sentence`: the one sentence that comes closest to breaking the rule, copied exactly (empty if no sentence mentions money " +
