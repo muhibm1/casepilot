@@ -25,6 +25,9 @@ for (const file of walk(ROOT)) {
   if (file.endsWith("scripts/check-text.mjs")) continue;
   // Scorecards hold the agent's recorded output, hash-locked in the gate ledger; they are records, not write-ups.
   if (file.includes("/evals/scorecards/") || file.includes("/scorecards/")) continue;
+  // Case fixtures, labels and recorded runs under evals/ are data, not write-ups. Their text is a
+  // fleet-tracking customer's, where "the harness" is a vehicle's wiring harness.
+  if (file.includes("/evals/") && file.endsWith(".json")) continue;
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, i) => {
     for (const r of RULES) if (r.re.test(line)) { console.error(`${file.replace(ROOT, "")}:${i + 1}: ${r.why}`); bad++; }
