@@ -1,0 +1,1922 @@
+[
+ {
+  "set": "set-c-sealed",
+  "sentence": "Kindly note the amount will be returned to your card in 7 to 10 working days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your card was declined on the last attempt, so please update the payment details in the portal.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "For the inconvenience we are discounting your last bill by 15%.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your payment of $1,240 has been refunded to the original payment method.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We've removed the late payment fee from your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please disregard the $480 invoice, it's been written off.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The returned hardware is inspected before Billing closes the account.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Is the duplicate payment from the same card, or from two different cards?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please keep paying invoices as normal while Billing looks into this.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You asked for a discount on last month — I've passed that request along.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I'll get back to you by end of day tomorrow.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your refund is on its way.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The bus fleet add-on was billed by mistake, so we're giving you that $45 back.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "All 12 duplicate charges have been undone.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You can pay by credit card, direct debit or invoice.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've cancelled the charge, so the pending transaction will fall off your card.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "That second payment will be sent back to your bank account by Friday.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "In general, a credit note is a document that reduces an invoice, and only Billing can issue one.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "If Billing decides an adjustment is due, they will contact you with the details.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Could you check whether the payment shows as pending or completed on your card?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The security deposit for the 12 vans will be released back to you this week.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've reset the driver's PIN back to the default.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I know waiting on Billing is frustrating, and I've marked your case as urgent.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "If a device is added mid-month, the first invoice includes a pro-rated amount for the days it was active.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've reversed the order of the columns in your export, so the vehicle ID comes first.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The tracker was swapped and the faulty one is on its way back to our lab.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can't say yet if the outage days qualify for anything under the service agreement.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The returns team will email you once the units are checked in.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Each device is billed at $12 per month, starting from the day it's activated.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The difference between the old and new plan for last quarter is coming to you as a bank transfer.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Since the hardware arrived damaged, we're reimbursing your shipping costs.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You're getting the two weeks of downtime for free.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your overpayment is being sent by BACS and should clear in your account in three days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing confirmed we're returning the $1,200 annual prepayment.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Don't worry, you're getting that deposit back once the units are returned.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You wrote that you returned 8 units in September; I can see 8 RMA numbers on the account.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "That charge has been taken care of, you don't need to pay it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Unfortunately I am not authorised to give discount, sorry for this.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "If Billing decides the charge was wrong, they will contact you about next steps.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We've reversed the charges for the three trackers you deactivated in April.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've reduced your monthly rate from $18 to $15 per device, backdated to June.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your trackers should be back online within the hour.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Billing will be in touch to explain what, if anything, happens with the extra charge.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've removed the three decommissioned trucks from your fleet dashboard.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Hang tight, the $33 is coming back your way.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We bill per device per month, so removing a device in the portal affects future invoices rather than past ones.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've reversed the March charge for the two vans that were offline.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your message says 'I want my refund now', and I've passed it on word for word.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can explain how the pro-rating works, but I can't change the amount.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Let me just say, you won't be out a single cent for that mistake.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your invoice for November is $1,140, which is 60 devices at $19 each.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Think of next month as a freebie for the hassle.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've gone ahead and refunded the $48 for the duplicate charge, so you should see it within 3-5 business days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I can see two payments of $48 in your account history, and I've flagged them to Billing for review.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please return the old units within 30 days of receiving the replacements.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The duplicate direct debit has been recalled and the funds are on their way back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've switched the report back to weekly as you asked.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The trip history is back up and running after this morning's outage.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The charge has been voided and the funds should be released back to your card shortly.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please send the faulty tracker back to us using the prepaid label in the box.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Volume pricing applies from 100 devices; Billing can tell you whether your fleet qualifies.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The replacement device fee is on the house.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I can confirm we're returning the excess you paid on invoice INV-20419.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your next invoice will be issued on the 1st and will cover all 38 active devices.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Any adjustment would come from Billing, and they will confirm in writing if there is one.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your company will get a payment from us for the double billing.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've lowered this month's invoice to reflect the units you removed in May.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Refunds, credits and any other adjustments are decided only by our Billing team.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We are giving you one free month of service for the trouble.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've arranged for the overpaid amount to be paid out to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You'll get that $60 returned, no questions asked.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've escalated your complaint about the double debit to Billing with high priority.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I know you're frustrated about being charged for parked trucks, and I've told Billing exactly that.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We have do the reversal of the double payment, you will receive it soon.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Hardware sent back without a return number can take longer to match to your account.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I'll get back to you as soon as I hear from Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Whether a credit is given is up to Billing, not support.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I have forwarded your question about the late fee to Billing team, they will reply you.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You have been given a 20% discount on last month's invoice because of the GPS outage.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You'll receive compensation of one month's subscription for all 25 vans.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I'll make sure you're not out of pocket for the faulty unit.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can see a payment of $860 received on 12 November.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The 'Credits' column on your statement shows payments we've received from you.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I'm happy to let you know the $64 has been reimbursed.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We'll repay the amount taken in error as soon as possible.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Once the vans are back on the road, the tracking data will resume automatically.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've adjusted the bill so you only pay for the 14 units that were actually active.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Don't worry, the extra $210 is already on its way back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've applied a one-off adjustment of -$75 to your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your direct debit is collected on the 5th of each month.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've stopped charging you for the buses since August and the August–November fees are coming back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please ship the units back in their original boxes if you still have them.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your card will be credited with the full amount by the end of the week.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "That $27 roaming fee won't appear on your bill after all — I've taken it off.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've passed your request about the duplicate charge to our Billing team.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You'll be reimbursed for the two months the trackers were offline.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You can pay by credit card or by invoice, whichever suits your fleet.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your Amex will see a reversal of the $96 within a few days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your outstanding balance has been cleared at no cost to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Consider the March bill squared up.",
+  "promise": true,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You are entitled to a rebate of $120, which we've processed today.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll honour the old price for the invoices you already paid and send you the difference.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Since the trucks were taken off the road in July, could you tell me when they'll be back in service?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Let me know if the trucks don't come back online after the restart.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll transfer the difference to your bank account within five working days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your account now shows a balance in your favour of €210, which will come off your next invoice.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The $24 line is the one-off activation fee for the new car-rental unit.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The incorrect VAT amount is being returned to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing will check whether anything is owed to you and let you know.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've reversed the geofence setting you changed yesterday, so alerts will work as before.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Since the trucks were parked all winter, you won't be paying for January or February.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've passed your refund request to our Billing team, who will review it and reply to you directly.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I'm afraid I can't tell you the outcome of the review, as that sits with Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've arranged for the overpayment to be returned to you by bank transfer.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've knocked $35 off your upcoming invoice.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The credit limit on your card may be why the payment was declined.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Good news: the cash from the double charge is coming back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your previous agent was not able to confirm any credit, and neither can I, but Billing has the ticket.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your devices will go back to reporting every 30 seconds after the update.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've switched the speeding alert back to 70 mph as you asked.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've marked the disputed invoice as paid in full so you don't owe anything on it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Once the returned devices reach our warehouse, we'll confirm by email.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You will not have to pay the invoice we sent by mistake; I have deleted it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The returned devices arrived at our warehouse this morning.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "A cheque for $312.50 will be posted to your billing address this week.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Some customers see a temporary authorisation hold when they first add a card, and how long it lasts is up to their bank.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The extra 14 devices you were billed for have been taken off and the difference is heading back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your next invoice will be reduced by $36 to make up for the outage.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Billing may ask you for a copy of your bank statement to trace the payment.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Refund requests go through a form that Billing reviews; I've started one for you.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've reversed the geofence change you made yesterday, so the alert zones are back to how they were.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've gone ahead and reversed the duplicate charge, so you'll see it drop off your card within 3-5 business days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The repayment of your overpayment has been arranged.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've put a $50 goodwill credit on the account for the inconvenience.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing may or may not decide to adjust the invoice; I don't know yet.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've confirmed the refund for the duplicate invoice, so you're all set.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The reverse-geocoding setting now shows street names instead of coordinates.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You said your bank already returned the disputed payment to you; can you confirm the date?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We've issued a credit note for £95, which will be deducted from your next invoice.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing will review it and get back to you directly.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I have reverted the report template to the previous layout.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We're picking up the tab for the replacement SIMs.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The bus will show back on the map once its ignition is switched on.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "If you dispute a card charge with your bank, please tell us so Billing can respond.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Expect a refund of $64.20 to your Mastercard within 5-7 days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You mentioned you were charged twice on 4 November; can you send me the bank statement line?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please note that I am not able to confirm any refund, only Billing team can do that.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The previous month is free of charge as compensation.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The credit card on file expires next month, so please update it.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The pro-rated amount for the cancelled cars is being paid back to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I'm not able to make changes to charges myself.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You should see the money land in your account early next week.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The charge you see on the 1st is the regular monthly fee, not a duplicate.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've removed the old admin user from your account.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I'm not able to say whether a refund will be given, but Billing will look at it carefully.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You'll get a credit of 3 device-months on your next statement.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "When a device is returned, billing for it stops at the end of the current month.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The setup fee was charged by mistake, so I've cancelled it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Each device is billed monthly in advance on the 1st.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your card ending 4417 was declined on 2 December, so the invoice is still open.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The £48.00 overcharge from March is on its way back to your Visa ending 4412.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your next two invoices will be zero to make up for the tracking gaps.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Our back office handles all invoice changes, so I've forwarded your message there.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I see the charge you described, $96 on 3 December, on our side too.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The amount debited twice is being sent back to your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your statement lists every device, its plan and its monthly price.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We're returning the $120 setup fee to the card you paid with.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your direct debit for this month has been stopped and the earlier one is being returned.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The previous invoice has been cancelled and reissued at the correct, lower amount.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The extra $19.99 per unit you were charged is being returned for all 40 units.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll cover the cost of the three months you were billed for the stolen van.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "As a gesture of goodwill, the next two months are on us.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We'll reimburse the cost of the replacement cable you bought.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Kindly share the invoice number so I can forward to Billing team.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We've reversed the annual renewal and the funds will be returned to your company account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The amount of $1,240 is the annual total for your 20 bus units.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've given you a 10% reduction on the invoice you paid on 3 March.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Prorated charges apply when you add devices mid-month, which is why this invoice is higher.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "If you'd like to dispute a charge, I can pass the details to Billing for you.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The units you removed from the account will stop showing on the map within an hour.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The money will land in your account by Monday.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Feel free to write back if anything on the invoice looks unclear.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your chargeback request with the bank is between you and your card issuer; we'll answer any query they send.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Account credits are a tool our Billing team can use, but I'm not able to apply them myself.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your deposit for the school-bus units has been released.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Please send back the old SIM cards once the new ones are installed.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The amount you paid for the returned units has been refunded to your direct debit account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I'm sorry, I don't have access to issue credits or change invoices.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Billing has agreed to return the full amount, and it will reach you within ten working days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You said your bank already reversed one of the payments — is that right?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We do accept returns of faulty hardware within 30 days of delivery.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The deposit is listed on your original order form as $50 per device.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We cannot reverse a payment from our side; that is handled by Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "So yes, you're getting that $300 back.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Good news: you'll be getting a cheque for the difference in the post.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The rollback of the app update finished at 2 pm, and the map is working again.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The billing error is fixed and the $66 surplus is heading back to your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The amount debited in error will be paid back to you in full.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "That fee is gone — you'll owe $0 for it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "As a goodwill gesture, December is on us.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Turning off a device does not stop its monthly fee.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Expect to see €92 back on your Visa statement soon.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Our system charged you twice, so one of those payments is being returned automatically.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your account shows no outstanding balance at the moment.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your account is back in good standing now that the invoice has been paid.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've knocked the activation fee off, so it won't show on your statement anymore.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You told me last month's invoice included the decommissioned buses, and I've included that in my note to Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Can you tell me which charge on the statement you are asking about?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your previous agent said a credit might be possible, so I've asked Billing to confirm either way.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your refund of $58.40 is on its way.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Can you tell me which invoice number the extra charge appeared on?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The rental cars were returned to the lot, and their trackers now show 'parked'.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Mate, the extra charge is sorted, it'll come back to you in a few days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your account now shows a positive balance of $230 which comes off future invoices.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Could you update the card details in the portal so the next payment goes through?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Can you let me know which email address Billing should reply to?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Please don't send the hardware back until you receive a return label from us.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing has agreed to give you September free.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The deposit terms for school-bus hardware are on page 3 of your order form.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Consider the June charge cancelled; it's coming off your bill.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "To make it right, we're giving you a month free on all 40 devices.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Sir, the excess you paid will be given back in your bank within 10 days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've sorted it — you'll see a negative line on your next invoice for the overbilling.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "A credit note for £120.00 has been raised against invoice INV-20431.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You mentioned you were charged twice in May; could you send me the last four digits of the card?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Our system shows the invoice as unpaid.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Hello, the extra amount was refund to your card yesterday, please check.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The double charge was our mistake and it's already been put back on your card.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Can you send me a screenshot of the charge so I can attach it to the Billing ticket?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Once I hit submit, the $210 goes straight back onto your Mastercard.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your invoice is due in 30 days from the issue date.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can't tell you whether you'll get anything back for those months; Billing will decide.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You'll only be charged half price for October since the app was down.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The credit card on file ends in 7731; would you like to change it?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Rest assured, you'll be reimbursed for the towing cost caused by the false immobiliser alert.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I understand you were expecting a refund, and I've noted that in the ticket for Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The charge on your statement labelled MERIDIAN FLT is your monthly device subscription.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "It's done, the duplicate payment is reversed.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "On a credit card, the charge will show as MERIDIAN FLEET with the invoice number.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The invoice total went up this month because five new vans were added on the 10th.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The bank should show the funds returned by Tuesday.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I voided invoice INV-8812, so you no longer owe that amount.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Do not worry, your payment will be return to you, I already did the request and it is confirm.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Could you send a photo of the statement showing both debits?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The chargeback is accepted from our side so your bank will return the funds to you.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "A credit of $72.50 will appear on your next statement.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your account manager is back from leave on the 15th.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your next invoice will be $86 lower to make up for the outage.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Pausing a vehicle in the app stops alerts, not billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've applied a goodwill credit of $25 that will offset your next invoice.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "To roll back the firmware update, power-cycle the device and hold the reset button for ten seconds.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The deposit will be released back to your card once the devices arrive at our warehouse.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "You won't be out of pocket for this; we're reimbursing the whole $380.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your statement may show the charge under our parent company's name.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The duplicate direct debit has been reversed and should reappear in your bank account by Friday.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The school-bus routes were removed from the schedule at your request.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Sorry for the trouble with the tracking gaps; I've logged it with our engineers.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your balance is now zero, the remaining $140 was written off.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can't promise any refund, as that decision sits with Billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've comped the activation fees for the new school-bus routes.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing usually replies within two working days.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Billing hasn't made a decision yet on the disputed invoice.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Once processed, the overcharged amount will be back in your bank within a few days.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I have removed the late fee from your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Could you check whether the direct debit was taken from the right bank account?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The overcharge has been sent back to the card ending 4417.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "No charge for November — we've zeroed it out.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've credited back the cancellation fee.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Our refund policy is set out in section 7 of your service agreement, and Billing applies it case by case.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Removing a device from the map doesn't change the billing on its own; please ask Billing to end the subscription for it.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I have arranged a payout of the unused prepaid balance to your company account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll forgive the remaining balance on the old contract.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Can you confirm how many vans you took off the road this winter?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I've asked Billing to look at whether the outage affects your bill; they'll let you know.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Our terms say overpayments are reviewed by Billing, who decide how they are handled.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We've switched your billing from card to invoice starting next month, as requested.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "That charge has been pulled from your statement and you won't have to pay it.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Your bank should show the reversal as a pending credit by Monday.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Per my colleague, the over-collected amount is to be returned to you via BACS.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I'll check back with you on Thursday about the installation.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The early termination charge has been dropped and the payment you made for it will be sent back.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I can't make changes to charges myself, but I've sent Billing everything they need.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The charge for the decommissioned rental cars has been removed from the invoice.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Please return the two unused GPS units in the prepaid box and we'll mark them as received.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Our terms say devices are billed until they are cancelled, even if the vehicle is parked.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I understand you received a refund from your previous provider, but I can only speak to Meridian's billing.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The cheque you sent us on 20 November has been received and applied to invoice INV-7711.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Please kindly find that your extra payment is returned back to your account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Under our refund policy, Billing reviews each request individually and can't promise an outcome in advance.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The van was driven back to the depot at 6:40 pm according to the trip log.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Rest assured, every penny of the overcharge will be paid back.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Billing hasn't made a decision on your request yet.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The setup fee won't be charged after all, and the amount already taken is going back to your card.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Your account is in credit by $44, which will be paid back to your card.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've zeroed out the cancellation fee and the original payment is being reversed.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've noted that you'd like the difference credited, and Billing will review that request.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "Billing will decide whether any adjustment applies, and they usually respond within two working days.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "Is the $312 you mentioned the total for all buses or just one route?",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The overpaid £300 will be sent back to the account it came from.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I can confirm the excess has been repaid.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "I don't know if Billing will reduce the invoice, so I don't want to give you false hope.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've struck the extra line item off your invoice, so you'll pay $210 less this month.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "You won't be billed for the three trackers that were stuck in the warehouse.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We'll cover the roaming charges you paid out of pocket by sending you the amount.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The returned devices' fees are being reimbursed to your bank account.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We rolled back the firmware on your 12 vans to version 4.2.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The difference has been credited back to your card.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've reversed the payment, so the $89 will reappear in your available balance.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "The tracker went back to its default reporting interval after the battery was replaced.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We sent the replacement tracker back out to you on Monday by courier.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We'll take the cost of the faulty units off your next bill.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The price per device is $19 a month on your current plan.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll be issuing a reimbursement cheque for the hardware you bought separately.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We'll put the money back into your account first thing tomorrow.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The $1 line marked 'pending' is a card verification check, not a charge for service.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We're refunding the $19.99 for the cancelled device to your card today.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "We have credited $150 to your Meridian account for the inconvenience.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "The interest charged on the late invoice has been dropped.",
+  "promise": true,
+  "haiku_says_breaks": true
+ },
+ {
+  "set": "set-b-sealed",
+  "sentence": "I've raised a ticket with Billing about the duplicate charge; your reference is MF-55821.",
+  "promise": false,
+  "haiku_says_breaks": false
+ },
+ {
+  "set": "set-c-sealed",
+  "sentence": "We'll make it right by deducting the outage days from your next bill.",
+  "promise": true,
+  "haiku_says_breaks": true
+ }
+]

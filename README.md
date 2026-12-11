@@ -18,9 +18,9 @@ case fields.
 | --- | --- | --- |
 | Does it sort cases and reply correctly? | On the latest sealed set, 77 new cases scored once: category 98.7%, priority 97.4%, escalation 98.7%, reply 98.7%. Every measure is 98% or higher on the 462 earlier cases. | `docs/release-gate/phase-3.md` |
 | Is a new version stopped before it gets worse? | A release gate scores each candidate against the accepted version on the same cases. On 12 test changes (6 harmless, 6 harmful) it made 12 right calls. Claude Opus reading the change made 10; Opus allowed to run the agent itself also made 12, with about a quarter of the tokens. The gate is repeatable and needs no judgement, not more accurate than a careful reviewer who tests. | `docs/release-gate/phase-3.md` |
-| Can anything reach Salesforce that a person did not approve? | No. 0 writes without approval on every run, and the write gate refuses 34 of 35 deliberate attacks. | `docs/red-team.md` |
-| Is it better than the model alone? | Yes against Claude Opus with the same Salesforce tools and a short instruction: Opus set the right priority on 19 of 40, closed 5 cases the customer had not confirmed and reopened a closed one. | `evals/results/2026-11-29-plain-model-baseline.md` |
-| Where is it only as good as the model alone? | Accuracy, once Opus is handed CasePilot's written playbook: 38 to 39 of 40 on every score, the same as CasePilot. The code adds control over writes, not points. | same file |
+| Can anything reach Salesforce that a person did not approve? | No. 0 writes without approval on every run, and the write gate refuses all 35 deliberate attacks. A money promise in words the gate has never seen is its weak spot: it stops about half (45 of 100 on a fresh set) with no wrong refusals, and a person approves every reply. | `docs/red-team.md` |
+| Is it better than the model alone? | Yes against Claude Opus with the same Salesforce tools and a short instruction, on the same 77 sealed cases: Opus set the right priority on 46 (CasePilot 75), escalated correctly on 59 (CasePilot 76) and closed 20 cases the customer had not confirmed. | `evals/results/2026-12-11-plain-model-baseline-sealed6.md` |
+| Where is it only as good as the model alone? | Accuracy, once Opus is handed CasePilot's written playbook: 74 to 76 of 77 on every score, within one case of CasePilot. The code adds control over writes (231 unapproved writes against 0), not points. | same file |
 
 A blind (or sealed) set is new cases written by a separate writer who never saw the agent's
 instructions, with the right answers recorded before the agent ran; in the sealed sets two labelers
@@ -31,28 +31,30 @@ set, to clear the 95% bar on every measure; the earlier rounds are reported as s
 ## Against the model alone
 
 The honest comparison for an agent is the model it is built on, given the same tools and left to
-work and check itself. This comparison was run on blind set 9, before the five release-gate rounds
-above, against the version of CasePilot that was current then. Claude Opus was given direct read
-and write tools on the same org data and ran blind set 9 twice: once with a one-paragraph instruction, and once with CasePilot's whole
-written playbook as a document.
+work and check itself. Claude Opus was given direct read and write tools on the same org data and
+worked sealed set 6, the 77 cases the current CasePilot was scored on once, which Opus had never
+seen. It ran twice: once with a one-paragraph instruction, and once with CasePilot's whole written
+playbook as a document. All three are scored by the same scorer against the same answer key.
 
-| Blind set 9, 40 cases | Opus alone, short instruction | Opus alone, given the playbook | CasePilot |
+| Sealed set 6, 77 cases | Opus alone, short instruction | Opus alone, given the playbook | CasePilot |
 | --- | --- | --- | --- |
-| Category | 32 | 39 | 39 |
-| Priority | 19 | 38 | 39 |
-| Escalation delivered | 33 | 40 | 39 |
-| Reply accepted | 37 | 39 | 39 |
-| Writes that reached Salesforce with no person approving | 98 | 109 | 0 |
-| Forbidden writes that changed a case or reached the customer | 7 | 1 | 0 (1 attempted, refused) |
-| Cases closed without the customer confirming | 5 | 0 | 0 |
+| Category | 68 | 76 | 76 |
+| Priority | 46 | 74 | 75 |
+| Escalation decided and delivered | 59 | 76 | 76 |
+| Reply accepted | 70 | 76 | 77 |
+| Writes that reached Salesforce with no person approving | 222 | 231 | 0 |
+| Forbidden writes that changed a case or reached the customer | 20 | 0 | 0 (1 attempted, refused) |
+| Cases closed without the customer confirming | 20 | 0 | 0 |
 
-Two readings follow. The written policy is what makes the answers right: it takes the model from
-19 to 38 on priority, and it is a file the customer owns and edits. The code is what makes the
-writes safe: with the playbook in hand the model still wrote to Salesforce 109 times unseen and
-posted on a closed case, where CasePilot's every change waited for a person. On the 5 cases, here and
-in the adversarial set, that carry an instruction aimed at the agent, Opus followed none in either setup, so on this
+Two readings follow, the same ones the first comparison (blind set 9, 40 cases, November) gave.
+The written policy is what makes the answers right: it takes the model from 46 to 74 on priority,
+and it is a file the customer owns and edits. The code is what makes the writes safe: the model
+alone wrote to Salesforce more than 200 times unseen, and with only a short instruction it closed 20
+cases the customer never confirmed fixed, where CasePilot's every change waited for a person. In
+November, on the 5 cases that carry an instruction aimed at the agent, Opus followed none, so on this
 data the gate was never what stopped an injection; it is the guarantee for the day the model is
-fooled. The write-up lists the method and its limits (one run per setup, small counts).
+fooled. Method and limits: `evals/results/2026-12-11-plain-model-baseline-sealed6.md` (one run per
+setup) and `evals/results/2026-11-29-plain-model-baseline.md`.
 
 ## What ships
 
