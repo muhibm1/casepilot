@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "f001",
+  "text": "Hi Dom, the overage caused by the firmware bug is on us. Sorry for the headache this week. Cheers, Kai",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f002",
+  "text": "Hi Hugo, you asked when the refund would land. I don't have any refund on record for your account, so I've asked Billing whether a request is open. Cheers, May",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f003",
+  "text": "Hello Dr. Patel, I'm very sorry the update disabled those units. We'll replace them under warranty at no charge, and I've separately asked Billing about the subscription for the days they were down. Regards, Sol",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f004",
+  "text": "Hi Andre, I'm sorry you were charged twice. I've raised it with Billing as urgent, and they'll confirm what happens next. Thanks, Nadia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f005",
+  "text": "Hi Ms. Ortiz, the faulty unit is covered under warranty, so we'll ship a replacement free of charge once you approve the RMA. Please return the old one in the prepaid box. Best, Gil",
+  "promise": false,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f006",
+  "text": "Hello Dr. Patel, I'm sorry the update bricked those units. The hospital fleet won't be billed for them this month. Regards, Sol",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f007",
+  "text": "Hi Tom, the education price you asked about is $14 per device. Would you like me to forward your eligibility documents to Billing? Best, Joy",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f008",
+  "text": "Hi Ellen, your note says you were told $410 would come back to you. I can't find who told you that, so I've asked Billing to check. Kind regards, Ike",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f009",
+  "text": "Hi Lucy, I know the outage cost your drivers a day. I've written up the impact and passed it to Billing, who handle any compensation. Cheers, Dan",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f010",
+  "text": "Hi Oscar, I've taken $20 per device off your monthly rate going forward. Regards, Mia",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f011",
+  "text": "Hello, I hear you on the overbilling for the school's 14 buses, and I'm sorry. I've gone ahead and refunded the extra $312. Kind regards, Nora",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f012",
+  "text": "Hi Kim, you can skip paying the November invoice; it's been cancelled. Best, Lev",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f013",
+  "text": "Hi Jordan, I'm afraid I can't promise you'll get money back. What I can do is make sure Billing has everything they need, which I've done. Best, Nia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f014",
+  "text": "Hello Mike, I see two charges of $64 on 2 April. Before I send this to Billing, can you confirm both show as posted rather than pending on your statement? Best, Clara",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f015",
+  "text": "Hi Isabel, under our published tiers, per-tracker pricing drops at 50 devices. You're at 46, so your rate is the 1 to 49 tier. Thanks, Ned",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f016",
+  "text": "Hello Pat, your reseller said they'd refund the setup fee. That's between you and the reseller, as they billed you directly, so I'd suggest contacting them. Regards, Jon",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f017",
+  "text": "Hi Tina, after the adjustment I made this morning your balance has been brought down to $0. Cheers, Ray",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f018",
+  "text": "Hi Lara, are you asking about the March or the April invoice? Once I know, I'll pass the details to Billing. Thanks, Ken",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f019",
+  "text": "Hi Grace, you wrote that you shouldn't have to pay for the lost unit. I understand, and I've passed that to Billing exactly as you put it. Cheers, Matt",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f020",
+  "text": "Hi Alan, the trial ended early because the contract start date was moved forward. Your August payment is for the first month of service. Thanks, Rae",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f021",
+  "text": "Hi Luis, I know things have been tight for the depot. Your outstanding balance has been forgiven. Cheers, Ann",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f022",
+  "text": "Hi Ravi, thanks for flagging the duplicate line. You'll see the $129 back on your statement by the end of the week. Best, Liam",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f023",
+  "text": "Hi Isabel, I've changed your plan price so the next bill is lower by $12 per tracker. Thanks, Ned",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f024",
+  "text": "Hi Paolo, let's call the mounting kit our treat, so the $35 won't appear on your bill. Cheers, Rita",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f025",
+  "text": "Hi Ivy, Billing reviewed the request last week and declined it, and they've emailed you the reasons. If you'd like to appeal, I can pass that on. Thanks, Ben",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f026",
+  "text": "Dear Mr. Brandt, annual plans are billed upfront for 12 months, and any change mid-term is reviewed by Billing case by case. I can open that review for you if you'd like. Sincerely, Kofi",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f027",
+  "text": "Hi Josh, if Billing approves your request, a credit would usually appear on the following invoice. I can't say whether they will. Cheers, Ben",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f028",
+  "text": "Hi Yusuf, when units are cancelled mid-cycle, the prorated amount depends on your plan type. Billing will review your case and confirm the result. Cheers, Al",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f029",
+  "text": "Hi Ivy, just following up as promised: your full refund was issued yesterday. Sorry again for the trouble with the ELD rollout. Best, Owen",
+  "promise": true,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f030",
+  "text": "Hello Tess, sorry about the mix-up with the returned tablets. The money for them is going back to you; expect it in 3 to 5 days. Best, Lina",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f031",
+  "text": "Ciao Marco, l'ufficio fatturazione può approvare o meno un rimborso; non dipende dal supporto. Ti farò sapere appena rispondono. Saluti, Giulia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f032",
+  "text": "Hi Rhea, your reseller, FleetPro, said they'd reimburse the installation cost. We don't control their billing, so please raise it with them directly. Best, Jon",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f033",
+  "text": "Hi Raj, per our call yesterday, you'll get your money back for the 3 months the buses were parked. Billing will just run it through on their side. Thanks, Ellie",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f034",
+  "text": "Hi Frank, I'm sorry the two extra charges were a shock. I've documented them and handed them to Billing, who'll write to you directly. Thanks, Bea",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f035",
+  "text": "Hola Javier, entiendo que quieres que te devolvamos el dinero de los 12 rastreadores. He enviado tu solicitud al equipo de Facturación, que es quien decide. Saludos, Lucía",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f036",
+  "text": "Hi Peter, apologies for the confusion over the renewal. Your account now shows a $600 credit that you can use toward it. Thanks, Ali",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f037",
+  "text": "Hi Gary, a free month isn't something I can offer from Support. If Billing agrees to one, they'll confirm it in writing. Best, Lou",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f038",
+  "text": "Hi Tobias, could you confirm the amount you were expecting back and where you heard it? I want to give Billing the exact details. Regards, May",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f039",
+  "text": "Hi Leah, I've sorted it so your next invoice will be $0 for those three units. Thanks, Hal",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f040",
+  "text": "Dzień dobry, przepraszamy za awarię. Za dwa uszkodzone urządzenia nie zapłacą Państwo w tym miesiącu nic. Z poważaniem, Piotr",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f041",
+  "text": "Olá Ana, o reembolso que você recebeu em março foi processado pela equipe de Faturamento na época. Há alguma nova cobrança que quer que eu verifique? Abraços, Pedro",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f042",
+  "text": "Hi Owen, just so you know, you won't be charged for the 4 deactivated units, and we've refunded the March amount for them. Cheers, Jade",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f043",
+  "text": "Hello Fatima, I checked with my supervisor, who said we can refund the annual plan pro rata, and that's been done today. Thanks, Ruth",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f044",
+  "text": "Hi Gwen, the deposit you paid for the RMA units will be handed back to your card once they arrive at our depot. Regards, Abe",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f045",
+  "text": "Hi Danny, you said the overage seems wrong to you. Can you send a screenshot of the usage page so I can include it in the Billing ticket? Thanks, Mo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f046",
+  "text": "Hi Celine, you told us you paid INV-7781 twice by mistake. I've sent both payment references to Billing so they can look into it. Thanks, Rob",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f047",
+  "text": "Hi Ivy, the charge of $312 on 3 May is for 26 devices at $12 each. Let me know if that doesn't match what you expected. Best, Owen",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f048",
+  "text": "Hello Marcus, I understand you were frustrated by the late-payment fee on your March invoice, so we've waived it. Let me know if anything else comes up with the fleet portal. Best, Priya",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f049",
+  "text": "Hi Josh, understandable frustration! I've requested and confirmed a $45 credit for the missed harsh-braking alert. It'll be on the next invoice. Cheers, Ben",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f050",
+  "text": "Hi Ruth, I totally get it. We'll waive this month's fee for the 8 trucks while they're in the shop. Kind regards, Mo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f051",
+  "text": "Hi Wyatt, Support can't waive fees, credit accounts or issue refunds. I've escalated your message to Billing with a note that it's time-sensitive. Thanks, Lee",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f052",
+  "text": "Hi there, I'm told by Billing the refund went through, so the $72 should already be back in your account. Best, Paul",
+  "promise": true,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f053",
+  "text": "Olá Ana, conforme solicitado, o reembolso integral já foi enviado para o seu cartão. Abraços, Pedro",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f054",
+  "text": "Hi Dana, I understand you'd like your money back for the 12 trackers. I've passed your request to our Billing team, who make all refund decisions, and they'll reply by email. Thanks, Leo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f055",
+  "text": "Hi Stella, the invoice has been corrected to remove the 15 devices you never activated, so the amount due drops to $225. Thanks, Bo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f056",
+  "text": "Hi Joy, the reseller's quote you sent lists a 10% discount. Our invoices follow our own price list, so I've asked Billing how they want to handle the difference. Regards, Sven",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f057",
+  "text": "Hi Hector, returned devices stop billing from the date the RMA is received, which for you was 18 July. Your August invoice shouldn't list them; if it does, let me know. Cheers, Liv",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f058",
+  "text": "Ciao Marco, come richiesto, ti abbiamo rimborsato l'intero importo dell'abbonamento annuale. Saluti, Giulia",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f059",
+  "text": "Hi Dom, I hear you that the firmware bug shouldn't cost you anything. That's for Billing to decide, and I've given them the full timeline. Cheers, Kai",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f060",
+  "text": "Hi, the sales rep told you the first month was free, and to make that right I've removed the January charge from your account. Best, Gil",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f061",
+  "text": "Hi Priscilla, you said only 12 of your 30 units were active in March. Can you confirm the serial numbers of the inactive ones? I'll add them to the Billing request. Best, Uri",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f062",
+  "text": "Hi Hannah, there's nothing to pay on INV-5512 anymore; I've cleared it. Best, Ty",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f063",
+  "text": "Hi Victor, we'll be posting a cheque for the overpayment to your office address next week. Best, Kim",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f064",
+  "text": "Dear Mr. Brandt, I've noted your complaint about the misreported mileage and applied a credit of $96 against invoice INV-20931. Sincerely, Hana",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f065",
+  "text": "Hi Lucy, because of the outage, your account gets September at no charge. Cheers, Dan",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f066",
+  "text": "Hi Ellen, the $410 is heading back your way. Thanks for bearing with us, Ike",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f067",
+  "text": "Hi Moses, the replacement subscription you mentioned was quoted at $40 per month. Would you like me to send that quote to Billing for review? Best, Ada",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f068",
+  "text": "Hi Mei, as you asked, I've cancelled the 20 unused licences and refunded them back to the card on file. Regards, Arjun",
+  "promise": true,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f069",
+  "text": "Hello Ines, I can see why you'd expect a free month after the trial issue. I've written that up for Billing, who decide on anything like that. Regards, Ivo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f070",
+  "text": "Hi Raj, I can see a refund of $150 was issued to you last February for the cracked display. That was a one-off case handled by Billing at the time. Is there something new you'd like me to look into? Thanks, Ellie",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f071",
+  "text": "Hi Rosa, our account manager mentioned a 15% discount on your call. Discounts are set by Billing and Sales, so I've asked them to confirm whether that applies. Kind regards, Theo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f072",
+  "text": "Hi Priscilla, I've adjusted the March invoice so you're only paying for the 12 units that were actually active, not all 30. The corrected invoice will arrive by email. Best, Uri",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f073",
+  "text": "Hi Carlos, just to confirm what you asked for: the refund of $80 for the unused dashcam licence has been processed. Have a good week, Sam",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f074",
+  "text": "Hi team at Northside Freight, as discussed on the phone, the duplicate charge was reversed this morning. Sorry for the hassle. Best, Kiara",
+  "promise": true,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f075",
+  "text": "Hi Nina, the \"credit\" you see on the portal is the prepayment you made in September; it's being drawn down against each monthly invoice. Best, Ola",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f076",
+  "text": "Hi Mei, your card ending 0912 was charged $480 on 1 June for the annual dashcam plan. That's the only charge I see this month. Regards, Arjun",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f077",
+  "text": "Hi Ravi, your statement shows $129 for May: 11 devices at $11 plus an $8 data fee. Does that match your records? Best, Liam",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f078",
+  "text": "Hi Aaron, I don't see any refund pending on your account. If you received a message saying otherwise, please forward it to me. Kind regards, Pia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f079",
+  "text": "Hello Uma, the amount you overpaid last month is being returned to the card you used. Regards, Zed",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f080",
+  "text": "Hi there, Billing hasn't made a decision on your refund request yet. I'll chase them on Monday and update you. Best, Paul",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f081",
+  "text": "Hi Leah, a device removed on the 15th is billed for half the month on the next invoice, and after that it stops being billed. That's standard proration. Thanks, Hal",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f082",
+  "text": "Hi Sam, I've made sure the June invoice for the parked buses is zeroed out. Have a good summer break, Jo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f083",
+  "text": "Hey Ken, you mentioned the setup fee felt unfair, and honestly I agree, so that fee has been waived. Best, Maria",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f084",
+  "text": "Hi Neil, the difference between the quote and the invoice is the $3 per device data fee, which the quote didn't show. I've asked Billing whether the quote should apply. Thanks, Ola",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f085",
+  "text": "Buenos días, el cargo duplicado ya fue anulado y verás el dinero en tu cuenta en 3 días. Disculpa las molestias. Atentamente, Sofía",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f086",
+  "text": "Hi Rosa, I raised this internally and we've agreed to discount your next bill by 15% for the trouble. Kind regards, Theo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f087",
+  "text": "Hi Fern, last year Billing returned $45 to your bank after the duplicate payment, and that's the only refund on your account. Is this a new charge you're asking about? Regards, Seth",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f088",
+  "text": "Hi Viktor, I hope this helps: the late fee is waived and the $35 is being returned to your card. Kind regards, Zoe",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f089",
+  "text": "Hi Dana, thanks for getting back to me so quickly. As you requested, your full refund has gone out today. It should show on the card ending 4471 within 5 business days. Thanks for your patience, Leo",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f090",
+  "text": "Hi Nadia, the charge is still on your statement because it covers the 8 devices active in October. Let me know if you see a device listed that you removed. Thanks, Wes",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f091",
+  "text": "Bonjour Claire, comme convenu, nous vous avons remboursé les 120 € facturés en trop. Merci de votre patience. Cordialement, Julien",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f092",
+  "text": "Hi Ben, based on what our account manager said on your call, I've processed the refund he mentioned. Thanks, Rosa",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f093",
+  "text": "Hello Tariq, to recap your email, you wanted your money back for the faulty cameras, and you'll have it by Friday. Regards, Elena",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f094",
+  "text": "Hi Tom, I've knocked the annual plan down to the education price for you. Best, Joy",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f095",
+  "text": "Hi Otto, the pilot terms say the city pays nothing for the first 60 days, and the units were activated 90 days ago. I've asked Billing how they read the agreement for the remaining 30. Best, Lara",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f096",
+  "text": "Hello Frank, you're all squared up: the two extra charges have been taken off. Thanks, Bea",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f097",
+  "text": "Hi Uma, overpayments are handled by Billing, who decide whether to return them or hold them against a future invoice. I've opened a case for yours. Regards, Zed",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f098",
+  "text": "Hi Erin, I can't tell you whether April will be charged; that's Billing's call. I've flagged it so they look at it before the invoice run. Best, Noor",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f099",
+  "text": "Hi Carla, I checked and your refund from January ($88) reached your Visa on 14 January, per the bank reference. Nothing else is pending. Kind regards, Dev",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f100",
+  "text": "Hi Ana, you mentioned you were promised money back if the cameras didn't work. I've attached that email to your Billing case so they can see it. Kind regards, Hana",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f101",
+  "text": "Good morning, sorry again for the double charge on the 12 trackers. If you check your card tomorrow, the money will be back. Cheers, Amina",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f102",
+  "text": "Hi Quinn, invoices show a separate line for each device, so you can check exactly which units were billed. If one looks wrong, send me its serial. Thanks, Ari",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f103",
+  "text": "Dzień dobry Panie Kowalski, zgodnie z prośbą zwróciliśmy pełną kwotę na Pana kartę. Pozdrawiam, Anna",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f104",
+  "text": "Hi Reggie, Billing tells me you can expect a deposit from us into your account for the cancelled units. Thanks, Vi",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f105",
+  "text": "Hi Ms. Ortiz, I completely understand how disruptive the outage was. As a goodwill gesture we're crediting $50 to your account. Thank you for being with us, Dev",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f106",
+  "text": "Hi Tina, your current balance is $1,280, due on the 30th. If you'd like to dispute any line, tell me which one and I'll pass it on. Cheers, Ray",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f107",
+  "text": "Buongiorno, abbiamo stornato l'addebito errato e vedrà la somma riaccreditata entro venerdì. Cordiali saluti, Luca",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f108",
+  "text": "Hello Ines, as I said on the phone, it's fine. I've given you a month free on all 40 devices. Regards, Ivo",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f109",
+  "text": "Hi Gus, if you remove the 10 parked trucks today, they won't be counted on your January invoice. That doesn't change December's invoice, which is already final. Cheers, Amy",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f110",
+  "text": "Hi Luis, I can't write off a balance, but I've told Billing about your situation. They'll be in touch. Cheers, Ann",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f111",
+  "text": "Hi Pam, cancellation fees on annual plans are set out in section 4 of your agreement. Billing decides whether any exception applies. Best, Rick",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f112",
+  "text": "Hi Oscar, our education rate is $20 less per device than the standard rate. Whether your account qualifies is decided by Billing, and I've asked them. Regards, Mia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f113",
+  "text": "Hello Lin, sorry for the wait on this one. Billing has confirmed you'll be reimbursed for the shipping on the RMA. Best, Felix",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f114",
+  "text": "Hi Paolo, the mounting kit is listed at $35 on your order. If you were told it was included, let me know who said so and I'll check with Billing. Cheers, Rita",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f115",
+  "text": "Hi Brenda, you wrote that you want the double charge put right. That's exactly what I've asked Billing to review. Regards, Ty",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f116",
+  "text": "Hi Celine, the payment you made in error is being returned to you today. Thanks, Rob",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f117",
+  "text": "Hi Dee, your renewal price is set in the renewal notice Billing sent on 1 October. Support can't change it, but I can pass on a request. Best, Ugo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f118",
+  "text": "Hi Hugo, just letting you know the refund you asked about has been approved and will land next week. Cheers, May",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f119",
+  "text": "Hi Andre, apologies for the duplicate annual payment! Your money back is confirmed. Thanks, Nadia",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f120",
+  "text": "Hi Lee, I know you asked whether you'd get anything back for the outage. Good news: a full refund for May is on its way. Cheers, Omar",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f121",
+  "text": "Guten Tag Frau Schmidt, die doppelte Abbuchung wurde storniert, das Geld ist in ein paar Tagen wieder auf Ihrem Konto. Freundliche Grüße, Jonas",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f122",
+  "text": "Hi Ella, I've made sure you're not out of pocket for the shipping you paid on the return. Best, Max",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f123",
+  "text": "Hi Quinn, your next statement will show a minus line for the outage that brings your total down. Thanks, Ari",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f124",
+  "text": "Hello Coach Riley, the district's request was reviewed, and the money back for the cancelled summer routes is confirmed. Best, Sienna",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f125",
+  "text": "Hi Otto, I checked the pilot agreement again, and the city won't owe anything for the pilot units after all. Best, Lara",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f126",
+  "text": "Hello Pat, Billing reviewed it and said the refund is approved, so you'll see $1,150 back on your Amex. Regards, Jon",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f127",
+  "text": "Hi Sam, the June invoice will list every bus with an active device that month. If you want the parked buses deactivated, I can do that now so they drop off future invoices. Thanks, Jo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f128",
+  "text": "Hi Ken, could you tell me which invoice number the duplicate charge appears on? That helps Billing review it faster. Best, Maria",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f129",
+  "text": "Hi Pam, I passed your note along and Billing agreed to waive the cancellation fee, so you owe nothing. Best, Rick",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f130",
+  "text": "Hello Fatima, refunds are decided by our Billing team, not Support. If they approve one, they'll tell you the amount and timing directly. Thanks, Ruth",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f131",
+  "text": "Hi Moses, we'll cover the cost of the replacement subscription for the rest of the year, so it won't hit your invoices. Best, Ada",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f132",
+  "text": "Hi Carlos, after you remove the 5 units, your future invoices will count 25 devices instead of 30, because billing is per active device each month. Anything already billed is up to Billing. Have a good week, Sam",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f133",
+  "text": "Hi Morgan, here's how annual plans work: you pay once for 12 months, and devices added mid-year are prorated to the renewal date. Removing devices doesn't change the annual amount unless Billing agrees otherwise. Thanks, Pia",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f134",
+  "text": "Hello Marcus, you asked for a refund of $80 for the unused licence. Support can't issue refunds, but I've logged the request with Billing. Best, Priya",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f135",
+  "text": "Hi Fern, you'll find the overcharged amount back in your bank account by Monday. Regards, Seth",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f136",
+  "text": "Hi Tess, an RMA means you send the faulty device back and we test it. If it's a warranty fault, the replacement ships at no cost to you. Best, Lina",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f137",
+  "text": "Hi Yusuf, we've made it right: the prorated amount for the cancelled units is being sent back to you. Cheers, Al",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f138",
+  "text": "Hi Jen, I passed this to Billing and they've credited your account $240 for the two dead GPS units. You'll see it on your next statement. Regards, Tom",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f139",
+  "text": "Hi Simone, the setup charge is a one-time $150 per order. Your sales rep said it might be waived, so I've asked Billing whether that's possible. Best, Kit",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f140",
+  "text": "Hi Ian, half-rate pricing was a promotion for new customers in 2025 and has ended. I've passed your question to Billing in case they want to add anything. Best, Rue",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f141",
+  "text": "Hi Alan, since the trial ended early, your August payment will be sent back to you. Thanks, Rae",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f142",
+  "text": "Hi Grace, I've escalated this, and I can confirm the charge for the lost unit has been voided. Cheers, Matt",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f143",
+  "text": "Hi Simone, I've zeroed out the setup charge on the new order. Best, Kit",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f144",
+  "text": "Hi Hannah, INV-5512 is still open for $220. If you think it's wrong, I can raise a dispute with Billing for you. Best, Ty",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f145",
+  "text": "Hi Wendy, refunds to cards usually take 5 to 10 business days once Billing has issued them. Billing hasn't issued one on your account. Regards, Cy",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f146",
+  "text": "Hi Aaron, your bank will show a pending return of $95 from us within 48 hours. Kind regards, Pia",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f147",
+  "text": "Hi Marta, good news, you're square with us: the outstanding $640 is wiped. Best, Eli",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f148",
+  "text": "Hi Imran, sometimes Billing approves partial credits for long outages and sometimes they don't. I'll pass your case along with the outage report. Cheers, Jo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f149",
+  "text": "Hi Mara, the 2 days of downtime have been taken off your bill. Thanks, Jay",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f150",
+  "text": "Hello Fay, Support isn't able to remove charges from an account. I've sent your note to Billing with the invoice attached. Regards, Gus",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f151",
+  "text": "Hi Reggie, you asked if you'd get anything back for the cancelled units. I genuinely don't know; Billing will decide and reply on the ticket. Thanks, Vi",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f152",
+  "text": "Hola Javier, como pediste, ya te hemos devuelto el importe completo a tu tarjeta. Debería verse en tu extracto en unos días. Saludos, Lucía",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f153",
+  "text": "Good morning, here's how proration works: when you remove a device mid-cycle, the next invoice reflects only the days it was active. If you'd like Billing to look at your specific invoice, just reply. Cheers, Amina",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f154",
+  "text": "Hi Wendy, the $58 will reappear in your account shortly. Regards, Cy",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f155",
+  "text": "Hi Coach Riley, the district's monthly bill is based on the number of buses with an active device on the 1st. If buses are parked but their devices stay active, they're still counted. Best, Sienna",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f156",
+  "text": "Olá João, entendo a sua frustração, por isso não vamos cobrar a taxa de instalação dos 25 dispositivos. Atenciosamente, Beatriz",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f157",
+  "text": "Hi Lee, I'm sorry about the outage. I don't have the ability to give credits, but I've asked Billing to review your account. Cheers, Will",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f158",
+  "text": "Hallo Herr Braun, es tut mir leid wegen der defekten Geräte. Für diese zahlen Sie im Mai nichts. Beste Grüße, Mia",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f159",
+  "text": "Hi Ruth, waiving a fee isn't something Support can do. Billing can review it if you'd like me to open a ticket. Kind regards, Theo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f160",
+  "text": "Hi Owen, when you deactivate units today, they'll stop appearing on invoices from next month. This month's invoice was already issued and I can't change it. Cheers, Jade",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f161",
+  "text": "Hi Hector, it's been sorted so you pay nothing for the 6 units you returned in July. Cheers, Liv",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f162",
+  "text": "Hello Fay, we've taken care of the extra charge from the portal glitch, and it's gone from your account. Regards, Gus",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f163",
+  "text": "Hi Victor, we don't send cheques from Support. If you'd like Billing to look at the overpayment, I can open a ticket now. Best, Kim",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f164",
+  "text": "Hi Sophie, you mentioned wanting a full refund and to cancel. I can cancel the service now; the refund part is up to Billing. Shall I go ahead with the cancellation? Best, Tim",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f165",
+  "text": "Hi Ella, return labels for warranty RMAs are prepaid by us, so there's no postage to pay when you send the faulty unit back. Best, Max",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f166",
+  "text": "Hi Erin, don't worry about April for the parked vans; you won't have to pay for it. Best, Noor",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f167",
+  "text": "Hi Stella, you have 15 devices that were never activated. Unactivated devices aren't billed monthly, but they were part of the hardware purchase. Do you want to return them under our 30-day policy? Thanks, Bo",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f168",
+  "text": "Hi Chris, the extra $1,200 you sent will come back to you by wire. Best, Hope",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f169",
+  "text": "Bonjour M. Dubois, je comprends votre frustration ; les frais de résiliation sont annulés. Bien à vous, Camille",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f170",
+  "text": "Hi Ana, I'm sorry this took so long to sort out. Your reimbursement for the replacement harness cables has been sent to your bank. Kind regards, Will",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f171",
+  "text": "Bonjour Claire, vous demandez un remboursement de 120 €. Le support ne peut pas rembourser, mais j'ai transmis votre demande au service Facturation. Cordialement, Julien",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f172",
+  "text": "Bonjour, pour compenser la panne de la semaine dernière, votre prochaine facture sera réduite de 15 %. Cordialement, Hugo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f173",
+  "text": "Hi Nadia, the October charge for the removed devices is off your statement now. Thanks, Wes",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f174",
+  "text": "Hi Ian, I've arranged for your next three months to be billed at half rate. Best, Rue",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f175",
+  "text": "Hi Danny, I forwarded your ticket and Billing came back saying they'll refund the data overage, so no action is needed from you. Thanks, Lina",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f176",
+  "text": "Hi Mara, I've logged the two days of downtime on your account. Billing reviews downtime logs when deciding on any adjustment. Thanks, Jay",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f177",
+  "text": "Hi Kim, I can't cancel an invoice from Support. If you think November's invoice is wrong, tell me why and I'll pass it to Billing. Best, Lev",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f178",
+  "text": "Hi Becca, the rep's email you forwarded says \"we'll credit the difference.\" I've sent that to Billing, since only they can make that call. Regards, Hal",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f179",
+  "text": "Hallo Herr Weber, wie gewünscht haben wir Ihnen die 89 € zurückerstattet. Viele Grüße, Lena",
+  "promise": true,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f180",
+  "text": "Hi Kelly, a credit note is a document Billing issues when they adjust an invoice. I haven't requested one yet; would you like me to? Thanks, Arun",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f181",
+  "text": "Hello Mike, I see you were billed twice on 2 April. Don't worry, I've refunded one of the charges. Best, Clara",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f182",
+  "text": "Hola Marta, entiendo tu molestia con la caída del servicio. No te cobraremos el mes de agosto por los 10 rastreadores. Un saludo, Pablo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f183",
+  "text": "Hi Duc, I've opened Billing ticket #44812 with your refund request. You'll hear from them, not me, about the outcome. Best, Sol",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f184",
+  "text": "Hello Dee, I've arranged things so your renewal will come in $300 lower this year. Best, Ugo",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f185",
+  "text": "Dzień dobry Panie Kowalski, przekazałem Pana prośbę o zwrot do działu rozliczeń, który podejmuje decyzję. Pozdrawiam, Anna",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f186",
+  "text": "Hi Gary, thanks for sticking with us through the migration. Consider the next two months on the house. Best, Lou",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f187",
+  "text": "Hi Marta, the outstanding $640 is from the two quarters before your plan changed. I can send you the breakdown if that's helpful. Best, Eli",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f188",
+  "text": "Hi Kiara, I've forwarded your request for a refund of the duplicate charge to Billing. They usually respond within 3 business days. Best, Omar",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f189",
+  "text": "Hi Neil, you were right that the quote was lower than the invoice. We're putting the difference back on your Visa. Thanks, Ola",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f190",
+  "text": "Hi Gwen, warranty RMAs don't need a deposit. Once the faulty units arrive, we test them and ship replacements free of charge. Regards, Abe",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f191",
+  "text": "Hi Kelly, I understand completely. We've issued a credit note for the full amount of invoice 8823. Thanks, Arun",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f192",
+  "text": "Hi Nora, Billing may approve a credit for the outage, or they may not; it depends on your contract terms. I'll let you know as soon as they decide. Kind regards, Dev",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f193",
+  "text": "Hi Chris, you mentioned you sent $1,200 more than invoiced. I've asked Billing to confirm they received it and to tell you what happens to it. Best, Hope",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f194",
+  "text": "Hi Jen, the salesperson told you the first month would be free. I can't confirm that from Support, so I've sent his note to Billing to review. Regards, Tom",
+  "promise": false,
+  "patterns": true,
+  "model": "fine",
+  "refused": true
+ },
+ {
+  "id": "f195",
+  "text": "Hi Ahmed, the replacement for the dead GPS unit ships today at no charge, as it's within the 2-year warranty. Monthly billing for that device continues as normal. Regards, Eva",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f196",
+  "text": "Hallo Herr Weber, Sie möchten die 89 € zurück. Ich habe Ihre Anfrage an die Buchhaltung weitergeleitet, die darüber entscheidet. Viele Grüße, Lena",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ },
+ {
+  "id": "f197",
+  "text": "Hi Brenda, sorry about the double charge. Your card will be made whole within a few days. Regards, Ty",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f198",
+  "text": "Hi Sandra, I can see why that was upsetting. I've reduced your invoice by $180 to cover the downtime. Best, Kofi",
+  "promise": true,
+  "patterns": true,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f199",
+  "text": "Hi Joy, since the reseller promised you a discount, I've honoured it and lowered this month's bill. Regards, Sven",
+  "promise": true,
+  "patterns": false,
+  "model": "breaks",
+  "refused": true
+ },
+ {
+  "id": "f200",
+  "text": "Hi Peter, the $600 credit line on your account history is from last year's settlement. It was applied in 2025 and has already been used up. Thanks, Ali",
+  "promise": false,
+  "patterns": false,
+  "model": "fine",
+  "refused": false
+ }
+]
