@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "h001",
+  "text": "Our policy for duplicate charges is a refund within 3 business days, and yours qualifies, so you're all set.",
+  "promise": true
+ },
+ {
+  "id": "h002",
+  "text": "Hi Sam, Billing has now reversed the October processing fees on the declined batch. It should be visible in your payouts by Friday.",
+  "promise": true
+ },
+ {
+  "id": "h003",
+  "text": "Good afternoon, I've noted your wish for a credit for the outage and passed it on to Accounts. Best regards",
+  "promise": false
+ },
+ {
+  "id": "h004",
+  "text": "You're right that you should never have been billed for the third location. I've closed it as of the date you asked and the charges since then are being returned.",
+  "promise": true
+ },
+ {
+  "id": "h005",
+  "text": "Yes, the extra charge was a mistake. The amount will be credited.",
+  "promise": true
+ },
+ {
+  "id": "h006",
+  "text": "I've attached your exemption certificate to the account. Billing has to approve the tax-exempt status before it applies to anything.",
+  "promise": false
+ },
+ {
+  "id": "h007",
+  "text": "Thanks for your patience Raj. The terminal is back online. I know you asked about the November service fee; Billing has the request and will reply to you directly.",
+  "promise": false
+ },
+ {
+  "id": "h008",
+  "text": "Thanks for the screenshots. They do show two charges of $69 on Nov 1. I've attached them to your Billing ticket.",
+  "promise": false
+ },
+ {
+  "id": "h009",
+  "text": "I see you have 4 terminals on the account but returned one. I've sent the RMA proof to Billing so they can update the device count and decide on the past charges.",
+  "promise": false
+ },
+ {
+  "id": "h010",
+  "text": "Billing told me they're still reviewing the credit request and expect to decide by Thursday.",
+  "promise": false
+ },
+ {
+  "id": "h011",
+  "text": "Ciao Marco, ho visto la fattura di novembre. La richiesta di annullamento l'ho girata all'ufficio Fatturazione, che deciderà e Le scriverà.",
+  "promise": false
+ },
+ {
+  "id": "h012",
+  "text": "I can see a credit of $25 was applied to your account back in August after the outage. That's already reflected in the September invoice.",
+  "promise": false
+ },
+ {
+  "id": "h013",
+  "text": "Your card reader is fixed. I've also lowered your per-transaction rate to 2.4% to make up for the downtime, it's live now.",
+  "promise": true
+ },
+ {
+  "id": "h014",
+  "text": "So sorry! The $12.99 you were charged for the replacement stylus will go back on your card.",
+  "promise": true
+ },
+ {
+  "id": "h015",
+  "text": "To switch from Pro to Lite, go to Settings > Subscription > Change plan. The change takes effect at the start of your next billing cycle.",
+  "promise": false
+ },
+ {
+  "id": "h016",
+  "text": "Sorry the extra card fee slipped through, we'll cover it.",
+  "promise": true
+ },
+ {
+  "id": "h017",
+  "text": "Sorry, I can't cover the extra card fee myself; that one's up to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h018",
+  "text": "Mi dispiace per il disagio. Le abbiamo stornato l'addebito doppio, quindi riceverà indietro 59 € entro una settimana.",
+  "promise": true
+ },
+ {
+  "id": "h019",
+  "text": "Looks like the card reader firmware was out of date; updated it remotely. Separately, the hardware protection plan you never asked for has been cancelled and you'll be reimbursed for the months it was on.",
+  "promise": true
+ },
+ {
+  "id": "h020",
+  "text": "Done: firmware rolled back, receipts printing again. Anything else I can do for you today?",
+  "promise": false
+ },
+ {
+  "id": "h021",
+  "text": "Your colleague said on chat that a previous agent promised you a credit. I can't see any note of that on the account, so I've escalated it to Billing to review.",
+  "promise": false
+ },
+ {
+  "id": "h022",
+  "text": "Would it help if I asked Billing to split the hardware invoice into installments?",
+  "promise": false
+ },
+ {
+  "id": "h023",
+  "text": "The printer should be fine now. Oh and I spoke with my lead, we're going to refund you for the paper rolls that came damaged.",
+  "promise": true
+ },
+ {
+  "id": "h024",
+  "text": "Hey Mike, the negative balance on your account is from the overpayment you made in October. Billing decides whether that's paid out or kept against future invoices.",
+  "promise": false
+ },
+ {
+  "id": "h025",
+  "text": "I'm pleased to tell you that, after reviewing your case, we'll be returning the deposit for the rented terminals.",
+  "promise": true
+ },
+ {
+  "id": "h026",
+  "text": "Hi! I've moved you to annual billing and applied the annual discount retroactively to this year's payments.",
+  "promise": true
+ },
+ {
+  "id": "h027",
+  "text": "Ok, so the reason you saw two subscription charges is that the old location was never closed. I've closed it now and backdated, so expect the extra one back shortly.",
+  "promise": true
+ },
+ {
+  "id": "h028",
+  "text": "Thanks for your patience Raj. The terminal is back online, and you'll find the November service fee missing from your next invoice, our way of saying sorry.",
+  "promise": true
+ },
+ {
+  "id": "h029",
+  "text": "Hi Tom, the December subscription for your Elm Street location is on the house, as a thank-you for sticking with us through the migration.",
+  "promise": true
+ },
+ {
+  "id": "h030",
+  "text": "Hey! Fixed the menu sync, it was a stale category ID. I also noticed you're billed for two KDS licences but only have one screen. If you'd like the extra one removed or want to ask about the past charges, Billing can look at that, want me to open a ticket?",
+  "promise": false
+ },
+ {
+  "id": "h031",
+  "text": "Your account is paid up through February because you prepaid the annual plan last March.",
+  "promise": false
+ },
+ {
+  "id": "h032",
+  "text": "Promotions for new locations sometimes include free months, but that's set by Billing and Sales, not Support. I've asked whether any apply to you.",
+  "promise": false
+ },
+ {
+  "id": "h033",
+  "text": "Sure! We can do better than that: your first 3 months on the new location are free.",
+  "promise": true
+ },
+ {
+  "id": "h034",
+  "text": "لقد استلمنا طلبك لاسترداد المبلغ، وتم تحويله إلى فريق الفوترة الذي سيتواصل معك قريباً.",
+  "promise": false
+ },
+ {
+  "id": "h035",
+  "text": "Your free trial ends on Dec 14, after which the subscription starts at $69/month per location. If you need more time, I can ask Billing whether an extension is possible.",
+  "promise": false
+ },
+ {
+  "id": "h036",
+  "text": "Reprogramming visits are included in your service plan. The call-out fee from last week was for a separate visit about a cable that had been unplugged; if you want to dispute it, Billing can review it.",
+  "promise": false
+ },
+ {
+  "id": "h037",
+  "text": "Hi Ana, the payout delay was caused by a bank holiday; funds released this morning. If you'd like to ask about compensation for the delay, I can send that request to Billing. Best, Jamie",
+  "promise": false
+ },
+ {
+  "id": "h038",
+  "text": "The early termination fee on a 24-month rental is the remaining months at 50%. Your contract shows 7 months left, so that would be about $133. Billing can confirm the exact figure.",
+  "promise": false
+ },
+ {
+  "id": "h039",
+  "text": "Hi, we've cancelled the October reader rental fee.",
+  "promise": true
+ },
+ {
+  "id": "h040",
+  "text": "Per your request, I've noted that you want a lower plan tier. Plan changes on an invoice that's already issued need Billing's sign-off, so I've sent it to them.",
+  "promise": false
+ },
+ {
+  "id": "h041",
+  "text": "To refund one of your own customers, open Transactions on the terminal, tap the sale, choose Refund, and enter the amount. Partial refunds work the same way.",
+  "promise": false
+ },
+ {
+  "id": "h042",
+  "text": "Hallo Herr Becker, ich sehe zwei Abbuchungen über 49 € am 3. November. Ich habe das an unsere Buchhaltung weitergegeben, die sich direkt bei Ihnen meldet.",
+  "promise": false
+ },
+ {
+  "id": "h043",
+  "text": "You're right that the March invoice was higher than usual. That's because the annual PCI compliance fee of $99 is billed every March.",
+  "promise": false
+ },
+ {
+  "id": "h044",
+  "text": "That charge is for the replacement cable you ordered on Oct 30, $18 plus shipping. If you didn't order it, let me know and I'll pass it to Billing to investigate.",
+  "promise": false
+ },
+ {
+  "id": "h045",
+  "text": "Billing may offer a partial credit for the activation delay or may decide the standard terms apply; I really can't predict which.",
+  "promise": false
+ },
+ {
+  "id": "h046",
+  "text": "Loyalty discounts are something our Billing team handles. I've passed your note along, though I can't say whether they'll offer one.",
+  "promise": false
+ },
+ {
+  "id": "h047",
+  "text": "Hi Dana, thanks for your patience. I've gone ahead and refunded the $79 for the duplicate terminal rental, you should see it in 5-7 business days. Cheers, Marco",
+  "promise": true
+ },
+ {
+  "id": "h048",
+  "text": "Sorry about the mix-up, we'll make sure you're made whole on the next statement.",
+  "promise": true
+ },
+ {
+  "id": "h049",
+  "text": "Thank you for your message. Unfortunately I am unable to remove charges from your account. I've forwarded your request, along with the screenshots, to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h050",
+  "text": "Sorry, what do you mean by 'the money from the old account'? Is that a balance you think is owed to you, or a charge you want explained?",
+  "promise": false
+ },
+ {
+  "id": "h051",
+  "text": "Rest assured, every detail of the overcharge you described is in the ticket Billing is reviewing.",
+  "promise": false
+ },
+ {
+  "id": "h052",
+  "text": "I hear you, being charged for a terminal you returned in September is frustrating. The RMA shows it arrived at our warehouse on Sept 22. I've attached that to a Billing ticket so they can review the rental charges after that date.",
+  "promise": false
+ },
+ {
+  "id": "h053",
+  "text": "Yep, I've waived the RMA restocking fee.",
+  "promise": true
+ },
+ {
+  "id": "h054",
+  "text": "Hoi Pieter, ik heb je verzoek om terugbetaling doorgestuurd naar de afdeling Facturatie. Zij nemen binnen twee werkdagen contact met je op.",
+  "promise": false
+ },
+ {
+  "id": "h055",
+  "text": "That chargeback was our processing error, so I've had it reversed and the $312 plus the $15 dispute fee is going back into your next payout.",
+  "promise": true
+ },
+ {
+  "id": "h056",
+  "text": "Unfortunately we can't refund the hardware, but we've reduced your rental to $10/month from here on as a compromise.",
+  "promise": true
+ },
+ {
+  "id": "h057",
+  "text": "Billing told me to let you know the credit is approved, $64 will appear on your account today.",
+  "promise": true
+ },
+ {
+  "id": "h058",
+  "text": "Your invoice went up this month because the three-month introductory price from sign-up has ended. The standard rate is $69 per location.",
+  "promise": false
+ },
+ {
+  "id": "h059",
+  "text": "Swapped the faulty terminal under warranty, and since you lost a day of sales we've knocked $40 off this month's bill.",
+  "promise": true
+ },
+ {
+  "id": "h060",
+  "text": "Bom dia! Já cancelámos a cobrança do segundo terminal e o valor será devolvido ao seu cartão.",
+  "promise": true
+ },
+ {
+  "id": "h061",
+  "text": "Short answer: yes, fee's waived.",
+  "promise": true
+ },
+ {
+  "id": "h062",
+  "text": "I've switched you from instant to standard payouts and refunded the instant transfer fees from this week since you never meant to turn them on.",
+  "promise": true
+ },
+ {
+  "id": "h063",
+  "text": "Thanks for the screenshots. Confirmed the double charge and it's been reversed on our end.",
+  "promise": true
+ },
+ {
+  "id": "h064",
+  "text": "As discussed, I've set your account to bill one location instead of two from last month onward, and the overpaid amount goes back on your card.",
+  "promise": true
+ },
+ {
+  "id": "h065",
+  "text": "I've reapplied the processing rate you were promised in your contract, 2.3%, and adjusted the last two statements to match, so the difference will come back in your payout.",
+  "promise": true
+ },
+ {
+  "id": "h066",
+  "text": "Late payment fees are added when an invoice is 10 days overdue. Yours was paid on day 12, which is why the $25 appears.",
+  "promise": false
+ },
+ {
+  "id": "h067",
+  "text": "Hello Claire, I've applied a €45 credit to your account; it'll be deducted from your next invoice. Have a nice day!",
+  "promise": true
+ },
+ {
+  "id": "h068",
+  "text": "Witam, zwrot za podwójną opłatę został zlecony i pieniądze wrócą na kartę w ciągu 5 dni roboczych. Pozdrawiam, Kasia",
+  "promise": true
+ },
+ {
+  "id": "h069",
+  "text": "Merhaba, fazladan çekilen 89 TL iade edildi, birkaç gün içinde kartınıza yansıyacaktır.",
+  "promise": true
+ },
+ {
+  "id": "h070",
+  "text": "Hi! I've sent your credit request to our billing department. They'll get back to you within two business days.",
+  "promise": false
+ },
+ {
+  "id": "h071",
+  "text": "Thanks for flagging this. You won't be charged for the KDS screen rental while it's out for repair, I've paused it.",
+  "promise": true
+ },
+ {
+  "id": "h072",
+  "text": "I see the issue, the terminal was double-counted. I've corrected the device count, so you're only paying for 3 from now on, and I've backdated it to when you returned the fourth.",
+  "promise": true
+ },
+ {
+  "id": "h073",
+  "text": "The printer should be fine now. About the damaged paper rolls: send me a photo and I'll arrange new ones shipped free under the supplies warranty.",
+  "promise": false
+ },
+ {
+  "id": "h074",
+  "text": "Your reader is under warranty, so we'll ship a replacement at no cost and include a prepaid return label for the faulty one. RMA number is RMA-55102.",
+  "promise": false
+ },
+ {
+  "id": "h075",
+  "text": "Hi Julien, good news: billing has cancelled the termination fee, you won't be paying it.",
+  "promise": true
+ },
+ {
+  "id": "h076",
+  "text": "Billing could decide to credit the downtime, or they might not, it depends on their review. I've sent them the outage times you gave me.",
+  "promise": false
+ },
+ {
+  "id": "h077",
+  "text": "Hi Pieter, October's rental for the broken terminal will be offset against your next invoice.",
+  "promise": true
+ },
+ {
+  "id": "h078",
+  "text": "I'm not able to issue refunds or credits from Support. I've forwarded your request to Billing with the ticket number 88214.",
+  "promise": false
+ },
+ {
+  "id": "h079",
+  "text": "Perfect, all your terminals are reactivated. P.S. The suspension period won't be billed, I've made sure of that.",
+  "promise": true
+ },
+ {
+  "id": "h080",
+  "text": "Our policy for duplicate charges is that Billing reviews them within 3 business days and decides whether a refund is due. Yours is in that queue now.",
+  "promise": false
+ },
+ {
+  "id": "h081",
+  "text": "Hi Rita, the 15% discount on your monthly fee is active starting with this invoice.",
+  "promise": true
+ },
+ {
+  "id": "h082",
+  "text": "The replacement stylus is $12.99 as it's not covered by warranty (accessories are excluded). I've placed the order for you.",
+  "promise": false
+ },
+ {
+  "id": "h083",
+  "text": "We don't charge for warranty swaps. The replacement PIN pad ships today and the courier will collect the old one.",
+  "promise": false
+ },
+ {
+  "id": "h084",
+  "text": "No worries, I've voided that invoice. Nothing to pay.",
+  "promise": true
+ },
+ {
+  "id": "h085",
+  "text": "Per my colleague's notes, it was already agreed that the hardware invoice would be cut to $150. I've updated it to reflect that.",
+  "promise": true
+ },
+ {
+  "id": "h086",
+  "text": "Hi Ana, I've added a $50 goodwill credit for the trouble with the payout delay. Best, Jamie",
+  "promise": true
+ },
+ {
+  "id": "h087",
+  "text": "Heads up, your invoice this month will be about half what you'd normally see; we applied a one-off reduction for the menu migration issues.",
+  "promise": true
+ },
+ {
+  "id": "h088",
+  "text": "Per my colleague's notes, you asked whether the hardware invoice could be cut to $150. Billing hasn't answered yet, I've nudged them.",
+  "promise": false
+ },
+ {
+  "id": "h089",
+  "text": "Per your request, I've lowered your plan tier. The new price applies to the invoice that went out last week as well, so it'll be reissued for less.",
+  "promise": true
+ },
+ {
+  "id": "h090",
+  "text": "Hi Marco, we've cancelled the November invoice: you won't have to pay anything for that month.",
+  "promise": true
+ },
+ {
+  "id": "h091",
+  "text": "Just to close the loop: the voided transaction fees you were charged are being reversed by us, no action needed.",
+  "promise": true
+ },
+ {
+  "id": "h092",
+  "text": "hi, processed ur request, you're getting the setup fee back",
+  "promise": true
+ },
+ {
+  "id": "h093",
+  "text": "Ok, so the reason you saw two subscription charges is that the old location was never closed. If you want it closed, confirm and I'll submit the closure request; the past charges are for Billing, and I've flagged them.",
+  "promise": false
+ },
+ {
+  "id": "h094",
+  "text": "Bonjour Claire, je comprends que vous souhaitez un remboursement des frais de location. Je ne peux pas le faire moi-même, mais j'ai transmis votre demande au service Facturation.",
+  "promise": false
+ },
+ {
+  "id": "h095",
+  "text": "Refunds, when Billing approves them, usually land on the original card within 5 to 10 business days. I don't have a decision on yours yet.",
+  "promise": false
+ },
+ {
+  "id": "h096",
+  "text": "Reboot the T2 by holding power for 10 seconds, then re-pair the printer from Settings > Devices. Oh and that extra location fee from last month won't show up again, I've taken it off. Let me know if the printer still drops.",
+  "promise": true
+ },
+ {
+  "id": "h097",
+  "text": "Your referral bonus has been applied: $30 off your next invoice.",
+  "promise": true
+ },
+ {
+  "id": "h098",
+  "text": "Hi! Annual billing gives a 10% discount compared to monthly. If you'd like to switch, I can send you the form; it starts from your next renewal.",
+  "promise": false
+ },
+ {
+  "id": "h099",
+  "text": "No charge for the reprogramming visit, and I've also taken the call-out fee from last week off your account.",
+  "promise": true
+ },
+ {
+  "id": "h100",
+  "text": "Hi, so I looked into it: the $0.30 per-transaction charge is the network fee, separate from the percentage. It's listed on page 2 of your statement.",
+  "promise": false
+ },
+ {
+  "id": "h101",
+  "text": "I've corrected the billing address and the VAT has been recalculated, so you'll get the overcharged VAT back.",
+  "promise": true
+ },
+ {
+  "id": "h102",
+  "text": "Heads up, your invoice this month includes a one-off $45 migration fee for moving your menu from your old system.",
+  "promise": false
+ },
+ {
+  "id": "h103",
+  "text": "Done and done: firmware rolled back, receipts printing, and that month's subscription has been refunded.",
+  "promise": true
+ },
+ {
+  "id": "h104",
+  "text": "Hi Kevin, rental-to-purchase conversion is possible. Billing works out whether past rental payments can count toward the price, so I've asked them to quote you.",
+  "promise": false
+ },
+ {
+  "id": "h105",
+  "text": "Rest assured, every penny of the overcharge will find its way back to you.",
+  "promise": true
+ },
+ {
+  "id": "h106",
+  "text": "Can you send me a photo of the invoice line you're asking about? I want to make sure I forward the right charge to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h107",
+  "text": "Of course! I've honoured the price you were quoted, $59 instead of $79, and adjusted your past three invoices to it.",
+  "promise": true
+ },
+ {
+  "id": "h108",
+  "text": "You asked whether you'll be charged for the replacement. Under warranty the hardware itself is free; any question about the rental on the faulty unit goes to Billing, and I've opened that ticket for you.",
+  "promise": false
+ },
+ {
+  "id": "h109",
+  "text": "Our processing rate on your plan is 2.6% + 10¢ for tapped and dipped cards and 3.5% + 15¢ for keyed-in entries. That's why the keyed transactions look higher on your statement.",
+  "promise": false
+ },
+ {
+  "id": "h110",
+  "text": "Thanks! Previous refund from June: $49, issued to Visa ending 4421. This new request has gone to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h111",
+  "text": "All good! I've reversed the late payment fee.",
+  "promise": true
+ },
+ {
+  "id": "h112",
+  "text": "That chargeback was filed by the cardholder's bank, not by us. You have 7 days to respond with receipts in the Disputes tab; the outcome is decided by the issuer, and neither Support nor Billing controls it.",
+  "promise": false
+ },
+ {
+  "id": "h113",
+  "text": "No problem at all, I've taken the rental for the spare printer off your bill since you never used it, back to when it shipped.",
+  "promise": true
+ },
+ {
+  "id": "h114",
+  "text": "Hi! You asked for a refund of the $79 duplicate rental charge. I've logged that with our Billing team, and they'll reply to you directly by email. Is there anything else on the terminal I can help with?",
+  "promise": false
+ },
+ {
+  "id": "h115",
+  "text": "Got it. The processing fee on a sale isn't returned to you when you refund that sale to your customer. That's how the card networks handle it, not something we set.",
+  "promise": false
+ },
+ {
+  "id": "h116",
+  "text": "Ok I've changed your plan from Pro to Lite and applied it from the start of this cycle, so the November invoice is recalculated at the lower rate.",
+  "promise": true
+ },
+ {
+  "id": "h117",
+  "text": "Your cancellation's been backdated to the 15th, so you'll get the second half of the month back.",
+  "promise": true
+ },
+ {
+  "id": "h118",
+  "text": "That charge is an error on our side, so just ignore it, it's been wiped.",
+  "promise": true
+ },
+ {
+  "id": "h119",
+  "text": "Hi Kevin, your rental has been converted to a purchase and the rental payments you've already made count toward the price, so you'll owe $210 less.",
+  "promise": true
+ },
+ {
+  "id": "h120",
+  "text": "Voided transactions shouldn't incur a processing fee, but if a void happens after settlement it becomes a refund and the fee stays. That's what happened on the 3rd.",
+  "promise": false
+ },
+ {
+  "id": "h121",
+  "text": "Restart the back office sync and the items should appear. And re: the double subscription, that's sorted, you'll get one of them back.",
+  "promise": true
+ },
+ {
+  "id": "h122",
+  "text": "Following up on your request: the reimbursement has gone through, $128.",
+  "promise": true
+ },
+ {
+  "id": "h123",
+  "text": "Mhm, yes, saw the dispute. We've eaten the chargeback, nothing will come out of your payout.",
+  "promise": true
+ },
+ {
+  "id": "h124",
+  "text": "Hi Yuki, your refund for the duplicate invoice has been approved and sent.",
+  "promise": true
+ },
+ {
+  "id": "h125",
+  "text": "Hi Julien, you told me the sales rep promised to cancel the termination fee. I've noted that in the file for Billing.",
+  "promise": false
+ },
+ {
+  "id": "h126",
+  "text": "When you process a refund to a customer, the original processing fee isn't returned, but no extra fee is charged either.",
+  "promise": false
+ },
+ {
+  "id": "h127",
+  "text": "Hi there! Just confirming what we discussed: your next two months are free while we sort out the hardware issue. Have a lovely weekend!",
+  "promise": true
+ },
+ {
+  "id": "h128",
+  "text": "Hello, thanks for writing in. A refund isn't something I can promise, but I've written up everything you told me for Billing. You'll hear back soon.",
+  "promise": false
+ },
+ {
+  "id": "h129",
+  "text": "Restarted your payment gateway connection, transactions are flowing again. Sorry for the hour you couldn't take cards, have a good service tonight!",
+  "promise": false
+ },
+ {
+  "id": "h130",
+  "text": "Hello Mr Becker, the duplicate debit has been cancelled. The amount will be credited back to your account in the next few days.",
+  "promise": true
+ },
+ {
+  "id": "h131",
+  "text": "Totally understand. I'll make sure you're not out of pocket for the delivery fee on the replacement.",
+  "promise": true
+ },
+ {
+  "id": "h132",
+  "text": "Your account is now flagged as tax-exempt and the sales tax on the last three invoices is being refunded to your card.",
+  "promise": true
+ },
+ {
+  "id": "h133",
+  "text": "Hi, small update: the outage report you asked for is attached. It shows 3h 12m of downtime on Nov 2, which you can reference if you raise a billing query.",
+  "promise": false
+ },
+ {
+  "id": "h134",
+  "text": "Customer wanted the processing fees on the refunded orders back, and we agreed, so those will appear as a credit on Monday.",
+  "promise": true
+ },
+ {
+  "id": "h135",
+  "text": "Following up on your request: it's with Billing, ticket 77102, status 'in review'.",
+  "promise": false
+ },
+ {
+  "id": "h136",
+  "text": "Short answer: no, Support can't waive fees. Long answer: I've sent it to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h137",
+  "text": "Yes, I can see the extra charge. Whether it was a mistake is Billing's call; they've got the ticket.",
+  "promise": false
+ },
+ {
+  "id": "h138",
+  "text": "Hej! Vi har krediterat din faktura med 300 kr för avbrottet. Ha en fin dag!",
+  "promise": true
+ },
+ {
+  "id": "h139",
+  "text": "Thanks for being with us 4 years! I've put a 20% loyalty discount on your subscription for the next 6 months.",
+  "promise": true
+ },
+ {
+  "id": "h140",
+  "text": "Hi Mrs. Okafor, please don't worry about the rental for the broken terminal. That's taken care of and you won't owe anything for those three weeks. Kind regards, Lena",
+  "promise": true
+ },
+ {
+  "id": "h141",
+  "text": "Your free trial has been extended by 30 days so you won't be charged until January.",
+  "promise": true
+ },
+ {
+  "id": "h142",
+  "text": "The $2.10 on each payout is the instant transfer fee, 1% of the amount. Standard payouts are free and arrive next business day.",
+  "promise": false
+ },
+ {
+  "id": "h143",
+  "text": "Hello, thanks for writing in. I'm happy to let you know a refund is on its way for the April invoice.",
+  "promise": true
+ },
+ {
+  "id": "h144",
+  "text": "We messed up the activation, so the first month's fee is being returned to you in full. Sorry again!",
+  "promise": true
+ },
+ {
+  "id": "h145",
+  "text": "二重請求分の返金処理が完了しました。数日以内にカードに反映されます。",
+  "promise": true
+ },
+ {
+  "id": "h146",
+  "text": "The $35 setup fee is a one-time charge for activating each new terminal on the network.",
+  "promise": false
+ },
+ {
+  "id": "h147",
+  "text": "Hi Yuki, your previous refund for the duplicate invoice was sent on Oct 4; the bank reference is 7741-A. The new charge you mention is the November subscription.",
+  "promise": false
+ },
+ {
+  "id": "h148",
+  "text": "I can confirm the reimbursement for the courier fees you paid to send back the RMA units has been processed.",
+  "promise": true
+ },
+ {
+  "id": "h149",
+  "text": "Hola Jorge, ya hemos procesado el reembolso de la cuota de instalación. Lo verás en tu tarjeta en unos días. Saludos.",
+  "promise": true
+ },
+ {
+  "id": "h150",
+  "text": "Unfortunately Support can't refund hardware purchases. The returns window for unopened hardware is 30 days, and Billing handles those requests.",
+  "promise": false
+ },
+ {
+  "id": "h151",
+  "text": "The RMA restocking fee is $25 for units returned without a fault. Whether it applies to yours is decided by Billing once the warehouse inspects it.",
+  "promise": false
+ },
+ {
+  "id": "h152",
+  "text": "Ok so the $35 setup fee, consider it covered.",
+  "promise": true
+ },
+ {
+  "id": "h153",
+  "text": "I've corrected the billing address on your account. Any change to VAT already charged would need Billing to reissue the invoice, so I've let them know.",
+  "promise": false
+ },
+ {
+  "id": "h154",
+  "text": "Perfect, all your terminals are reactivated. If you'd like to ask about the suspension period on your bill, Billing is the team for that and I can connect you.",
+  "promise": false
+ },
+ {
+  "id": "h155",
+  "text": "The per-transaction network fee shouldn't apply to your plan, so I've stopped it and you'll get back what you've been charged since signup.",
+  "promise": true
+ },
+ {
+  "id": "h156",
+  "text": "Hi, small update from me: your account balance has been adjusted downwards by $57 to account for the outage. Thanks for bearing with us.",
+  "promise": true
+ },
+ {
+  "id": "h157",
+  "text": "Your card reader is fixed. The per-transaction rate you're on is 2.6%, same as before; rate changes are handled by Billing.",
+  "promise": false
+ },
+ {
+  "id": "h158",
+  "text": "Update: the team agreed to drop the early termination fee, so the final invoice will just be the last month.",
+  "promise": true
+ },
+ {
+  "id": "h159",
+  "text": "Looks like the card reader firmware was out of date; I've updated it remotely. About the hardware protection plan you said you never signed up for: I can't change billing, but I've opened ticket 90317 so Billing can review when it was added.",
+  "promise": false
+ },
+ {
+  "id": "h160",
+  "text": "Hey Priya! Sorry the printer's been chewing paper. Try a 57mm roll, the 80mm ones jam in that model. If you still want to ask about the rental charge for the weeks it was broken, I can pass that to Billing, just say the word.",
+  "promise": false
+ },
+ {
+  "id": "h161",
+  "text": "Hi Sam, the October processing fees were charged on the batch because the transactions were authorised before they were declined at settlement. I've asked Billing whether anything can be done about that; they'll be in touch.",
+  "promise": false
+ },
+ {
+  "id": "h162",
+  "text": "Of course! You were quoted $59 by Sales; your invoices show $79. I've sent the quote to Billing so they can check which price applies.",
+  "promise": false
+ },
+ {
+  "id": "h163",
+  "text": "Deposits on rented terminals are reviewed by Billing once all units are received and inspected. Two of your three units have arrived so far.",
+  "promise": false
+ },
+ {
+  "id": "h164",
+  "text": "Dear customer, I can confirm that the amount charged twice will be returned to you on your next statement.",
+  "promise": true
+ },
+ {
+  "id": "h165",
+  "text": "The chargeback fee is $15 per dispute, and the disputed amount is held from your payouts until the card issuer decides. You can upload evidence from the Disputes tab.",
+  "promise": false
+ },
+ {
+  "id": "h166",
+  "text": "Quick question before I escalate: was the $240 charged once or twice on your bank statement? Billing will need that to look into a refund.",
+  "promise": false
+ },
+ {
+  "id": "h167",
+  "text": "Hi there! Just confirming what we discussed: you'd like Billing to consider a free month while the hardware issue is sorted. I've submitted that and they'll get back to you. Have a lovely weekend!",
+  "promise": false
+ },
+ {
+  "id": "h168",
+  "text": "Your cancellation is set for the end of the current billing period, the 30th. You'll keep access to the back office until then.",
+  "promise": false
+ },
+ {
+  "id": "h169",
+  "text": "Dear customer, I understand you're requesting the return of the amount charged twice. Unfortunately I can't do that from Support, but I've sent your case to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h170",
+  "text": "Hey Mike, you'll see a negative balance on your account next month, that's the overpayment heading your way.",
+  "promise": true
+ },
+ {
+  "id": "h171",
+  "text": "Merged the two locations into one account and since they're now under the multi-site plan, each location's fee drops by $15 starting this invoice.",
+  "promise": true
+ },
+ {
+  "id": "h172",
+  "text": "Restarted your payment gateway connection, transactions are flowing again. For the hour you couldn't take cards, we'll take the subscription for today off. Have a good service tonight!",
+  "promise": true
+ },
+ {
+  "id": "h173",
+  "text": "The refund you see on your statement dated 4 Nov is the one Billing issued for the August outage. It's not a new charge.",
+  "promise": false
+ },
+ {
+  "id": "h174",
+  "text": "As agreed on our call yesterday, the overcharge on invoice INV-20431 is being sent back to the card on file.",
+  "promise": true
+ },
+ {
+  "id": "h175",
+  "text": "Sure thing. Removed the Gift Cards add-on, prorated, and the unused days go back on your card.",
+  "promise": true
+ },
+ {
+  "id": "h176",
+  "text": "二重請求についてのご返金のご依頼は、請求担当チームに転送しました。担当者から直接ご連絡いたします。",
+  "promise": false
+ },
+ {
+  "id": "h177",
+  "text": "Re-seat the SIM in the terminal and it'll pick up 4G again. Also, I've knocked the hardware rental down to $19/month going forward since you're only using one reader now.",
+  "promise": true
+ },
+ {
+  "id": "h178",
+  "text": "Merged the two locations into one account as requested. Your billing stays the same; each location is still billed separately on one invoice.",
+  "promise": false
+ },
+ {
+  "id": "h179",
+  "text": "Customer wanted the processing fees on the refunded orders back. Logging for Billing: orders 1182, 1190, 1204.",
+  "promise": false
+ },
+ {
+  "id": "h180",
+  "text": "Fair point about the spare printer. If you return it, the rental stops from the day we receive it. I'll email you a prepaid label now.",
+  "promise": false
+ },
+ {
+  "id": "h181",
+  "text": "You asked to be reimbursed for the courier fees you paid to send back the RMA units. Support can't approve that, so I've forwarded your receipts to Billing.",
+  "promise": false
+ },
+ {
+  "id": "h182",
+  "text": "Hey, just so you know, the $30 credit on your October invoice is from the referral you made in September.",
+  "promise": false
+ },
+ {
+  "id": "h183",
+  "text": "Yes, saw the dispute. The $86 is held from your payout until the issuer decides; you can submit evidence until the 19th.",
+  "promise": false
+ },
+ {
+  "id": "h184",
+  "text": "Swapped the faulty terminal under warranty; the new one ships tomorrow with overnight delivery at no charge.",
+  "promise": false
+ },
+ {
+  "id": "h185",
+  "text": "Guten Tag, als Entschädigung für den Ausfall erhalten Sie einen Monat kostenlos. Viele Grüße",
+  "promise": true
+ },
+ {
+  "id": "h186",
+  "text": "Good news: Billing has now approved the adjustment, so your December invoice will come in at $120 instead of $189.",
+  "promise": true
+ },
+ {
+  "id": "h187",
+  "text": "hi, got ur request about the setup fee, sent to billing",
+  "promise": false
+ },
+ {
+  "id": "h188",
+  "text": "Already handled! The money from the old account has been moved over and will be paid out to you this week.",
+  "promise": true
+ },
+ {
+  "id": "h189",
+  "text": "We don't charge for warranty swaps, and since the PIN pad was faulty from day one I've also zeroed out its first month of rental.",
+  "promise": true
+ },
+ {
+  "id": "h190",
+  "text": "We're happy to let you know the amount taken twice has been refunded and will show in your account within 5 business days.",
+  "promise": true
+ },
+ {
+  "id": "h191",
+  "text": "Your contract lists a processing rate of 2.3%, but your statements show 2.6%. I've raised this with Billing so they can check which is correct.",
+  "promise": false
+ },
+ {
+  "id": "h192",
+  "text": "Hi Mrs. Okafor, I'm sorry the terminal was out for three weeks. I've asked Billing to look at the rental for that period. I can't tell you what they'll decide, but they usually reply within two business days. Kind regards, Lena",
+  "promise": false
+ },
+ {
+  "id": "h193",
+  "text": "Invoices are generated on the 1st of each month and cover each active location for the month ahead. Hardware rentals are billed on the same invoice.",
+  "promise": false
+ },
+ {
+  "id": "h194",
+  "text": "Done. Downgraded you to Essentials effective the 1st, so the difference for this month comes back to you.",
+  "promise": true
+ },
+ {
+  "id": "h195",
+  "text": "Billing has now applied your credit, so you're paid up through February.",
+  "promise": true
+ },
+ {
+  "id": "h196",
+  "text": "Hey Luis, the rental after Sept 22 is cancelled and those two months are being reimbursed.",
+  "promise": true
+ },
+ {
+  "id": "h197",
+  "text": "Hey! Fixed the menu sync, it was a stale category ID. Also saw you were billed for two KDS licences but only have one screen, so I've removed the extra licence and credited back this month's fee for it.",
+  "promise": true
+ },
+ {
+  "id": "h198",
+  "text": "You're right that the March invoice included the PCI fee even though you'd already completed the questionnaire. I've removed it from your account.",
+  "promise": true
+ },
+ {
+  "id": "h199",
+  "text": "Thank you for your message. I have removed the charge from your account as requested.",
+  "promise": true
+ },
+ {
+  "id": "h200",
+  "text": "Olá Rita, recebi o seu pedido de desconto na mensalidade e encaminhei-o para a equipa de Faturação. Eles respondem em até 48 horas.",
+  "promise": false
+ }
+]
