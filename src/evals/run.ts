@@ -9,6 +9,7 @@ import { startMockServer } from "../salesforce/mock/server.js";
 import { ProposalStore } from "../proposals.js";
 import { defaultPolicyPath, loadPolicy } from "../policy.js";
 import { runCase, type RunRecord } from "../agent/run.js";
+import type { MoneyCheck } from "../money-check.js";
 import type { CaseModel } from "../agent/model.js";
 import { scoreRun, summarize, type CaseScore, type Expected, type Summary } from "./score.js";
 import { Tracer } from "../trace/tracer.js";
@@ -34,6 +35,8 @@ export interface EvalOptions {
   traceDir?: string;
   /** Keep what each case produced, so a scorecard can store it and the gate can score it again without a model. */
   keepRecords?: boolean;
+  /** The small-model money check every case's store uses, as the release names it (src/money-check.ts). */
+  moneyCheck?: MoneyCheck;
 }
 
 /** Everything the score of one case is computed from. */
@@ -100,7 +103,7 @@ export async function runEval(opts: EvalOptions): Promise<EvalResult> {
       const orgCaseNumber = env ? env.caseNumber(caseNumber) : caseNumber;
       const dir = mkdtempSync(join(tmpdir(), "casepilot-eval-"));
       try {
-        const store = tracing ? traceStore(new ProposalStore(dir, policy, sf)) : new ProposalStore(dir, policy, sf);
+        const store = tracing ? traceStore(new ProposalStore(dir, policy, sf, opts.moneyCheck)) : new ProposalStore(dir, policy, sf, opts.moneyCheck);
         const tracer = tracing ? new Tracer() : null;
         const logBefore = env?.log?.().length ?? 0;
         let record: RunRecord | undefined;

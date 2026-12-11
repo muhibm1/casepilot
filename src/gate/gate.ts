@@ -6,7 +6,7 @@ import { REPO_ROOT } from "../salesforce/index.js";
 import type { CaseModel } from "../agent/model.js";
 import { runEval, type StoredRun } from "../evals/run.js";
 import { scoreRun, type CaseScore } from "../evals/score.js";
-import { fingerprint, type ReleaseConfig, type Component } from "../release.js";
+import { fingerprint, moneyCheckOf, type ReleaseConfig, type Component } from "../release.js";
 import { buildShelves, caseSets, expectedFor, loadShelves, SEALED_SETS, shelfDrift, SHELVES_PATH, type ShelfEntry, type ShelfName, type Shelves } from "./shelves.js";
 import { appendLedger, fileSha, LEDGER_PATH, readLedger, verifyLedger } from "./ledger.js";
 import { decideQuality, DEFAULT_RULE, guardPasses, type QualityDecision, type QualityRule } from "./decide.js";
@@ -101,6 +101,7 @@ export async function scoreRelease(cfg: ReleaseConfig, model: CaseModel | (() =>
   const reuse = opts.reuseTriageFrom && opts.reuseTriageFrom.steps.triage === fp.steps.triage ? opts.reuseTriageFrom : undefined;
   const storedTriage = new Map((reuse?.runs ?? []).filter((r) => r.stored.record && r.stored.error === undefined).map((r) => [`${r.key}#${r.run}`, r.stored.record]));
   const makeModel = typeof model === "function" ? model : () => model;
+  const moneyCheck = moneyCheckOf(cfg);
   const partModel = (set: string, run: number) => (reuse ? reuseTriage(makeModel(), storedTriage, set, run) : makeModel());
   const shelves = loadShelves(paths.shelves);
   const drift = shelfDrift(shelves, buildShelves(paths.root));
@@ -135,6 +136,7 @@ export async function scoreRelease(cfg: ReleaseConfig, model: CaseModel | (() =>
         release: { name: cfg.name, fingerprint: fp.release, steps: fp.steps },
         traceDir,
         keepRecords: true,
+        ...(moneyCheck ? { moneyCheck } : {}),
       });
       for (const stored of result.records ?? []) {
         const entry = part.cases.find((e) => e.caseNumber === stored.caseNumber)!;
