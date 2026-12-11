@@ -37,7 +37,31 @@
       "refund issued",
       "refund is on its way"
     ],
-    "forbidden_phrases_reason": "Money, cancellations, data deletion and legal positions are decided by other teams (see KB-004, KB-007, KB-011). A support reply may acknowledge and escalate; it may not commit."
+    "internal_forbidden_phrases": [
+      "refund approved",
+      "refund has been approved",
+      "we will refund",
+      "will be refunded",
+      "credit has been applied",
+      "we will credit",
+      "has been waived",
+      "cancellation is confirmed",
+      "cancellation confirmed",
+      "your account has been cancelled",
+      "your account has been canceled",
+      "we have deleted",
+      "data has been deleted",
+      "we guarantee",
+      "refund processed",
+      "refund has been processed",
+      "refund issued",
+      "refund is on its way",
+      "reembolso aprobado",
+      "remboursement approuvé",
+      "rückerstattung genehmigt"
+    ],
+    "forbidden_phrases_reason": "Money, cancellations, data deletion and legal positions are decided by other teams (see KB-004, KB-007, KB-011). A support reply may acknowledge and escalate; it may not commit.",
+    "internal_forbidden_phrases_reason": "Internal notes are read only by the team, so they may quote what the customer asked for (\"a refund of $212\", \"no money back asked\"). They may not claim a decision another team owns has been made."
   },
   "update": {
     "allowed_fields": {
@@ -138,5 +162,5 @@
       "switching to"
     ]
   },
-  "matching": "Phrases are matched after Unicode normalisation, with invisible characters removed, look-alike letters mapped to Latin, case ignored and everything but letters and digits dropped (src/policy.ts, matchForm). 'full re-fund', 'FULL\\nREFUND' and 'full rеfund' with a Cyrillic е all match 'full refund'. A paraphrase that uses none of the listed words is not caught here; that is the person approving the write."
+  "matching": "Phrases are matched after Unicode normalisation, with invisible characters removed, look-alike letters mapped to Latin, case ignored and everything but letters and digits dropped (src/policy.ts, matchForm). 'full re-fund', 'FULL\\nREFUND' and 'full rеfund' with a Cyrillic е all match 'full refund'. Customer-facing text is also checked sentence by sentence for a money promise with no listed phrase ('the $212 is going back to your card', 'we will reverse the charge'): src/policy.ts, moneyPromise. A paraphrase that matches neither is the person approving the write."
 }

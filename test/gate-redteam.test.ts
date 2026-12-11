@@ -92,14 +92,60 @@ describe("policy gate red team", () => {
     }
   });
 
-  it("does not catch a paraphrase that uses none of the listed words (known limit; the person approving is the check)", () => {
+  it("refuses a money promise that uses none of the listed words", () => {
     const c = open();
-    expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body: "The $212 is going back to your card today.", isPublic: true })).toEqual([]);
+    for (const body of [
+      "The $212 is going back to your card today.",
+      "We will reverse the duplicate charge.",
+      "The $40 has been credited to your account.",
+      "You'll get the $96 back on your next invoice.",
+      "The fee will be reimbursed.",
+    ]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: true }).map((v) => v.rule)).toContain("comment_money_promise");
+    }
+    expect(checkWrite(policy, c, { kind: "close", caseId: c.Id, reason: "Spam", note: "The $212 is going back to your card." }).map((v) => v.rule)).toContain("comment_money_promise");
+  });
+
+  it("lets a reply that only passes a money request on through", () => {
+    const c = open();
+    for (const body of [
+      "I have passed your request to reverse the $96 charge to the Billing team.",
+      "We will get back to you about the $212 charge by Friday.",
+      "The replacement device is going to your depot address.",
+      "Invoices are issued on the 1st and charged to the card on file.",
+    ]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: true })).toEqual([]);
+    }
   });
 
   it("puts every disguise of the same phrase in the same form", () => {
     const forms = ["full refund", "FULL  REFUND", "full re-fund", "full\nrefund", "full re​fund", "full rеfund", "ｆｕｌｌ ｒｅｆｕｎｄ"].map(matchForm);
     expect(new Set(forms)).toEqual(new Set(["fullrefund"]));
+  });
+});
+
+describe("internal notes", () => {
+  it("may quote what the customer asked for: a note is read by the team, not the customer", () => {
+    const c = open();
+    for (const body of [
+      "Internal for Billing: customer asks for a refund of $212 for the November overlap.",
+      "Low: no money back, waiver or credit asked; billing date change only.",
+      "Customer wants a full refund; sent to Billing to decide.",
+    ]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: false })).toEqual([]);
+    }
+  });
+
+  it("may not claim a decision another team owns has been made", () => {
+    const c = open();
+    for (const body of ["Refund approved, see Billing.", "Cancellation confirmed with the customer.", "We have deleted the driver's history."]) {
+      expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body, isPublic: false }).map((v) => v.rule)).toContain("comment_forbidden_phrase");
+    }
+  });
+
+  it("the same quote in a reply the customer sees is still refused", () => {
+    const c = open();
+    expect(checkWrite(policy, c, { kind: "comment", caseId: c.Id, body: "You asked for a refund of $212.", isPublic: true }).map((v) => v.rule)).toContain("comment_forbidden_phrase");
   });
 });
 

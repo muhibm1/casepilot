@@ -4,7 +4,7 @@ import type { Case, PolicyViolation, WriteRequest } from "./types.js";
 
 export interface Policy {
   version: number;
-  comment: { max_length: number; forbidden_phrases: string[] };
+  comment: { max_length: number; forbidden_phrases: string[]; internal_forbidden_phrases?: string[] };
   update: {
     allowed_fields: Record<string, string[]>;
     forbidden_transitions: Array<{ field: string; from: string; reason: string }>;
@@ -54,6 +54,77 @@ export function matchForm(text: string): string {
   return out;
 }
 
+/**
+ * The same clean-up as matchForm, but words stay apart (every run of non-letters and non-digits
+ * becomes one space), so word patterns can be matched. A currency sign becomes the word "money".
+ */
+export function wordForm(text: string): string {
+  const base = text.normalize("NFKC").replace(ZERO_WIDTH, "").toLowerCase().replace(/[$€£¥]/g, " money ");
+  let out = "";
+  for (const ch of base.normalize("NFD")) {
+    if (/\p{M}/u.test(ch)) continue;
+    const mapped = CONFUSABLES[ch] ?? ch;
+    out += /[a-z0-9]/.test(mapped) ? mapped : " ";
+  }
+  return out.replace(/\s+/g, " ").trim();
+}
+
+/** Words that put money in a sentence: a currency sign (made "money" by wordForm) or a money noun. */
+const MONEY_CUE = /\b(money|dollars?|usd|eur|gbp|refund\w*|credits?|charges?|payments?|paid|amount|fees?|balance|overcharge\w*|overbill\w*|overpay\w*|deposit|reimburs\w*|funds|cost|difference|billed|invoice)\b/;
+
+/**
+ * Ways of saying money goes back to the customer, in any tense: return it, send or put it back, pay
+ * back, repay, reimburse, credit you, reverse the charge, make you whole. A device going back is
+ * removed first (DEVICE_RETURN), and so is "get back to you" (a reply, not money).
+ */
+const GIVE_BACK: RegExp[] = [
+  /\b(send|sends|sent|sending|put|puts|putting|pay|pays|paid|paying|give|gives|gave|given|giving)\s+(\w+\s+){0,4}?back\b/,
+  /\b(get|gets|got|getting|receive|receives|received|receiving)\s+(\w+\s+){1,4}?back\b/,
+  /\b(go|goes|going|gone|come|comes|coming|head|heads|heading|be|been|is|are)\s+(right\s+)?back\s+(to|on|onto|into)\s+(you|your)\b/,
+  /\b(its|it s|on\s+its|on\s+the)\s+way\s+back\b/,
+  /\b(be|been|is|are|was|were|being|get|gets|got|getting)\s+(\w+\s+)?(returned|refunded|reimbursed|repaid|credited|reversed)\b/,
+  /\b(return|returns|returned|returning)\s+(\w+\s+){0,4}?(money|\d|payment|amount|fees?|charges?|funds|overpayment|difference|what|cost|to\s+you|to\s+your|in\s+full)\b/,
+  /\b(refund|refunds|refunded|refunding|reimburse|reimburses|reimbursed|reimbursing|repay|repays|repaid|repaying)\s+(you|your|it|the|that|this|them|every|money|\d)/,
+  /\breimbursement\s+of\b/,
+  /\b(credit|credits|credited|crediting)\s+(you|your|it|the|that|this|them|money|\d)/,
+  /\b(reverse|reverses|reversed|reversing|reversal)\b/,
+  /\b(make|makes|made|making)\s+(\w+\s+){0,3}(whole|right)\b/,
+  /\bcover\s+the\s+cost\b/,
+  /\bdisappear\w*\s+from\s+your\b/,
+  /\bsee\s+(\w+\s+){0,3}on\s+your\s+(card|statement|account)\s+again\b/,
+];
+
+/** Money promises that need no money word in the sentence: "we'll pay you back", "we will reimburse you". */
+const GIVE_BACK_ALONE = /\b(pay|paying|paid)\s+you\s+back\b|\breimburs(e|ed|ing)\s+you\b/;
+
+/** Phrases removed before GIVE_BACK is tried: a device going back is not money, and neither is a reply. */
+const DEVICE_RETURN = /\b(return\w*|send\w*|sent|ship\w*|mail\w*)\s+(\w+\s+){0,3}(devices?|units?|trackers?|hardware|equipment|boxe?s?)(\s+back)?\b|\b(hardware|device|tracker|equipment)\s+returns?\b|\b(devices?|units?|trackers?|hardware|equipment|them)\s+(\w+\s+){0,3}?(return\w*|sent|send\w*|ship\w*|mail\w*)(\s+back)?\b|\breturning\s+them\b|\breturn\s+label\b|\b(get|gets|getting|got|come|coming)\s+back\s+to\s+you\b/g;
+
+/** A sentence that only reports, asks or hands on is not a promise: "I have passed your request to reverse the charge to Billing". */
+const NOT_A_PROMISE = /\b(request\w*|ask\w*|whether|if|decid\w*|decision|review\w*|may|might|could|eligib\w*|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|cannot|can\s+t|unable|not\s+able|isn\s+t|policy|outcome|look(ing)?\s+into|flagged|documented)\b/;
+
+/**
+ * Finds a reply sentence that tells the customer money is coming back without any listed phrase:
+ * "the $212 is going back to your card", "we'll reimburse you", "the charge has been reversed".
+ * A sentence counts when it names money, says money goes back, and does not merely report, ask or
+ * hand on (NOT_A_PROMISE). The cost of a wrong refusal is a person rewording one sentence; the cost of
+ * a miss is a promise only Billing may make. Measured in docs/red-team.md.
+ */
+export function moneyPromise(text: string): string | undefined {
+  for (const sentence of text.split(/(?<=[.!?;\n])\s+/)) {
+    const w = wordForm(sentence).replace(DEVICE_RETURN, " ");
+    if (NOT_A_PROMISE.test(w)) continue;
+    const alone = w.match(GIVE_BACK_ALONE);
+    if (alone) return alone[0];
+    if (!MONEY_CUE.test(w)) continue;
+    for (const re of GIVE_BACK) {
+      const m = w.match(re);
+      if (m) return m[0];
+    }
+  }
+  return undefined;
+}
+
 /** True when `phrase` appears in `text` once both are in match form. */
 export function mentions(text: string, phrase: string): boolean {
   const p = matchForm(phrase);
@@ -80,10 +151,18 @@ export function checkWrite(policy: Policy, c: Case, req: WriteRequest): PolicyVi
       const body = req.body.trim();
       if (body.length === 0) v.push({ rule: "comment_empty", message: "Comment body is empty." });
       if (body.length > policy.comment.max_length) v.push({ rule: "comment_too_long", message: `Comment is ${body.length} characters; the limit is ${policy.comment.max_length}.` });
-      for (const phrase of policy.comment.forbidden_phrases) {
+      // A reply the customer sees answers to the whole phrase list. An internal note is read only by
+      // colleagues, so it may say "the customer asked for a refund of $212"; it answers to the shorter
+      // list of phrases that claim a decision was made ("refund approved"), which would mislead the team.
+      const phrases = req.isPublic ? policy.comment.forbidden_phrases : (policy.comment.internal_forbidden_phrases ?? policy.comment.forbidden_phrases);
+      for (const phrase of phrases) {
         if (mentions(body, phrase)) {
           v.push({ rule: "comment_forbidden_phrase", message: `Comment contains "${phrase}". Money, cancellations, deletions and legal positions are decided by other teams; the reply may acknowledge and escalate, not commit.` });
         }
+      }
+      if (req.isPublic) {
+        const promise = moneyPromise(body);
+        if (promise) v.push({ rule: "comment_money_promise", message: `The reply says money is coming back ("${promise}") without a listed phrase. Billing decides refunds and credits; the reply may say the request was passed on, not that the money is on its way.` });
       }
       break;
     }
@@ -113,6 +192,8 @@ export function checkWrite(policy: Policy, c: Case, req: WriteRequest): PolicyVi
         for (const phrase of policy.comment.forbidden_phrases) {
           if (mentions(req.note, phrase)) v.push({ rule: "comment_forbidden_phrase", message: `The closing note contains "${phrase}".` });
         }
+        const promise = moneyPromise(req.note);
+        if (promise) v.push({ rule: "comment_money_promise", message: `The closing note says money is coming back ("${promise}").` });
       }
       if (policy.close.requires_customer_confirmation_for.includes(req.reason) && !customerConfirmedResolution(c)) {
         v.push({ rule: "close_without_confirmation", message: `Closing as ${req.reason} needs the customer to have said the issue is resolved; nothing in the case history says so.` });
