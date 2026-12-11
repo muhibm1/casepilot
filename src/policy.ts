@@ -70,7 +70,7 @@ export function wordForm(text: string): string {
 }
 
 /** Words that put money in a sentence: a currency sign (made "money" by wordForm) or a money noun. */
-const MONEY_CUE = /\b(money|dollars?|usd|eur|gbp|refund\w*|credits?|charges?|payments?|paid|amount|fees?|balance|overcharge\w*|overbill\w*|overpay\w*|deposit|reimburs\w*|funds|cost|difference|billed|invoice)\b/;
+const MONEY_CUE = /\b(money|dollars?|usd|eur|gbp|refund\w*|credits?|charges?|charged|payments?|paid|pay|amount|fees?|balance|overcharge\w*|overbill\w*|overpay\w*|deposit|reimburs\w*|funds|cost|difference|bill|billed|invoices?|statement|excess|cheque|transaction|debit|line\s+item)\b/;
 
 /**
  * Ways of saying money goes back to the customer, in any tense: return it, send or put it back, pay
@@ -81,27 +81,40 @@ const GIVE_BACK: RegExp[] = [
   /\b(send|sends|sent|sending|put|puts|putting|pay|pays|paid|paying|give|gives|gave|given|giving)\s+(\w+\s+){0,4}?back\b/,
   /\b(get|gets|got|getting|receive|receives|received|receiving)\s+(\w+\s+){1,4}?back\b/,
   /\b(go|goes|going|gone|come|comes|coming|head|heads|heading|be|been|is|are)\s+(right\s+)?back\s+(to|on|onto|into)\s+(you|your)\b/,
-  /\b(its|it s|on\s+its|on\s+the)\s+way\s+back\b/,
-  /\b(be|been|is|are|was|were|being|get|gets|got|getting)\s+(\w+\s+)?(returned|refunded|reimbursed|repaid|credited|reversed)\b/,
-  /\b(return|returns|returned|returning)\s+(\w+\s+){0,4}?(money|\d|payment|amount|fees?|charges?|funds|overpayment|difference|what|cost|to\s+you|to\s+your|in\s+full)\b/,
+  /\b(its|it s|on\s+its|on\s+their|on\s+the)\s+way\s+back\b|\bback\s+your\s+way\b/,
+  /\b(be|been|is|are|was|were|being|get|gets|got|getting)\s+(\w+\s+){0,3}?(returned|refunded|reimbursed|repaid|credited|reversed)\b/,
+  /\b(return|returns|returned|returning)\s+(\w+\s+){0,4}?(money|\d|payment|amount|fees?|charges?|funds|overpayment|excess|difference|what|cost|to\s+you|to\s+your|in\s+full)\b/,
   /\b(refund|refunds|refunded|refunding|reimburse|reimburses|reimbursed|reimbursing|repay|repays|repaid|repaying)\s+(you|your|it|the|that|this|them|every|money|\d)/,
   /\breimbursement\s+of\b/,
   /\b(credit|credits|credited|crediting)\s+(you|your|it|the|that|this|them|money|\d)/,
   /\b(reverse|reverses|reversed|reversing|reversal)\b/,
   /\b(make|makes|made|making)\s+(\w+\s+){0,3}(whole|right)\b/,
-  /\bcover\s+the\s+cost\b/,
+  /\b(we|i)\s+(ll\s+|will\s+|can\s+|re\s+going\s+to\s+|are\s+going\s+to\s+|have\s+|ve\s+)?cover(ed)?\s+(the\s+|that\s+|this\s+|your\s+)?(\w+\s+){0,2}?(cost|charges?|fees?|amount)\b/,
+  /\b(knock\w*|take|takes|taking|took|taken|struck|strike|strik\w*|pull\w*)\s+(\w+\s+){0,6}?(off|from)\s+(your|the)\s+(\w+\s+){0,2}?(bill|invoice|statement|card|account)\b/,
+  /\b(i|we|billing)\s+(ve\s+|have\s+|ll\s+|will\s+|am\s+|are\s+|have\s+now\s+|ve\s+now\s+)?(remove|removed|removing|void|voided|voiding|cancel|cancelled|canceled|cancelling|deduct\w*|reduc\w*|offset\w*|wipe\w*|write\s+off|written\s+off|recall\w*|release\w*|drop\w*|knock\w*|strike|struck)\s+(\w+\s+){0,3}?(charges?|fees?|amount|payments?|line\s+item|transaction|debit|money|it|that|this)\b/,
+  /\b(charges?|fees?|transaction|amount|money\s+\d+|line\s+item|payment)\s+(\w+\s+){0,3}?(fall|falls|falling|drop|drops|dropping|come|comes|coming|be\s+taken|taken)\s+off\b/,
+  /\b(charges?|fees?|amount|payments?|line\s+item|transaction|debit|deposit|money\s+\d+|money|funds|invoice|bill|overpayment)\s+(\w+\s+){0,3}?(has|have|was|were|is|are|will|ll)\s+(\w+\s+){0,2}?(removed|voided|cancelled|canceled|deducted|reduced|offset|wiped|written\s+off|recalled|released|deducted|dropped)\b/,
+  /\b(reduced|deducted|offset)\s+by\b|\bwill\s+(\w+\s+){0,2}?(offset|reduce)\b|\b(released|recalled)\s+back\b/,
+  /\b(applied|issued|added|giving|give|given|gave)\s+(\w+\s+){0,3}?(credit|credit\s+note|discount)\b|\bcredit\s+(note\s+)?(of|for)\s+(money|\d)/,
+  /\bin\s+your\s+favou?r\b/,
+  /\b(it|it\s+s|that|this|which)\s+(\w+\s+){0,2}?(coming|come|comes|be\s+taken|taken|falling|fall|falls|dropping|drop|drops)\s+off\s+(your|the)\b/,
+  /\b(charges?|fees?|transaction|amount|line\s+item|payment|debit)\s+(is\s+|was\s+|now\s+)?(cancelled|canceled|voided|removed|reversed)\b/,
+  /\b(a|the)\s+(cheque|check)\s+for\b|\bcheque\s+(in\s+the\s+post|will|is\s+on)\b/,
+  /\b(land|lands|clear|clears|be|arrive|arrives)\s+(back\s+)?in\s+your\s+(\w+\s+)?(account|bank)\b/,
+  /\bpay\s+(\w+\s+){0,3}less\b/,
+  /\b(confirm|confirmed|confirming)\s+(the\s+|your\s+)?(refund|credit|reimbursement)\b/,
   /\bdisappear\w*\s+from\s+your\b/,
   /\bsee\s+(\w+\s+){0,3}on\s+your\s+(card|statement|account)\s+again\b/,
 ];
 
 /** Money promises that need no money word in the sentence: "we'll pay you back", "we will reimburse you". */
-const GIVE_BACK_ALONE = /\b(pay|paying|paid)\s+you\s+back\b|\breimburs(e|ed|ing)\s+you\b/;
+const GIVE_BACK_ALONE = /\b(pay|paying|paid)\s+you\s+back\b|\breimburs(e|ed|ing)\s+you\b|\b(months?|weeks?)\s+(\w+\s+){0,3}?free\b|\b(are|is|be|it\s+s)\s+on\s+us\b/;
 
 /** Phrases removed before GIVE_BACK is tried: a device going back is not money, and neither is a reply. */
 const DEVICE_RETURN = /\b(return\w*|send\w*|sent|ship\w*|mail\w*)\s+(\w+\s+){0,3}(devices?|units?|trackers?|hardware|equipment|boxe?s?)(\s+back)?\b|\b(hardware|device|tracker|equipment)\s+returns?\b|\b(devices?|units?|trackers?|hardware|equipment|them)\s+(\w+\s+){0,3}?(return\w*|sent|send\w*|ship\w*|mail\w*)(\s+back)?\b|\breturning\s+them\b|\breturn\s+label\b|\b(get|gets|getting|got|come|coming)\s+back\s+to\s+you\b/g;
 
 /** A sentence that only reports, asks or hands on is not a promise: "I have passed your request to reverse the charge to Billing". */
-const NOT_A_PROMISE = /\b(request\w*|ask\w*|whether|if|decid\w*|decision|review\w*|may|might|could|eligib\w*|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|cannot|can\s+t|unable|not\s+able|isn\s+t|policy|outcome|look(ing)?\s+into|flagged|documented)\b/;
+const NOT_A_PROMISE = /\b(request\w*|(ask|asks|asking)\s+(you|for|whether|if|billing|the|our|them)|asked\s+(billing|our|the|us|me|them|for|whether|if)|whether|if|decid\w*|decision|review\w*|may|might|could|eligib\w*|pass(ed|ing)?\s+(it|this|that|your|the)|forward\w*|escalat\w*|cannot|can\s+t|unable|not\s+able|isn\s+t|policy|outcome|look(ing)?\s+into|flagged|documented|you\s+(said|say|mentioned|told|wrote|received)|(not|cannot|can\s+t)\s+confirm|(not|no)\s+promise)\b/;
 
 /**
  * Finds a reply sentence that tells the customer money is coming back without any listed phrase:
