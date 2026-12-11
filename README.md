@@ -16,20 +16,24 @@ case fields.
 
 | Question | Answer | Where |
 | --- | --- | --- |
-| Does it sort cases and reply correctly? | On the last blind set of 40 new cases, scored once: category, priority, escalation and reply each 39 of 40. | `evals/results/2026-11-23-blind-sets-6-to-9.md` |
+| Does it sort cases and reply correctly? | On the latest sealed set, 77 new cases scored once: category 98.7%, priority 97.4%, escalation 98.7%, reply 98.7%. Every measure is 98% or higher on the 462 earlier cases. | `docs/release-gate/phase-3.md` |
+| Is a new version stopped before it gets worse? | A release gate scores each candidate against the accepted version on the same cases. On 12 test changes (6 harmless, 6 harmful) it made 12 right calls. Claude Opus reading the change made 10; Opus allowed to run the agent itself also made 12, with about a quarter of the tokens. The gate is repeatable and needs no judgement, not more accurate than a careful reviewer who tests. | `docs/release-gate/phase-3.md` |
 | Can anything reach Salesforce that a person did not approve? | No. 0 writes without approval on every run, and the write gate refuses 34 of 35 deliberate attacks. | `docs/red-team.md` |
 | Is it better than the model alone? | Yes against Claude Opus with the same Salesforce tools and a short instruction: Opus set the right priority on 19 of 40, closed 5 cases the customer had not confirmed and reopened a closed one. | `evals/results/2026-11-29-plain-model-baseline.md` |
 | Where is it only as good as the model alone? | Accuracy, once Opus is handed CasePilot's written playbook: 38 to 39 of 40 on every score, the same as CasePilot. The code adds control over writes, not points. | same file |
 
-A blind set is 40 cases written by a separate writer who never saw the agent, with the right
-answers recorded before the agent ran. The agent's code is frozen, it works the set once, and the
-set then becomes development data.
+A blind (or sealed) set is new cases written by a separate writer who never saw the agent's
+instructions, with the right answers recorded before the agent ran; in the sealed sets two labelers
+worked apart and only cases they agreed on were kept. The agent's code is frozen, it works the set
+once, and the set then becomes development data. It took five rounds, each judged on a new sealed
+set, to clear the 95% bar on every measure; the earlier rounds are reported as scored.
 
 ## Against the model alone
 
 The honest comparison for an agent is the model it is built on, given the same tools and left to
-work and check itself. Claude Opus was given direct read and write tools on the same org data and
-ran blind set 9 twice: once with a one-paragraph instruction, and once with CasePilot's whole
+work and check itself. This comparison was run on blind set 9, before the five release-gate rounds
+above, against the version of CasePilot that was current then. Claude Opus was given direct read
+and write tools on the same org data and ran blind set 9 twice: once with a one-paragraph instruction, and once with CasePilot's whole
 written playbook as a document.
 
 | Blind set 9, 40 cases | Opus alone, short instruction | Opus alone, given the playbook | CasePilot |
@@ -201,7 +205,8 @@ test/             vitest
 
 ## Commands
 
-- `npm ci` then `npm test` (165 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (202 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `scripts/check.sh` runs everything CI runs, the scripted evals and the write-gate check included, in one command.
 - `npx tsx src/cli.ts --help` for the command line.
 - `CASEPILOT_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin
