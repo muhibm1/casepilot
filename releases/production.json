@@ -1,6 +1,7 @@
 {
   "name": "production",
-  "about": "The setup scored on blind set 9 (23 November 2026): three Opus triage votes, Sonnet drafts and checks the reply, both through the local claude command.",
+  "about": "The setup scored on blind set 9 (23 November 2026): three Opus triage votes, Sonnet drafts and checks the reply, both through the local claude command. Since 11 December 2026 Haiku also reads every customer-facing text for money promises the policy's patterns miss.",
   "triage": { "route": "cli", "model": "opus", "votes": 3 },
-  "draft": { "route": "cli", "model": "sonnet" }
+  "draft": { "route": "cli", "model": "sonnet" },
+  "money_check": { "route": "cli", "model": "haiku" }
 }

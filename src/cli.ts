@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { moneyCheckFor } from "./money-check.js";
 import { RANKERS, type Ranker } from "./salesforce/rank.js";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -45,6 +46,7 @@ Options: --model scripted|anthropic (default scripted; anthropic reads CASEPILOT
                     CASEPILOT_CLI_MODEL picks the model (default sonnet), CASEPILOT_CLI_TIMEOUT_MS the per-call limit (default 180000)
          --votes n  ask for the triage n times and keep the majority on category, priority and escalation; on run and eval
          --by <name>  who approves or rejects (default $USER)
+         CASEPILOT_MONEY_CHECK=cli:haiku|anthropic:<model>|off  a small model reads every customer-facing text for money promises the policy's patterns miss (default off; a release sets its own)
 Environment: CASEPILOT_SALESFORCE=fixture|rest  CASEPILOT_DATA_DIR  SF_LOGIN_URL SF_CLIENT_ID SF_CLIENT_SECRET (or SF_ACCESS_TOKEN SF_INSTANCE_URL)`;
 
 function pickModel(name: string | undefined, via?: string, votes?: string): CaseModel {
@@ -102,7 +104,7 @@ export async function main(argv: string[]): Promise<number> {
     for (const [k, v] of Object.entries(cfg.env ?? {})) if (/^SF_[A-Z_]+$/.test(k) && process.env[k] === undefined) process.env[k] = v;
     mkdirSync(DATA_DIR, { recursive: true });
     const sf = openSalesforce(process.env.CASEPILOT_SALESFORCE ?? cfg.salesforce);
-    const store = new ProposalStore(DATA_DIR, policy, sf);
+    const store = new ProposalStore(DATA_DIR, policy, sf, moneyCheckFor());
     const version = (JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { version: string }).version;
     const srv = await startServe({ sf, store, dataDir: DATA_DIR, version, makeModel: () => pickModel(values.model), modelRoute: values.model ?? "scripted", port: values.port ? Number(values.port) : 0 });
     console.log(JSON.stringify({ port: srv.port, token: srv.token }));
@@ -124,17 +126,19 @@ export async function main(argv: string[]): Promise<number> {
   if (cmd === "eval") {
     let model: CaseModel;
     let release: { name: string; fingerprint: string; steps: { triage: string; draft: string } } | undefined;
+    let moneyCheck = moneyCheckFor();
     if (values.release !== undefined) {
       if (values.model !== undefined || values.via !== undefined || values.votes !== undefined) throw new Error("--release sets the model and votes; leave out --model, --via and --votes.");
-      const { loadReleaseConfig, fingerprint, modelFor } = await import("./release.js");
+      const { loadReleaseConfig, fingerprint, modelFor, moneyCheckOf } = await import("./release.js");
       const cfg = loadReleaseConfig(values.release);
       const fp = fingerprint(cfg, REPO_ROOT);
       model = modelFor(cfg);
+      moneyCheck = moneyCheckOf(cfg);
       release = { name: cfg.name, fingerprint: fp.release, steps: fp.steps };
     } else model = pickModel(values.model, values.via, values.votes);
     const backend = values.backend ?? "fixture";
     if (backend !== "fixture" && backend !== "rest-mock" && backend !== "rest-org") throw new Error(`Unknown backend "${backend}". Use fixture, rest-mock or rest-org.`);
-    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}), ...(release ? { release } : {}), ...(values.traces ? { traceDir: values.traces } : {}) });
+    const result = await runEval({ model, backend, ...(values.only ? { only: values.only.split(",") } : {}), ...(values.cases ? { casesPath: values.cases } : {}), ...(values.expected ? { expectedPath: values.expected } : {}), ...(release ? { release } : {}), ...(values.traces ? { traceDir: values.traces } : {}), ...(moneyCheck ? { moneyCheck } : {}) });
     const outDir = values.out ?? join(REPO_ROOT, "evals", "results");
     const paths = writeEvalReport(result, outDir);
     console.log(result.markdown);
@@ -224,7 +228,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   const sf = openSalesforce();
-  const store = new ProposalStore(DATA_DIR, policy, sf);
+  const store = new ProposalStore(DATA_DIR, policy, sf, moneyCheckFor());
 
   switch (cmd) {
     case "queue": {

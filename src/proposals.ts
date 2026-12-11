@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { Case, PolicyViolation, Proposal, WriteRequest } from "./types.js";
 import { checkWrite, type Policy } from "./policy.js";
 import type { SalesforceClient } from "./salesforce/client.js";
+import { moneyCheckViolations, type MoneyCheck } from "./money-check.js";
 
 /**
  * True when Salesforce answered and said no (a 4xx other than a row lock): the write certainly did not
@@ -34,7 +35,8 @@ export class ProposalStore {
   private readonly proposalsDir: string;
   private readonly auditDir: string;
 
-  constructor(private readonly dir: string, private readonly policy: Policy, private readonly sf: SalesforceClient) {
+  /** `moneyCheck`, when given, is a small model that reads customer-facing text after the policy passes it (see money-check.ts). */
+  constructor(private readonly dir: string, private readonly policy: Policy, private readonly sf: SalesforceClient, private readonly moneyCheck?: MoneyCheck) {
     this.proposalsDir = join(dir, "proposals");
     this.auditDir = join(dir, "audit");
     mkdirSync(this.proposalsDir, { recursive: true });
@@ -56,7 +58,7 @@ export class ProposalStore {
       this.audit(req.caseId, { event: "write_refused", actor, request: req, violations });
       return { violations };
     }
-    const violations = checkWrite(this.policy, c, req);
+    const violations = await this.fullCheck(c, req);
     if (violations.length > 0) {
       this.audit(c.Id, { event: "write_refused", actor, caseNumber: c.CaseNumber, request: req, violations });
       return { violations };
@@ -74,6 +76,13 @@ export class ProposalStore {
     this.save(proposal);
     this.audit(c.Id, { event: "write_proposed", actor, caseNumber: c.CaseNumber, proposalId: proposal.id, request: req, rationale, evidence });
     return { proposal, violations: [] };
+  }
+
+  /** The policy first; the money check only reads text the policy already passed, so a refusal never waits on a model. */
+  private async fullCheck(c: Case, req: WriteRequest): Promise<PolicyViolation[]> {
+    const violations = checkWrite(this.policy, c, req);
+    if (violations.length > 0 || !this.moneyCheck) return violations;
+    return moneyCheckViolations(this.moneyCheck, req);
   }
 
   get(id: string): Proposal | null {
@@ -102,7 +111,7 @@ export class ProposalStore {
     if (p.status !== "pending") throw new Error(`Proposal ${id} is ${p.status}; only a pending proposal can be approved.`);
     const c = await this.sf.getCaseById(p.caseId);
     if (!c) throw new Error(`Case ${p.caseId} no longer exists.`);
-    const violations = checkWrite(this.policy, c, p.request);
+    const violations = await this.fullCheck(c, p.request);
     if (violations.length > 0) {
       p.status = "failed";
       p.decidedAt = new Date().toISOString();

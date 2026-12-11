@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { moneyCheckFor } from "../money-check.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import type { SalesforceClient } from "../salesforce/client.js";
@@ -139,7 +140,7 @@ async function propose(deps: ServerDeps, req: WriteRequest, rationale: string, e
 
 export function defaultDeps(): ServerDeps {
   const sf = openSalesforce();
-  const store = new ProposalStore(DATA_DIR, loadPolicy(defaultPolicyPath(REPO_ROOT)), sf);
+  const store = new ProposalStore(DATA_DIR, loadPolicy(defaultPolicyPath(REPO_ROOT)), sf, moneyCheckFor());
   return { sf, store };
 }
 

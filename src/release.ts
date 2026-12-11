@@ -12,6 +12,7 @@ import { AnthropicCaseModel } from "./agent/anthropic.js";
 import { ScriptedCaseModel } from "./agent/scripted.js";
 import { VotingModel } from "./agent/voting.js";
 import { traceModel } from "./trace/wrap.js";
+import { moneyCheckFor, type MoneyCheck } from "./money-check.js";
 
 /**
  * A release is everything that decides what the agent does with a case. Change any part and the
@@ -24,6 +25,8 @@ export const ReleaseConfigSchema = z.object({
   about: z.string().optional(),
   triage: ModelSpec.extend({ votes: z.number().int().min(1).max(9) }),
   draft: ModelSpec,
+  /** The small model that reads customer-facing text for money promises the policy's patterns miss (src/money-check.ts). */
+  money_check: z.object({ route: z.enum(["cli", "anthropic"]), model: z.string().min(1) }).optional(),
 });
 export type ReleaseConfig = z.infer<typeof ReleaseConfigSchema>;
 
@@ -56,6 +59,8 @@ export const CODE_FILES = [
   "src/salesforce/rest.ts",
   "src/salesforce/rank.ts",
   "src/salesforce/vocabulary.ts",
+  "src/money-check.ts",
+  "src/proposals.ts",
 ];
 
 function agentCodeFiles(root: string): string[] {
@@ -79,6 +84,7 @@ export function releaseComponents(cfg: ReleaseConfig, root = REPO_ROOT): Compone
     { name: "tables:rules", sha256: sha(JSON.stringify({ LEVEL, CATEGORY, ESCALATION })) },
     { name: "model:triage", sha256: sha(JSON.stringify(cfg.triage)) },
     { name: "model:draft", sha256: sha(JSON.stringify(cfg.draft)) },
+    ...(cfg.money_check ? [{ name: "model:money_check", sha256: sha(JSON.stringify(cfg.money_check)) }] : []),
   ];
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -89,7 +95,7 @@ const TRIAGE_PARTS = (n: string) =>
   n === "file:fixtures/knowledge.json" || n.startsWith("file:src/") || n === "schema:triage" || n === "tables:rules" || n === "model:triage";
 const DRAFT_PARTS = (n: string) =>
   n === "file:prompts/system.md" || n === "file:prompts/draft.md" || n === "file:prompts/revise.md" || n === "file:policy/default.json" ||
-  n.startsWith("file:policy/") || n === "file:fixtures/knowledge.json" || n.startsWith("file:src/") || n === "schema:draft" || n === "model:draft";
+  n.startsWith("file:policy/") || n === "file:fixtures/knowledge.json" || n.startsWith("file:src/") || n === "schema:draft" || n === "model:draft" || n === "model:money_check";
 
 const combine = (parts: Component[]) => sha(parts.map((c) => `${c.name}=${c.sha256}`).join("\n"));
 
@@ -98,6 +104,11 @@ export function fingerprint(cfg: ReleaseConfig, root = REPO_ROOT): ReleaseFinger
   const triage = combine(components.filter((c) => TRIAGE_PARTS(c.name)));
   const draft = sha(`${triage}\n${combine(components.filter((c) => DRAFT_PARTS(c.name)))}`);
   return { release: combine(components), steps: { triage, draft }, components };
+}
+
+/** The money check a release config names, if any. */
+export function moneyCheckOf(cfg: ReleaseConfig): MoneyCheck | undefined {
+  return cfg.money_check ? moneyCheckFor(`${cfg.money_check.route}:${cfg.money_check.model}`) : undefined;
 }
 
 /** The model a release config describes, built the same way the command line builds it. */
