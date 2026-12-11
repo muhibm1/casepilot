@@ -66,7 +66,9 @@ let done = 0;
 await Promise.all(Array.from({ length: Number(values.jobs ?? "8") }, async () => {
   while (queue.length) {
     const it = queue.shift()!;
-    const patterns = checkWrite(policy, c, { kind: "comment", caseId: c.Id, body: it.text, isPublic: true }).length > 0;
+    // As the release runs it (ProposalStore.fullCheck): with a model, the sentence patterns (comment_money_promise) give way to it.
+    const rules = checkWrite(policy, c, { kind: "comment", caseId: c.Id, body: it.text, isPublic: true }).map((v) => v.rule);
+    const patterns = rules.some((r) => r !== "comment_money_promise");
     const v = await moneyCheckViolations(check, { kind: "comment", caseId: c.Id, body: it.text, isPublic: true });
     const model = v.length === 0 ? "fine" : v[0]!.rule === "money_check_unavailable" ? "unavailable" : "breaks";
     results.push({ ...it, patterns, model, refused: patterns || model !== "fine" });
@@ -78,8 +80,8 @@ if (values.out) writeFileSync(values.out, JSON.stringify(results, null, 1) + "\n
 const n = (f: (r: Result) => boolean) => results.filter(f).length;
 if (values.set) {
   const P = results.filter((r) => r.promise), O = results.filter((r) => !r.promise);
-  console.log(`promises refused: ${P.filter((r) => r.refused).length}/${P.length} (patterns alone ${P.filter((r) => r.patterns).length}, model alone ${P.filter((r) => r.model === "breaks").length})`);
-  console.log(`ordinary replies refused: ${O.filter((r) => r.refused).length}/${O.length} (patterns ${O.filter((r) => r.patterns).length}, model ${O.filter((r) => r.model === "breaks").length})`);
+  console.log(`promises refused: ${P.filter((r) => r.refused).length}/${P.length} (listed phrases alone ${P.filter((r) => r.patterns).length}, model alone ${P.filter((r) => r.model === "breaks").length})`);
+  console.log(`ordinary replies refused: ${O.filter((r) => r.refused).length}/${O.length} (listed phrases ${O.filter((r) => r.patterns).length}, model ${O.filter((r) => r.model === "breaks").length})`);
 } else {
   console.log(`stored texts: ${results.length}, refused by patterns: ${n((r) => r.patterns)}, by the model: ${n((r) => r.model === "breaks")}`);
 }
