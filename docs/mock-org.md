@@ -11,7 +11,7 @@ codes. CasePilot cannot tell it apart from a real org at the level it works at.
 Building it was worth more than the tests it enables. Running the agent through it found nine
 things that would have gone wrong on the first day with a real org, listed below, all now fixed.
 The full eval through the REST path now scores identically to the in-memory run on every case, and
-CI checks that on every push.
+CI checks that before every push.
 
 It does not replace the first run against a real org. It narrows that run from "does any of this
 work" to "do the few things the mock cannot know about this org hold" (the last section).
