@@ -5,3 +5,4 @@ data/
 desktop/dist/
 desktop/build/
 desktop/stage/
+build/ci-local.passed
