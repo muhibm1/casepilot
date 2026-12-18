@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Runs the local CI before a push, once per tree. Turn it on once per clone:
 #   git config core.hooksPath scripts/hooks
 # Only the checked out commit can be pushed, because that is the one the
