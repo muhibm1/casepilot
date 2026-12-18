@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # The whole CI, on this machine: the same checks as .github/workflows/ci.yml,
 # which now only runs once a week (Monday) as a second opinion on a clean machine.
 # The checks themselves live in scripts/check.sh: lint, tests, build, the
@@ -11,7 +11,7 @@
 # without running everything again.
 set -euo pipefail
 
-repo_folder="${0:A:h:h}"
+repo_folder="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_folder"
 mkdir -p build
 rm -f build/ci-local.passed

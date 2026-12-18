@@ -125,12 +125,25 @@ export function buildServer(deps: ServerDeps): McpServer {
     description: "Every agent run, proposal, refusal, approval, rejection and applied write for a case, oldest first.",
     inputSchema: { case_id: z.string() },
     annotations: { readOnlyHint: true },
-  }, async ({ case_id }) => text(deps.store.readAudit(case_id)));
+  }, async ({ case_id }) => text(isRecordId(case_id) ? deps.store.readAudit(case_id) : []));
 
   return server;
 }
 
+/**
+ * True for a plain record id. The store names its audit files after the case id, so an id from an MCP
+ * client that carries a slash or dots must be stopped here, before it can pick a path outside the audit folder.
+ */
+function isRecordId(id: string): boolean {
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id);
+}
+
 async function propose(deps: ServerDeps, req: WriteRequest, rationale: string, evidence: string[]) {
+  if (!isRecordId(req.caseId)) {
+    const violations = [{ rule: "case_not_found", message: "The case id is not a record id." }];
+    deps.store.audit("_unknown", { event: "write_refused", actor: "mcp", request: req, violations });
+    return { content: [{ type: "text" as const, text: JSON.stringify({ filed: false, refused_by: violations }, null, 2) }], isError: true };
+  }
   const res = await deps.store.propose(req, rationale, evidence, "mcp");
   if (res.proposal) {
     return { content: [{ type: "text" as const, text: JSON.stringify({ filed: true, proposal_id: res.proposal.id, status: res.proposal.status, next_step: `A person runs: casepilot approve ${res.proposal.id}` }, null, 2) }] };

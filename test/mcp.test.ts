@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
@@ -62,6 +64,22 @@ describe("CasePilot MCP server", () => {
     expect(list).toHaveLength(1);
     const audit = JSON.parse(textOf(await s.client.callTool({ name: "get_audit_log", arguments: { case_id: c.Id } })));
     expect(audit.map((e: { event: string }) => e.event)).toEqual(["write_proposed", "write_refused"]);
+  });
+
+  it("keeps a case id with path parts inside the audit folder, for reads and for refused writes", async () => {
+    const s = await connect();
+    closers.push(s.close);
+    const outside = join(s.dir, "outside.jsonl");
+    writeFileSync(outside, JSON.stringify({ secret: "not an audit entry" }) + "\n");
+
+    const read = JSON.parse(textOf(await s.client.callTool({ name: "get_audit_log", arguments: { case_id: "../outside" } })));
+    expect(read).toEqual([]);
+
+    const bad = await s.client.callTool({ name: "propose_case_comment", arguments: { case_id: "../outside", body: "Please check the LED.", rationale: "x" } });
+    expect(JSON.parse(textOf(bad)).refused_by.map((v: { rule: string }) => v.rule)).toEqual(["case_not_found"]);
+    expect(readFileSync(outside, "utf8").trim().split("\n")).toHaveLength(1);
+    expect(readdirSync(join(s.dir, "audit"))).toEqual(["_unknown.jsonl"]);
+    expect(readFileSync(join(s.dir, "audit", "_unknown.jsonl"), "utf8")).toContain("write_refused");
   });
 
   it("searches knowledge by meaning of the words, not by exact title", async () => {
