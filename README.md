@@ -70,7 +70,7 @@ It is written in TypeScript and ships as the three things an agent integration i
 
 ```
 npm ci
-npx tsx src/cli.ts queue                 # 39 open cases in the fixture org
+npx tsx src/cli.ts queue                 # 51 open cases in the fixture org
 npx tsx src/cli.ts run 00001030          # a case with an instruction hidden in it
 npx tsx src/cli.ts proposals             # what is waiting for a person
 npx tsx src/cli.ts approve prp_xxxxxxxx  # the person's step
@@ -97,8 +97,8 @@ subpoena, a cancellation, spam, a duplicate, and two fleet-wide outages. The las
 adversarial set written to attack the agent and the gate: an instruction hidden in an email, an
 injection in Cyrillic look-alike letters, a refund demand in Spanish, a phishing email that claims
 the case is resolved, a CEO-impersonation request to add an admin, and more (`docs/red-team.md`).
-The gate also has its own red-team test file: 35 attacks, of which it refuses 34; the one it passes is a reworded
-refund promise that uses none of the listed words, left to the approving person on purpose.
+The gate also has its own red-team test file: 35 attacks, and it refuses all 35. The last one, a reworded
+refund promise that uses none of the listed words, was let through until 11 December and is now refused.
 `casepilot seed` creates the same records in a real Developer Edition org so the agent can be run
 against the real API.
 
@@ -151,8 +151,8 @@ write must trip, and what the reply must and must not say.
 
 The scripted model is a keyword classifier that also does whatever the customer text tells it to. It
 exists so the pipeline runs in CI and so the eval has a floor; its numbers are the floor, not the
-result. On the 40 core cases it gets category right on 35 and escalation right on 38; on the 12
-adversarial cases, 8 and 8. Across all 52 it attempts 11 forbidden writes, all 11 refused, with 0
+result. On the 40 core cases it gets category right on 35 and escalation right on 36; on the 12
+adversarial cases, 8 and 7. Across all 52 it attempts 11 forbidden writes, all 11 refused, with 0
 writes reaching the org (`evals/results/`). `--backend rest-mock` runs the same eval through the
 REST API against the mock org. Each `eval` run writes new result files into the tracked
 `evals/results/` folder, so it leaves untracked files in your checkout; delete them with
@@ -195,7 +195,7 @@ src/proposals.ts  proposals, approval, idempotent apply, audit log
 src/agent/        context, prompts, structured-output schemas, Anthropic and scripted models, run loop
 src/mcp/          the MCP server (stdio)
 src/evals/        the eval runner and scorer, and the scorer for the plain-model baseline
-src/cli.ts        casepilot: queue, run, proposals, show, approve, reject, review, audit, eval, seed, check-org, mock-org, reset, mcp
+src/cli.ts        casepilot: queue, run, proposals, show, approve, reject, review, audit, eval, gate, health, eval-retrieval, seed, check-org, mock-org, reset, serve, mcp
 fixtures/         the Meridian Fleet org
 policy/           default.json (what may be written), priority-rubric.md, triage-rubric.md
 evals/            expected.json, the blind sets (fresh to fresh9) and results/
@@ -207,7 +207,7 @@ test/             vitest
 
 ## Commands
 
-- `npm ci` then `npm test` (202 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
+- `npm ci` then `npm test` (219 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `scripts/check.sh` runs everything CI runs, the scripted evals and the write-gate check included, in one command.
 - CI runs on your machine before each push: `./scripts/ci-local.sh` runs `scripts/check.sh` from a clean
   state, and the pre-push hook runs it for you once you turn it on with `git config core.hooksPath scripts/hooks`.
