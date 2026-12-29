@@ -10,7 +10,12 @@
     "lint": "npm run lint",
     "test": "./scripts/check.sh"
   },
-  "ownChecks": [],
+  "ownChecks": [
+    {
+      "name": "The desktop app's types",
+      "run": "cd desktop && npm ci && npx tsc -p tsconfig.json --noEmit && npx tsc -p tsconfig.renderer.json --noEmit"
+    }
+  ],
   "exceptions": [
     {
       "id": "risky-code",
@@ -22,8 +27,22 @@
     {
       "id": "leaked-secret",
       "rule": "generic-api-key",
-      "where": "evals/**",
-      "why": "Recorded results on made up tickets: keys that make a retried write safe, and made up keys inside the tickets. They open nothing.",
+      "where": "evals/scorecards/**",
+      "why": "Recorded results on made up tickets: keys that make a retried write safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/release-gate/**",
+      "why": "Recorded results on made up tickets: keys that make a retried write safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/fresh8/cases.json",
+      "why": "A made up key inside a made up ticket.",
       "until": "2027-12-20"
     }
   ]
