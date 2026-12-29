@@ -209,9 +209,10 @@ test/             vitest
 
 - `npm ci` then `npm test` (219 tests), `npm run lint` (typecheck plus text rules), `npm run build`.
 - `scripts/check.sh` runs everything CI runs, the scripted evals and the write-gate check included, in one command.
-- CI runs on your machine before each push: `./scripts/ci-local.sh` runs `scripts/check.sh` from a clean
-  state, and the pre-push hook runs it for you once you turn it on with `git config core.hooksPath scripts/hooks`.
-  GitHub runs the same checks once a week, on Monday, as a second opinion on a clean machine.
+- Every pull request runs the shared pipeline in `.pipeline/`: leaked secrets, package holes, code mistakes,
+  workflow safety, then `scripts/check.sh`. `./scripts/ci-local.sh` runs the same on your machine, and the
+  pre-push hook does it for you once you turn it on with `git config core.hooksPath .pipeline/hooks`.
+  GitHub also runs the checks once a week, on Monday, on a clean machine.
 - `npx tsx src/cli.ts --help` for the command line.
 - `CASEPILOT_SALESFORCE=rest` with `SF_LOGIN_URL`, `SF_CLIENT_ID`, `SF_CLIENT_SECRET` (client-credentials
   flow) or `SF_ACCESS_TOKEN` plus `SF_INSTANCE_URL` points every command at a real org. The admin

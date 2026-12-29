@@ -1,0 +1,30 @@
+{
+  "about": "How the pipeline checks this project. Its README explains every setting.",
+  "level": "showcase",
+  "public": true,
+  "main": "main",
+  "author": "90530587+muhibm1@users.noreply.github.com",
+  "commands": {
+    "install": "npm ci",
+    "types": "npm run typecheck",
+    "lint": "npm run lint",
+    "test": "./scripts/check.sh"
+  },
+  "ownChecks": [],
+  "exceptions": [
+    {
+      "id": "risky-code",
+      "rule": "sql-from-text",
+      "where": "src/salesforce/rest.ts",
+      "why": "Salesforce takes its queries as text only and has no parameters. Every value goes through esc(), which escapes quotes and backslashes.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/**",
+      "why": "Recorded results on made up tickets: keys that make a retried write safe, and made up keys inside the tickets. They open nothing.",
+      "until": "2027-12-20"
+    }
+  ]
+}
