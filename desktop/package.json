@@ -28,6 +28,9 @@
     "mac": { "category": "public.app-category.productivity", "target": [{ "target": "dmg", "arch": ["arm64"] }], "identity": null },
     "dmg": { "sign": false }
   },
+  "overrides": {
+    "tar": "8.1.10"
+  },
   "devDependencies": {
     "@types/node": "26.6.6",
     "electron": "45.2.3",

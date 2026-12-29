@@ -1,0 +1,49 @@
+{
+  "about": "How the pipeline checks this project. Its README explains every setting.",
+  "level": "showcase",
+  "public": true,
+  "main": "main",
+  "author": "90530587+muhibm1@users.noreply.github.com",
+  "commands": {
+    "install": "npm ci",
+    "types": "npm run typecheck",
+    "lint": "npm run lint",
+    "test": "./scripts/check.sh"
+  },
+  "ownChecks": [
+    {
+      "name": "The desktop app's types",
+      "run": "cd desktop && npm ci && npx tsc -p tsconfig.json --noEmit && npx tsc -p tsconfig.renderer.json --noEmit"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "risky-code",
+      "rule": "sql-from-text",
+      "where": "src/salesforce/rest.ts",
+      "why": "Salesforce takes its queries as text only and has no parameters. Every value goes through esc(), which escapes quotes and backslashes.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/scorecards/**",
+      "why": "Recorded results on made up tickets: keys that make a retried write safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/release-gate/**",
+      "why": "Recorded results on made up tickets: keys that make a retried write safe. They open nothing.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "evals/fresh8/cases.json",
+      "why": "A made up key inside a made up ticket.",
+      "until": "2027-12-20"
+    }
+  ]
+}

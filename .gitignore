@@ -6,3 +6,5 @@ desktop/dist/
 desktop/build/
 desktop/stage/
 build/ci-local.passed
+.env*
+!.env.example

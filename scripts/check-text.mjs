@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const SKIP = new Set(["node_modules", ".git", "dist", "data"]);
+const SKIP = new Set(["node_modules", ".git", "dist", "data", ".pipeline"]);
 const EXT = new Set([".ts", ".md", ".json", ".mjs", ".yml", ".yaml"]);
 const RULES = [
   { re: /co-authored-by|generated with|the harness|claude\.ai\/code/i, why: "attribution text" },
